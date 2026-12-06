@@ -29,7 +29,7 @@ describe("consultation booking", () => {
 
   it("lists Calendly in the privacy policy only once it is used", async () => {
     expect(await renderWith("", "/privacy")).not.toContain("Calendly");
-    expect(await renderWith(CALENDLY, "/privacy")).toContain("scheduling service (Calendly)");
+    expect(await renderWith(CALENDLY, "/privacy")).toContain("Calendly</strong>, our scheduling service");
   });
 
   it("offers booking on the Contact and Home pages once a link is set", async () => {

@@ -24,7 +24,7 @@ npm test          # run the tests (tests/)
 ```
 src/
   pages/            One file per route (Home, Services, About, Products, ProductPage, Careers, FAQ, Contact, Privacy, Terms)
-  components/       Navbar, Footer, SEO, StructuredData, FAQAccordion and animation helpers
+  components/       Navbar, Footer, SEO, StructuredData, LegalPage (layout for the policy pages) and other shared parts
   data/projects.ts  Product list shown on the Home and Products pages
   lib/              Client-side helpers (sendContact posts to the contact function)
 api/
@@ -41,7 +41,8 @@ Routes are defined in `src/App.tsx`. The product list lives in `src/pages/Produc
 - **Products:** edit `src/data/projects.ts`. Each entry has a sector, a short summary (used on Home), a full description and highlights (used on Products), an optional deployment badge and screenshots, and an optional `productPage` for its detail page. When you add a product page, add its URL to `public/sitemap.xml`. Only publish what has been approved for public use.
 - **Services:** edit `src/data/solutions.ts`. Each service has a summary and proof line (Home, Services and footer) and use cases for its page at `/services/<slug>`, rendered by `src/pages/ServicePage.tsx`. `relatedProduct` links the page to a product. When you add a service, add its URL to `public/sitemap.xml`.
 - **Page text:** edit the matching file in `src/pages/`.
-- **FAQ:** edit the `faqs` array in `src/components/FAQAccordion.tsx`.
+- **FAQ:** edit `src/data/faqs.ts`. Questions are in groups, and each has an `id` that is its link (`/faq#pricing` opens that question). The page also publishes the questions as FAQPage structured data.
+- **Policy pages** (Privacy, Terms, Security, Accessibility): each section is a `<LegalSection id title>` and the "On this page" list is built from them. Change `updated` to the date of any change to the wording. The security contact in `public/.well-known/security.txt` expires each year; renew its `Expires` date before it passes.
 - **Logo and share images:** the logo is `public/logo.svg`. After changing it, the home page headline, or a product's title, sector, stage or summary, run `node scripts/og-images.mjs` (needs Chrome) to regenerate `public/og-image.png`, the product share images in `public/og/products/` and `public/apple-touch-icon.png`, then commit them.
 - **Colours and fonts:** the colour tokens (paper, ink, accent and so on) and the serif heading font are set in `tailwind.config.js`.
 - **Search and sharing:** each page sets its title and description through the `SEO` component. Site-wide defaults are in `index.html` and `src/components/SEO.tsx`, and organization details for search engines are in `src/components/StructuredData.tsx`. When you add or rename a page, update `public/sitemap.xml`.

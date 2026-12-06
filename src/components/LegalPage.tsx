@@ -1,31 +1,97 @@
-import type { ReactNode } from "react";
+import { Children, isValidElement, type ReactElement, type ReactNode } from "react";
+import { Link, useLocation } from "react-router-dom";
 
-// Shared layout for the Security, Privacy and Terms pages. Their text is plain h2, p and ul elements, styled here,
-// and the first paragraph is shown as the lead.
-const LegalPage = ({ label, title, updated, children }: { label: string; title: string; updated: string; children: ReactNode }) => (
-  <article className="bg-paper text-body">
-    <header className="relative overflow-hidden">
-      <div className="relative max-w-6xl mx-auto px-4 pt-20 pb-16">
+// Shared layout for the Privacy, Terms, Security and Accessibility pages.
+// Each page passes a lead paragraph and a list of <LegalSection>s; the "On this page" list is built from them.
+
+export const LegalSection = ({ id, title, children }: { id: string; title: string; children: ReactNode }) => (
+  <section id={id} aria-labelledby={`${id}-heading`} className="scroll-mt-28 pt-10 mt-10 border-t border-rule first:mt-0 first:pt-0 first:border-t-0">
+    <h2 id={`${id}-heading`} className="text-2xl font-display font-semibold text-ink mb-4">{title}</h2>
+    {children}
+  </section>
+);
+
+const related = [
+  { to: "/privacy", label: "Privacy policy" },
+  { to: "/terms", label: "Terms of use" },
+  { to: "/security", label: "Security & privacy" },
+  { to: "/accessibility", label: "Accessibility" },
+  { to: "/faq", label: "FAQ" },
+];
+
+// "2026-12-06" -> "December 6, 2026". Noon UTC, so the date is the same in every time zone.
+const formatDate = (iso: string) =>
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-CA", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+
+const LegalPage = ({ label, title, updated, lead, children }: {
+  label: string;
+  title: string;
+  /** ISO date of the last change to the page's content, e.g. "2026-12-06" */
+  updated: string;
+  lead: ReactNode;
+  children: ReactNode;
+}) => {
+  const { pathname } = useLocation();
+  const sections = Children.toArray(children)
+    .filter((child) => isValidElement<{ id: string; title: string }>(child) && child.type === LegalSection)
+    .map((child) => (child as ReactElement<{ id: string; title: string }>).props);
+
+  const contents = (
+    <ol className="space-y-1 text-sm">
+      {sections.map((s) => (
+        <li key={s.id}>
+          <a href={`#${s.id}`} className="block py-1 text-muted hover:text-accent transition-colors">{s.title}</a>
+        </li>
+      ))}
+    </ol>
+  );
+
+  return (
+    <article className="bg-paper text-body">
+      <header className="max-w-6xl mx-auto px-4 pt-20 pb-14">
         <p className="text-sm font-medium text-accent mb-4">{label}</p>
         <h1 className="text-5xl md:text-6xl font-display font-semibold tracking-tight text-ink mb-6">{title}</h1>
-        <p className="text-sm text-muted">Last updated: {updated}</p>
-      </div>
-    </header>
+        <p className="text-sm text-muted">
+          Last updated <time dateTime={updated}>{formatDate(updated)}</time>
+        </p>
+      </header>
 
-    <div className="border-t border-rule">
-      <div className="max-w-6xl mx-auto px-4 grid lg:grid-cols-12 gap-6 py-16">
-        <div
-          className="lg:col-span-8 lg:col-start-5 text-lg leading-relaxed text-body
-            [&>p:first-child]:text-2xl [&>p:first-child]:text-ink [&>p:first-child]:mb-8
-            [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:text-ink [&_h2]:mt-12 [&_h2]:mb-4 [&_h2]:pt-10 [&_h2]:border-t [&_h2]:border-rule
-            [&_li]:mb-2 [&_li]:marker:text-accent
-            [&_a]:text-accent [&_a]:underline-offset-4 [&_a:hover]:text-ink"
-        >
-          {children}
+      <div className="border-t border-rule">
+        <div className="max-w-6xl mx-auto px-4 grid lg:grid-cols-12 gap-x-6 py-14">
+          {/* Contents: sticky beside the text on large screens, collapsible above it on small ones */}
+          <nav aria-label="On this page" className="lg:col-span-3 print:hidden">
+            <div className="hidden lg:block sticky top-28">
+              <p className="text-sm font-semibold text-ink mb-3">On this page</p>
+              {contents}
+            </div>
+            <details className="lg:hidden mb-10 rounded-lg border border-rule bg-surface px-4 py-3">
+              <summary className="cursor-pointer text-sm font-semibold text-ink">On this page</summary>
+              <div className="mt-3">{contents}</div>
+            </details>
+          </nav>
+
+          <div
+            className="lg:col-span-8 lg:col-start-5 max-w-[68ch] text-lg leading-relaxed text-body
+              [&_p]:mb-4 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-4 [&_li]:mb-2 [&_li]:pl-1 [&_li]:marker:text-muted
+              [&_strong]:font-semibold [&_strong]:text-ink
+              [&_a]:text-accent [&_a]:underline [&_a]:decoration-accent/40 [&_a]:underline-offset-4 [&_a:hover]:decoration-current"
+          >
+            <p className="!mb-12 text-2xl leading-snug text-ink">{lead}</p>
+            {children}
+
+            <aside className="mt-14 pt-10 border-t border-rule print:hidden">
+              <h2 className="text-sm font-semibold text-ink mb-3">Related</h2>
+              <ul className="!list-none !pl-0 flex flex-wrap gap-x-6 gap-y-1 text-base">
+                {related.filter((r) => r.to !== pathname).map((r) => (
+                  <li key={r.to} className="!pl-0"><Link to={r.to}>{r.label}</Link></li>
+                ))}
+              </ul>
+            </aside>
+          </div>
         </div>
       </div>
-    </div>
-  </article>
-);
+    </article>
+  );
+};
 
 export default LegalPage;

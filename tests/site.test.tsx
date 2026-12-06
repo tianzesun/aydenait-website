@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { render } from "../src/entry-server";
 import { projects } from "../src/data/projects";
 import { solutions } from "../src/data/solutions";
+import { faqs } from "../src/data/faqs";
 
 // Every route is prerendered from the sitemap, so the sitemap is the list of pages that must work
 const sitemap = readFileSync(new URL("../public/sitemap.xml", import.meta.url), "utf8");
@@ -79,5 +80,49 @@ describe("error fallback", () => {
     expect(html).toContain("Something went wrong");
     expect(html).toMatch(/Reference: <!-- -->[0-9a-z-]+/);
     expect(html).not.toContain("internal detail");
+  });
+});
+
+describe("policy pages and FAQ", () => {
+  it("gives every FAQ question a unique link id", () => {
+    const ids = faqs.map((f) => f.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const id of ids) expect(id).toMatch(/^[a-z0-9-]+$/);
+  });
+
+  it("publishes the FAQ as structured data with every question", () => {
+    const { headTags, html } = render("/faq");
+    const all = headTags + html;
+    expect(all).toContain('"@type":"FAQPage"');
+    for (const f of faqs) expect(html).toContain(`id="${f.id}"`);
+  });
+
+  it("lists every section in the policy pages' contents", () => {
+    for (const route of ["/privacy", "/terms", "/security", "/accessibility"]) {
+      const { html } = render(route);
+      const sections = [...html.matchAll(/<section id="([^"]+)"/g)].map((m) => m[1]);
+      expect(sections.length, route).toBeGreaterThan(3);
+      for (const id of sections) expect(html, `${route}#${id}`).toContain(`href="#${id}"`);
+    }
+  });
+
+  it("links only to sections that exist on the target page", () => {
+    const pages = routes.map((route) => ({ route, html: render(route).html }));
+    for (const { route, html } of pages) {
+      for (const [, path, id] of html.matchAll(/href="(\/[a-z/-]*)#([a-z0-9-]+)"/g)) {
+        const target = pages.find((p) => p.route === path);
+        expect(target, `${route} -> ${path}#${id}`).toBeDefined();
+        expect(target!.html, `${route} -> ${path}#${id}`).toContain(`id="${id}"`);
+      }
+    }
+  });
+
+  it("keeps security.txt current", () => {
+    const txt = readFileSync(new URL("../public/.well-known/security.txt", import.meta.url), "utf8");
+    expect(txt).toMatch(/^Contact: mailto:/m);
+    const expires = txt.match(/^Expires: (.+)$/m)?.[1];
+    expect(expires).toBeDefined();
+    // Renew at least 30 days ahead, so a deploy never publishes an expired file
+    expect(new Date(expires!).getTime() - Date.now()).toBeGreaterThan(30 * 24 * 3600 * 1000);
   });
 });

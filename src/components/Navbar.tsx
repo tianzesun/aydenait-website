@@ -52,7 +52,7 @@ const Navbar = () => {
   }, [isMenuOpen]);
 
   return (
-    <nav className={`sticky top-0 z-50 transition-all duration-500 ${isScrolled
+    <nav className={`print:hidden sticky top-0 z-50 transition-all duration-500 ${isScrolled
       ? 'bg-paper/90 backdrop-blur-xl border-b border-rule py-3'
       : 'bg-transparent border-b border-transparent py-5'}`}>
       <div className="max-w-7xl mx-auto flex items-center justify-between px-4">
