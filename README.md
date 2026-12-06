@@ -42,6 +42,8 @@ Routes are defined in `src/App.tsx`. The product list lives in `src/pages/Produc
 - **Services:** edit `src/data/solutions.ts`. Each service has a summary and proof line (Home, Services and footer) and use cases for its page at `/services/<slug>`, rendered by `src/pages/ServicePage.tsx`. `relatedProduct` links the page to a product. When you add a service, add its URL to `public/sitemap.xml`.
 - **Page text:** edit the matching file in `src/pages/`.
 - **FAQ:** edit the `faqs` array in `src/components/FAQAccordion.tsx`.
+- **Logo and share images:** the logo is `public/logo.svg`. After changing it, the home page headline, or a product's title, sector, stage or summary, run `node scripts/og-images.mjs` (needs Chrome) to regenerate `public/og-image.png`, the product share images in `public/og/products/` and `public/apple-touch-icon.png`, then commit them.
+- **Colours and fonts:** the colour tokens (paper, ink, accent and so on) and the serif heading font are set in `tailwind.config.js`.
 - **Search and sharing:** each page sets its title and description through the `SEO` component. Site-wide defaults are in `index.html` and `src/components/SEO.tsx`, and organization details for search engines are in `src/components/StructuredData.tsx`. When you add or rename a page, update `public/sitemap.xml`.
 
 ## Contact form email
