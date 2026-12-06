@@ -14,29 +14,28 @@ const Products = () => (
       canonical="https://aydenait.com/products"
     />
 
-    <article className="bg-[#0b1120] text-blue-100">
+    <article className="bg-paper text-body">
       {/* Hero */}
       <header className="relative overflow-hidden">
-        <div className="absolute inset-x-0 top-0 h-[36rem] bg-[radial-gradient(ellipse_at_top,rgba(34,211,238,0.14),transparent_65%)]" aria-hidden="true" />
         <div className="relative max-w-6xl mx-auto px-4 pt-20 pb-20">
           <div className="grid lg:grid-cols-12 gap-10 items-end">
             <div className="lg:col-span-7">
-              <p className="text-sm font-medium text-cyan-300 mb-4">Products</p>
-              <h1 className="text-5xl md:text-6xl font-bold tracking-tight text-white mb-6">Our products</h1>
-              <p className="text-2xl md:text-[1.7rem] leading-snug text-white/90">
+              <p className="text-sm font-medium text-accent mb-4">Products</p>
+              <h1 className="text-5xl md:text-6xl font-display font-semibold tracking-tight text-ink mb-6">Our products</h1>
+              <p className="text-2xl md:text-[1.7rem] leading-snug text-body">
                 AI platforms designed, built and supported by AydenAIT.
               </p>
             </div>
             <div className="lg:col-span-5">
-              <p className="text-blue-200 leading-relaxed mb-8">
+              <p className="text-body leading-relaxed mb-8">
                 {projects.length} products across higher education, civic services and financial services. Each one keeps a
                 person in charge of the decisions that matter.
               </p>
               <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-                <Link to="/contact" className="px-6 py-3 rounded-full bg-white text-[#0b1120] font-semibold hover:bg-cyan-200 transition-colors">
+                <Link to="/contact" className="px-6 py-3 rounded-full bg-ink text-white font-semibold hover:bg-accent transition-colors">
                   Request a demo <span aria-hidden="true">→</span>
                 </Link>
-                <Link to="/services" className="font-semibold text-white hover:text-cyan-300 transition-colors">
+                <Link to="/services" className="font-semibold text-ink hover:text-accent transition-colors">
                   Explore services
                 </Link>
               </div>
@@ -45,28 +44,28 @@ const Products = () => (
         </div>
       </header>
 
-      <div className="border-t border-white/10">
+      <div className="border-t border-rule">
         <div className="max-w-6xl mx-auto px-4">
           {sectorOrder.map((sector, sectorIdx) => (
-            <section key={sector} className={`grid lg:grid-cols-12 gap-6 py-20 ${sectorIdx > 0 ? "border-t border-white/10" : ""}`}>
-              <h2 className="lg:col-span-4 text-sm font-medium uppercase tracking-widest text-blue-300/80">{sector}</h2>
-              <div className="lg:col-span-8 divide-y divide-white/10">
+            <section key={sector} className={`grid lg:grid-cols-12 gap-6 py-20 ${sectorIdx > 0 ? "border-t border-rule" : ""}`}>
+              <h2 className="lg:col-span-4 text-2xl font-display font-semibold text-ink">{sector}</h2>
+              <div className="lg:col-span-8 divide-y divide-rule">
                 {projects.filter((p) => p.sector === sector).map((project) => {
                   const screenshot = project.screenshots?.[0];
                   return (
                     <div key={project.title} className="py-12 first:pt-0 last:pb-0">
-                      <h3 className="flex flex-wrap items-center gap-3 text-3xl font-bold tracking-tight text-white mb-3">
+                      <h3 className="flex flex-wrap items-center gap-3 text-3xl font-display font-semibold tracking-tight text-ink mb-3">
                         {project.title}
                         {project.stage && (
-                          <span className="text-xs font-semibold tracking-normal px-2 py-0.5 rounded-full border border-amber-300/40 bg-amber-300/10 text-amber-100">{project.stage}</span>
+                          <span className="text-xs font-semibold tracking-normal px-2 py-0.5 rounded-full border border-mark-ink/20 bg-mark text-mark-ink">{project.stage}</span>
                         )}
                       </h3>
-                      <p className="text-xl leading-snug text-white/90 mb-4">{project.summary}</p>
-                      {project.deployment && <p className="text-sm text-cyan-200 mb-4">{project.deployment}</p>}
-                      <p className="text-blue-200 leading-relaxed mb-6">{project.desc}</p>
+                      <p className="text-xl leading-snug text-body mb-4">{project.summary}</p>
+                      {project.deployment && <p className="text-sm text-accent mb-4">{project.deployment}</p>}
+                      <p className="text-body leading-relaxed mb-6">{project.desc}</p>
                       <ul className="grid sm:grid-cols-3 gap-4 mb-8">
                         {project.highlights.map((h) => (
-                          <li key={h} className="border-t border-white/10 pt-3 text-sm text-blue-100">{h}</li>
+                          <li key={h} className="border-t border-rule pt-3 text-sm text-body">{h}</li>
                         ))}
                       </ul>
 
@@ -74,21 +73,21 @@ const Products = () => (
                         <dl className="grid sm:grid-cols-3 gap-8 mb-8">
                           {project.productPage.results.map((result) => (
                             <div key={result.label} className={`flex flex-col-reverse ${result.value.length > 6 ? "sm:col-span-2" : ""}`}>
-                              <dt className="text-sm text-blue-200 mt-2">{result.label}</dt>
-                              <dd className="text-4xl font-bold tracking-tight text-white whitespace-nowrap">{result.value}</dd>
+                              <dt className="text-sm text-body mt-2">{result.label}</dt>
+                              <dd className="text-4xl font-display font-semibold tracking-tight text-ink whitespace-nowrap">{result.value}</dd>
                             </div>
                           ))}
                         </dl>
                       )}
 
                       {screenshot && (
-                        <figure className="mb-8 rounded-xl overflow-hidden border border-white/10 bg-[#111a2e] shadow-[0_20px_80px_-30px_rgba(34,211,238,0.3)]">
-                          <div className="flex items-center gap-2 px-4 h-9 border-b border-white/10">
-                            <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
-                            <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
-                            <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
+                        <figure className="mb-8 rounded-xl overflow-hidden border border-rule bg-surface">
+                          <div className="flex items-center gap-2 px-4 h-9 border-b border-rule">
+                            <span className="w-2.5 h-2.5 rounded-full bg-rule" />
+                            <span className="w-2.5 h-2.5 rounded-full bg-rule" />
+                            <span className="w-2.5 h-2.5 rounded-full bg-rule" />
                             {project.liveUrl && (
-                              <span className="mx-auto px-4 py-0.5 rounded-md bg-white/5 text-xs text-blue-300">{new URL(project.liveUrl).host}</span>
+                              <span className="mx-auto px-4 py-0.5 rounded-md bg-surface text-xs text-muted">{new URL(project.liveUrl).host}</span>
                             )}
                           </div>
                           <img src={screenshot.src} srcSet={screenshot.srcSet} sizes="(min-width: 1024px) 560px, 100vw" width={1440} height={900} alt={screenshot.alt} loading="lazy" className="w-full aspect-[16/9] object-cover object-top" />
@@ -97,12 +96,12 @@ const Products = () => (
 
                       <div className="flex flex-wrap gap-x-6 gap-y-2">
                         {project.productPage && (
-                          <Link to={`/products/${project.productPage.slug}`} className="font-semibold text-cyan-300 hover:text-white transition-colors">
+                          <Link to={`/products/${project.productPage.slug}`} className="font-semibold text-accent hover:text-accent-strong transition-colors">
                             Learn more about {project.title} <span aria-hidden="true">→</span>
                           </Link>
                         )}
                         {project.liveUrl && (
-                          <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-cyan-300 hover:text-white transition-colors">
+                          <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-accent hover:text-accent-strong transition-colors">
                             Visit the live site <span aria-hidden="true">↗</span>
                           </a>
                         )}
@@ -115,17 +114,17 @@ const Products = () => (
           ))}
 
           {/* Call to action */}
-          <section className="flex flex-col md:flex-row md:items-center md:justify-between gap-8 py-16 border-t border-white/10">
+          <section className="flex flex-col md:flex-row md:items-center md:justify-between gap-8 py-16 border-t border-rule">
             <div>
-              <h2 className="text-3xl font-bold text-white mb-2">Want to see it in action?</h2>
-              <p className="text-blue-200 max-w-2xl">
+              <h2 className="text-3xl font-display font-semibold text-ink mb-2">Want to see it in action?</h2>
+              <p className="text-body max-w-2xl">
                 We would be pleased to demonstrate these systems, explain how they were built, and discuss what a similar
                 project could look like for your organization.
               </p>
             </div>
             <Link
               to="/contact"
-              className="shrink-0 self-start md:self-auto px-6 py-3 rounded-full bg-gradient-to-tr from-blue-600 to-cyan-400 text-white font-semibold hover:opacity-90 transition-opacity"
+              className="shrink-0 self-start md:self-auto px-6 py-3 rounded-full bg-ink text-white font-semibold hover:bg-accent transition-colors"
             >
               Request a demo
             </Link>

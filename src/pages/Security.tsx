@@ -13,7 +13,7 @@ const Security = () => (
       canonical="https://aydenait.com/security"
     />
     <LegalPage label="Trust" title="Security & privacy" updated="October 2026">
-      <p className="mb-4 text-blue-200">
+      <p className="mb-4 text-body">
         Our clients trust us with student work, staff records and confidential business information. This page explains
         how we protect that information, from the first conversation through to the systems we build and support.
       </p>
@@ -58,7 +58,7 @@ const Security = () => (
       </ul>
       <p className="mb-4">
         Our{" "}
-        <Link to="/privacy" className="underline text-blue-300">
+        <Link to="/privacy" className="underline text-muted">
           privacy policy
         </Link>{" "}
         explains in detail how we handle personal information submitted through this website.
@@ -68,7 +68,7 @@ const Security = () => (
       <p className="mb-4">
         If your organization has a security or privacy review process for new vendors, we will work through it with
         you. To ask a question or report a security concern, email{" "}
-        <a className="underline text-blue-300" href="mailto:contact@aydenait.com">contact@aydenait.com</a>.
+        <a className="underline text-muted" href="mailto:contact@aydenait.com">contact@aydenait.com</a>.
       </p>
     </LegalPage>
   </>

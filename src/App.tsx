@@ -59,12 +59,11 @@ function App() {
       <ScrollToTop />
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-white focus:text-blue-900 focus:font-semibold"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-ink focus:text-white focus:font-semibold"
       >
         Skip to main content
       </a>
-      <div className="min-h-screen flex flex-col bg-[#0b1120] text-white">
-        <div className="bg-noise" />
+      <div className="min-h-screen flex flex-col bg-paper text-ink">
         <Navbar />
         <main id="main-content" tabIndex={-1} className="flex-1 relative z-10 focus:outline-none">
           <AnimatedRoutes />

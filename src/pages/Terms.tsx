@@ -78,7 +78,7 @@ const Terms = () => (
       <h2 className="text-xl font-semibold mt-8 mb-2">Privacy</h2>
       <p className="mb-4">
         Our{" "}
-        <Link to="/privacy" className="underline text-blue-300">
+        <Link to="/privacy" className="underline text-muted">
           privacy policy
         </Link>{" "}
         explains how we handle personal information submitted through the website.
@@ -99,7 +99,7 @@ const Terms = () => (
       <h2 className="text-xl font-semibold mt-8 mb-2">Contact</h2>
       <p className="mb-4">
         For questions about these terms, email{" "}
-        <a className="underline text-blue-300" href="mailto:contact@aydenait.com">contact@aydenait.com</a>.
+        <a className="underline text-muted" href="mailto:contact@aydenait.com">contact@aydenait.com</a>.
         <br />
         AydenAIT Solution Inc., Toronto, Ontario, Canada
       </p>

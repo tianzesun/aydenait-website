@@ -14,7 +14,7 @@ const Accessibility = () => (
       canonical="https://aydenait.com/accessibility"
     />
     <LegalPage label="Trust" title="Accessibility" updated="November 2026">
-      <p className="mb-4 text-blue-200">
+      <p className="mb-4 text-body">
         We want everyone to be able to use this website, including people who use a keyboard, a screen reader,
         magnification or other assistive technology.
       </p>

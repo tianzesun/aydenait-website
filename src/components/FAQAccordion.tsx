@@ -62,38 +62,37 @@ const faqs: { q: string; a: string; more?: { to: string; label: string } }[] = [
 const FAQAccordion = () => {
   const [open, setOpen] = useState<number | null>(null);
   return (
-    <article className="bg-[#0b1120] text-blue-100">
+    <article className="bg-paper text-body">
       {/* Hero */}
       <header className="relative overflow-hidden">
-        <div className="absolute inset-x-0 top-0 h-[28rem] bg-[radial-gradient(ellipse_at_top,rgba(34,211,238,0.12),transparent_65%)]" aria-hidden="true" />
         <div className="relative max-w-6xl mx-auto px-4 pt-20 pb-16">
-          <p className="text-sm font-medium text-cyan-300 mb-4">FAQ</p>
-          <h1 className="text-5xl md:text-6xl font-bold tracking-tight text-white mb-6">Frequently asked questions</h1>
-          <p className="text-2xl leading-snug text-white/90">Answers to common questions about working with AydenAIT</p>
+          <p className="text-sm font-medium text-accent mb-4">FAQ</p>
+          <h1 className="text-5xl md:text-6xl font-display font-semibold tracking-tight text-ink mb-6">Frequently asked questions</h1>
+          <p className="text-2xl leading-snug text-body">Answers to common questions about working with AydenAIT</p>
         </div>
       </header>
 
-      <div className="border-t border-white/10">
+      <div className="border-t border-rule">
         <div className="max-w-6xl mx-auto px-4">
           <section className="grid lg:grid-cols-12 gap-6 py-16">
-            <h2 className="lg:col-span-4 text-sm font-medium uppercase tracking-widest text-blue-300/80">Common questions</h2>
-            <ul className="lg:col-span-8 divide-y divide-white/10 border-y border-white/10">
+            <h2 className="lg:col-span-4 text-2xl font-display font-semibold text-ink">Common questions</h2>
+            <ul className="lg:col-span-8 divide-y divide-rule border-y border-rule">
               {faqs.map((f, idx) => (
                 <li key={f.q}>
                   <button
-                    className="group w-full grid grid-cols-[1fr_auto] gap-4 py-6 text-left text-lg font-semibold text-white hover:text-cyan-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 transition-colors"
+                    className="group w-full grid grid-cols-[1fr_auto] gap-4 py-6 text-left text-lg font-semibold text-ink hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
                     aria-expanded={open === idx}
                     aria-controls={`faq-answer-${idx}`}
                     onClick={() => setOpen(open === idx ? null : idx)}
                   >
                     <span>{f.q}</span>
-                    <span className="text-2xl leading-none text-cyan-300" aria-hidden="true">{open === idx ? "−" : "+"}</span>
+                    <span className="text-2xl leading-none text-accent" aria-hidden="true">{open === idx ? "−" : "+"}</span>
                   </button>
                   {/* Always rendered (hidden when closed) so answers are in the prerendered HTML for search and find-in-page */}
-                  <div id={`faq-answer-${idx}`} hidden={open !== idx} className="pb-7 pr-10 text-blue-200 leading-relaxed">
+                  <div id={`faq-answer-${idx}`} hidden={open !== idx} className="pb-7 pr-10 text-body leading-relaxed">
                     {f.a}
                     {f.more && (
-                      <Link to={f.more.to} className="block mt-3 font-semibold text-cyan-300 hover:text-white transition-colors">
+                      <Link to={f.more.to} className="block mt-3 font-semibold text-accent hover:text-accent-strong transition-colors">
                         {f.more.label} <span aria-hidden="true">→</span>
                       </Link>
                     )}
@@ -104,16 +103,16 @@ const FAQAccordion = () => {
           </section>
 
           {/* Call to action */}
-          <section className="flex flex-col md:flex-row md:items-center md:justify-between gap-8 py-16 border-t border-white/10">
+          <section className="flex flex-col md:flex-row md:items-center md:justify-between gap-8 py-16 border-t border-rule">
             <div>
-              <h2 className="text-3xl font-bold text-white mb-2">Still have questions?</h2>
-              <p className="text-blue-200">Book a complimentary consultation or send us a message.</p>
+              <h2 className="text-3xl font-display font-semibold text-ink mb-2">Still have questions?</h2>
+              <p className="text-body">Book a complimentary consultation or send us a message.</p>
             </div>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-              <Link to="/contact" className="font-semibold text-white hover:text-cyan-300 transition-colors">
+              <Link to="/contact" className="font-semibold text-ink hover:text-accent transition-colors">
                 Send a message
               </Link>
-              <BookingLink className="px-6 py-3 rounded-full bg-gradient-to-tr from-blue-600 to-cyan-400 text-white font-semibold hover:opacity-90 transition-opacity">
+              <BookingLink className="px-6 py-3 rounded-full bg-ink text-white font-semibold hover:bg-accent transition-colors">
                 Book a consultation
               </BookingLink>
             </div>

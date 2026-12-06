@@ -23,26 +23,26 @@ class ErrorBoundary extends Component<{ children: ReactNode }, State> {
     return (
       <section className="min-h-[70vh] flex items-center justify-center px-4 py-16">
         <div className="max-w-md text-center">
-          <h1 className="text-3xl font-bold text-white mb-4">Something went wrong</h1>
-          <p className="text-blue-100 mb-8">
+          <h1 className="text-3xl font-display font-semibold text-ink mb-4">Something went wrong</h1>
+          <p className="text-body mb-8">
             This page couldn't be displayed. Please reload it, or email{" "}
-            <a className="text-cyan-300 underline" href="mailto:contact@aydenait.com">contact@aydenait.com</a> if the
+            <a className="text-accent underline" href="mailto:contact@aydenait.com">contact@aydenait.com</a> if the
             problem continues.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="px-6 py-3 rounded-full bg-gradient-to-tr from-blue-600 to-cyan-400 text-white font-semibold hover:opacity-90 transition-opacity"
+              className="px-6 py-3 rounded-full bg-ink text-white font-semibold hover:bg-accent transition-colors"
             >
               Reload the page
             </button>
             {/* Plain link, not <Link>: a full page load starts the app fresh */}
-            <a href="/" className="px-6 py-3 rounded-full border border-white/20 text-white font-semibold hover:bg-white/5 transition-colors">
+            <a href="/" className="px-6 py-3 rounded-full border border-rule text-ink font-semibold hover:bg-ink/5 transition-colors">
               Go to Home
             </a>
           </div>
-          <p className="mt-8 text-xs text-blue-400">Reference: {this.state.refId}</p>
+          <p className="mt-8 text-xs text-muted">Reference: {this.state.refId}</p>
         </div>
       </section>
     );

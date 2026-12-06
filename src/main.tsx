@@ -5,6 +5,8 @@ import { Analytics } from "@vercel/analytics/react";
 import App from "./App";
 // Inter is self-hosted (no request to Google Fonts); the body font is set in index.css
 import "@fontsource-variable/inter";
+// Source Serif 4 is the display face for headings (font-display in tailwind.config.js)
+import "@fontsource-variable/source-serif-4";
 import "./index.css";
 
 const app = (

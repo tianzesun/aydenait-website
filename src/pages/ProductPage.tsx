@@ -49,38 +49,37 @@ const ProductPage = () => {
       <StructuredData data={productSchema} />
       <StructuredData data={breadcrumbSchema} />
 
-      <article className="bg-[#0b1120] text-blue-100">
+      <article className="bg-paper text-body">
         {/* Hero */}
         <header className="relative overflow-hidden">
-          <div className="absolute inset-x-0 top-0 h-[36rem] bg-[radial-gradient(ellipse_at_top,rgba(34,211,238,0.14),transparent_65%)]" aria-hidden="true" />
           <div className="relative max-w-6xl mx-auto px-4 pt-14 pb-16">
-            <nav className="text-sm text-blue-300/80 mb-12" aria-label="Breadcrumb">
-              <Link to="/products" className="hover:text-white transition-colors">Products</Link>
+            <nav className="text-sm text-muted mb-12" aria-label="Breadcrumb">
+              <Link to="/products" className="hover:text-accent-strong transition-colors">Products</Link>
               <span className="mx-2" aria-hidden="true">/</span>
-              <span className="text-blue-100">{project.title}</span>
+              <span className="text-body">{project.title}</span>
             </nav>
 
             <div className="grid lg:grid-cols-12 gap-10 items-end">
               <div className="lg:col-span-7">
-                <p className="text-sm font-medium text-cyan-300 mb-4">
+                <p className="text-sm font-medium text-accent mb-4">
                   {project.sector}
                   {project.stage && (
-                    <span className="ml-3 text-xs font-semibold px-2 py-0.5 rounded-full border border-amber-300/40 bg-amber-300/10 text-amber-100">{project.stage}</span>
+                    <span className="ml-3 text-xs font-semibold px-2 py-0.5 rounded-full border border-mark-ink/20 bg-mark text-mark-ink">{project.stage}</span>
                   )}
                 </p>
                 {/* overflow-wrap: anywhere so a one-word name like CodeProvenance fits a 320px screen */}
-                <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white mb-6 [overflow-wrap:anywhere]">{project.title}</h1>
-                <p className="text-2xl md:text-[1.7rem] leading-snug text-white/90">{project.summary}</p>
+                <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-semibold tracking-tight text-ink mb-6 [overflow-wrap:anywhere]">{project.title}</h1>
+                <p className="text-2xl md:text-[1.7rem] leading-snug text-body">{project.summary}</p>
               </div>
               <div className="lg:col-span-5">
-                <p className="text-blue-200 leading-relaxed mb-8">{project.desc}</p>
+                <p className="text-body leading-relaxed mb-8">{project.desc}</p>
                 <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
                   {project.liveUrl ? (
                     <a
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-6 py-3 rounded-full bg-white text-[#0b1120] font-semibold hover:bg-cyan-200 transition-colors"
+                      className="px-6 py-3 rounded-full bg-ink text-white font-semibold hover:bg-accent transition-colors"
                     >
                       Visit the live site <span aria-hidden="true">↗</span>
                     </a>
@@ -89,14 +88,14 @@ const ProductPage = () => {
                     to={`/contact?topic=${page.slug}`}
                     className={
                       project.liveUrl
-                        ? "font-semibold text-white hover:text-cyan-300 transition-colors"
-                        : "px-6 py-3 rounded-full bg-white text-[#0b1120] font-semibold hover:bg-cyan-200 transition-colors"
+                        ? "font-semibold text-ink hover:text-accent transition-colors"
+                        : "px-6 py-3 rounded-full bg-ink text-white font-semibold hover:bg-accent transition-colors"
                     }
                   >
                     Request a demo <span aria-hidden="true">→</span>
                   </Link>
                 </div>
-                {project.deployment && <p className="mt-6 text-sm text-cyan-200">{project.deployment}</p>}
+                {project.deployment && <p className="mt-6 text-sm text-accent">{project.deployment}</p>}
               </div>
             </div>
           </div>
@@ -104,13 +103,13 @@ const ProductPage = () => {
           {/* Screenshot in a browser window */}
           {screenshot && (
             <div className="relative max-w-6xl mx-auto px-4">
-              <figure className="rounded-t-xl overflow-hidden border border-b-0 border-white/10 bg-[#111a2e] shadow-[0_-20px_80px_-20px_rgba(34,211,238,0.25)]">
-                <div className="flex items-center gap-2 px-4 h-10 border-b border-white/10">
-                  <span className="w-3 h-3 rounded-full bg-white/15" />
-                  <span className="w-3 h-3 rounded-full bg-white/15" />
-                  <span className="w-3 h-3 rounded-full bg-white/15" />
+              <figure className="rounded-t-xl overflow-hidden border border-b-0 border-rule bg-surface">
+                <div className="flex items-center gap-2 px-4 h-10 border-b border-rule">
+                  <span className="w-3 h-3 rounded-full bg-rule" />
+                  <span className="w-3 h-3 rounded-full bg-rule" />
+                  <span className="w-3 h-3 rounded-full bg-rule" />
                   {liveHost && (
-                    <span className="mx-auto px-4 py-0.5 rounded-md bg-white/5 text-xs text-blue-300">{liveHost}</span>
+                    <span className="mx-auto px-4 py-0.5 rounded-md bg-surface text-xs text-muted">{liveHost}</span>
                   )}
                 </div>
                 <img src={screenshot.src} srcSet={screenshot.srcSet} sizes="(min-width: 1024px) 560px, 100vw" width={1440} height={900} alt={screenshot.alt} className="w-full aspect-[16/9] object-cover object-top" />
@@ -119,14 +118,14 @@ const ProductPage = () => {
           )}
         </header>
 
-        <div className="border-t border-white/10">
+        <div className="border-t border-rule">
           <div className="max-w-6xl mx-auto px-4">
             {/* The challenge */}
             <section className="grid lg:grid-cols-12 gap-6 py-20">
-              <h2 className="lg:col-span-4 text-sm font-medium uppercase tracking-widest text-blue-300/80">The challenge</h2>
+              <h2 className="lg:col-span-4 text-2xl font-display font-semibold text-ink">The challenge</h2>
               <div className="lg:col-span-8 space-y-5">
                 {page.challenge.map((paragraph, idx) => (
-                  <p key={paragraph} className={idx === 0 ? "text-2xl leading-relaxed text-white" : "text-lg leading-relaxed text-blue-200"}>
+                  <p key={paragraph} className={idx === 0 ? "text-2xl leading-relaxed text-ink" : "text-lg leading-relaxed text-body"}>
                     {paragraph}
                   </p>
                 ))}
@@ -134,15 +133,15 @@ const ProductPage = () => {
             </section>
 
             {/* How it works */}
-            <section className="grid lg:grid-cols-12 gap-6 py-20 border-t border-white/10">
-              <h2 className="lg:col-span-4 text-sm font-medium uppercase tracking-widest text-blue-300/80">How it works</h2>
-              <ol className="lg:col-span-8 divide-y divide-white/10">
+            <section className="grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
+              <h2 className="lg:col-span-4 text-2xl font-display font-semibold text-ink">How it works</h2>
+              <ol className="lg:col-span-8 divide-y divide-rule">
                 {page.approach.map((step, idx) => (
                   <li key={step.title} className="grid sm:grid-cols-[4rem_1fr] gap-2 py-7 first:pt-0">
-                    <span className="font-mono text-sm text-cyan-300 pt-1">{String(idx + 1).padStart(2, "0")}</span>
+                    <span className="font-mono text-sm text-accent pt-1">{String(idx + 1).padStart(2, "0")}</span>
                     <div>
-                      <h3 className="text-xl font-semibold text-white mb-2">{step.title}</h3>
-                      <p className="text-blue-200 leading-relaxed">{step.text}</p>
+                      <h3 className="text-xl font-semibold text-ink mb-2">{step.title}</h3>
+                      <p className="text-body leading-relaxed">{step.text}</p>
                     </div>
                   </li>
                 ))}
@@ -150,14 +149,14 @@ const ProductPage = () => {
             </section>
 
             {page.results && page.results.length > 0 && (
-              <section className="grid lg:grid-cols-12 gap-6 py-20 border-t border-white/10">
-                <h2 className="lg:col-span-4 text-sm font-medium uppercase tracking-widest text-blue-300/80">Results</h2>
+              <section className="grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
+                <h2 className="lg:col-span-4 text-2xl font-display font-semibold text-ink">Results</h2>
                 <dl className="lg:col-span-8 grid sm:grid-cols-3 gap-8">
                   {page.results.map((result) => (
                     // Long values such as "21.3% → 2.3%" get two columns so they stay on one line
                     <div key={result.label} className={`flex flex-col-reverse ${result.value.length > 6 ? "sm:col-span-2" : ""}`}>
-                      <dt className="text-sm text-blue-200 mt-2">{result.label}</dt>
-                      <dd className="text-4xl sm:text-5xl font-bold tracking-tight text-white whitespace-nowrap">{result.value}</dd>
+                      <dt className="text-sm text-body mt-2">{result.label}</dt>
+                      <dd className="text-4xl sm:text-5xl font-display font-semibold tracking-tight text-ink whitespace-nowrap">{result.value}</dd>
                     </div>
                   ))}
                 </dl>
@@ -165,31 +164,31 @@ const ProductPage = () => {
             )}
 
             {/* Human review */}
-            <section className="grid lg:grid-cols-12 gap-6 py-20 border-t border-white/10">
-              <h2 className="lg:col-span-4 text-sm font-medium uppercase tracking-widest text-blue-300/80">People stay in control</h2>
-              <p className="lg:col-span-8 text-2xl md:text-3xl leading-snug text-white border-l-2 border-cyan-400 pl-6">
+            <section className="grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
+              <h2 className="lg:col-span-4 text-2xl font-display font-semibold text-ink">People stay in control</h2>
+              <p className="lg:col-span-8 text-2xl md:text-3xl font-display leading-snug text-ink border-l-2 border-accent pl-6">
                 {page.humanReview}
               </p>
             </section>
 
             {page.quote && (
-              <figure className="py-20 border-t border-white/10 max-w-4xl">
-                <blockquote className="text-3xl leading-snug text-white">“{page.quote.text}”</blockquote>
-                <figcaption className="mt-6 text-blue-300">
+              <figure className="py-20 border-t border-rule max-w-4xl">
+                <blockquote className="text-3xl leading-snug text-ink">“{page.quote.text}”</blockquote>
+                <figcaption className="mt-6 text-muted">
                   {page.quote.name}, {page.quote.role}
                 </figcaption>
               </figure>
             )}
 
             {/* Call to action */}
-            <section className="flex flex-col md:flex-row md:items-center md:justify-between gap-8 py-16 border-t border-white/10">
+            <section className="flex flex-col md:flex-row md:items-center md:justify-between gap-8 py-16 border-t border-rule">
               <div>
-                <h2 className="text-3xl font-bold text-white mb-2">See {project.title} in action</h2>
-                <p className="text-blue-200">We'd be glad to walk you through it and talk about how it could work for your organization.</p>
+                <h2 className="text-3xl font-display font-semibold text-ink mb-2">See {project.title} in action</h2>
+                <p className="text-body">We'd be glad to walk you through it and talk about how it could work for your organization.</p>
               </div>
               <Link
                 to={`/contact?topic=${page.slug}`}
-                className="shrink-0 self-start md:self-auto px-6 py-3 rounded-full bg-gradient-to-tr from-blue-600 to-cyan-400 text-white font-semibold hover:opacity-90 transition-opacity"
+                className="shrink-0 self-start md:self-auto px-6 py-3 rounded-full bg-ink text-white font-semibold hover:bg-accent transition-colors"
               >
                 Request a demo
               </Link>
@@ -197,9 +196,9 @@ const ProductPage = () => {
 
             {/* Other products */}
             {otherProducts.length > 0 && (
-              <section className="py-16 border-t border-white/10">
-                <h2 className="text-sm font-medium uppercase tracking-widest text-blue-300/80 mb-6">More products</h2>
-                <ul className="divide-y divide-white/10">
+              <section className="py-16 border-t border-rule">
+                <h2 className="text-xl font-display font-semibold text-ink mb-6">More products</h2>
+                <ul className="divide-y divide-rule">
                   {otherProducts.map((other) => (
                     <li key={other.title}>
                       <Link
@@ -207,13 +206,13 @@ const ProductPage = () => {
                         className="group grid md:grid-cols-12 gap-2 items-baseline py-5"
                       >
                         <span className="md:col-span-4 flex flex-wrap items-center gap-2">
-                          <span className="text-lg font-semibold text-white group-hover:text-cyan-300 transition-colors">{other.title}</span>
+                          <span className="text-lg font-semibold text-ink group-hover:text-accent transition-colors">{other.title}</span>
                           {other.stage && (
-                            <span className="text-xs font-semibold px-2 py-0.5 rounded-full border border-amber-300/40 bg-amber-300/10 text-amber-100">{other.stage}</span>
+                            <span className="text-xs font-semibold px-2 py-0.5 rounded-full border border-mark-ink/20 bg-mark text-mark-ink">{other.stage}</span>
                           )}
                         </span>
-                        <span className="md:col-span-7 text-blue-200">{other.summary}</span>
-                        <span className="hidden md:block md:col-span-1 text-right text-blue-300 group-hover:text-cyan-300 group-hover:translate-x-1 transition" aria-hidden="true">
+                        <span className="md:col-span-7 text-body">{other.summary}</span>
+                        <span className="hidden md:block md:col-span-1 text-right text-muted group-hover:text-accent group-hover:translate-x-1 transition" aria-hidden="true">
                           →
                         </span>
                       </Link>

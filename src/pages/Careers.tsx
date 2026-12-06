@@ -242,11 +242,11 @@ const applySteps = [
 
 const JobList = ({ title, items }: { title: string; items: string[] }) => (
   <div>
-    <h4 className="text-sm font-medium uppercase tracking-widest text-blue-300/80 mb-3">{title}</h4>
+    <h4 className="text-sm font-medium text-muted mb-3">{title}</h4>
     <ul className="space-y-2">
       {items.map((item) => (
-        <li key={item} className="flex gap-3 text-blue-100 leading-relaxed">
-          <span className="text-cyan-400" aria-hidden="true">–</span>
+        <li key={item} className="flex gap-3 text-body leading-relaxed">
+          <span className="text-accent" aria-hidden="true">–</span>
           <span>{item}</span>
         </li>
       ))}
@@ -290,29 +290,28 @@ const Careers = () => {
         canonical="https://aydenait.com/careers"
       />
 
-      <article className="bg-[#0b1120] text-blue-100">
+      <article className="bg-paper text-body">
         {/* Hero */}
         <header className="relative overflow-hidden">
-          <div className="absolute inset-x-0 top-0 h-[36rem] bg-[radial-gradient(ellipse_at_top,rgba(34,211,238,0.14),transparent_65%)]" aria-hidden="true" />
           <div className="relative max-w-6xl mx-auto px-4 pt-20 pb-20">
             <div className="grid lg:grid-cols-12 gap-10 items-end">
               <div className="lg:col-span-7">
-                <p className="text-sm font-medium text-cyan-300 mb-4">Careers</p>
-                <h1 className="text-5xl md:text-6xl font-bold tracking-tight text-white mb-6">Build AI people can trust</h1>
-                <p className="text-2xl md:text-[1.7rem] leading-snug text-white/90">
+                <p className="text-sm font-medium text-accent mb-4">Careers</p>
+                <h1 className="text-5xl md:text-6xl font-display font-semibold tracking-tight text-ink mb-6">Build AI people can trust</h1>
+                <p className="text-2xl md:text-[1.7rem] leading-snug text-body">
                   Work on AI systems used in higher education, public services and business.
                 </p>
               </div>
               <div className="lg:col-span-5">
-                <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-cyan-200 mb-6">
+                <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-accent mb-6">
                   {perks.map((perk) => <li key={perk}>{perk}</li>)}
                 </ul>
-                <p className="text-blue-200 leading-relaxed mb-8">Full-time positions and remote internships available.</p>
+                <p className="text-body leading-relaxed mb-8">Full-time positions and remote internships available.</p>
                 <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-                  <a href="#positions" className="px-6 py-3 rounded-full bg-white text-[#0b1120] font-semibold hover:bg-cyan-200 transition-colors">
+                  <a href="#positions" className="px-6 py-3 rounded-full bg-ink text-white font-semibold hover:bg-accent transition-colors">
                     See open positions <span aria-hidden="true">→</span>
                   </a>
-                  <a href="#apply" className="font-semibold text-white hover:text-cyan-300 transition-colors">
+                  <a href="#apply" className="font-semibold text-ink hover:text-accent transition-colors">
                     How to apply
                   </a>
                 </div>
@@ -321,17 +320,17 @@ const Careers = () => {
           </div>
         </header>
 
-        <div className="border-t border-white/10">
+        <div className="border-t border-rule">
           <div className="max-w-6xl mx-auto px-4">
             {/* Why join us */}
             <section className="grid lg:grid-cols-12 gap-6 py-20">
-              <h2 className="lg:col-span-4 text-sm font-medium uppercase tracking-widest text-blue-300/80">Why join AydenAIT</h2>
+              <h2 className="lg:col-span-4 text-2xl font-display font-semibold text-ink">Why join AydenAIT</h2>
               <dl className="lg:col-span-8 grid sm:grid-cols-2 gap-x-10 gap-y-10">
                 {reasons.map(({ title, points }) => (
-                  <div key={title} className="border-t border-white/10 pt-5">
-                    <dt className="text-xl font-semibold text-white mb-3">{title}</dt>
+                  <div key={title} className="border-t border-rule pt-5">
+                    <dt className="text-xl font-semibold text-ink mb-3">{title}</dt>
                     {points.map((point) => (
-                      <dd key={point} className="text-blue-200 leading-relaxed mb-2">{point}</dd>
+                      <dd key={point} className="text-body leading-relaxed mb-2">{point}</dd>
                     ))}
                   </div>
                 ))}
@@ -339,17 +338,17 @@ const Careers = () => {
             </section>
 
             {/* Open positions */}
-            <section id="positions" className="scroll-mt-20 grid lg:grid-cols-12 gap-6 py-20 border-t border-white/10">
+            <section id="positions" className="scroll-mt-20 grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
               <div className="lg:col-span-4">
-                <h2 className="text-sm font-medium uppercase tracking-widest text-blue-300/80 mb-2">Open positions</h2>
-                <p className="text-blue-200">
+                <h2 className="text-xl font-display font-semibold text-ink mb-2">Open positions</h2>
+                <p className="text-body">
                   We're looking for talented individuals who are passionate about AI and technology. Select any position to see full details.
                 </p>
               </div>
               <div className="lg:col-span-8">
                 {/* Search */}
                 <div className="relative mb-2">
-                  <svg className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-blue-300 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <svg className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                   </svg>
                   <input
@@ -358,12 +357,12 @@ const Careers = () => {
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search by job title, skills, location, or keywords..."
                     aria-label="Search positions"
-                    className="w-full pl-12 pr-12 py-3 bg-white/[0.03] text-white placeholder-blue-300/70 border border-white/15 rounded-full focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/40 transition-colors"
+                    className="w-full pl-12 pr-12 py-3 bg-surface text-ink placeholder-muted/80 border border-rule rounded-full focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/40 transition-colors"
                   />
                   {searchQuery && (
                     <button
                       onClick={() => setSearchQuery("")}
-                      className="absolute inset-y-0 right-0 pr-4 flex items-center text-blue-300 hover:text-white"
+                      className="absolute inset-y-0 right-0 pr-4 flex items-center text-muted hover:text-accent-strong"
                       aria-label="Clear search"
                     >
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -372,14 +371,14 @@ const Careers = () => {
                     </button>
                   )}
                 </div>
-                <p className="text-sm text-blue-300 mb-6" aria-live="polite">
+                <p className="text-sm text-muted mb-6" aria-live="polite">
                   {searchQuery
                     ? `Found ${filteredJobs.length} position${filteredJobs.length !== 1 ? "s" : ""} matching "${searchQuery}"`
                     : `${openJobs.length} open positions`}
                 </p>
 
                 {filteredJobs.length > 0 ? (
-                  <ul className="divide-y divide-white/10 border-y border-white/10">
+                  <ul className="divide-y divide-rule border-y border-rule">
                     {filteredJobs.map((job) => {
                       const expanded = expandedJob === job.title;
                       return (
@@ -390,11 +389,11 @@ const Careers = () => {
                             className="group w-full text-left grid grid-cols-[1fr_auto] gap-4 py-7"
                           >
                             <span>
-                              <span className="block text-sm text-cyan-300 mb-2">{job.type} · {job.location}</span>
-                              <span className="block text-xl font-semibold text-white group-hover:text-cyan-300 transition-colors mb-2">{job.title}</span>
-                              <span className="block text-blue-200 leading-relaxed">{job.summary}</span>
+                              <span className="block text-sm text-accent mb-2">{job.type} · {job.location}</span>
+                              <span className="block text-xl font-semibold text-ink group-hover:text-accent transition-colors mb-2">{job.title}</span>
+                              <span className="block text-body leading-relaxed">{job.summary}</span>
                             </span>
-                            <span className="text-2xl leading-none text-cyan-300" aria-hidden="true">{expanded ? "−" : "+"}</span>
+                            <span className="text-2xl leading-none text-accent" aria-hidden="true">{expanded ? "−" : "+"}</span>
                           </button>
 
                           {expanded && (
@@ -407,7 +406,7 @@ const Careers = () => {
                               </div>
                               <a
                                 href={applyHref(job.title)}
-                                className="inline-block mt-8 px-6 py-3 rounded-full bg-gradient-to-tr from-blue-600 to-cyan-400 text-white font-semibold hover:opacity-90 transition-opacity"
+                                className="inline-block mt-8 px-6 py-3 rounded-full bg-ink text-white font-semibold hover:bg-accent transition-colors"
                               >
                                 Apply for this position <span aria-hidden="true">→</span>
                               </a>
@@ -418,10 +417,10 @@ const Careers = () => {
                     })}
                   </ul>
                 ) : (
-                  <div className="py-12 border-y border-white/10">
-                    <h3 className="text-xl font-semibold text-white mb-2">No positions found</h3>
-                    <p className="text-blue-200 mb-4">We couldn't find any positions matching "{searchQuery}"</p>
-                    <button onClick={() => setSearchQuery("")} className="font-semibold text-cyan-300 hover:text-white transition-colors">
+                  <div className="py-12 border-y border-rule">
+                    <h3 className="text-xl font-semibold text-ink mb-2">No positions found</h3>
+                    <p className="text-body mb-4">We couldn't find any positions matching "{searchQuery}"</p>
+                    <button onClick={() => setSearchQuery("")} className="font-semibold text-accent hover:text-accent-strong transition-colors">
                       Clear search and view all positions
                     </button>
                   </div>
@@ -430,27 +429,27 @@ const Careers = () => {
             </section>
 
             {/* How to apply */}
-            <section id="apply" className="scroll-mt-20 grid lg:grid-cols-12 gap-6 py-20 border-t border-white/10">
-              <h2 className="lg:col-span-4 text-sm font-medium uppercase tracking-widest text-blue-300/80">How to apply</h2>
+            <section id="apply" className="scroll-mt-20 grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
+              <h2 className="lg:col-span-4 text-2xl font-display font-semibold text-ink">How to apply</h2>
               <div className="lg:col-span-8">
-                <p className="text-2xl leading-relaxed text-white mb-8">
+                <p className="text-2xl leading-relaxed text-ink mb-8">
                   Email your resume and a short note about yourself.
                 </p>
-                <ol className="divide-y divide-white/10 mb-10">
+                <ol className="divide-y divide-rule mb-10">
                   {applySteps.map((step, idx) => (
                     <li key={step} className="grid grid-cols-[4rem_1fr] gap-2 py-4 first:pt-0">
-                      <span className="font-mono text-sm text-cyan-300 pt-1">{String(idx + 1).padStart(2, "0")}</span>
-                      <span className="text-lg text-blue-100">{step}</span>
+                      <span className="font-mono text-sm text-accent pt-1">{String(idx + 1).padStart(2, "0")}</span>
+                      <span className="text-lg text-body">{step}</span>
                     </li>
                   ))}
                 </ol>
                 <div className="flex flex-wrap items-center gap-x-6 gap-y-4 mb-6">
-                  <a href={applyHref()} className="px-6 py-3 rounded-full bg-white text-[#0b1120] font-semibold hover:bg-cyan-200 transition-colors">
+                  <a href={applyHref()} className="px-6 py-3 rounded-full bg-ink text-white font-semibold hover:bg-accent transition-colors">
                     Email your application <span aria-hidden="true">→</span>
                   </a>
-                  <a href={`mailto:${CAREERS_EMAIL}`} className="font-semibold text-white hover:text-cyan-300 transition-colors">{CAREERS_EMAIL}</a>
+                  <a href={`mailto:${CAREERS_EMAIL}`} className="font-semibold text-ink hover:text-accent transition-colors">{CAREERS_EMAIL}</a>
                 </div>
-                <p className="text-sm text-blue-300">
+                <p className="text-sm text-muted">
                   All applications are confidential. We review every application and respond to qualified candidates within 2–3 business days.
                 </p>
               </div>

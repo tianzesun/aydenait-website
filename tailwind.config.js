@@ -4,7 +4,22 @@ module.exports = {
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
-    extend: {},
+    extend: {
+      // Design tokens. Change colours here rather than in page files.
+      colors: {
+        paper: "#F7F7F5", // page background
+        surface: "#FFFFFF", // cards, forms, screenshot frames
+        ink: "#0E1726", // headings, primary buttons, footer
+        body: "#3B4657", // body text
+        muted: "#5F6B7C", // secondary text and labels
+        rule: "#DDE0E4", // borders and dividers
+        accent: { DEFAULT: "#1D4ED8", strong: "#1E3A8A" }, // links, focus, hover (matches the logo blue)
+        mark: { DEFAULT: "#FBEFC4", ink: "#6B4E00" }, // stage badges (pilot, beta)
+      },
+      fontFamily: {
+        display: ['"Source Serif 4 Variable"', "Georgia", "serif"],
+      },
+    },
   },
   plugins: [],
 }

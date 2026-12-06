@@ -14,7 +14,7 @@ const Privacy = () => (
       canonical="https://aydenait.com/privacy"
     />
     <LegalPage label="Legal" title="Privacy policy" updated="November 2026">
-      <p className="mb-4 text-blue-200">
+      <p className="mb-4 text-body">
         This policy explains how <span className="font-bold">AydenAIT Solution Inc.</span> ("AydenAIT", "we") collects, uses,
         shares and protects personal information through this website, aydenait.com. We handle personal information in
         accordance with Canada's <i>Personal Information Protection and Electronic Documents Act</i> (PIPEDA).
@@ -106,7 +106,7 @@ const Privacy = () => (
       </p>
       <p className="mb-4">
         If you are not satisfied with our response, you may contact the{" "}
-        <a className="underline text-blue-300" href="https://www.priv.gc.ca" target="_blank" rel="noopener noreferrer">
+        <a className="underline text-muted" href="https://www.priv.gc.ca" target="_blank" rel="noopener noreferrer">
           Office of the Privacy Commissioner of Canada
         </a>
         .
@@ -120,7 +120,7 @@ const Privacy = () => (
       <h2 className="text-xl font-semibold mt-8 mb-2">Contact</h2>
       <p className="mb-4">
         For privacy questions or requests, email{" "}
-        <a className="underline text-blue-300" href="mailto:contact@aydenait.com">contact@aydenait.com</a>.
+        <a className="underline text-muted" href="mailto:contact@aydenait.com">contact@aydenait.com</a>.
         <br />
         AydenAIT Solution Inc., Toronto, Ontario, Canada
       </p>

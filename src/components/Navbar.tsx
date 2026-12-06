@@ -10,13 +10,13 @@ const navLinks = [
 ];
 
 const desktopLinkClass = ({ isActive }: { isActive: boolean }) =>
-  `relative transition-all duration-200 hover:text-cyan-300 after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:h-[2px] after:bg-cyan-300 after:transition-all after:duration-200 hover:after:w-full ${
-    isActive ? "text-cyan-300 after:w-full" : "text-white after:w-0"
+  `relative transition-all duration-200 hover:text-accent after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:h-[2px] after:bg-accent after:transition-all after:duration-200 hover:after:w-full ${
+    isActive ? "text-accent after:w-full" : "text-ink after:w-0"
   }`;
 
 const mobileLinkClass = ({ isActive }: { isActive: boolean }) =>
-  `block hover:text-cyan-300 font-semibold text-base transition-colors hover:bg-white/5 p-2 rounded-lg ${
-    isActive ? "text-cyan-300 bg-white/5" : "text-white"
+  `block hover:text-accent font-semibold text-base transition-colors hover:bg-ink/5 p-2 rounded-lg ${
+    isActive ? "text-accent bg-surface" : "text-ink"
   }`;
 
 const Navbar = () => {
@@ -53,12 +53,12 @@ const Navbar = () => {
 
   return (
     <nav className={`sticky top-0 z-50 transition-all duration-500 ${isScrolled
-      ? 'bg-[#0b1120]/85 backdrop-blur-xl border-b border-white/10 py-3'
+      ? 'bg-paper/90 backdrop-blur-xl border-b border-rule py-3'
       : 'bg-transparent border-b border-transparent py-5'}`}>
       <div className="max-w-7xl mx-auto flex items-center justify-between px-4">
         <Link to="/" className="flex items-center gap-3">
           <img src="/logo.svg" className="h-10 w-10" alt="" />
-          <span className="font-bold text-xl tracking-tight text-white">AydenAIT Solution</span>
+          <span className="font-bold text-xl tracking-tight text-ink">AydenAIT Solution</span>
         </Link>
 
         {/* Desktop Menu */}
@@ -72,12 +72,12 @@ const Navbar = () => {
           ))}
         </ul>
 
-        <Link to="/contact" className="hidden md:block px-5 py-2.5 rounded-full bg-white text-[#0b1120] font-semibold hover:bg-cyan-200 transition-colors text-base">Get in touch</Link>
+        <Link to="/contact" className="hidden md:block px-5 py-2.5 rounded-full bg-ink text-white font-semibold hover:bg-accent transition-colors text-base">Get in touch</Link>
 
         {/* Mobile Menu Button */}
         <button
           ref={menuButtonRef}
-          className="md:hidden p-2 -mr-2 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 text-white"
+          className="md:hidden p-2 -mr-2 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-accent text-ink"
           onClick={() => setIsMenuOpen(!isMenuOpen)}
           aria-label={isMenuOpen ? "Close menu" : "Open menu"}
           aria-expanded={isMenuOpen}
@@ -95,7 +95,7 @@ const Navbar = () => {
 
       {/* Mobile Menu */}
       {isMenuOpen && (
-        <div id="mobile-menu" className="md:hidden bg-[#0b1120] border-t border-white/10">
+        <div id="mobile-menu" className="md:hidden bg-paper border-t border-rule">
           <ul className="flex flex-col py-5 px-4 space-y-2">
             {navLinks.map((link) => (
               <li key={link.to}>
@@ -104,7 +104,7 @@ const Navbar = () => {
                 </NavLink>
               </li>
             ))}
-            <li className="pt-2"><Link to="/contact" onClick={() => setIsMenuOpen(false)} className="block px-6 py-2.5 rounded-full bg-white text-[#0b1120] font-semibold text-center hover:bg-cyan-200 transition-colors text-base">Get in touch</Link></li>
+            <li className="pt-2"><Link to="/contact" onClick={() => setIsMenuOpen(false)} className="block px-6 py-2.5 rounded-full bg-white text-ink font-semibold text-center hover:bg-accent transition-colors text-base">Get in touch</Link></li>
           </ul>
         </div>
       )}
