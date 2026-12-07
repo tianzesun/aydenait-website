@@ -15,6 +15,7 @@ module.exports = {
         rule: "#DDE0E4", // borders and dividers
         accent: { DEFAULT: "#1D4ED8", strong: "#1E3A8A" }, // links, focus, hover (matches the logo blue)
         mark: { DEFAULT: "#FBEFC4", ink: "#6B4E00" }, // stage badges (pilot, beta)
+        "footer-text": "#A9B3C2", // text and links on the ink footer
       },
       fontFamily: {
         display: ['"Source Serif 4 Variable"', "Georgia", "serif"],

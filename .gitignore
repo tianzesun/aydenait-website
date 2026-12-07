@@ -27,3 +27,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Impeccable per-developer settings
+.impeccable/config.local.json

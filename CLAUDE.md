@@ -26,6 +26,7 @@ Use only these. Never raw Tailwind palette colours (`gray-*`, `blue-*`, `white` 
 | `rule` | every border and divider |
 | `accent` / `accent-strong` | links, focus, hover, small bullets and icons |
 | `mark` / `mark-ink` | stage badges (pilot, beta) only |
+| `footer-text` | text and links on the `ink` footer |
 
 Exceptions already in use: green/red alert boxes in `ContactForm.tsx`, `text-white` on `ink` backgrounds.
 

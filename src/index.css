@@ -20,10 +20,13 @@
   }
 }
 
-/* Serif display face for page and section headings. Slightly tighter than its default spacing at large sizes. */
-.font-display {
-  letter-spacing: -0.012em;
-  font-optical-sizing: auto;
+/* Serif display face for page and section headings. Slightly tighter than its default spacing at large sizes.
+   In the components layer so tracking-* utilities (e.g. tracking-tight on page h1s) still win. */
+@layer components {
+  .font-display {
+    letter-spacing: -0.012em;
+    font-optical-sizing: auto;
+  }
 }
 
 html {

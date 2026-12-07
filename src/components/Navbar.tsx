@@ -104,7 +104,7 @@ const Navbar = () => {
                 </NavLink>
               </li>
             ))}
-            <li className="pt-2"><Link to="/contact" onClick={() => setIsMenuOpen(false)} className="block px-6 py-2.5 rounded-full bg-white text-ink font-semibold text-center hover:bg-accent transition-colors text-base">Get in touch</Link></li>
+            <li className="pt-2"><Link to="/contact" onClick={() => setIsMenuOpen(false)} className="block px-6 py-2.5 rounded-full bg-ink text-white font-semibold text-center hover:bg-accent transition-colors text-base">Get in touch</Link></li>
           </ul>
         </div>
       )}

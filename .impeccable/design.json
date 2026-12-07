@@ -1,0 +1,370 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T00:00:00Z",
+  "title": "Design System: AydenAIT Solution",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#F7F7F5",
+        "tonalRamp": [
+          "#262624",
+          "#3F3F3C",
+          "#5C5C58",
+          "#7D7D78",
+          "#A2A29C",
+          "#C8C8C3",
+          "#E4E4E0",
+          "#F7F7F5"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Sheet White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#5E5E5E",
+          "#808080",
+          "#A6A6A6",
+          "#CCCCCC",
+          "#E8E8E8",
+          "#FFFFFF"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#0E1726",
+        "tonalRamp": [
+          "#0E1726",
+          "#1E2A3D",
+          "#334157",
+          "#4D5C73",
+          "#6C7A90",
+          "#919DB0",
+          "#BAC2CF",
+          "#E3E7ED"
+        ]
+      },
+      "body": {
+        "role": "neutral",
+        "displayName": "Body Slate",
+        "canonical": "#3B4657",
+        "tonalRamp": [
+          "#151B24",
+          "#242D3A",
+          "#3B4657",
+          "#55617A",
+          "#737F95",
+          "#99A3B4",
+          "#C2C8D2",
+          "#E8EBEF"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Margin Grey",
+        "canonical": "#5F6B7C",
+        "tonalRamp": [
+          "#1A1F26",
+          "#2C343F",
+          "#434D5B",
+          "#5F6B7C",
+          "#7D8897",
+          "#A0A9B5",
+          "#C6CCD4",
+          "#EBEDF0"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#DDE0E4",
+        "tonalRamp": [
+          "#22262B",
+          "#3A3F46",
+          "#575D66",
+          "#7A8089",
+          "#A0A5AD",
+          "#C3C7CD",
+          "#DDE0E4",
+          "#F3F4F6"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Ledger Blue",
+        "canonical": "#1D4ED8",
+        "tonalRamp": [
+          "#0F1E4D",
+          "#172E7A",
+          "#1E3A8A",
+          "#1D4ED8",
+          "#3B6EF0",
+          "#7397F5",
+          "#B0C4FA",
+          "#E6EDFE"
+        ]
+      },
+      "accent-strong": {
+        "role": "primary",
+        "displayName": "Deep Ledger Blue",
+        "canonical": "#1E3A8A",
+        "tonalRamp": [
+          "#0B1636",
+          "#13245A",
+          "#1E3A8A",
+          "#2E52B0",
+          "#5374C8",
+          "#8199DB",
+          "#B5C3EC",
+          "#E7ECF9"
+        ]
+      },
+      "mark": {
+        "role": "tertiary",
+        "displayName": "Highlighter",
+        "canonical": "#FBEFC4",
+        "tonalRamp": [
+          "#3D3110",
+          "#5E4C1A",
+          "#857029",
+          "#AE953E",
+          "#D3B95B",
+          "#EDD685",
+          "#F7E7AA",
+          "#FBEFC4"
+        ]
+      },
+      "mark-ink": {
+        "role": "tertiary",
+        "displayName": "Highlighter Ink",
+        "canonical": "#6B4E00",
+        "tonalRamp": [
+          "#2A1F00",
+          "#463300",
+          "#6B4E00",
+          "#8F6A12",
+          "#B38B33",
+          "#CFAE62",
+          "#E6D09A",
+          "#F7EDD3"
+        ]
+      },
+      "footer-text": {
+        "role": "neutral",
+        "displayName": "Footer Slate",
+        "canonical": "#A9B3C2",
+        "tonalRamp": [
+          "#1F242C",
+          "#363E4A",
+          "#525C6B",
+          "#717C8C",
+          "#8F9AAA",
+          "#A9B3C2",
+          "#CDD3DC",
+          "#EEF0F4"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page h1 only; 3rem on phones, 3.75rem from md."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section h2; 1.875rem on phones, 2.25rem from md."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card titles and sub-headings on marketing pages (sans)."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Opening paragraph under a hero h1."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Paragraph text; prose capped at 42rem."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Eyebrow labels above headings; muted in sections, accent in a page hero."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "colour-transition",
+        "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Default colour change on buttons, links and card borders."
+      },
+      {
+        "name": "nav-underline",
+        "value": "200ms",
+        "purpose": "Navbar link underline grows from the left on hover."
+      },
+      {
+        "name": "nav-scroll",
+        "value": "500ms",
+        "purpose": "Navbar gains translucent paper, blur and a bottom rule after scrolling."
+      },
+      {
+        "name": "page-in",
+        "value": "300ms ease-out; opacity 0→1, translateY 12px→0",
+        "purpose": "Route-change fade-in. Disabled under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ],
+    "focus": {
+      "value": "outline: 2px solid #1D4ED8; outline-offset: 2px",
+      "purpose": "Global :focus-visible. White on the ink footer."
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink pill for the main action on a view; fills Ledger Blue on hover.",
+      "html": "<a href=\"#\" class=\"ds-btn-primary\">Start your AI project <span aria-hidden=\"true\">→</span></a>",
+      "css": ".ds-btn-primary { display: inline-block; padding: 12px 24px; border-radius: 9999px; background: #0E1726; color: #FFFFFF; font-family: 'Inter Variable', ui-sans-serif, system-ui, sans-serif; font-weight: 600; font-size: 16px; text-decoration: none; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-primary:hover { background: #1D4ED8; } .ds-btn-primary:focus-visible { outline: 2px solid #1D4ED8; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Action",
+      "kind": "button",
+      "refersTo": "link-secondary",
+      "description": "Bare semibold text link beside the primary button.",
+      "html": "<a href=\"#\" class=\"ds-link-secondary\">See what we've built</a>",
+      "css": ".ds-link-secondary { font-family: 'Inter Variable', ui-sans-serif, system-ui, sans-serif; font-weight: 600; font-size: 16px; color: #0E1726; text-decoration: none; transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-link-secondary:hover { color: #1D4ED8; } .ds-link-secondary:focus-visible { outline: 2px solid #1D4ED8; outline-offset: 2px; }"
+    },
+    {
+      "name": "Inline Link",
+      "kind": "custom",
+      "description": "Ledger Blue link within text, soft underline that goes solid on hover.",
+      "html": "<p class=\"ds-p\">Read our <a href=\"#\" class=\"ds-inline-link\">security practices</a> before you send details.</p>",
+      "css": ".ds-p { font-family: 'Inter Variable', ui-sans-serif, system-ui, sans-serif; color: #3B4657; font-size: 16px; line-height: 1.5; } .ds-inline-link { color: #1D4ED8; text-decoration: underline; text-decoration-color: rgba(29, 78, 216, 0.4); text-underline-offset: 4px; transition: color 150ms, text-decoration-color 150ms; } .ds-inline-link:hover { color: #1E3A8A; text-decoration-color: currentColor; } .ds-inline-link:focus-visible { outline: 2px solid #1D4ED8; outline-offset: 2px; }"
+    },
+    {
+      "name": "Card Link",
+      "kind": "card",
+      "refersTo": "card-link",
+      "description": "Whole-card link on white with hairline border that turns blue on hover; ends in a pinned Learn more line.",
+      "html": "<a href=\"#\" class=\"ds-card\"><span class=\"ds-card-meta\">Higher education <span class=\"ds-badge\">Pilot</span></span><span class=\"ds-card-title\">ExamFlow</span><span class=\"ds-card-text\">Exam administration: rosters, seating and personalized exam documents.</span><span class=\"ds-card-more\">Learn more <span aria-hidden=\"true\">→</span></span></a>",
+      "css": ".ds-card { display: flex; flex-direction: column; gap: 8px; max-width: 340px; min-height: 220px; padding: 24px; border-radius: 12px; background: #FFFFFF; border: 1px solid #DDE0E4; text-decoration: none; font-family: 'Inter Variable', ui-sans-serif, system-ui, sans-serif; transition: border-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-card:hover { border-color: #1D4ED8; } .ds-card:focus-visible { outline: 2px solid #1D4ED8; outline-offset: 2px; } .ds-card-meta { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: #5F6B7C; } .ds-card-title { font-size: 18px; font-weight: 600; color: #0E1726; } .ds-card-text { font-size: 16px; line-height: 1.5; color: #3B4657; } .ds-card-more { margin-top: auto; padding-top: 16px; font-weight: 600; color: #0E1726; transition: color 150ms; } .ds-card:hover .ds-card-more { color: #1D4ED8; } .ds-badge { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 9999px; background: #FBEFC4; color: #6B4E00; border: 1px solid rgba(107, 78, 0, 0.2); }"
+    },
+    {
+      "name": "Stage Badge",
+      "kind": "chip",
+      "refersTo": "badge-stage",
+      "description": "Highlighter pill for release stage (Pilot, Beta) only.",
+      "html": "<span class=\"ds-badge\">Beta</span>",
+      "css": ".ds-badge { display: inline-block; font-family: 'Inter Variable', ui-sans-serif, system-ui, sans-serif; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 9999px; background: #FBEFC4; color: #6B4E00; border: 1px solid rgba(107, 78, 0, 0.2); }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "White field with hairline border; blue border and soft ring on focus.",
+      "html": "<label class=\"ds-label\" for=\"ds-org\">Organization <span class=\"ds-optional\">(optional)</span></label><input id=\"ds-org\" class=\"ds-input\" placeholder=\"Your organization\" />",
+      "css": ".ds-label { display: block; margin-bottom: 4px; font-family: 'Inter Variable', ui-sans-serif, system-ui, sans-serif; font-weight: 600; color: #3B4657; } .ds-optional { font-weight: 400; color: #5F6B7C; } .ds-input { width: 100%; max-width: 360px; padding: 10px 12px; border: 1px solid #DDE0E4; border-radius: 8px; background: #FFFFFF; color: #0E1726; font-family: 'Inter Variable', ui-sans-serif, system-ui, sans-serif; font-size: 16px; transition: border-color 150ms, box-shadow 150ms; } .ds-input::placeholder { color: rgba(95, 107, 124, 0.8); } .ds-input:hover { border-color: rgba(95, 107, 124, 0.5); } .ds-input:focus { outline: none; border-color: #1D4ED8; box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.3); }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "description": "Logo and wordmark, semibold links with a blue underline on hover/active, primary pill on the right.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-nav-brand\">AydenAIT Solution</span><ul class=\"ds-nav-links\"><li><a href=\"#\" class=\"ds-nav-link\">Services</a></li><li><a href=\"#\" class=\"ds-nav-link ds-active\">Products</a></li><li><a href=\"#\" class=\"ds-nav-link\">About</a></li></ul><a href=\"#\" class=\"ds-nav-cta\">Get in touch</a></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 12px 16px; background: rgba(247, 247, 245, 0.9); border-bottom: 1px solid #DDE0E4; font-family: 'Inter Variable', ui-sans-serif, system-ui, sans-serif; } .ds-nav-brand { font-weight: 700; font-size: 20px; letter-spacing: -0.025em; color: #0E1726; } .ds-nav-links { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; } .ds-nav-link { position: relative; font-weight: 600; color: #0E1726; text-decoration: none; transition: color 200ms; } .ds-nav-link::after { content: ''; position: absolute; left: 0; bottom: -4px; height: 2px; width: 0; background: #1D4ED8; transition: width 200ms; } .ds-nav-link:hover, .ds-nav-link.ds-active { color: #1D4ED8; } .ds-nav-link:hover::after, .ds-nav-link.ds-active::after { width: 100%; } .ds-nav-link:focus-visible { outline: 2px solid #1D4ED8; outline-offset: 2px; } .ds-nav-cta { padding: 10px 20px; border-radius: 9999px; background: #0E1726; color: #FFFFFF; font-weight: 600; text-decoration: none; transition: background-color 150ms; } .ds-nav-cta:hover { background: #1D4ED8; }"
+    },
+    {
+      "name": "Section Header",
+      "kind": "custom",
+      "description": "Signature 12-column header: muted eyebrow on the left, serif heading and intro on the right, hairline rule on top.",
+      "html": "<section class=\"ds-section\"><p class=\"ds-eyebrow\">Our products</p><div><h2 class=\"ds-h2\">Built in-house, in use every day</h2><p class=\"ds-intro\">Platforms used by faculty and staff in higher education.</p></div></section>",
+      "css": ".ds-section { display: grid; grid-template-columns: 1fr 2fr; gap: 24px; padding: 40px 16px; background: #F7F7F5; border-top: 1px solid #DDE0E4; font-family: 'Inter Variable', ui-sans-serif, system-ui, sans-serif; } .ds-eyebrow { margin: 0; font-size: 14px; font-weight: 500; color: #5F6B7C; } .ds-h2 { margin: 0 0 12px; font-family: 'Source Serif 4 Variable', Georgia, serif; font-weight: 600; font-size: 36px; line-height: 1.11; letter-spacing: -0.012em; color: #0E1726; text-wrap: balance; } .ds-intro { margin: 0; max-width: 42rem; color: #3B4657; line-height: 1.5; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Annotated Ledger",
+    "overview": "The site reads like a well-kept record book. Pages are laid on warm off-white paper, divided by hairline rules, and set in a confident serif for headings with a plain sans for everything else. Every element earns its place the way an entry in a ledger does: clearly labelled, aligned to the grid, and traceable. The visual system makes the product's promise (\"AI that people can check\") feel true before a word is read.\n\nDensity is low and the pace is calm. Structure comes from borders and whitespace, never from boxes nested in boxes, shadows or colour fields. Colour is almost absent: ink on paper, with one blue used like an annotator's pen for links, focus and hover. A pale yellow highlighter is reserved for stage badges (Pilot, Beta), the only notes in the margin.\n\nConfirmed rejections: shadows, gradients, glows, decorative illustrations, raw palette colours outside the tokens.",
+    "keyCharacteristics": [
+      "Paper background, white surfaces, hairline `rule` borders",
+      "Serif display headings (Source Serif 4), Inter body",
+      "One accent blue, used sparingly for interaction",
+      "12-column editorial grid: label in the left four columns, content in the right eight",
+      "Flat throughout; state changes by border or text colour only"
+    ],
+    "rules": [
+      {
+        "name": "The Annotator's Pen Rule",
+        "body": "Ledger Blue marks interaction, not decoration. If it's blue, it can be clicked, is focused, or is a small bullet or icon.",
+        "section": "colors"
+      },
+      {
+        "name": "The Highlighter Rule",
+        "body": "The yellow mark appears only on stage badges. Never for emphasis, callouts or backgrounds.",
+        "section": "colors"
+      },
+      {
+        "name": "The Token-Only Rule",
+        "body": "Page files use only the named tokens. No raw Tailwind palette colours, no hex. Existing exceptions: the green and red alert boxes in the contact form, and white text on ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two-Voice Rule",
+        "body": "Serif for headings and large figures only; everything else is Inter. Never set paragraphs, buttons or labels in the serif.",
+        "section": "typography"
+      },
+      {
+        "name": "The Balanced Heading Rule",
+        "body": "h1–h3 use balanced wrapping so a heading never ends on a single orphaned word.",
+        "section": "typography"
+      },
+      {
+        "name": "The Left Margin Rule",
+        "body": "On desktop, the left four columns belong to the label. Content does not creep into them.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Ledger Rule",
+        "body": "Nothing lifts. Hover and focus change a border or text colour, never add a shadow, scale or glow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** use only the colour tokens (`paper`, `surface`, `ink`, `body`, `muted`, `rule`, `accent`, `accent-strong`, `mark`, `mark-ink`).",
+      "**Do** build sections as `py-20 bg-paper border-t border-rule` with the 12-column header grid (label in four columns, content in eight).",
+      "**Do** set headings in the serif at 600 weight in Ink, and everything else in Inter.",
+      "**Do** show interaction with a colour change: border to Ledger Blue on cards, fill to Ledger Blue on the primary button, text to Ledger Blue on links.",
+      "**Do** keep prose at 42rem or narrower and Margin Grey as the lightest text on Paper.",
+      "**Do** use icons only from `src/components/Icon.tsx` (Heroicons v2 outline), 20px, Ledger Blue.",
+      "**Do** give images real alt text, width and height, and keep the global focus outline."
+    ],
+    "donts": [
+      "**Don't** use shadows, gradients, glows or decorative illustrations.",
+      "**Don't** nest boxes inside boxes; use rules and whitespace for structure.",
+      "**Don't** use raw Tailwind palette colours (`gray-*`, `blue-*`, `white` surfaces) or hex in page files.",
+      "**Don't** use the yellow mark for anything except stage badges.",
+      "**Don't** add arbitrary spacing values or new radius sizes.",
+      "**Don't** create new button or card variants; copy the pattern from Home, ProductPage or LegalPage.",
+      "**Don't** remove focus outlines without a ring replacement, or add motion that ignores reduced-motion."
+    ]
+  }
+}
