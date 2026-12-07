@@ -359,7 +359,7 @@ const Careers = () => {
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search by title, skill or location"
                     aria-label="Search positions"
-                    className="w-full pl-12 pr-12 py-3 bg-surface text-ink placeholder-muted/80 border border-rule hover:border-muted/50 rounded-lg focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/30 transition"
+                    className="w-full pl-12 pr-12 py-3 bg-surface text-ink placeholder-muted border border-field hover:border-muted rounded-lg focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/30 transition"
                   />
                   {searchQuery && (
                     <button

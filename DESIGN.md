@@ -8,6 +8,7 @@ colors:
   body: "#3B4657"
   muted: "#5F6B7C"
   rule: "#DDE0E4"
+  field: "#828D9C"
   accent: "#1D4ED8"
   accent-strong: "#1E3A8A"
   mark: "#FBEFC4"
@@ -127,13 +128,16 @@ Ink on paper with a single blue pen and a highlighter used for one job.
 - **Ink** (`ink`): headings, primary button, footer background.
 - **Body Slate** (`body`): paragraph text.
 - **Margin Grey** (`muted`): secondary text, eyebrow labels, metadata. The lightest text allowed on paper (AA).
-- **Hairline** (`rule`): every border and divider.
+- **Hairline** (`rule`): every border and divider, except form fields.
+- **Field Edge** (`field`): the border of inputs, textareas and the search field. Hairline is too faint to show where a field is (1.3:1); Field Edge is 3.4:1 on white and 3.1:1 on paper.
 - **Footer Slate** (`footer-text`): link and paragraph text on the ink footer.
 
 ### Named Rules
 **The Annotator's Pen Rule.** Ledger Blue marks interaction, not decoration. If it's blue, it can be clicked, is focused, or is a small bullet or icon.
 
 **The Highlighter Rule.** The yellow mark appears only on stage badges. Never for emphasis, callouts or backgrounds.
+
+**The Field Edge Rule.** Dividers stay hairline; anything you type into gets the Field Edge border. A control's outline must reach 3:1 against what surrounds it.
 
 **The Token-Only Rule.** Page files use only the named tokens. No raw Tailwind palette colours, no hex. Existing exceptions: the green and red alert boxes in the contact form, and white text on ink.
 
@@ -212,8 +216,8 @@ Refined and restrained: hairline edges, colour shifts on hover, nothing lifts or
 - **Internal Padding:** 24px. Card links are full-height columns ending in a "Learn more →" line pinned to the bottom.
 
 ### Inputs / Fields
-- **Style:** Sheet White, 1px Hairline border, 8px corners, 10px × 12px padding, Ink text, muted placeholder. Labels are semibold Body Slate above the field; optional fields say "(optional)" in muted text.
-- **Hover:** border darkens slightly toward Margin Grey.
+- **Style:** Sheet White, 1px Field Edge border, 8px corners, 10px × 12px padding, Ink text, Margin Grey placeholder at full strength (5.4:1). Labels are semibold Body Slate above the field; optional fields say "(optional)" in muted text.
+- **Hover:** border darkens to Margin Grey.
 - **Focus:** border turns Ledger Blue with a 2px Ledger Blue ring at 30% opacity.
 - **Error / Success:** pale red or green alert boxes with 8px corners (the only colour exceptions).
 

@@ -5,13 +5,13 @@
 /* Visible keyboard focus everywhere. In the base layer so focus:outline-none + ring utilities still win. */
 @layer base {
   :focus-visible {
-    outline: 2px solid #1D4ED8;
+    outline: 2px solid theme('colors.accent.DEFAULT');
     outline-offset: 2px;
   }
 
   /* The footer is dark, so its focus outline is white */
   footer :focus-visible {
-    outline-color: #FFFFFF;
+    outline-color: theme('colors.white');
   }
 
   /* A long unbroken string (a URL, an email, a product name) wraps inside its box instead of
@@ -41,15 +41,15 @@ html {
 
 body {
   font-family: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-  background: #F7F7F5;
-  color: #0E1726;
+  background: theme('colors.paper');
+  color: theme('colors.ink');
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
-  background-color: #FBEFC4;
-  color: #0E1726;
+  background-color: theme('colors.mark.DEFAULT');
+  color: theme('colors.ink');
 }
 
 ::-webkit-scrollbar {
@@ -58,16 +58,16 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #F7F7F5;
+  background: theme('colors.paper');
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(14, 23, 38, 0.2);
+  background: theme('colors.ink / 20%');
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(14, 23, 38, 0.35);
+  background: theme('colors.ink / 35%');
 }
 
 /* Page fade-in on route changes (App.tsx). The reduced-motion rule below turns it off. */

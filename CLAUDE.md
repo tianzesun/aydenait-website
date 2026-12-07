@@ -24,6 +24,7 @@ Use only these. Never raw Tailwind palette colours (`gray-*`, `blue-*`, `white` 
 | `body` | paragraph text |
 | `muted` | secondary text, eyebrow labels, metadata |
 | `rule` | every border and divider |
+| `field` | form field borders only (inputs, textareas, search) |
 | `accent` / `accent-strong` | links, focus, hover, small bullets and icons |
 | `mark` / `mark-ink` | stage badges (pilot, beta) only |
 | `footer-text` | text and links on the `ink` footer |

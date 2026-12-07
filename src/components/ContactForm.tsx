@@ -16,7 +16,7 @@ interface ContactFormProps {
 const emptyForm = { name: "", email: "", organization: "", phone: "", message: "", website: "" };
 
 const inputClass =
-  "w-full border bg-surface px-3 py-2.5 text-ink placeholder-muted/80 border-rule hover:border-muted/50 rounded-lg focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/30 transition";
+  "w-full border bg-surface px-3 py-2.5 text-ink placeholder-muted border-field hover:border-muted rounded-lg focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/30 transition";
 const labelClass = "block mb-1 font-semibold text-body";
 
 // The single enquiry form used on the Contact page and the Home page assessment section.

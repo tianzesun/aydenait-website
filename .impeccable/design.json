@@ -168,6 +168,21 @@
           "#CDD3DC",
           "#EEF0F4"
         ]
+      },
+      "field": {
+        "role": "neutral",
+        "displayName": "Field Edge",
+        "canonical": "#828D9C",
+        "tonalRamp": [
+          "#20242A",
+          "#363C45",
+          "#4F5763",
+          "#69727F",
+          "#828D9C",
+          "#A1A9B5",
+          "#C4CAD2",
+          "#E8EBEE"
+        ]
       }
     },
     "typographyMeta": {
@@ -282,9 +297,9 @@
       "name": "Text Field",
       "kind": "input",
       "refersTo": "input",
-      "description": "White field with hairline border; blue border and soft ring on focus.",
+      "description": "White field with a Field Edge border (3:1); blue border and soft ring on focus.",
       "html": "<label class=\"ds-label\" for=\"ds-org\">Organization <span class=\"ds-optional\">(optional)</span></label><input id=\"ds-org\" class=\"ds-input\" placeholder=\"Your organization\" />",
-      "css": ".ds-label { display: block; margin-bottom: 4px; font-family: 'Inter Variable', ui-sans-serif, system-ui, sans-serif; font-weight: 600; color: #3B4657; } .ds-optional { font-weight: 400; color: #5F6B7C; } .ds-input { width: 100%; max-width: 360px; padding: 10px 12px; border: 1px solid #DDE0E4; border-radius: 8px; background: #FFFFFF; color: #0E1726; font-family: 'Inter Variable', ui-sans-serif, system-ui, sans-serif; font-size: 16px; transition: border-color 150ms, box-shadow 150ms; } .ds-input::placeholder { color: rgba(95, 107, 124, 0.8); } .ds-input:hover { border-color: rgba(95, 107, 124, 0.5); } .ds-input:focus { outline: none; border-color: #1D4ED8; box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.3); }"
+      "css": ".ds-label { display: block; margin-bottom: 4px; font-family: 'Inter Variable', ui-sans-serif, system-ui, sans-serif; font-weight: 600; color: #3B4657; } .ds-optional { font-weight: 400; color: #5F6B7C; } .ds-input { width: 100%; max-width: 360px; padding: 10px 12px; border: 1px solid #828D9C; border-radius: 8px; background: #FFFFFF; color: #0E1726; font-family: 'Inter Variable', ui-sans-serif, system-ui, sans-serif; font-size: 16px; transition: border-color 150ms, box-shadow 150ms; } .ds-input::placeholder { color: #5F6B7C; } .ds-input:hover { border-color: #5F6B7C; } .ds-input:focus { outline: none; border-color: #1D4ED8; box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.3); }"
     },
     {
       "name": "Navigation",
@@ -320,6 +335,11 @@
       {
         "name": "The Highlighter Rule",
         "body": "The yellow mark appears only on stage badges. Never for emphasis, callouts or backgrounds.",
+        "section": "colors"
+      },
+      {
+        "name": "The Field Edge Rule",
+        "body": "Dividers stay hairline; anything you type into gets the Field Edge border. A control's outline must reach 3:1 against what surrounds it.",
         "section": "colors"
       },
       {
