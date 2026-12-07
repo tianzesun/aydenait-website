@@ -261,11 +261,13 @@ const Careers = () => {
   const applyHref = (position?: string) =>
     `mailto:${CAREERS_EMAIL}?subject=${encodeURIComponent(`Application: ${position ?? "General"}`)}`;
 
-  // Filter jobs based on search query
+  // Filter jobs based on search query, ignoring case, accents and extra spaces (so "  DevOps " and "devops" match the same jobs)
+  const normalize = (text: string) =>
+    text.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase().replace(/\s+/g, " ").trim();
+  const query = normalize(searchQuery);
   const filteredJobs = openJobs.filter(job => {
-    if (!searchQuery.trim()) return true;
+    if (!query) return true;
 
-    const query = searchQuery.toLowerCase();
     const searchableText = [
       job.title,
       job.location,
@@ -275,9 +277,9 @@ const Careers = () => {
       ...job.requirements,
       ...(job.niceToHave || []),
       ...(job.whatYouWillLearn || [])
-    ].join(' ').toLowerCase();
+    ].join(' ');
 
-    return searchableText.includes(query);
+    return normalize(searchableText).includes(query);
   });
 
   return (
@@ -374,18 +376,20 @@ const Careers = () => {
                 <p className="text-sm text-muted mb-6" aria-live="polite">
                   {searchQuery
                     ? `Found ${filteredJobs.length} position${filteredJobs.length !== 1 ? "s" : ""} matching "${searchQuery}"`
-                    : `${openJobs.length} open positions`}
+                    : `${openJobs.length} open position${openJobs.length !== 1 ? "s" : ""}`}
                 </p>
 
                 {filteredJobs.length > 0 ? (
                   <ul className="divide-y divide-rule border-t border-rule">
                     {filteredJobs.map((job) => {
                       const expanded = expandedJob === job.title;
+                      const panelId = `job-${job.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
                       return (
                         <li key={job.title}>
                           <button
                             onClick={() => setExpandedJob(expanded ? null : job.title)}
                             aria-expanded={expanded}
+                            aria-controls={expanded ? panelId : undefined}
                             className="group w-full text-left grid grid-cols-[1fr_auto] gap-4 py-7"
                           >
                             <span>
@@ -397,7 +401,7 @@ const Careers = () => {
                           </button>
 
                           {expanded && (
-                            <div className="pb-8">
+                            <div id={panelId} className="pb-8">
                               <div className="grid md:grid-cols-2 gap-x-10 gap-y-8">
                                 <JobList title="Responsibilities" items={job.responsibilities} />
                                 <JobList title="Requirements" items={job.requirements} />

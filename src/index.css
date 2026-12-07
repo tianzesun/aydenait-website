@@ -14,6 +14,12 @@
     outline-color: #FFFFFF;
   }
 
+  /* A long unbroken string (a URL, an email, a product name) wraps inside its box instead of
+     widening a grid column and pushing the page sideways on a phone. Normal words are unaffected. */
+  body {
+    overflow-wrap: anywhere;
+  }
+
   /* Even line lengths in headings, so a title never ends on a single orphaned word */
   h1, h2, h3 {
     text-wrap: balance;
