@@ -303,7 +303,7 @@ const Careers = () => {
                 </p>
               </div>
               <div className="lg:col-span-5">
-                <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-accent mb-6">
+                <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-muted mb-6">
                   {perks.map((perk) => <li key={perk}>{perk}</li>)}
                 </ul>
                 <p className="text-body leading-relaxed mb-8">Full-time positions and remote internships available.</p>
@@ -340,7 +340,7 @@ const Careers = () => {
             {/* Open positions */}
             <section id="positions" className="scroll-mt-20 grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
               <div className="lg:col-span-4">
-                <h2 className="text-xl font-display font-semibold text-ink mb-2">Open positions</h2>
+                <h2 className="text-2xl font-display font-semibold text-ink mb-2">Open positions</h2>
                 <p className="text-body">
                   We're looking for talented individuals who are passionate about AI and technology. Select any position to see full details.
                 </p>
@@ -355,9 +355,9 @@ const Careers = () => {
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search by job title, skills, location, or keywords..."
+                    placeholder="Search by title, skill or location"
                     aria-label="Search positions"
-                    className="w-full pl-12 pr-12 py-3 bg-surface text-ink placeholder-muted/80 border border-rule rounded-full focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/40 transition-colors"
+                    className="w-full pl-12 pr-12 py-3 bg-surface text-ink placeholder-muted/80 border border-rule hover:border-muted/50 rounded-lg focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/30 transition"
                   />
                   {searchQuery && (
                     <button
@@ -365,7 +365,7 @@ const Careers = () => {
                       className="absolute inset-y-0 right-0 pr-4 flex items-center text-muted hover:text-accent-strong"
                       aria-label="Clear search"
                     >
-                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                       </svg>
                     </button>
@@ -378,7 +378,7 @@ const Careers = () => {
                 </p>
 
                 {filteredJobs.length > 0 ? (
-                  <ul className="divide-y divide-rule border-y border-rule">
+                  <ul className="divide-y divide-rule border-t border-rule">
                     {filteredJobs.map((job) => {
                       const expanded = expandedJob === job.title;
                       return (
@@ -389,7 +389,7 @@ const Careers = () => {
                             className="group w-full text-left grid grid-cols-[1fr_auto] gap-4 py-7"
                           >
                             <span>
-                              <span className="block text-sm text-accent mb-2">{job.type} · {job.location}</span>
+                              <span className="block text-sm font-medium text-muted mb-2">{job.type} · {job.location}</span>
                               <span className="block text-xl font-semibold text-ink group-hover:text-accent transition-colors mb-2">{job.title}</span>
                               <span className="block text-body leading-relaxed">{job.summary}</span>
                             </span>

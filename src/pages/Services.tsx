@@ -83,7 +83,7 @@ const Services = () => (
               {solutions.map((item) => (
                 <li key={item.slug}>
                   <Link to={`/services/${item.slug}`} className="group grid sm:grid-cols-[3rem_1fr_2rem] gap-x-2 gap-y-3 py-7">
-                    <Icon name={item.icon} className="w-6 h-6 text-accent mt-1" />
+                    <Icon name={item.icon} className="w-5 h-5 text-accent mt-1.5" />
                     <span>
                       <span className="block text-xl font-semibold text-ink group-hover:text-accent transition-colors mb-2">{item.title}</span>
                       <span className="block text-body leading-relaxed mb-2">{item.desc}</span>
@@ -101,7 +101,7 @@ const Services = () => (
           {/* Education */}
           <section className="grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
             <div className="lg:col-span-4">
-              <h2 className="text-xl font-display font-semibold text-ink mb-2">Core expertise</h2>
+              <h2 className="text-2xl font-display font-semibold text-ink mb-2">Core expertise</h2>
               <p className="text-lg font-semibold text-ink">Education solutions</p>
             </div>
             <div className="lg:col-span-8">
@@ -139,7 +139,7 @@ const Services = () => (
           {/* Ways to work with us */}
           <section className="grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
             <div className="lg:col-span-4">
-              <h2 className="text-xl font-display font-semibold text-ink mb-2">Ways to work with us</h2>
+              <h2 className="text-2xl font-display font-semibold text-ink mb-2">Ways to work with us</h2>
               <p className="text-body">Begin with a focused engagement, evaluate the results, then decide on next steps.</p>
             </div>
             <ol className="lg:col-span-8 divide-y divide-rule">
@@ -149,7 +149,7 @@ const Services = () => (
                   <div>
                     <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-2">
                       <h3 className="text-xl font-semibold text-ink">{title}</h3>
-                      <span className="text-sm text-accent">{tag}</span>
+                      <span className="text-sm font-medium text-muted">{tag}</span>
                     </div>
                     <p className="text-body leading-relaxed">{desc}</p>
                   </div>

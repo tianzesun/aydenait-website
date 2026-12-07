@@ -122,12 +122,12 @@ const FAQ = () => {
                 <p className="text-body">Book a complimentary consultation or send us a message.</p>
               </div>
               <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-                <Link to="/contact" className="font-semibold text-ink hover:text-accent transition-colors">
-                  Send a message
-                </Link>
                 <BookingLink className="px-6 py-3 rounded-full bg-ink text-white font-semibold hover:bg-accent transition-colors">
                   Book a consultation
                 </BookingLink>
+                <Link to="/contact" className="font-semibold text-ink hover:text-accent transition-colors">
+                  Send a message
+                </Link>
               </div>
             </section>
           </div>

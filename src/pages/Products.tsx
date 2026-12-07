@@ -126,7 +126,7 @@ const Products = () => (
               to="/contact"
               className="shrink-0 self-start md:self-auto px-6 py-3 rounded-full bg-ink text-white font-semibold hover:bg-accent transition-colors"
             >
-              Request a demo
+              Request a demo <span aria-hidden="true">→</span>
             </Link>
           </section>
         </div>
