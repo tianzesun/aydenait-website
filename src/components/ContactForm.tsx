@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { sendContact, type ContactSource } from "../lib/sendContact";
 
@@ -36,6 +36,15 @@ const ContactForm = ({
   const [isReady, setIsReady] = useState(false);
   useEffect(() => setIsReady(true), []);
 
+  // The result message sits above the form, which on a phone is a screen away from the submit button.
+  // Bring it into view and focus it, so the person sees what happened (scroll-behavior follows reduced motion).
+  const resultRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!submitted && !error) return;
+    resultRef.current?.scrollIntoView({ block: "center" });
+    resultRef.current?.focus({ preventScroll: true });
+  }, [submitted, error]);
+
   const id = (field: string) => `${source}-${field}`;
   const half = layout === "split" ? "" : "md:col-span-2";
 
@@ -63,13 +72,13 @@ const ContactForm = ({
   return (
     <>
       {submitted && (
-        <div role="status" className="mb-6 p-3 bg-green-50 border border-green-700/30 rounded-lg text-green-900">
-          ✓ Thank you! We'll be in touch within 1 business day.
+        <div ref={resultRef} tabIndex={-1} role="status" className="mb-6 p-3 bg-green-50 border border-green-700/30 rounded-lg text-green-900">
+          <span aria-hidden="true">✓ </span>Thank you! We'll be in touch within 1 business day.
         </div>
       )}
       {error && (
-        <div role="alert" className="mb-6 p-3 bg-red-50 border border-red-700/30 rounded-lg text-red-900">
-          ✗ {error}
+        <div ref={resultRef} tabIndex={-1} role="alert" className="mb-6 p-3 bg-red-50 border border-red-700/30 rounded-lg text-red-900">
+          <span aria-hidden="true">✗ </span>{error}
         </div>
       )}
       <form method="post" onSubmit={handleSubmit} className="grid md:grid-cols-2 gap-5">

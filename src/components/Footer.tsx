@@ -11,7 +11,7 @@ const Footer = () => {
           {/* Company Info */}
           <div className="lg:col-span-1">
             <div className="flex items-center gap-2 mb-4">
-              <img src="/logo.svg" className="h-8 w-8" alt=""/>
+              <img src="/logo.svg" width={32} height={32} className="h-8 w-8" alt="" />
               <span className="text-xl font-bold text-white">AydenAIT Solution</span>
             </div>
             <p className="text-sm text-footer-text leading-relaxed">

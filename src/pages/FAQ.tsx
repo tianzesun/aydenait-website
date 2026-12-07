@@ -69,7 +69,7 @@ const FAQ = () => {
                   <button
                     type="button"
                     onClick={() => setOpen(allOpen ? new Set() : new Set(faqs.map((f) => f.id)))}
-                    className="mt-5 text-sm font-semibold text-accent hover:text-accent-strong transition-colors"
+                    className="mt-4 py-1 text-sm font-semibold text-accent hover:text-accent-strong transition-colors"
                   >
                     {allOpen ? "Collapse all" : "Expand all"}
                   </button>

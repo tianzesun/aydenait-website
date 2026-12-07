@@ -10,7 +10,7 @@ const navLinks = [
 ];
 
 const desktopLinkClass = ({ isActive }: { isActive: boolean }) =>
-  `relative transition-all duration-200 hover:text-accent after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:h-[2px] after:bg-accent after:transition-all after:duration-200 hover:after:w-full ${
+  `relative transition-colors duration-200 hover:text-accent after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:h-[2px] after:bg-accent after:transition-all after:duration-200 hover:after:w-full ${
     isActive ? "text-accent after:w-full" : "text-ink after:w-0"
   }`;
 
@@ -57,7 +57,7 @@ const Navbar = () => {
       : 'bg-transparent border-b border-transparent py-5'}`}>
       <div className="max-w-7xl mx-auto flex items-center justify-between px-4">
         <Link to="/" className="flex items-center gap-3">
-          <img src="/logo.svg" className="h-10 w-10" alt="" />
+          <img src="/logo.svg" width={40} height={40} className="h-10 w-10" alt="" />
           <span className="font-bold text-xl tracking-tight text-ink">AydenAIT Solution</span>
         </Link>
 
