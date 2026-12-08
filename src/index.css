@@ -20,6 +20,11 @@
     overflow-wrap: anywhere;
   }
 
+  /* Paragraphs avoid ending on a single word (Chrome, Safari; other browsers wrap as before) */
+  p, li, dd {
+    text-wrap: pretty;
+  }
+
   /* Even line lengths in headings, so a title never ends on a single orphaned word */
   h1, h2, h3 {
     text-wrap: balance;

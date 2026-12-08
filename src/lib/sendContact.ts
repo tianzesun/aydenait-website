@@ -14,7 +14,7 @@ export interface ContactPayload {
 const FALLBACK_ERROR = "We couldn't send your message. Please try again, email contact@aydenait.com or call (289) 859-9523.";
 const TIMEOUT_ERROR = "Sending is taking too long, so we stopped. Your message is still in the form: please try again, email contact@aydenait.com or call (289) 859-9523.";
 
-// A stalled connection would otherwise leave the button on "Sending..." indefinitely
+// A stalled connection would otherwise leave the button on "Sending…" indefinitely
 export const SEND_TIMEOUT_MS = 20_000;
 
 // Posts to the contact function (api/contact.ts). Throws an Error with a user-safe message on failure.

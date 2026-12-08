@@ -3,6 +3,12 @@ import SEO from "../components/SEO";
 import StructuredData from "../components/StructuredData";
 import { projects } from "../data/projects";
 import NotFound from "./NotFound";
+import BookingLink from "../components/BookingLink";
+import ProcurementLinks from "../components/ProcurementLinks";
+import ResultValue from "../components/ResultValue";
+
+const primaryButton = "px-6 py-3 rounded-full bg-ink text-white font-semibold hover:bg-accent transition-colors";
+const secondaryLink = "font-semibold text-ink hover:text-accent transition-colors";
 
 // Product page for any project with a productPage entry in src/data/projects.ts
 const ProductPage = () => {
@@ -54,7 +60,9 @@ const ProductPage = () => {
         <header className="relative overflow-hidden">
           <div className="relative max-w-6xl mx-auto px-4 pt-14 pb-16">
             <nav className="text-sm text-muted mb-12" aria-label="Breadcrumb">
-              <Link to="/products" className="hover:text-accent-strong transition-colors">Products</Link>
+              <Link to="/" className="hover:text-accent transition-colors">Home</Link>
+              <span className="mx-2" aria-hidden="true">/</span>
+              <Link to="/products" className="hover:text-accent transition-colors">Products</Link>
               <span className="mx-2" aria-hidden="true">/</span>
               <span className="text-body">{project.title}</span>
             </nav>
@@ -74,28 +82,19 @@ const ProductPage = () => {
               <div className="lg:col-span-5">
                 <p className="text-body leading-relaxed mb-8">{project.desc}</p>
                 <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+                  <BookingLink arrow className={primaryButton}>Book a free consultation</BookingLink>
                   {project.liveUrl ? (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-6 py-3 rounded-full bg-ink text-white font-semibold hover:bg-accent transition-colors"
-                    >
-                      Visit the live site <span aria-hidden="true">↗</span>
+                    <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className={secondaryLink}>
+                      Try it live <span aria-hidden="true">↗</span>
+                      <span className="sr-only"> (opens in a new tab)</span>
                     </a>
-                  ) : null}
-                  <Link
-                    to={`/contact?topic=${page.slug}`}
-                    className={
-                      project.liveUrl
-                        ? "font-semibold text-ink hover:text-accent transition-colors"
-                        : "px-6 py-3 rounded-full bg-ink text-white font-semibold hover:bg-accent transition-colors"
-                    }
-                  >
-                    Request a demo <span aria-hidden="true">→</span>
-                  </Link>
+                  ) : (
+                    <Link to={`/contact?topic=${page.slug}`} className={secondaryLink}>
+                      Send us a message
+                    </Link>
+                  )}
                 </div>
-                {project.deployment && <p className="mt-6 text-sm text-accent">{project.deployment}</p>}
+                {project.deployment && <p className="mt-6 text-sm text-muted">{project.deployment}</p>}
               </div>
             </div>
           </div>
@@ -112,7 +111,7 @@ const ProductPage = () => {
                     <span className="mx-auto px-4 py-0.5 rounded-md bg-surface text-xs text-muted">{liveHost}</span>
                   )}
                 </div>
-                <img src={screenshot.src} srcSet={screenshot.srcSet} sizes="(min-width: 1024px) 560px, 100vw" width={1440} height={900} alt={screenshot.alt} className="w-full aspect-[16/9] object-cover object-top" />
+                <img src={screenshot.src} srcSet={screenshot.srcSet} sizes="(min-width: 1152px) 1120px, calc(100vw - 2rem)" width={1440} height={900} alt={screenshot.alt} className="w-full aspect-[16/9] object-cover object-top" />
               </figure>
             </div>
           )}
@@ -120,53 +119,51 @@ const ProductPage = () => {
 
         <div className="border-t border-rule">
           <div className="max-w-6xl mx-auto px-4">
-            {/* The challenge */}
-            <section className="grid lg:grid-cols-12 gap-6 py-20">
-              <h2 className="lg:col-span-4 text-2xl font-display font-semibold text-ink">The challenge</h2>
-              <div className="lg:col-span-8 space-y-5">
-                {page.challenge.map((paragraph, idx) => (
-                  <p key={paragraph} className={idx === 0 ? "text-2xl leading-relaxed text-ink" : "text-lg leading-relaxed text-body"}>
-                    {paragraph}
-                  </p>
-                ))}
-              </div>
-            </section>
-
-            {/* How it works */}
-            <section className="grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
-              <h2 className="lg:col-span-4 text-2xl font-display font-semibold text-ink">How it works</h2>
-              <ol className="lg:col-span-8 divide-y divide-rule">
-                {page.approach.map((step, idx) => (
-                  <li key={step.title} className="grid sm:grid-cols-[4rem_1fr] gap-2 py-7 first:pt-0">
-                    <span className="font-mono text-sm text-accent pt-1">{String(idx + 1).padStart(2, "0")}</span>
-                    <div>
-                      <h3 className="text-xl font-semibold text-ink mb-2">{step.title}</h3>
-                      <p className="text-body leading-relaxed">{step.text}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </section>
-
+            {/* Results first: the measured proof, right under the promise */}
             {page.results && page.results.length > 0 && (
-              <section className="grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
+              <section className="grid lg:grid-cols-12 gap-6 py-20">
                 <h2 className="lg:col-span-4 text-2xl font-display font-semibold text-ink">Results</h2>
                 <dl className="lg:col-span-8 grid sm:grid-cols-3 gap-8">
                   {page.results.map((result) => (
                     // Long values such as "21.3% → 2.3%" get two columns so they stay on one line
                     <div key={result.label} className={`flex flex-col-reverse ${result.value.length > 6 ? "sm:col-span-2" : ""}`}>
                       <dt className="text-sm text-body mt-2">{result.label}</dt>
-                      <dd className="text-4xl sm:text-5xl font-display font-semibold tracking-tight text-ink whitespace-nowrap">{result.value}</dd>
+                      <dd className="text-4xl sm:text-5xl font-display font-semibold tracking-tight text-ink whitespace-nowrap"><ResultValue value={result.value} /></dd>
                     </div>
                   ))}
                 </dl>
               </section>
             )}
 
+            {/* The challenge */}
+            <section className={`grid lg:grid-cols-12 gap-6 py-20 ${page.results?.length ? "border-t border-rule" : ""}`}>
+              <h2 className="lg:col-span-4 text-2xl font-display font-semibold text-ink">The challenge</h2>
+              <div className="lg:col-span-8 space-y-5">
+                {page.challenge.map((paragraph, idx) => (
+                  <p key={paragraph} className={idx === 0 ? "text-xl leading-relaxed text-ink" : "text-lg leading-relaxed text-body"}>
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+            </section>
+
+            {/* What it does */}
+            <section className="grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
+              <h2 className="lg:col-span-4 text-2xl font-display font-semibold text-ink">What it does</h2>
+              <ul className="lg:col-span-8 divide-y divide-rule">
+                {page.approach.map((step) => (
+                  <li key={step.title} className="py-7 first:pt-0 last:pb-0">
+                    <h3 className="text-lg font-semibold text-ink mb-2">{step.title}</h3>
+                    <p className="text-body leading-relaxed">{step.text}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
             {/* Human review */}
             <section className="grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
-              <h2 className="lg:col-span-4 text-2xl font-display font-semibold text-ink">People stay in control</h2>
-              <p className="lg:col-span-8 text-2xl md:text-3xl font-display leading-snug text-ink border-l-2 border-accent pl-6">
+              <h2 className="lg:col-span-4 text-2xl font-display font-semibold text-ink">Where people check and decide</h2>
+              <p className="lg:col-span-8 text-2xl md:text-3xl font-display leading-snug text-ink">
                 {page.humanReview}
               </p>
             </section>
@@ -179,20 +176,6 @@ const ProductPage = () => {
                 </figcaption>
               </figure>
             )}
-
-            {/* Call to action */}
-            <section className="flex flex-col md:flex-row md:items-center md:justify-between gap-8 py-16 border-t border-rule">
-              <div>
-                <h2 className="text-3xl font-display font-semibold text-ink mb-2">See {project.title} in action</h2>
-                <p className="text-body">We'd be glad to walk you through it and talk about how it could work for your organization.</p>
-              </div>
-              <Link
-                to={`/contact?topic=${page.slug}`}
-                className="shrink-0 self-start md:self-auto px-6 py-3 rounded-full bg-ink text-white font-semibold hover:bg-accent transition-colors"
-              >
-                Request a demo <span aria-hidden="true">→</span>
-              </Link>
-            </section>
 
             {/* Other products */}
             {otherProducts.length > 0 && (
@@ -221,6 +204,24 @@ const ProductPage = () => {
                 </ul>
               </section>
             )}
+            {/* Call to action: the page's close */}
+            <section className="py-16 border-t border-rule">
+              <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+                <div>
+                  <h2 className="text-3xl font-display font-semibold text-ink mb-2">See {project.title} in action</h2>
+                  <p className="text-body">We'd be glad to walk you through it and talk about how it could work for your organization.</p>
+                  <p className="mt-3 text-sm text-muted">30-minute consultation · No commitment required · NDA available</p>
+                </div>
+                <div className="shrink-0 flex flex-wrap items-center gap-x-6 gap-y-4">
+                  <BookingLink arrow className={primaryButton}>Book a free consultation</BookingLink>
+                  <Link to={`/contact?topic=${page.slug}`} className={secondaryLink}>
+                    Send us a message
+                  </Link>
+                </div>
+              </div>
+              <ProcurementLinks className="mt-10 pt-6 border-t border-rule" />
+            </section>
+
           </div>
         </div>
       </article>

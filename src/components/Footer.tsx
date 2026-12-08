@@ -45,9 +45,6 @@ const Footer = () => {
                 <Link to="/about" className="inline-block py-1 text-footer-text hover:text-white transition-colors">About us</Link>
               </li>
               <li>
-                <Link to="/security" className="inline-block py-1 text-footer-text hover:text-white transition-colors">Security &amp; Privacy</Link>
-              </li>
-              <li>
                 <Link to="/contact" className="inline-block py-1 text-footer-text hover:text-white transition-colors">Contact</Link>
               </li>
             </ul>

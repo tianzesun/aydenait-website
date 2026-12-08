@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { sendContact, type ContactSource } from "../lib/sendContact";
+import { BOOKING_URL } from "../data/booking";
 
 interface ContactFormProps {
   source: ContactSource;
@@ -73,7 +74,15 @@ const ContactForm = ({
     <>
       {submitted && (
         <div ref={resultRef} tabIndex={-1} role="status" className="mb-6 p-3 bg-green-50 border border-green-700/30 rounded-lg text-green-900">
-          <span aria-hidden="true">✓ </span>Thank you! We'll be in touch within 1 business day.
+          <span aria-hidden="true">✓ </span>Thanks, we've received your message and will reply within 1 business day.
+          {BOOKING_URL && (
+            <>
+              {" "}Want to pick a time now?{" "}
+              <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-4">
+                Book a call<span className="sr-only"> (opens Calendly in a new tab)</span>
+              </a>
+            </>
+          )}
         </div>
       )}
       {error && (
@@ -110,7 +119,10 @@ const ContactForm = ({
         </div>
         <div className="md:col-span-2">
           <label htmlFor={id("message")} className={labelClass}>Message<span className="text-red-700">*</span></label>
+          {/* The placeholder disappears once typing starts, so the guidance also lives here */}
+          <p id={id("message-hint")} className="mb-2 text-sm text-muted">A sentence or two is enough: the task, who does it now, and any constraints.</p>
           <textarea id={id("message")} name="message" rows={layout === "split" ? 7 : 5} maxLength={5000}
+            aria-describedby={id("message-hint")}
             placeholder={messagePlaceholder}
             value={formData.message} onChange={handleChange} required className={inputClass}></textarea>
         </div>
@@ -123,7 +135,8 @@ const ContactForm = ({
             disabled={isSubmitting || !isReady}
             className="shrink-0 whitespace-nowrap px-8 py-3 rounded-full bg-ink text-white font-semibold hover:bg-accent transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {isSubmitting ? "Sending..." : submitLabel}
+            {/* Before the script loads the button can't send yet; say so instead of just looking greyed out */}
+            {!isReady ? "Loading…" : isSubmitting ? "Sending…" : submitLabel}
           </button>
         </div>
       </form>

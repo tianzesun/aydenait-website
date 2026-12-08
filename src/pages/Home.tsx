@@ -8,6 +8,8 @@ import { projects } from "../data/projects";
 import { engagementSteps, solutions } from "../data/solutions";
 import { BOOKING_URL } from "../data/booking";
 import BookingLink from "../components/BookingLink";
+import ProcurementLinks from "../components/ProcurementLinks";
+import ResultValue from "../components/ResultValue";
 
 const principles = [
   { title: "Proven in production", desc: "Our own platforms are used every day in higher education. We know what it takes to keep AI working after launch." },
@@ -98,7 +100,7 @@ const Home = () => (
           <ul className="lg:col-span-8 grid sm:grid-cols-2 gap-8">
             {inNumbers.map((r) => (
               <li key={r.label}>
-                <p className="text-3xl font-display font-semibold tracking-tight tabular-nums text-ink mb-2">{r.value}</p>
+                <p className="text-3xl font-display font-semibold tracking-tight tabular-nums text-ink mb-2"><ResultValue value={r.value} /></p>
                 <p className="text-sm text-body leading-relaxed">
                   {r.label}
                   {r.slug ? (
@@ -248,20 +250,7 @@ const Home = () => (
               </div>
             ))}
           </dl>
-          {/* What a procurement review asks for, without a trip to the footer */}
-          <div className="flex flex-wrap items-baseline gap-x-6 gap-y-3 pt-6 border-t border-rule">
-            <h3 className="text-sm font-medium text-muted">For procurement</h3>
-            {[
-              { to: "/security", label: "Security" },
-              { to: "/privacy", label: "Privacy" },
-              { to: "/accessibility", label: "Accessibility" },
-              { to: "/faq", label: "FAQ" },
-            ].map((l) => (
-              <Link key={l.to} to={l.to} className="font-semibold text-ink hover:text-accent transition-colors">
-                {l.label}
-              </Link>
-            ))}
-          </div>
+          <ProcurementLinks className="pt-6 border-t border-rule" />
         </div>
       </div>
     </section>
