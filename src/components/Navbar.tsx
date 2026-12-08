@@ -51,10 +51,13 @@ const Navbar = () => {
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [isMenuOpen]);
 
+  // Scrolled: the bar gets a background and tightens from py-5 to py-3. mb-4 gives the 16px back below it,
+  // so the space the bar takes in the page never changes and the content underneath doesn't jump.
+  // Padding and margin share one transition, so their sum stays constant while it runs.
   return (
     <nav className={`print:hidden sticky top-0 z-50 transition-all duration-500 ${isScrolled
-      ? 'bg-paper/90 backdrop-blur-xl border-b border-rule py-3'
-      : 'bg-transparent border-b border-transparent py-5'}`}>
+      ? 'bg-paper/90 backdrop-blur-xl border-b border-rule py-3 mb-4'
+      : 'bg-transparent border-b border-transparent py-5 mb-0'}`}>
       <div className="max-w-7xl mx-auto flex items-center justify-between px-4">
         <Link to="/" className="flex items-center gap-3">
           <img src="/logo.svg" width={40} height={40} className="h-10 w-10" alt="" />

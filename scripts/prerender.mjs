@@ -18,13 +18,16 @@ if (!cssHref) throw new Error("dist/index.html has no stylesheet link to inline"
 const css = await fs.readFile(path.join(dist, cssHref), "utf8");
 template = template.replace(STYLESHEET, () => `<style>${css}</style>`);
 
-// Preload the Latin Inter font, which every page uses; otherwise the browser finds it only after parsing the CSS
-const latinFont = (await fs.readdir(path.join(dist, "assets"))).find((f) => /^inter-latin-wght-normal-.*\.woff2$/.test(f));
-if (!latinFont) throw new Error("Inter Latin font not found in dist/assets");
-template = template.replace(
-  "</head>",
-  `<link rel="preload" href="/assets/${latinFont}" as="font" type="font/woff2" crossorigin>\n</head>`,
-);
+// Preload the Latin subsets of both faces every page uses (Inter for text, Source Serif 4 for headings);
+// otherwise the browser finds them only after parsing the CSS. The serif matters most: every page opens
+// with a large serif h1, and a late swap from the fallback face rewraps it and pushes the page down.
+const assets = await fs.readdir(path.join(dist, "assets"));
+const preloadFonts = [/^inter-latin-wght-normal-.*\.woff2$/, /^source-serif-4-latin-wght-normal-.*\.woff2$/].map((pattern) => {
+  const file = assets.find((f) => pattern.test(f));
+  if (!file) throw new Error(`Font matching ${pattern} not found in dist/assets`);
+  return `<link rel="preload" href="/assets/${file}" as="font" type="font/woff2" crossorigin>`;
+});
+template = template.replace("</head>", `${preloadFonts.join("\n")}\n</head>`);
 const { render } = await import(pathToFileURL(path.join(ssrDir, "entry-server.js")).href);
 
 const sitemap = await fs.readFile(path.join(root, "public", "sitemap.xml"), "utf8");
