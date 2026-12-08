@@ -7,6 +7,7 @@ import Icon from "../components/Icon";
 import { projects } from "../data/projects";
 import { engagementSteps, solutions } from "../data/solutions";
 import { BOOKING_URL } from "../data/booking";
+import BookingLink from "../components/BookingLink";
 
 const principles = [
   { title: "Proven in production", desc: "Our own platforms are used every day in higher education. We know what it takes to keep AI working after launch." },
@@ -20,13 +21,19 @@ const inProduction = projects.filter((p) => p.sector === "Higher education" && !
 // Civic and finance have one product each, so they share a row instead of leaving half of each row empty
 const productRows = [
   { heading: "Higher education", items: projects.filter((p) => p.sector === "Higher education") },
-  { heading: "Beyond education", items: projects.filter((p) => p.sector !== "Higher education") },
+  { heading: "Civic and financial services", items: projects.filter((p) => p.sector !== "Higher education") },
 ];
 const featured = projects.find((p) => p.screenshots?.length && p.liveUrl);
 const featuredHost = featured?.liveUrl ? new URL(featured.liveUrl).host : undefined;
 const measuredResults = projects.flatMap((p) =>
   (p.productPage?.results ?? []).map((r) => ({ ...r, product: p.title, slug: p.productPage!.slug })),
 );
+// Shown right under the hero: the platform count plus every published result, each linked to its product
+const inNumbers: { value: string; label: string; product?: string; slug?: string }[] = [
+  { value: String(inProduction), label: "platforms in daily use in higher education" },
+  ...measuredResults,
+];
+const primaryButton = "px-6 py-3 rounded-full bg-ink text-white font-semibold hover:bg-accent transition-colors";
 
 const Home = () => (
   <>
@@ -53,26 +60,12 @@ const Home = () => (
               academic-integrity and workload platforms are used by faculty and staff in higher education, and we build
               the same kind of system for your organization.
             </p>
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-4 mb-12">
-              <Link to="/contact" className="px-6 py-3 rounded-full bg-ink text-white font-semibold hover:bg-accent transition-colors">
-                Start your AI project <span aria-hidden="true">→</span>
-              </Link>
-              <a href="#products" className="font-semibold text-ink hover:text-accent transition-colors">
-                See what we've built
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+              <BookingLink arrow className={primaryButton}>Book a free consultation</BookingLink>
+              <a href="#lead-capture" className="font-semibold text-ink hover:text-accent transition-colors">
+                Send us a message
               </a>
             </div>
-            <ul className="space-y-2 border-t border-rule pt-6 text-body">
-              {[
-                `${inProduction} platforms in daily use in higher education`,
-                `${projects.length} AI products designed and built in-house`,
-                "Education, civic services and finance",
-              ].map((point) => (
-                <li key={point} className="flex gap-2.5">
-                  <span className="mt-[0.45rem] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
-                  {point}
-                </li>
-              ))}
-            </ul>
           </div>
 
           {/* Live product in a browser window */}
@@ -88,13 +81,36 @@ const Home = () => (
                 <img src={featured.screenshots[0].src} srcSet={featured.screenshots[0].srcSet} sizes="(min-width: 1024px) 540px, 100vw" width={1440} height={900} alt={featured.screenshots[0].alt} className="w-full aspect-[16/10] object-cover object-top" />
               </figure>
               <p className="mt-4 text-sm text-muted">
-                <span className="text-ink font-semibold">{featured.title}</span>, {featured.summary.charAt(0).toLowerCase() + featured.summary.slice(1, -1)}.{" "}
+                <span className="text-ink font-semibold">{featured.title}</span>
+                {featured.stage && <> <span className="text-xs font-semibold px-2 py-0.5 rounded-full border border-mark-ink/20 bg-mark text-mark-ink">{featured.stage}</span></>}
+                {", "}{featured.summary.charAt(0).toLowerCase() + featured.summary.slice(1, -1)}.{" "}
                 <a href={featured.liveUrl} target="_blank" rel="noopener noreferrer" className="underline decoration-accent/40 underline-offset-4 hover:decoration-current text-accent hover:text-accent-strong transition-colors">
                   Try it live <span aria-hidden="true">↗</span>
                 </a>
               </p>
             </div>
           )}
+        </div>
+
+        {/* The checkable proof, right under the promise */}
+        <div className="grid lg:grid-cols-12 gap-6 mt-16 pt-10 border-t border-rule">
+          <h2 className="lg:col-span-4 text-sm font-medium text-muted">In numbers</h2>
+          <ul className="lg:col-span-8 grid sm:grid-cols-2 gap-8">
+            {inNumbers.map((r) => (
+              <li key={r.label}>
+                <p className="text-3xl font-display font-semibold tracking-tight tabular-nums text-ink mb-2">{r.value}</p>
+                <p className="text-sm text-body leading-relaxed">
+                  {r.label}
+                  {r.slug ? (
+                    <>
+                      .{" "}
+                      <Link to={`/products/${r.slug}`} className="underline decoration-accent/40 underline-offset-4 hover:decoration-current text-accent hover:text-accent-strong transition-colors">{r.product}</Link>
+                    </>
+                  ) : null}
+                </p>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
@@ -127,7 +143,7 @@ const Home = () => (
                       <span className="text-xs font-medium text-muted mb-2">{project.sector}</span>
                     )}
                     <span className="flex items-center gap-2 mb-2">
-                      <span className="text-lg font-bold text-ink">{project.title}</span>
+                      <span className="text-lg font-semibold text-ink">{project.title}</span>
                       {project.stage && (
                         <span className="text-xs font-semibold px-2 py-0.5 rounded-full border border-mark-ink/20 bg-mark text-mark-ink">{project.stage}</span>
                       )}
@@ -143,22 +159,6 @@ const Home = () => (
           </div>
         ))}
 
-        {measuredResults.length > 0 && (
-          <div className="grid lg:grid-cols-12 gap-6 pt-10 border-t border-rule">
-            <h3 className="lg:col-span-4 text-sm font-medium text-muted">Measured results</h3>
-            <ul className="lg:col-span-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-              {measuredResults.map((r) => (
-                <li key={r.product + r.label}>
-                  <p className="text-3xl font-display font-semibold tracking-tight tabular-nums text-ink mb-2">{r.value}</p>
-                  <p className="text-sm text-body leading-relaxed">
-                    {r.label}.{" "}
-                    <Link to={`/products/${r.slug}`} className="underline decoration-accent/40 underline-offset-4 hover:decoration-current text-accent hover:text-accent-strong transition-colors">{r.product}</Link>
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
       </div>
     </section>
 
@@ -175,30 +175,27 @@ const Home = () => (
           </div>
         </div>
         <div className="grid lg:grid-cols-12 gap-6">
-          <ul className="lg:col-start-5 lg:col-span-8 grid sm:grid-cols-2 gap-4">
+          <ul className="lg:col-start-5 lg:col-span-8 divide-y divide-rule border-y border-rule">
             {solutions.map((item) => (
-              <li key={item.title}>
-                <Link
-                  to={`/services/${item.slug}`}
-                  className="group flex flex-col h-full rounded-xl p-6 bg-surface border border-rule hover:border-accent hover:bg-surface transition-colors"
-                >
-                  <span className="flex items-center gap-3 mb-3">
-                    <Icon name={item.icon} className="w-5 h-5 text-accent flex-shrink-0" />
-                    <span className="text-lg font-bold text-ink">{item.title}</span>
+              <li key={item.slug}>
+                <Link to={`/services/${item.slug}`} className="group grid sm:grid-cols-[3rem_1fr_2rem] gap-x-2 gap-y-3 py-7">
+                  <Icon name={item.icon} className="w-5 h-5 text-accent mt-1.5" />
+                  <span>
+                    <span className="block text-xl font-semibold text-ink group-hover:text-accent transition-colors mb-2">{item.title}</span>
+                    <span className="block text-body leading-relaxed mb-2">{item.desc}</span>
+                    <span className="block text-sm text-accent">{item.proof}</span>
                   </span>
-                  <span className="text-sm text-body leading-relaxed mb-4">{item.desc}</span>
-                  <span className="mt-auto pt-4 border-t border-rule text-sm text-muted">{item.proof}</span>
-                  <span className="mt-4 text-sm font-semibold text-accent group-hover:text-accent-strong transition-colors">
-                    Learn more <span aria-hidden="true">→</span>
+                  <span className="hidden sm:block text-right text-muted group-hover:text-accent group-hover:translate-x-1 transition" aria-hidden="true">
+                    →
                   </span>
                 </Link>
               </li>
             ))}
           </ul>
-          <p className="lg:col-start-5 lg:col-span-8 text-body">
+          <p className="lg:col-start-5 lg:col-span-8 mt-6 text-body">
             Have a different use case in mind?{" "}
             <a href="#lead-capture" className="underline decoration-accent/40 underline-offset-4 hover:decoration-current text-accent font-semibold hover:text-accent-strong transition-colors">
-              Contact us
+              Send us a message
             </a>{" "}
             for an objective assessment of whether AI is the right fit.
           </p>
@@ -208,17 +205,21 @@ const Home = () => (
 
     {/* How a project works */}
     <section className="py-20 bg-paper border-t border-rule">
-      <div className="max-w-6xl mx-auto px-4 grid lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-4">
-          <h2 className="text-2xl md:text-3xl font-display font-semibold text-ink mb-4">How a project works</h2>
-          <p className="text-body max-w-sm">
-            No in-house AI team or detailed specification is required. We start from the problem you need to solve.
-          </p>
+      <div className="max-w-6xl mx-auto px-4">
+        <div className="grid lg:grid-cols-12 gap-6 mb-12">
+          <p className="lg:col-span-4 text-sm font-medium text-muted">Process</p>
+          <div className="lg:col-span-8">
+            <h2 className="text-3xl md:text-4xl font-display font-semibold text-ink mb-4">How a project works</h2>
+            <p className="text-body max-w-2xl">
+              No in-house AI team or detailed specification is required. We start from the problem you need to solve.
+            </p>
+          </div>
         </div>
-        <ol className="lg:col-span-8 divide-y divide-rule">
+        <div className="grid lg:grid-cols-12 gap-6">
+        <ol className="lg:col-start-5 lg:col-span-8 divide-y divide-rule">
           {engagementSteps.map((step, index) => (
             <li key={step.title} className="grid sm:grid-cols-[4rem_1fr] gap-2 py-7 first:pt-0">
-              <span className="font-mono text-sm text-accent pt-1">{String(index + 1).padStart(2, "0")}</span>
+              <span className="font-display text-lg font-semibold tabular-nums text-accent">{String(index + 1).padStart(2, "0")}</span>
               <div>
                 <h3 className="text-xl font-semibold text-ink mb-2">{step.title}</h3>
                 <p className="text-body leading-relaxed">{step.desc}</p>
@@ -226,35 +227,51 @@ const Home = () => (
             </li>
           ))}
         </ol>
+          <div className="lg:col-start-5 lg:col-span-8 pt-8 border-t border-rule">
+            <BookingLink arrow className={`inline-block ${primaryButton}`}>Book a free consultation</BookingLink>
+          </div>
+        </div>
       </div>
     </section>
 
-    {/* Why clients choose us */}
+    {/* What you can count on */}
     <section className="py-20 bg-paper border-t border-rule">
       <div className="max-w-6xl mx-auto px-4 grid lg:grid-cols-12 gap-6">
-        <h2 className="lg:col-span-4 text-2xl md:text-3xl font-display font-semibold text-ink">Why clients choose AydenAIT</h2>
+        <p className="lg:col-span-4 text-sm font-medium text-muted">Our approach</p>
         <div className="lg:col-span-8">
-          <dl className="grid sm:grid-cols-2 gap-x-10 gap-y-8 mb-10">
+          <h2 className="text-3xl md:text-4xl font-display font-semibold text-ink mb-10">What you can count on</h2>
+          <dl className="grid sm:grid-cols-2 gap-x-10 gap-y-8 mb-12">
             {principles.map((item) => (
-              <div key={item.title} className="border-l-2 border-accent pl-5">
+              <div key={item.title} className="border-t border-rule pt-5">
                 <dt className="text-lg font-semibold text-ink mb-2">{item.title}</dt>
                 <dd className="text-body leading-relaxed">{item.desc}</dd>
               </div>
             ))}
           </dl>
-          <Link to="/security" className="font-semibold text-accent hover:text-accent-strong transition-colors">
-            How we protect your data <span aria-hidden="true">→</span>
-          </Link>
+          {/* What a procurement review asks for, without a trip to the footer */}
+          <div className="flex flex-wrap items-baseline gap-x-6 gap-y-3 pt-6 border-t border-rule">
+            <h3 className="text-sm font-medium text-muted">For procurement</h3>
+            {[
+              { to: "/security", label: "Security" },
+              { to: "/privacy", label: "Privacy" },
+              { to: "/accessibility", label: "Accessibility" },
+              { to: "/faq", label: "FAQ" },
+            ].map((l) => (
+              <Link key={l.to} to={l.to} className="font-semibold text-ink hover:text-accent transition-colors">
+                {l.label}
+              </Link>
+            ))}
+          </div>
         </div>
       </div>
     </section>
 
-    {/* Lead capture: free AI readiness assessment */}
+    {/* Lead capture: the free consultation (step 01), by booking a time or sending a message */}
     <section id="lead-capture" className="scroll-mt-24 relative overflow-hidden py-20 bg-paper border-t border-rule">
       <div className="relative max-w-6xl mx-auto px-4 grid lg:grid-cols-12 gap-12">
         <div className="lg:col-span-5">
           <p className="text-sm font-medium text-accent mb-4">Complimentary · No obligation</p>
-          <h2 className="text-4xl md:text-5xl font-display font-semibold tracking-tight text-ink mb-6">Get a free AI readiness assessment</h2>
+          <h2 className="text-4xl md:text-5xl font-display font-semibold tracking-tight text-ink mb-6">Start with a free consultation</h2>
           <p className="text-lg text-body leading-relaxed mb-8">
             We review your current processes and data, then identify where AI can deliver practical value and what
             implementation would involve.
@@ -271,20 +288,14 @@ const Home = () => (
               </li>
             ))}
           </ul>
+          {BOOKING_URL && (
+            <BookingLink className={`inline-block mb-6 ${primaryButton}`}>Book a 30-minute call</BookingLink>
+          )}
           <p className="text-body">
-            Prefer to talk first? Email{" "}
+            {BOOKING_URL ? "Or send us a message, email " : "Send us a message, email "}
             <a href="mailto:contact@aydenait.com" className="underline decoration-accent/40 underline-offset-4 hover:decoration-current text-ink hover:text-accent transition-colors">contact@aydenait.com</a>{" "}
             or call{" "}
             <a href="tel:+12898599523" className="underline decoration-accent/40 underline-offset-4 hover:decoration-current text-ink hover:text-accent transition-colors whitespace-nowrap">(289) 859-9523</a>.
-            {BOOKING_URL && (
-              <>
-                {" "}You can also{" "}
-                <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="underline decoration-accent/40 underline-offset-4 hover:decoration-current text-ink hover:text-accent transition-colors">
-                  book a call<span className="sr-only"> (opens Calendly in a new tab)</span>
-                </a>
-                .
-              </>
-            )}
           </p>
           <p className="mt-6 text-sm text-muted">30-minute consultation · No commitment required · NDA available</p>
         </div>
@@ -293,7 +304,7 @@ const Home = () => (
           <div className="rounded-2xl p-6 md:p-10 bg-surface border border-rule">
             <ContactForm
               source="assessment"
-              submitLabel="Request assessment"
+              submitLabel="Send message"
               messagePlaceholder="What would you like AI to help with? For example, grading, integrity reviews, scheduling or answering questions."
             />
           </div>

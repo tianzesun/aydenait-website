@@ -151,6 +151,7 @@ Ink on paper with a single blue pen and a highlighter used for one job.
 ### Hierarchy
 - **Display** (600, 3rem → 3.75rem from `md`, ~1.05, -0.025em tracking): page h1 only, one per page. Ink. Other serif headings use the face's default -0.012em.
 - **Headline** (600, 1.875rem → 2.25rem from `md`): section h2. Serif, ink.
+- **Closing headline** (600, 2.25rem → 3rem from `md`, tight tracking): the h2 of the final call-to-action section on Home only ("Start with a free consultation"). One step larger than other section h2s so the page ends on its offer.
 - **Detail title** (600 serif, 1.5rem): card and sub-section titles on detail pages.
 - **Title** (600 sans, 1.125rem): card titles and sub-headings on marketing pages.
 - **Lead** (400, 1.25rem, 1.625): the opening paragraph under the Home hero h1. Body Slate.
