@@ -1,5 +1,6 @@
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
+import BookingLink from "./BookingLink";
 
 const navLinks = [
   { to: "/", label: "Home" },
@@ -61,7 +62,8 @@ const Navbar = () => {
       <div className="max-w-7xl mx-auto flex items-center justify-between px-4">
         <Link to="/" className="flex items-center gap-3">
           <img src="/logo.svg" width={40} height={40} className="h-10 w-10" alt="" />
-          <span className="font-bold text-xl tracking-tight text-ink">AydenAIT Solution</span>
+          {/* Phones show the logo alone to make room for the booking button; the name stays for screen readers */}
+          <span className="sr-only sm:not-sr-only font-bold text-xl tracking-tight text-ink">AydenAIT Solution</span>
         </Link>
 
         {/* Desktop Menu */}
@@ -77,7 +79,11 @@ const Navbar = () => {
 
         <Link to="/contact" className="hidden md:block px-5 py-2.5 rounded-full bg-ink text-white font-semibold hover:bg-accent transition-colors text-base">Get in touch</Link>
 
-        {/* Mobile Menu Button */}
+        {/* Phones and small tablets: a booking button beside the menu, so the next step is always one tap away */}
+        <div className="md:hidden flex items-center gap-2">
+        <BookingLink arrow className="px-4 py-2 rounded-full bg-ink text-white text-sm font-semibold hover:bg-accent transition-colors">
+          Book a call
+        </BookingLink>
         <button
           ref={menuButtonRef}
           className="md:hidden p-2 -mr-2 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-accent text-ink"
@@ -94,6 +100,7 @@ const Navbar = () => {
             )}
           </svg>
         </button>
+        </div>
       </div>
 
       {/* Mobile Menu */}

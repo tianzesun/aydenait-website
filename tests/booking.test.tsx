@@ -14,7 +14,9 @@ afterEach(() => {
   vi.doUnmock("../src/data/booking");
 });
 
-describe("consultation booking", () => {
+// Each case re-imports the whole app from scratch (see renderWith), and the first, cold import takes 2-3s
+// alone and about 5s while the other test files run in parallel, just over Vitest's 5s default
+describe("consultation booking", { timeout: 15_000 }, () => {
   it("sends booking buttons to the Contact page while no Calendly link is set", async () => {
     const html = await renderWith("", "/services");
     expect(html).not.toContain("calendly.com");

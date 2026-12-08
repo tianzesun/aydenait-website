@@ -228,7 +228,7 @@ Refined and restrained: hairline edges, colour shifts on hover, nothing lifts or
 - **Style:** logo and bold wordmark left, semibold Ink links centre, primary pill "Get in touch" right.
 - **States:** hover turns a link Ledger Blue and draws a 2px blue underline from the left; the active page stays blue and underlined.
 - **Scroll:** transparent at the top; once scrolled, translucent Paper with a blur and a bottom rule.
-- **Mobile:** a menu button opens a stacked list on Paper with a top rule; Escape closes it and returns focus.
+- **Mobile:** below 768px a compact "Book a call" pill (Ink, 14px semibold, opens the booking link) sits beside the menu button. Below 640px the wordmark is hidden so the logo, pill and menu fit; it stays available to screen readers. The menu opens a stacked list on Paper with a top rule; Escape closes it and returns focus.
 
 ### Footer
 The one dark surface: Ink background, white headings, Footer Slate links that turn white on hover, and white focus outlines.
