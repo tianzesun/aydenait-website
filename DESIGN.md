@@ -153,7 +153,8 @@ Ink on paper with a single blue pen and a highlighter used for one job.
 - **Headline** (600, 1.875rem → 2.25rem from `md`): section h2. Serif, ink.
 - **Detail title** (600 serif, 1.5rem): card and sub-section titles on detail pages.
 - **Title** (600 sans, 1.125rem): card titles and sub-headings on marketing pages.
-- **Lead** (400, 1.25rem, 1.625): the opening paragraph under a hero h1. Body Slate.
+- **Lead** (400, 1.25rem, 1.625): the opening paragraph under the Home hero h1. Body Slate.
+- **Interior lead** (400, 1.5rem → 1.7rem from `md`, ~1.375): the one-sentence summary under the h1 on interior pages (About, Services, Products, product pages, Careers). Larger than the Home lead because it stands alone beside the hero's second column.
 - **Body** (400, 1rem, 1.5): paragraph text; prose capped at `max-w-2xl` (42rem).
 - **Label** (500, 0.875rem): eyebrow labels above headings; Margin Grey in sections, Ledger Blue in a page hero.
 - **Figures**: large numbers use the serif with tabular numerals.

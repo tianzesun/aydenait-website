@@ -200,7 +200,7 @@
       },
       "lead": {
         "displayName": "Lead",
-        "purpose": "Opening paragraph under a hero h1."
+        "purpose": "Opening paragraph under the Home hero h1 (1.25rem). Interior page heroes use a larger interior lead: 1.5rem, 1.7rem from md, leading-snug."
       },
       "body": {
         "displayName": "Body",

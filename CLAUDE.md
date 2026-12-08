@@ -36,7 +36,7 @@ Exceptions already in use: green/red alert boxes in `ContactForm.tsx`, `text-whi
 - Page h1: `text-5xl md:text-6xl tracking-tight`
 - Section h2: `text-3xl md:text-4xl`
 - Sub-heading / card title: `text-lg font-semibold` (sans) or `text-2xl font-display` on detail pages
-- Lead paragraph: `text-xl text-body leading-relaxed`; body: `text-body`; small: `text-sm`
+- Lead paragraph: `text-xl text-body leading-relaxed` (Home hero); interior page heroes (About, Services, Products, product pages, Careers) use the larger `text-2xl md:text-[1.7rem] leading-snug text-body`, a deliberate existing value; body: `text-body`; small: `text-sm`
 - Eyebrow label above a heading: `text-sm font-medium text-muted` (or `text-accent` in a page hero)
 - Large numbers: `font-display tabular-nums`
 
