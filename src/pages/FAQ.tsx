@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import SEO from "../components/SEO";
 import StructuredData from "../components/StructuredData";
-import BookingLink from "../components/BookingLink";
 import { faqGroups, faqs } from "../data/faqs";
+import PageCTA from "../components/PageCTA";
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -116,20 +116,9 @@ const FAQ = () => {
             </div>
 
             {/* Call to action */}
-            <section className="flex flex-col md:flex-row md:items-center md:justify-between gap-8 py-16 border-t border-rule">
-              <div>
-                <h2 className="text-3xl font-display font-semibold text-ink mb-2">Still have questions?</h2>
-                <p className="text-body">Book a complimentary consultation or send us a message.</p>
-              </div>
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-                <BookingLink className="px-6 py-3 rounded-full bg-ink text-white font-semibold hover:bg-accent transition-colors">
-                  Book a consultation
-                </BookingLink>
-                <Link to="/contact" className="font-semibold text-ink hover:text-accent transition-colors">
-                  Send a message
-                </Link>
-              </div>
-            </section>
+            <PageCTA heading="Still have questions?">
+              Book a complimentary consultation or send us a message. We reply within one business day.
+            </PageCTA>
           </div>
         </div>
       </article>

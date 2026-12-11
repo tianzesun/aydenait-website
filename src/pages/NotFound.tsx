@@ -10,7 +10,7 @@ const NotFound = () => (
     />
     <article className="relative overflow-hidden bg-paper text-body">
       <div className="relative max-w-6xl mx-auto px-4 pt-24 pb-28">
-        <p className="font-mono text-sm text-accent mb-4">404</p>
+        <p className="text-sm font-medium text-accent mb-4">Error 404</p>
         <h1 className="text-5xl md:text-6xl font-display font-semibold tracking-tight text-ink mb-6">Page not found</h1>
         <p className="text-2xl leading-snug text-body max-w-2xl mb-10">
           The page you requested does not exist or has been moved.
@@ -20,7 +20,7 @@ const NotFound = () => (
             Return to Home <span aria-hidden="true">→</span>
           </Link>
           <Link to="/contact" className="font-semibold text-ink hover:text-accent transition-colors">
-            Contact us
+            Contact us <span aria-hidden="true">→</span>
           </Link>
         </div>
         <ul className="grid sm:grid-cols-3 gap-6 border-t border-rule pt-8 max-w-3xl">

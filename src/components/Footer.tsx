@@ -15,7 +15,7 @@ const Footer = () => {
               <span className="text-xl font-bold text-white">AydenAIT Solution</span>
             </div>
             <p className="text-sm text-footer-text leading-relaxed">
-              AI solutions for education and beyond, built in Toronto.
+              AI products and custom AI solutions, built in Toronto.
             </p>
           </div>
 
@@ -87,12 +87,12 @@ const Footer = () => {
       {/* Bottom Bar */}
       <div className="border-t border-white/10">
         <div className="max-w-7xl mx-auto px-4 py-6">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+          <div className="flex flex-col md:flex-row justify-between md:items-center gap-4">
             {/* Year is fixed at build time in the prerendered HTML and updated on hydration */}
             <div className="text-xs text-footer-text" suppressHydrationWarning>
               © {new Date().getFullYear()} AydenAIT Solution Inc. All rights reserved.
             </div>
-            <div className="flex flex-wrap justify-center gap-x-6 text-sm">
+            <div className="flex flex-wrap gap-x-6 text-sm">
               <Link to="/privacy" className="inline-block py-2 text-footer-text hover:text-white transition-colors">
                 Privacy policy
               </Link>

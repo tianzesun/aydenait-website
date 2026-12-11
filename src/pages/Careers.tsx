@@ -436,13 +436,13 @@ const Careers = () => {
             <section id="apply" className="scroll-mt-20 grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
               <h2 className="lg:col-span-4 text-2xl font-display font-semibold text-ink">How to apply</h2>
               <div className="lg:col-span-8">
-                <p className="text-2xl leading-relaxed text-ink mb-8">
+                <p className="text-xl md:text-2xl leading-relaxed text-ink mb-8">
                   Email your resume and a short note about yourself.
                 </p>
                 <ol className="divide-y divide-rule mb-10">
                   {applySteps.map((step, idx) => (
                     <li key={step} className="grid grid-cols-[4rem_1fr] gap-2 py-4 first:pt-0">
-                      <span className="font-mono text-sm text-accent pt-1">{String(idx + 1).padStart(2, "0")}</span>
+                      <span className="text-lg font-display font-semibold tabular-nums text-accent">{String(idx + 1).padStart(2, "0")}</span>
                       <span className="text-lg text-body">{step}</span>
                     </li>
                   ))}
