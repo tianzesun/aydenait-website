@@ -6,6 +6,7 @@ import BookingLink from "../components/BookingLink";
 import { engagementSteps, solutions } from "../data/solutions";
 import { projects } from "../data/projects";
 import NotFound from "./NotFound";
+import PageCTA from "../components/PageCTA";
 
 // Detail page for each service in src/data/solutions.ts
 const ServicePage = () => {
@@ -51,7 +52,9 @@ const ServicePage = () => {
         <header className="relative overflow-hidden">
           <div className="relative max-w-6xl mx-auto px-4 pt-14 pb-20">
             <nav className="text-sm text-muted mb-12" aria-label="Breadcrumb">
-              <Link to="/services" className="hover:text-accent-strong transition-colors">Services</Link>
+              <Link to="/" className="hover:text-accent transition-colors">Home</Link>
+              <span className="mx-2" aria-hidden="true">/</span>
+              <Link to="/services" className="hover:text-accent transition-colors">Services</Link>
               <span className="mx-2" aria-hidden="true">/</span>
               <span className="text-body">{service.title}</span>
             </nav>
@@ -114,7 +117,7 @@ const ServicePage = () => {
                 <ol className="divide-y divide-rule">
                   {engagementSteps.map((step, idx) => (
                     <li key={step.title} className="grid sm:grid-cols-[4rem_1fr] gap-2 py-7 first:pt-0">
-                      <span className="font-mono text-sm text-accent pt-1">{String(idx + 1).padStart(2, "0")}</span>
+                      <span className="text-lg font-display font-semibold tabular-nums text-accent">{String(idx + 1).padStart(2, "0")}</span>
                       <div>
                         <h3 className="text-xl font-semibold text-ink mb-2">{step.title}</h3>
                         <p className="text-body leading-relaxed">{step.desc}</p>
@@ -128,22 +131,6 @@ const ServicePage = () => {
                     How we protect your data <span aria-hidden="true">→</span>
                   </Link>
                 </p>
-              </div>
-            </section>
-
-            {/* Call to action */}
-            <section className="flex flex-col md:flex-row md:items-center md:justify-between gap-8 py-16 border-t border-rule">
-              <div>
-                <h2 className="text-3xl font-display font-semibold text-ink mb-2">Talk to us about your project</h2>
-                <p className="text-body">Start with a free consultation. We will tell you honestly whether AI is the right fit and what it would take.</p>
-              </div>
-              <div className="shrink-0 flex flex-wrap items-center gap-x-6 gap-y-4">
-                <BookingLink className="px-6 py-3 rounded-full bg-ink text-white font-semibold hover:bg-accent transition-colors">
-                  Book a free consultation
-                </BookingLink>
-                <Link to={`/contact?topic=${service.slug}`} className="font-semibold text-ink hover:text-accent transition-colors">
-                  Send us a message <span aria-hidden="true">→</span>
-                </Link>
               </div>
             </section>
 
@@ -166,6 +153,11 @@ const ServicePage = () => {
                 ))}
               </ul>
             </section>
+
+            {/* Call to action */}
+            <PageCTA heading="Talk to us about your project" topic={service.slug} procurement>
+              Start with a free consultation. We will tell you honestly whether AI is the right fit and what it would take.
+            </PageCTA>
           </div>
         </div>
       </article>

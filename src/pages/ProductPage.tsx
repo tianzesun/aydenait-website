@@ -4,8 +4,8 @@ import StructuredData from "../components/StructuredData";
 import { projects } from "../data/projects";
 import NotFound from "./NotFound";
 import BookingLink from "../components/BookingLink";
-import ProcurementLinks from "../components/ProcurementLinks";
 import ResultValue from "../components/ResultValue";
+import PageCTA from "../components/PageCTA";
 
 const primaryButton = "px-6 py-3 rounded-full bg-ink text-white font-semibold hover:bg-accent transition-colors";
 const secondaryLink = "font-semibold text-ink hover:text-accent transition-colors";
@@ -205,22 +205,9 @@ const ProductPage = () => {
               </section>
             )}
             {/* Call to action: the page's close */}
-            <section className="py-16 border-t border-rule">
-              <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-8">
-                <div>
-                  <h2 className="text-3xl font-display font-semibold text-ink mb-2">See {project.title} in action</h2>
-                  <p className="text-body">We'd be glad to walk you through it and talk about how it could work for your organization.</p>
-                  <p className="mt-3 text-sm text-muted">30-minute consultation · No commitment required · NDA available</p>
-                </div>
-                <div className="shrink-0 flex flex-wrap items-center gap-x-6 gap-y-4">
-                  <BookingLink arrow className={primaryButton}>Book a free consultation</BookingLink>
-                  <Link to={`/contact?topic=${page.slug}`} className={secondaryLink}>
-                    Send us a message
-                  </Link>
-                </div>
-              </div>
-              <ProcurementLinks className="mt-10 pt-6 border-t border-rule" />
-            </section>
+            <PageCTA heading={`See ${project.title} in action`} topic={page.slug} procurement>
+              We'd be glad to walk you through it and talk about how it could work for your organization.
+            </PageCTA>
 
           </div>
         </div>

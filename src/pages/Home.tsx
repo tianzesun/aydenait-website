@@ -20,12 +20,14 @@ const principles = [
 
 // Counts and results come from src/data/projects.ts so the hero stays in step with the product list
 const inProduction = projects.filter((p) => p.sector === "Higher education" && !p.stage).length;
-// Civic and finance have one product each, so they share a row instead of leaving half of each row empty
-const productRows = [
-  { heading: "Higher education", items: projects.filter((p) => p.sector === "Higher education") },
-  { heading: "Civic and financial services", items: projects.filter((p) => p.sector !== "Higher education") },
-];
 const featured = projects.find((p) => p.screenshots?.length && p.liveUrl);
+// The featured product has its own block, so the rows below list every other product once.
+// Products outside higher education share one row, headed by the sectors actually in it.
+const others = projects.filter((p) => p !== featured && p.sector !== "Higher education");
+const productRows = [
+  { heading: "Higher education", items: projects.filter((p) => p !== featured && p.sector === "Higher education") },
+  { heading: [...new Set(others.map((p) => p.sector))].join(" and "), items: others },
+].filter((row) => row.items.length > 0);
 const featuredHost = featured?.liveUrl ? new URL(featured.liveUrl).host : undefined;
 const measuredResults = projects.flatMap((p) =>
   (p.productPage?.results ?? []).map((r) => ({ ...r, product: p.title, slug: p.productPage!.slug })),
@@ -169,7 +171,7 @@ const Home = () => (
         {productRows.map((row) => (
           <div key={row.heading} className="grid lg:grid-cols-12 gap-6 py-8 border-t border-rule">
             <h3 className="lg:col-span-4 text-lg font-semibold text-ink">{row.heading}</h3>
-            <ul className="lg:col-span-8 grid sm:grid-cols-2 gap-4">
+            <ul className={`lg:col-span-8 grid gap-4 ${row.items.length > 1 ? "sm:grid-cols-2" : ""}`}>
               {row.items.map((project) => (
                 <li key={project.title}>
                   <Link

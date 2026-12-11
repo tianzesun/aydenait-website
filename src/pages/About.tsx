@@ -3,6 +3,8 @@ import SEO from "../components/SEO";
 import Icon, { type IconName } from "../components/Icon";
 import { projects } from "../data/projects";
 import { team } from "../data/team";
+import PageCTA from "../components/PageCTA";
+import BookingLink from "../components/BookingLink";
 
 const workingPrinciples = [
   ["Senior people, start to finish", "The people who scope your project are the people who build it. There are no hand-offs to an unfamiliar team."],
@@ -20,7 +22,7 @@ const values: { icon: IconName; title: string; desc: string }[] = [
 const About = () => (
   <>
     <SEO
-      title="About AydenAIT - AI solutions for education and beyond"
+      title="About AydenAIT - AI product engineering, Toronto"
       description="Toronto AI company with grading, academic-integrity and workload platforms in use in higher education, plus AI for civic services, finance and business."
       keywords="about AydenAIT, AI company Toronto, custom AI solutions, AI in education, AI consulting"
       ogUrl="https://aydenait.com/about"
@@ -36,7 +38,7 @@ const About = () => (
               <p className="text-sm font-medium text-accent mb-4">About us · Toronto</p>
               <h1 className="text-5xl md:text-6xl font-display font-semibold tracking-tight text-ink mb-6">About AydenAIT</h1>
               <p className="text-2xl md:text-[1.7rem] leading-snug text-body">
-                A Toronto-based AI company that builds practical systems for education and the organizations that serve it.
+                A Toronto-based AI product engineering company. We build AI products and custom AI solutions that people can check.
               </p>
             </div>
             <div className="lg:col-span-5">
@@ -45,11 +47,11 @@ const About = () => (
                 the same standards to civic services, finance and business.
               </p>
               <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-                <Link to="/contact" className="px-6 py-3 rounded-full bg-ink text-white font-semibold hover:bg-accent transition-colors">
-                  Talk to us <span aria-hidden="true">→</span>
-                </Link>
+                <BookingLink arrow className="px-6 py-3 rounded-full bg-ink text-white font-semibold hover:bg-accent transition-colors">
+                  Book a free consultation
+                </BookingLink>
                 <Link to="/products" className="font-semibold text-ink hover:text-accent transition-colors">
-                  See our products
+                  See our products <span aria-hidden="true">→</span>
                 </Link>
               </div>
             </div>
@@ -63,7 +65,7 @@ const About = () => (
           <section className="grid lg:grid-cols-12 gap-6 py-20">
             <h2 className="lg:col-span-4 text-2xl font-display font-semibold text-ink">Our story</h2>
             <div className="lg:col-span-8 space-y-5">
-              <p className="text-2xl leading-relaxed text-ink">
+              <p className="text-xl md:text-2xl leading-relaxed text-ink">
                 Our work began inside the university, with challenges faculty and staff face every term:
                 grading large programming courses fairly, investigating suspected copying and AI-written code, and planning
                 teaching workloads across whole departments.
@@ -111,7 +113,7 @@ const About = () => (
           <section className="grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
             <h2 className="lg:col-span-4 text-2xl font-display font-semibold text-ink">What we do</h2>
             <div className="lg:col-span-8">
-              <p className="text-2xl leading-relaxed text-ink mb-10">We work in two complementary ways.</p>
+              <p className="text-xl md:text-2xl leading-relaxed text-ink mb-10">We work in two complementary ways.</p>
               <div className="grid md:grid-cols-2 gap-10">
                 <div>
                   <h3 className="text-xl font-semibold text-ink mb-3">We build products</h3>
@@ -162,7 +164,7 @@ const About = () => (
             <ol className="lg:col-span-8 divide-y divide-rule">
               {workingPrinciples.map(([title, desc], idx) => (
                 <li key={title} className="grid sm:grid-cols-[4rem_1fr] gap-2 py-7 first:pt-0">
-                  <span className="font-mono text-sm text-accent pt-1">{String(idx + 1).padStart(2, "0")}</span>
+                  <span className="text-lg font-display font-semibold tabular-nums text-accent">{String(idx + 1).padStart(2, "0")}</span>
                   <div>
                     <h3 className="text-xl font-semibold text-ink mb-2">{title}</h3>
                     <p className="text-body leading-relaxed">{desc}</p>
@@ -187,18 +189,9 @@ const About = () => (
           </section>
 
           {/* Call to action */}
-          <section className="flex flex-col md:flex-row md:items-center md:justify-between gap-8 py-16 border-t border-rule">
-            <div>
-              <h2 className="text-3xl font-display font-semibold text-ink mb-2">Let's talk about your project</h2>
-              <p className="text-body">The first consultation is complimentary, and an NDA is available.</p>
-            </div>
-            <Link
-              to="/contact"
-              className="shrink-0 self-start md:self-auto px-6 py-3 rounded-full bg-ink text-white font-semibold hover:bg-accent transition-colors"
-            >
-              Get in touch <span aria-hidden="true">→</span>
-            </Link>
-          </section>
+          <PageCTA heading="Let's talk about your project">
+            Tell us what you would like AI to help with. We will tell you honestly whether it is the right fit.
+          </PageCTA>
         </div>
       </div>
     </article>

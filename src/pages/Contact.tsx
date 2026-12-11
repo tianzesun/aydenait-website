@@ -24,7 +24,7 @@ const Contact = () => {
   return (
     <>
       <SEO
-        title="Contact AydenAIT - AI solutions for education and beyond"
+        title="Contact AydenAIT - Book a free AI consultation"
         description="Contact AydenAIT about AI solutions for education, civic services, finance or business. Confidential consultation, NDA provided. Email: contact@aydenait.com"
         keywords="contact AydenAIT, AI consultation, custom AI project inquiry, AI consulting Toronto"
         ogUrl="https://aydenait.com/contact"
@@ -68,7 +68,7 @@ const Contact = () => {
               <ol className="space-y-3">
                 {engagementSteps.slice(0, 2).map((step, idx) => (
                   <li key={step.title} className="grid grid-cols-[2.5rem_1fr] gap-2">
-                    <span className="font-mono text-sm text-accent pt-0.5">{String(idx + 1).padStart(2, "0")}</span>
+                    <span className="font-display font-semibold tabular-nums text-accent">{String(idx + 1).padStart(2, "0")}</span>
                     <span>
                       <span className="block font-semibold text-ink">{step.title}</span>
                       <span className="block text-body">{step.desc}</span>

@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import SEO from "../components/SEO";
 import { projects, type Project } from "../data/projects";
+import PageCTA from "../components/PageCTA";
+import BookingLink from "../components/BookingLink";
 
 const sectorOrder: Project["sector"][] = ["Higher education", "Civic services", "Financial services"];
 
@@ -32,11 +34,11 @@ const Products = () => (
                 person in charge of the decisions that matter.
               </p>
               <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-                <Link to="/contact" className="px-6 py-3 rounded-full bg-ink text-white font-semibold hover:bg-accent transition-colors">
-                  Request a demo <span aria-hidden="true">→</span>
-                </Link>
+                <BookingLink arrow className="px-6 py-3 rounded-full bg-ink text-white font-semibold hover:bg-accent transition-colors">
+                  Book a free consultation
+                </BookingLink>
                 <Link to="/services" className="font-semibold text-ink hover:text-accent transition-colors">
-                  Explore services
+                  Explore services <span aria-hidden="true">→</span>
                 </Link>
               </div>
             </div>
@@ -114,21 +116,10 @@ const Products = () => (
           ))}
 
           {/* Call to action */}
-          <section className="flex flex-col md:flex-row md:items-center md:justify-between gap-8 py-16 border-t border-rule">
-            <div>
-              <h2 className="text-3xl font-display font-semibold text-ink mb-2">Want to see it in action?</h2>
-              <p className="text-body max-w-2xl">
-                We would be pleased to demonstrate these systems, explain how they were built, and discuss what a similar
-                project could look like for your organization.
-              </p>
-            </div>
-            <Link
-              to="/contact"
-              className="shrink-0 self-start md:self-auto px-6 py-3 rounded-full bg-ink text-white font-semibold hover:bg-accent transition-colors"
-            >
-              Request a demo <span aria-hidden="true">→</span>
-            </Link>
-          </section>
+          <PageCTA heading="Want to see it in action?" procurement>
+            We would be pleased to demonstrate these systems, explain how they were built, and discuss what a similar
+            project could look like for your organization.
+          </PageCTA>
         </div>
       </div>
     </article>

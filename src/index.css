@@ -25,6 +25,11 @@
     text-wrap: pretty;
   }
 
+  /* The text cursor in fields carries the accent, like focus */
+  input, textarea {
+    caret-color: theme('colors.accent.DEFAULT');
+  }
+
   /* Even line lengths in headings, so a title never ends on a single orphaned word */
   h1, h2, h3 {
     text-wrap: balance;

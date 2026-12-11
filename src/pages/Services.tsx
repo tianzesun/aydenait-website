@@ -5,6 +5,7 @@ import { serviceSchema } from "../data/schemas";
 import Icon from "../components/Icon";
 import { solutions } from "../data/solutions";
 import BookingLink from "../components/BookingLink";
+import PageCTA from "../components/PageCTA";
 
 const educationSolutions = [
   ["AI-assisted grading", "Rubric-based scoring for programming and written work, with instructor review before any mark is released."],
@@ -63,11 +64,11 @@ const Services = () => (
               </p>
               <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
                 <BookingLink arrow className="px-6 py-3 rounded-full bg-ink text-white font-semibold hover:bg-accent transition-colors">
-                  Book a consultation
+                  Book a free consultation
                 </BookingLink>
-                <a href="mailto:contact@aydenait.com" className="font-semibold text-ink hover:text-accent transition-colors">
-                  Email us
-                </a>
+                <Link to="/contact" className="font-semibold text-ink hover:text-accent transition-colors">
+                  Send us a message <span aria-hidden="true">→</span>
+                </Link>
               </div>
             </div>
           </div>
@@ -105,7 +106,7 @@ const Services = () => (
               <p className="text-lg font-semibold text-ink">Education solutions</p>
             </div>
             <div className="lg:col-span-8">
-              <p className="text-2xl leading-relaxed text-ink mb-10">
+              <p className="text-xl md:text-2xl leading-relaxed text-ink mb-10">
                 Our grading, academic-integrity and workload platforms are already in use in higher education. We can adapt
                 them to your institution or develop new solutions with your faculty and staff.
               </p>
@@ -145,9 +146,9 @@ const Services = () => (
             <ol className="lg:col-span-8 divide-y divide-rule">
               {engagements.map(([title, tag, desc], idx) => (
                 <li key={title} className="grid sm:grid-cols-[4rem_1fr] gap-2 py-7 first:pt-0">
-                  <span className="font-mono text-sm text-accent pt-1">{String(idx + 1).padStart(2, "0")}</span>
+                  <span className="text-lg font-display font-semibold tabular-nums text-accent">{String(idx + 1).padStart(2, "0")}</span>
                   <div>
-                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-2">
+                    <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between gap-x-4 gap-y-1 mb-2">
                       <h3 className="text-xl font-semibold text-ink">{title}</h3>
                       <span className="text-sm font-medium text-muted">{tag}</span>
                     </div>
@@ -172,15 +173,10 @@ const Services = () => (
           </section>
 
           {/* Call to action */}
-          <section className="flex flex-col md:flex-row md:items-center md:justify-between gap-8 py-16 border-t border-rule">
-            <div>
-              <h2 className="text-3xl font-display font-semibold text-ink mb-2">Start with a free consultation</h2>
-              <p className="text-body">Confidential consultation · NDA available</p>
-            </div>
-            <BookingLink className="shrink-0 self-start md:self-auto px-6 py-3 rounded-full bg-ink text-white font-semibold hover:bg-accent transition-colors">
-              Book a consultation
-            </BookingLink>
-          </section>
+          <PageCTA heading="Start with a free consultation" procurement>
+            We review your current processes and data, then identify where AI can deliver practical value and what it
+            would take.
+          </PageCTA>
         </div>
       </div>
     </article>
