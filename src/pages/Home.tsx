@@ -40,9 +40,9 @@ const primaryButton = "px-6 py-3 rounded-full bg-ink text-white font-semibold ho
 const Home = () => (
   <>
     <SEO
-      title="AydenAIT - Custom AI solutions, from idea to production"
-      description="AydenAIT designs, builds and supports custom AI solutions. Our platforms are in use in higher education. Book a free consultation."
-      keywords="custom AI solutions, AI development company Toronto, AI consulting, AI chatbot development, AI in education, AI grading, academic integrity software, AI automation, AI for municipalities"
+      title="AydenAIT - AI products and custom AI solutions, Toronto"
+      description="AydenAIT is a Toronto AI product engineering company. We design, build and support AI products and custom AI solutions, and our platforms are in daily use in higher education. Book a free consultation."
+      keywords="AI product engineering, custom AI development, AI development company Toronto, AI solutions for education, AI assistants, workflow automation, AI integration"
       ogUrl="https://aydenait.com"
       canonical="https://aydenait.com"
     />
@@ -64,8 +64,8 @@ const Home = () => (
             </p>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
               <BookingLink arrow className={primaryButton}>Book a free consultation</BookingLink>
-              <a href="#lead-capture" className="font-semibold text-ink hover:text-accent transition-colors">
-                Send us a message
+              <a href="#products" className="font-semibold text-ink hover:text-accent transition-colors">
+                Explore our products <span aria-hidden="true">→</span>
               </a>
             </div>
           </div>
@@ -130,6 +130,41 @@ const Home = () => (
             </p>
           </div>
         </div>
+
+        {/* Featured: the product with a public live demo */}
+        {featured?.productPage && (
+          <div className="grid lg:grid-cols-12 gap-6 py-8 border-t border-rule">
+            <h3 className="lg:col-span-4 text-lg font-semibold text-ink">Featured</h3>
+            <div className="lg:col-span-8 rounded-xl p-6 md:p-8 bg-surface border border-rule">
+              <p className="text-xs font-medium text-muted mb-2">{featured.sector}</p>
+              <p className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-4">
+                <span className="text-2xl font-display font-semibold text-ink">{featured.title}</span>
+                {featured.stage && (
+                  <span className="text-xs font-semibold px-2 py-0.5 rounded-full border border-mark-ink/20 bg-mark text-mark-ink">{featured.stage}</span>
+                )}
+              </p>
+              <p className="text-body leading-relaxed mb-3">{featured.summary}</p>
+              <p className="text-body leading-relaxed mb-6">{featured.desc}</p>
+              <ul className="grid sm:grid-cols-3 gap-4 mb-8">
+                {featured.highlights.map((h) => (
+                  <li key={h} className="flex gap-3 text-sm text-body leading-relaxed">
+                    <span className="mt-2 w-1.5 h-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+                    {h}
+                  </li>
+                ))}
+              </ul>
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+                <a href={featured.liveUrl} target="_blank" rel="noopener noreferrer" className={primaryButton}>
+                  Try the {featured.stage?.toLowerCase() ?? "live site"} <span aria-hidden="true">↗</span>
+                  <span className="sr-only"> (opens {featuredHost} in a new tab)</span>
+                </a>
+                <Link to={`/products/${featured.productPage.slug}`} className="font-semibold text-ink hover:text-accent transition-colors">
+                  How it works <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+            </div>
+          </div>
+        )}
 
         {productRows.map((row) => (
           <div key={row.heading} className="grid lg:grid-cols-12 gap-6 py-8 border-t border-rule">
@@ -213,22 +248,22 @@ const Home = () => (
           <div className="lg:col-span-8">
             <h2 className="text-3xl md:text-4xl font-display font-semibold text-ink mb-4">How a project works</h2>
             <p className="text-body max-w-2xl">
-              No in-house AI team or detailed specification is required. We start from the problem you need to solve.
+              No in-house AI team or detailed specification is required. We start from one defined problem and a
+              practical pilot, and you decide at each stage whether to go further.
             </p>
           </div>
         </div>
         <div className="grid lg:grid-cols-12 gap-6">
-        <ol className="lg:col-start-5 lg:col-span-8 divide-y divide-rule">
-          {engagementSteps.map((step, index) => (
-            <li key={step.title} className="grid sm:grid-cols-[4rem_1fr] gap-2 py-7 first:pt-0">
-              <span className="font-display text-lg font-semibold tabular-nums text-accent">{String(index + 1).padStart(2, "0")}</span>
-              <div>
-                <h3 className="text-xl font-semibold text-ink mb-2">{step.title}</h3>
-                <p className="text-body leading-relaxed">{step.desc}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+          {/* Stacked on phones, two by two on tablets, one row (a timeline) on desktop */}
+          <ol className="lg:col-start-5 lg:col-span-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8 mb-10">
+            {engagementSteps.map((step, index) => (
+              <li key={step.title} className="border-t border-rule pt-5">
+                <span className="block font-display text-lg font-semibold tabular-nums text-accent mb-3">{String(index + 1).padStart(2, "0")}</span>
+                <h3 className="text-lg font-semibold text-ink mb-2">{step.title}</h3>
+                <p className="text-sm text-body leading-relaxed">{step.desc}</p>
+              </li>
+            ))}
+          </ol>
           <div className="lg:col-start-5 lg:col-span-8 pt-8 border-t border-rule">
             <BookingLink arrow className={`inline-block ${primaryButton}`}>Book a free consultation</BookingLink>
           </div>

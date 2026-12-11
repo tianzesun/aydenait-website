@@ -4,11 +4,12 @@ import BookingLink from "./BookingLink";
 
 const navLinks = [
   { to: "/", label: "Home" },
-  { to: "/services", label: "Services" },
   { to: "/products", label: "Products" },
-  { to: "/careers", label: "Careers" },
+  { to: "/services", label: "Services" },
   { to: "/about", label: "About" },
+  { to: "/contact", label: "Contact" },
 ];
+// Careers, FAQ and the policy pages are in the footer
 
 const desktopLinkClass = ({ isActive }: { isActive: boolean }) =>
   `relative transition-colors duration-200 hover:text-accent after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:h-[2px] after:bg-accent after:transition-all after:duration-200 hover:after:w-full ${
@@ -67,7 +68,7 @@ const Navbar = () => {
         </Link>
 
         {/* Desktop Menu */}
-        <ul className="hidden md:flex gap-6 lg:gap-8 font-semibold items-center text-base">
+        <ul className="hidden lg:flex gap-8 font-semibold items-center text-base">
           {navLinks.map((link) => (
             <li key={link.to}>
               <NavLink to={link.to} end={link.to === "/"} className={desktopLinkClass}>
@@ -77,16 +78,16 @@ const Navbar = () => {
           ))}
         </ul>
 
-        <Link to="/contact" className="hidden md:block px-5 py-2.5 rounded-full bg-ink text-white font-semibold hover:bg-accent transition-colors text-base">Get in touch</Link>
+        <BookingLink className="hidden lg:block px-5 py-2.5 rounded-full bg-ink text-white font-semibold hover:bg-accent transition-colors text-base">Book a consultation</BookingLink>
 
         {/* Phones and small tablets: a booking button beside the menu, so the next step is always one tap away */}
-        <div className="md:hidden flex items-center gap-2">
+        <div className="lg:hidden flex items-center gap-2">
         <BookingLink arrow className="px-4 py-2 rounded-full bg-ink text-white text-sm font-semibold hover:bg-accent transition-colors">
           Book a call
         </BookingLink>
         <button
           ref={menuButtonRef}
-          className="md:hidden p-2 -mr-2 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-accent text-ink"
+          className="lg:hidden p-2 -mr-2 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-accent text-ink"
           onClick={() => setIsMenuOpen(!isMenuOpen)}
           aria-label={isMenuOpen ? "Close menu" : "Open menu"}
           aria-expanded={isMenuOpen}
@@ -105,7 +106,7 @@ const Navbar = () => {
 
       {/* Mobile Menu */}
       {isMenuOpen && (
-        <div id="mobile-menu" className="md:hidden bg-paper border-t border-rule">
+        <div id="mobile-menu" className="lg:hidden bg-paper border-t border-rule">
           <ul className="flex flex-col py-5 px-4 space-y-2">
             {navLinks.map((link) => (
               <li key={link.to}>
@@ -114,7 +115,6 @@ const Navbar = () => {
                 </NavLink>
               </li>
             ))}
-            <li className="pt-2"><Link to="/contact" onClick={() => setIsMenuOpen(false)} className="block px-6 py-2.5 rounded-full bg-ink text-white font-semibold text-center hover:bg-accent transition-colors text-base">Get in touch</Link></li>
           </ul>
         </div>
       )}
