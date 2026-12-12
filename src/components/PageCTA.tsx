@@ -4,7 +4,7 @@ import BookingLink from "./BookingLink";
 import ProcurementLinks from "./ProcurementLinks";
 import Readout from "./Readout";
 
-// The close of an interior page: one offer (the free consultation) and one fallback (a message).
+// The close of an interior page: one offer (the free consultation) and one fallback (a message), in a lit panel.
 // Every page ends the same way, so a visitor never has to work out which ask is which.
 const PageCTA = ({
   heading,
@@ -18,24 +18,22 @@ const PageCTA = ({
   topic?: string;
   procurement?: boolean;
 }) => (
-  <section className="py-16 md:py-20 border-t border-rule">
-    <div className="rounded-sm border border-rule bg-surface">
-      <div className="grid lg:grid-cols-12 gap-8 p-6 md:p-10">
-        <div className="lg:col-span-7">
-          <h2 className="text-2xl md:text-3xl font-display font-bold tracking-tight text-ink mb-3">{heading}</h2>
-          <p className="text-body leading-relaxed max-w-2xl">{children}</p>
+  <section className="py-16 md:py-24">
+    <div className="relative overflow-hidden rounded-3xl border border-rule bg-surface">
+      <div aria-hidden="true" className="absolute inset-0 cta-glow pointer-events-none" />
+      <div aria-hidden="true" className="absolute inset-0 bg-grid opacity-60 pointer-events-none" />
+      <div className="relative px-6 py-12 md:px-12 md:py-16 text-center">
+        <h2 className="max-w-3xl mx-auto text-3xl md:text-5xl font-display font-bold tracking-tight leading-[1.1] text-ink">{heading}</h2>
+        <p className="max-w-2xl mx-auto mt-5 text-lg text-body leading-relaxed">{children}</p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <BookingLink arrow className="key">Book a free consultation</BookingLink>
+          <Link to={topic ? `/contact?topic=${topic}` : "/contact"} className="key-ghost">
+            Send us a message
+          </Link>
         </div>
-        <div className="lg:col-span-5 flex flex-col justify-end gap-5 lg:items-end">
-          <div className="flex flex-wrap gap-3">
-            <BookingLink arrow className="key">Book a free consultation</BookingLink>
-            <Link to={topic ? `/contact?topic=${topic}` : "/contact"} className="key-ghost">
-              Send us a message
-            </Link>
-          </div>
-          <Readout items={["30 min", "No commitment", "NDA available"]} className="lg:justify-end" />
-        </div>
+        <Readout items={["30 min", "No commitment", "NDA available"]} className="mt-6 justify-center" />
+        {procurement && <ProcurementLinks className="mt-10 pt-8 border-t border-rule justify-center" />}
       </div>
-      {procurement && <ProcurementLinks className="px-6 md:px-10 py-5 border-t border-rule" />}
     </div>
   </section>
 );

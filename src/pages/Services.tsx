@@ -1,11 +1,13 @@
 import { Link } from "react-router-dom";
+import Icon from "../components/Icon";
 import SEO from "../components/SEO";
 import StructuredData from "../components/StructuredData";
 import { serviceSchema } from "../data/schemas";
-import Icon from "../components/Icon";
 import { solutions } from "../data/solutions";
 import BookingLink from "../components/BookingLink";
 import PageCTA from "../components/PageCTA";
+import Backdrop from "../components/Backdrop";
+import ServiceCard from "../components/ServiceCard";
 
 const educationSolutions = [
   ["AI-assisted grading", "Rubric-based scoring for programming and written work, with instructor review before any mark is released."],
@@ -45,13 +47,15 @@ const Services = () => (
       canonical="https://aydenait.com/services"
     />
     <StructuredData data={serviceSchema} />
-    <article className="bg-paper text-body">
+    <article className="text-body">
       {/* Hero */}
       <header className="relative overflow-hidden">
+        <Backdrop />
         <div className="relative max-w-6xl mx-auto px-4 pt-12 md:pt-20 pb-16">
           <div className="grid lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-7">
-              <h1 className="text-4xl sm:text-5xl font-display font-bold tracking-tight leading-[1.08] text-ink mb-6">Services & solutions</h1>
+              <p className="eyebrow mb-5">Services</p>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold tracking-tight leading-[1.05] text-ink mb-6">Services & solutions</h1>
               <p className="text-xl md:text-2xl leading-snug text-body">
                 We help organizations scope, build, launch and operate AI solutions.
               </p>
@@ -78,21 +82,11 @@ const Services = () => (
         <div className="max-w-6xl mx-auto px-4">
           {/* What we build */}
           <section className="grid lg:grid-cols-12 gap-6 py-20">
-            <h2 className="lg:col-span-4 text-2xl font-display font-bold tracking-tight text-ink">What we build</h2>
-            <ul className="lg:col-span-8 divide-y divide-rule [&>li:first-child>a]:pt-0">
+            <h2 className="lg:col-span-4 text-2xl md:text-3xl font-display font-bold tracking-tight text-ink">What we build</h2>
+            <ul className="lg:col-span-8 grid sm:grid-cols-2 gap-4">
               {solutions.map((item) => (
                 <li key={item.slug}>
-                  <Link to={`/services/${item.slug}`} className="group grid sm:grid-cols-[3rem_1fr_2rem] gap-x-2 gap-y-3 py-7">
-                    <Icon name={item.icon} className="w-5 h-5 text-body mt-1.5" />
-                    <span>
-                      <span className="block font-display font-bold text-lg text-ink group-hover:text-accent transition-colors mb-2">{item.title}</span>
-                      <span className="block text-body leading-relaxed mb-2">{item.desc}</span>
-                      <span className="block text-sm text-muted">{item.proof}</span>
-                    </span>
-                    <span className="hidden sm:block justify-self-end text-muted group-hover:text-accent group-hover:translate-x-1 transition">
-                      <Icon name="arrowRight" className="w-5 h-5" />
-                    </span>
-                  </Link>
+                  <ServiceCard service={item} />
                 </li>
               ))}
             </ul>
@@ -101,7 +95,7 @@ const Services = () => (
           {/* Education */}
           <section className="grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
             <div className="lg:col-span-4">
-              <h2 className="text-2xl font-display font-bold tracking-tight text-ink mb-2">Core expertise</h2>
+              <h2 className="text-2xl md:text-3xl font-display font-bold tracking-tight text-ink mb-2">Core expertise</h2>
               <p className="font-display font-bold text-base md:text-lg text-ink">Education solutions</p>
             </div>
             <div className="lg:col-span-8">
@@ -109,28 +103,28 @@ const Services = () => (
                 Our grading, academic-integrity and workload platforms are already in use in higher education. We can adapt
                 them to your institution or develop new solutions with your faculty and staff.
               </p>
-              <dl className="grid sm:grid-cols-2 gap-x-10 gap-y-8">
+              <dl className="grid sm:grid-cols-2 gap-4">
                 {educationSolutions.map(([title, desc]) => (
-                  <div key={title} className="border-t border-rule pt-4">
-                    <dt className="font-display font-bold text-ink mb-1">{title}</dt>
-                    <dd className="text-body leading-relaxed">{desc}</dd>
+                  <div key={title} className="card p-5">
+                    <dt className="font-display font-bold text-ink mb-1.5">{title}</dt>
+                    <dd className="text-sm text-body leading-relaxed">{desc}</dd>
                   </div>
                 ))}
               </dl>
-              <Link to="/products" className="inline-block mt-10 font-display font-bold text-xs uppercase tracking-widest text-accent hover:text-accent-strong transition-colors">
-                See our education products <span aria-hidden="true">→</span>
+              <Link to="/products" className="key-ghost mt-8">
+                See our education products <Icon name="arrowRight" className="w-4 h-4" />
               </Link>
             </div>
           </section>
 
           {/* Other sectors */}
           <section className="grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
-            <h2 className="lg:col-span-4 text-2xl font-display font-bold tracking-tight text-ink">Other sectors we serve</h2>
-            <ul className="lg:col-span-8 grid md:grid-cols-3 gap-10">
+            <h2 className="lg:col-span-4 text-2xl md:text-3xl font-display font-bold tracking-tight text-ink">Other sectors we serve</h2>
+            <ul className="lg:col-span-8 grid md:grid-cols-3 gap-4">
               {otherSectors.map(([title, desc]) => (
-                <li key={title}>
+                <li key={title} className="card p-6">
                   <h3 className="font-display font-bold text-lg text-ink mb-2">{title}</h3>
-                  <p className="text-body leading-relaxed">{desc}</p>
+                  <p className="text-sm text-body leading-relaxed">{desc}</p>
                 </li>
               ))}
             </ul>
@@ -139,13 +133,13 @@ const Services = () => (
           {/* Ways to work with us */}
           <section className="grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
             <div className="lg:col-span-4">
-              <h2 className="text-2xl font-display font-bold tracking-tight text-ink mb-2">Ways to work with us</h2>
+              <h2 className="text-2xl md:text-3xl font-display font-bold tracking-tight text-ink mb-2">Ways to work with us</h2>
               <p className="text-body">Begin with a focused engagement, evaluate the results, then decide on next steps.</p>
             </div>
             <ol className="lg:col-span-8 divide-y divide-rule">
               {engagements.map(([title, tag, desc], idx) => (
                 <li key={title} className="grid sm:grid-cols-[4rem_1fr] gap-2 py-7 first:pt-0">
-                  <span className="font-mono text-sm text-muted">{String(idx + 1).padStart(2, "0")}</span>
+                  <span className="font-mono text-xs text-muted sm:pt-1.5">{String(idx + 1).padStart(2, "0")}</span>
                   <div>
                     <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between gap-x-4 gap-y-1 mb-2">
                       <h3 className="font-display font-bold text-lg text-ink">{title}</h3>
@@ -160,12 +154,12 @@ const Services = () => (
 
           {/* Why work with us */}
           <section className="grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
-            <h2 className="lg:col-span-4 text-2xl font-display font-bold tracking-tight text-ink">Why work with us</h2>
-            <ul className="lg:col-span-8 grid md:grid-cols-3 gap-10">
+            <h2 className="lg:col-span-4 text-2xl md:text-3xl font-display font-bold tracking-tight text-ink">Why work with us</h2>
+            <ul className="lg:col-span-8 grid md:grid-cols-3 gap-4">
               {reasons.map(([title, desc]) => (
-                <li key={title}>
+                <li key={title} className="card p-6">
                   <h3 className="font-display font-bold text-lg text-ink mb-2">{title}</h3>
-                  <p className="text-body leading-relaxed">{desc}</p>
+                  <p className="text-sm text-body leading-relaxed">{desc}</p>
                 </li>
               ))}
             </ul>

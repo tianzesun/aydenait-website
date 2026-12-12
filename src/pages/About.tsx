@@ -5,6 +5,9 @@ import { projects } from "../data/projects";
 import { team } from "../data/team";
 import PageCTA from "../components/PageCTA";
 import BookingLink from "../components/BookingLink";
+import Backdrop from "../components/Backdrop";
+import { StatusTag } from "../components/SystemParts";
+import { sysCode } from "../lib/systems";
 
 const workingPrinciples = [
   ["Senior people, start to finish", "The people who scope your project are the people who build it. There are no hand-offs to an unfamiliar team."],
@@ -29,13 +32,15 @@ const About = () => (
       canonical="https://aydenait.com/about"
     />
 
-    <article className="bg-paper text-body">
+    <article className="text-body">
       {/* Hero */}
       <header className="relative overflow-hidden">
+        <Backdrop />
         <div className="relative max-w-6xl mx-auto px-4 pt-12 md:pt-20 pb-16">
           <div className="grid lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-7">
-              <h1 className="text-4xl sm:text-5xl font-display font-bold tracking-tight leading-[1.08] text-ink mb-6">About AydenAIT</h1>
+              <p className="eyebrow mb-5">About</p>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold tracking-tight leading-[1.05] text-ink mb-6">About AydenAIT</h1>
               <p className="text-xl md:text-2xl leading-snug text-body">
                 A Toronto-based AI product engineering company. We build AI products and custom AI solutions that people can check.
               </p>
@@ -62,7 +67,7 @@ const About = () => (
         <div className="max-w-6xl mx-auto px-4">
           {/* Our story */}
           <section className="grid lg:grid-cols-12 gap-6 py-20">
-            <h2 className="lg:col-span-4 text-2xl font-display font-bold tracking-tight text-ink">Our story</h2>
+            <h2 className="lg:col-span-4 text-2xl md:text-3xl font-display font-bold tracking-tight text-ink">Our story</h2>
             <div className="lg:col-span-8 space-y-5">
               <p className="text-xl md:text-2xl leading-relaxed text-ink">
                 Our work began inside the university, with challenges faculty and staff face every term:
@@ -85,12 +90,12 @@ const About = () => (
           {/* Our team (hidden until src/data/team.ts has entries) */}
           {team.length > 0 && (
             <section className="grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
-              <h2 className="lg:col-span-4 text-2xl font-display font-bold tracking-tight text-ink">Our team</h2>
+              <h2 className="lg:col-span-4 text-2xl md:text-3xl font-display font-bold tracking-tight text-ink">Our team</h2>
               <ul className="lg:col-span-8 grid sm:grid-cols-2 gap-10">
                 {team.map((person) => (
                   <li key={person.name} className="flex gap-5">
                     {person.photo && (
-                      <img src={person.photo} alt="" loading="lazy" className="w-20 h-20 shrink-0 rounded-sm object-cover border border-rule" />
+                      <img src={person.photo} alt="" loading="lazy" className="w-20 h-20 shrink-0 rounded-2xl object-cover border border-rule" />
                     )}
                     <div>
                       <h3 className="font-display font-bold text-lg text-ink">{person.name}</h3>
@@ -110,25 +115,25 @@ const About = () => (
 
           {/* What we do */}
           <section className="grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
-            <h2 className="lg:col-span-4 text-2xl font-display font-bold tracking-tight text-ink">What we do</h2>
+            <h2 className="lg:col-span-4 text-2xl md:text-3xl font-display font-bold tracking-tight text-ink">What we do</h2>
             <div className="lg:col-span-8">
               <p className="text-xl md:text-2xl leading-relaxed text-ink mb-10">We work in two complementary ways.</p>
-              <div className="grid md:grid-cols-2 gap-10">
-                <div>
+              <div className="grid md:grid-cols-2 gap-4">
+                <div className="card p-6 md:p-8">
                   <h3 className="font-display font-bold text-lg text-ink mb-3">We build products</h3>
                   <p className="text-body leading-relaxed mb-4">
                     Our own platforms for grading, academic integrity, workload planning, civic information and financial
                     analysis. Each is designed, built and supported by our team.
                   </p>
-                  <Link to="/products" className="font-display font-bold text-xs uppercase tracking-widest text-accent hover:text-accent-strong transition-colors">See our products <span aria-hidden="true">→</span></Link>
+                  <Link to="/products" className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:text-accent-strong transition-colors">See our products <Icon name="arrowRight" className="w-4 h-4" /></Link>
                 </div>
-                <div>
+                <div className="card p-6 md:p-8">
                   <h3 className="font-display font-bold text-lg text-ink mb-3">We consult and build for clients</h3>
                   <p className="text-body leading-relaxed mb-4">
                     AI readiness assessments, strategy, custom development and integration for institutions and businesses
                     that want AI working inside their own systems.
                   </p>
-                  <Link to="/services" className="font-display font-bold text-xs uppercase tracking-widest text-accent hover:text-accent-strong transition-colors">Explore our services <span aria-hidden="true">→</span></Link>
+                  <Link to="/services" className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:text-accent-strong transition-colors">Explore our services <Icon name="arrowRight" className="w-4 h-4" /></Link>
                 </div>
               </div>
             </div>
@@ -136,16 +141,15 @@ const About = () => (
 
           {/* What we've built */}
           <section className="grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
-            <h2 className="lg:col-span-4 text-2xl font-display font-bold tracking-tight text-ink">What we've built</h2>
-            <ul className="lg:col-span-8 divide-y divide-rule [&>li:first-child>a]:pt-0">
+            <h2 className="lg:col-span-4 text-2xl md:text-3xl font-display font-bold tracking-tight text-ink">What we've built</h2>
+            <ul className="lg:col-span-8 divide-y divide-rule border-y border-rule">
               {projects.filter((p) => p.productPage).map((project) => (
                 <li key={project.title}>
                   <Link to={`/products/${project.productPage!.slug}`} className="group grid sm:grid-cols-12 gap-2 items-baseline py-5">
-                    <span className="sm:col-span-5 font-display font-bold text-base md:text-lg text-ink group-hover:text-accent transition-colors">
-                      {project.title}
-                      {project.stage && (
-                        <span className="ml-2 align-middle tag text-caution">{project.stage}</span>
-                      )}
+                    <span className="sm:col-span-5 flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <span className="font-mono text-xs text-muted">SYS {sysCode(projects.indexOf(project))}</span>
+                      <span className="font-display font-bold text-base md:text-lg text-ink group-hover:text-accent transition-colors">{project.title}</span>
+                      <StatusTag project={project} />
                     </span>
                     <span className="sm:col-span-6 text-body">{project.summary}</span>
                     <span className="hidden sm:block sm:col-span-1 justify-self-end text-muted group-hover:text-accent group-hover:translate-x-1 transition">
@@ -159,11 +163,11 @@ const About = () => (
 
           {/* How we work */}
           <section className="grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
-            <h2 className="lg:col-span-4 text-2xl font-display font-bold tracking-tight text-ink">How we work</h2>
+            <h2 className="lg:col-span-4 text-2xl md:text-3xl font-display font-bold tracking-tight text-ink">How we work</h2>
             <ol className="lg:col-span-8 divide-y divide-rule">
               {workingPrinciples.map(([title, desc], idx) => (
                 <li key={title} className="grid sm:grid-cols-[4rem_1fr] gap-2 py-7 first:pt-0">
-                  <span className="font-mono text-sm text-muted">{String(idx + 1).padStart(2, "0")}</span>
+                  <span className="font-mono text-xs text-muted sm:pt-1.5">{String(idx + 1).padStart(2, "0")}</span>
                   <div>
                     <h3 className="font-display font-bold text-lg text-ink mb-2">{title}</h3>
                     <p className="text-body leading-relaxed">{desc}</p>
@@ -175,11 +179,13 @@ const About = () => (
 
           {/* Values */}
           <section className="grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
-            <h2 className="lg:col-span-4 text-2xl font-display font-bold tracking-tight text-ink">Our core values</h2>
-            <ul className="lg:col-span-8 grid md:grid-cols-3 gap-10">
+            <h2 className="lg:col-span-4 text-2xl md:text-3xl font-display font-bold tracking-tight text-ink">Our core values</h2>
+            <ul className="lg:col-span-8 grid md:grid-cols-3 gap-4">
               {values.map((value) => (
-                <li key={value.title}>
-                  <Icon name={value.icon} className="w-7 h-7 text-body mb-4" />
+                <li key={value.title} className="card p-6">
+                  <span className="inline-flex w-11 h-11 mb-5 items-center justify-center rounded-xl border border-rule bg-glass">
+                    <Icon name={value.icon} className="w-5 h-5 text-ink" />
+                  </span>
                   <h3 className="font-display font-bold text-lg text-ink mb-2">{value.title}</h3>
                   <p className="text-body leading-relaxed">{value.desc}</p>
                 </li>

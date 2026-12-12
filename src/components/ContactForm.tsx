@@ -17,8 +17,8 @@ interface ContactFormProps {
 const emptyForm = { name: "", email: "", organization: "", phone: "", message: "", website: "" };
 
 const inputClass =
-  "w-full border bg-glass px-3 py-2.5 text-ink placeholder-muted border-field hover:border-muted rounded-sm focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/30 transition";
-const labelClass = "block mb-1.5 font-mono text-xs uppercase tracking-widest text-body";
+  "w-full border bg-glass px-4 py-3 text-ink placeholder-muted border-field hover:border-muted rounded-xl focus:outline-none focus:border-accent focus:ring-4 focus:ring-accent/20 transition";
+const labelClass = "block mb-2 text-sm font-semibold text-ink";
 
 // The single enquiry form used on the Contact page and the Home page assessment section.
 const ContactForm = ({
@@ -73,7 +73,7 @@ const ContactForm = ({
   return (
     <>
       {submitted && (
-        <div ref={resultRef} tabIndex={-1} role="status" className="mb-6 p-3 bg-live/10 border border-live/50 rounded-sm text-ink">
+        <div ref={resultRef} tabIndex={-1} role="status" className="mb-6 p-4 bg-live/10 border border-live/40 rounded-xl text-ink">
           <span className="tag text-live mr-2">Sent</span>Thanks, we've received your message and will reply within 1 business day.
           {BOOKING_URL && (
             <>
@@ -86,7 +86,7 @@ const ContactForm = ({
         </div>
       )}
       {error && (
-        <div ref={resultRef} tabIndex={-1} role="alert" className="mb-6 p-3 bg-warning/10 border border-warning/50 rounded-sm text-ink">
+        <div ref={resultRef} tabIndex={-1} role="alert" className="mb-6 p-4 bg-warning/10 border border-warning/40 rounded-xl text-ink">
           <span className="tag text-warning mr-2">Not sent</span>{error}
         </div>
       )}
@@ -102,13 +102,13 @@ const ContactForm = ({
             value={formData.email} onChange={handleChange} required className={inputClass} />
         </div>
         <div className={half}>
-          <label htmlFor={id("organization")} className={labelClass}>Organization <span className="normal-case tracking-normal font-sans text-muted">(optional)</span></label>
+          <label htmlFor={id("organization")} className={labelClass}>Organization <span className="font-normal text-muted">(optional)</span></label>
           <input type="text" id={id("organization")} name="organization" autoComplete="organization" maxLength={200}
             placeholder="University, city or company"
             value={formData.organization} onChange={handleChange} className={inputClass} />
         </div>
         <div className={half}>
-          <label htmlFor={id("phone")} className={labelClass}>Phone <span className="normal-case tracking-normal font-sans text-muted">(optional)</span></label>
+          <label htmlFor={id("phone")} className={labelClass}>Phone <span className="font-normal text-muted">(optional)</span></label>
           <input type="tel" id={id("phone")} name="phone" autoComplete="tel" maxLength={50}
             value={formData.phone} onChange={handleChange} className={inputClass} />
         </div>

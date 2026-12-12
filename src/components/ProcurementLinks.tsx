@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
+import Icon from "./Icon";
 
-// What a procurement review asks for, without a trip to the footer. Used on Home and the product pages.
+// What a procurement review asks for, without a trip to the footer. Used on Home and in the closing offers.
 const links = [
   { to: "/security", label: "Security" },
   { to: "/privacy", label: "Privacy" },
@@ -9,11 +10,15 @@ const links = [
 ];
 
 const ProcurementLinks = ({ className = "" }: { className?: string }) => (
-  <div className={`flex flex-wrap items-baseline gap-x-6 gap-y-3 ${className}`}>
-    <h3 className="annun">For procurement</h3>
+  <div className={`flex flex-wrap items-center gap-x-3 gap-y-3 ${className}`}>
+    <h3 className="annun mr-2">For procurement</h3>
     {links.map((l) => (
-      <Link key={l.to} to={l.to} className="font-display font-bold text-xs uppercase tracking-widest text-ink hover:text-accent transition-colors">
-        {l.label} <span aria-hidden="true" className="text-muted">→</span>
+      <Link
+        key={l.to}
+        to={l.to}
+        className="inline-flex items-center gap-1.5 rounded-full border border-rule bg-surface/70 px-3.5 py-1.5 text-sm font-semibold text-ink hover:border-field transition-colors"
+      >
+        {l.label} <Icon name="arrowRight" className="w-3.5 h-3.5 text-muted" />
       </Link>
     ))}
   </div>

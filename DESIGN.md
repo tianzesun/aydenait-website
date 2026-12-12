@@ -1,66 +1,70 @@
 ---
 name: AydenAIT Solution
-description: A flight deck for AI systems, where every colour has one instrument job and people decide.
+description: An AI product studio's showcase, where the products themselves are the proof and people decide.
 colors:
-  paper: "#F0F2F4"
+  paper: "#F6F7FA"
   surface: "#FFFFFF"
-  bezel: "#E2E6EA"
-  glass: "#FAFBFC"
-  ink: "#0A1017"
-  body: "#33404D"
-  muted: "#56626F"
-  rule: "#C9D0D7"
+  bezel: "#EEF1F5"
+  glass: "#FAFBFD"
+  ink: "#0A0F18"
+  body: "#374151"
+  muted: "#57606E"
+  rule: "#DEE3EA"
   field: "#7A8591"
   accent: "#08687F"
   accent-strong: "#054B5C"
+  glow: "#6352E6"
   computed: "#A1197F"
   live: "#11703F"
   caution: "#865500"
   warning: "#B3261E"
   on-accent: "#FFFFFF"
-  night-paper: "#070B10"
-  night-surface: "#0E141C"
-  night-bezel: "#151D27"
-  night-glass: "#03060A"
-  night-ink: "#E9EEF3"
-  night-body: "#B3BFCB"
-  night-muted: "#8794A2"
-  night-rule: "#222D3A"
+  night-paper: "#06080D"
+  night-surface: "#0D1119"
+  night-bezel: "#121721"
+  night-glass: "#030509"
+  night-ink: "#EEF2F7"
+  night-body: "#B0BBC9"
+  night-muted: "#8894A3"
+  night-rule: "#1E2633"
   night-field: "#5A6878"
   night-accent: "#4CD3EA"
   night-accent-strong: "#9BE9F6"
+  night-glow: "#9682FF"
   night-computed: "#E86AD6"
   night-live: "#52D990"
   night-caution: "#F0B440"
   night-warning: "#FF6B5E"
   night-on-accent: "#04141A"
 typography:
+  hero:
+    fontFamily: "Atkinson Hyperlegible Next Variable, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "4.5rem"
+    fontWeight: 700
+    lineHeight: 1.04
+    letterSpacing: "-0.025em"
   display:
-    fontFamily: "B612, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Atkinson Hyperlegible Next Variable, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "3.75rem"
+    fontWeight: 700
+    lineHeight: 1.05
+    letterSpacing: "-0.025em"
+  headline:
+    fontFamily: "Atkinson Hyperlegible Next Variable, ui-sans-serif, system-ui, sans-serif"
     fontSize: "3rem"
     fontWeight: 700
-    lineHeight: 1.08
+    lineHeight: 1.1
     letterSpacing: "-0.025em"
-    fontFeature: "\"tnum\""
-  headline:
-    fontFamily: "B612, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "2.25rem"
-    fontWeight: 700
-    lineHeight: 1.25
-    letterSpacing: "-0.025em"
-    fontFeature: "\"tnum\""
   title:
-    fontFamily: "B612, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.125rem"
+    fontFamily: "Atkinson Hyperlegible Next Variable, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.25rem"
     fontWeight: 700
-    lineHeight: 1.75
-    fontFeature: "\"tnum\""
+    lineHeight: 1.4
   control:
-    fontFamily: "B612, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Atkinson Hyperlegible Next Variable, ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.875rem"
-    fontWeight: 700
+    fontWeight: 600
     lineHeight: 1.25
-    letterSpacing: "0.05em"
   lead:
     fontFamily: "Atkinson Hyperlegible Next Variable, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1.5rem"
@@ -78,226 +82,182 @@ typography:
     lineHeight: 1rem
     letterSpacing: "0.1em"
 rounded:
-  sm: "2px"
-spacing:
-  bezel: "12px"
-  key-gap: "6px"
+  pill: "9999px"
+  panel: "24px"
   card: "16px"
-  column-gap: "24px"
-  block-gap: "40px"
-  section: "80px"
+  inset: "12px"
+spacing:
+  card: "24px"
+  card-gap: "16px"
+  section: "112px"
 components:
   key:
     backgroundColor: "{colors.accent}"
     textColor: "{colors.on-accent}"
     typography: "{typography.control}"
-    rounded: "{rounded.sm}"
+    rounded: "{rounded.pill}"
     padding: "12px 20px"
   key-hover:
     backgroundColor: "{colors.accent-strong}"
   key-ghost:
-    textColor: "{colors.ink}"
-    typography: "{typography.control}"
-    rounded: "{rounded.sm}"
-    padding: "12px 20px"
-  key-ghost-hover:
-    textColor: "{colors.accent}"
-  softkey:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.sm}"
-    padding: "8px 10px"
-    height: "56px"
-  softkey-selected:
-    backgroundColor: "{colors.accent}"
-    textColor: "{colors.on-accent}"
+    typography: "{typography.control}"
+    rounded: "{rounded.pill}"
+    padding: "12px 20px"
   tag:
     typography: "{typography.label}"
-    rounded: "{rounded.sm}"
-    padding: "2px 6px"
+    rounded: "{rounded.pill}"
+    padding: "4px 10px"
+  card:
+    backgroundColor: "{colors.surface}"
+    rounded: "{rounded.card}"
+    padding: "{spacing.card}"
   input:
     backgroundColor: "{colors.glass}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.sm}"
-    padding: "10px 12px"
-  display-frame:
-    backgroundColor: "{colors.bezel}"
-    rounded: "{rounded.sm}"
-    padding: "{spacing.bezel}"
-  display-screen:
-    backgroundColor: "{colors.glass}"
-    rounded: "{rounded.sm}"
-  card:
+    rounded: "{rounded.inset}"
+    padding: "12px 16px"
+  app-window:
     backgroundColor: "{colors.surface}"
-    rounded: "{rounded.sm}"
-    padding: "{spacing.card}"
-  nav-link:
-    textColor: "{colors.body}"
-    typography: "{typography.label}"
+    rounded: "{rounded.card}"
+    padding: "12px"
   nav-link-active:
-    textColor: "{colors.accent}"
+    backgroundColor: "{colors.bezel}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pill}"
 ---
 
 # Design System: AydenAIT Solution
 
 ## Overview
 
-**Creative North Star: "Flight Deck"**
+**Creative North Star: "Showcase"**
 
-The site is an instrument panel for AI systems. Each colour is an instrument with exactly one job: cyan for controls and for what people decide, magenta for what the AI computed, green for what is live or in use, amber for what is advisory (pilot, beta, demonstration data, awaiting capture), red for errors and required marks. Everything else is neutral: ink, paper, bezel grey and one-pixel rules. Colour on this site always means something, so it is scarce.
+The site is an AI product studio's portfolio. Its job is to make a cautious buyer trust a small company. It does that by showing the products the company has built and runs, in large app windows with their real screens, results and human checkpoints. The look follows current AI-consulting landing pages: a large hero, a soft cyan-to-violet glow over a faint grid, rounded cards in a bento rhythm, pill buttons and status pills, and big result figures. It differs from that category on one point: every piece of proof on the page is real. There are no client logo walls, invented testimonials or vanity numbers. Where a template would show logos, the site lists the sectors it builds for.
 
-Both themes are first-class and share one vocabulary. Day is an approach chart: cool paper, black ink, the four role colours deepened to print strength. Night is display glass: near-black screens set into bezel-grey panels, the same roles lit at screen strength, with no glow or bloom. The theme is set before first paint from the visitor's saved choice, else the OS setting, and a Day/Night selector in the navbar switches it.
+Both themes are first-class. Night (near-black ground, slate cards) is the signature look. Day is the same system on cool white paper. The theme is set before first paint from the visitor's saved choice, else the OS setting, and a Day/Night switch in the navbar changes it.
 
-Structure comes from frames, rules and tick scales, never from shadow. Type is the cockpit's own: B612 (designed with Airbus for flight displays) for headings, controls and figures; Atkinson Hyperlegible Next for reading; B612 Mono capitals for annunciator labels and codes. Corners are square at 2px throughout. States are always printed as words, so no meaning rests on colour alone.
-
-**Key Characteristics:**
-- One job per colour; neutrals carry everything else.
-- Day (chart paper) and Night (display glass) are equal, token-for-token mirrors.
-- Bezel-framed displays with a title strip, a screen and an edge code.
-- Softkey buttons in B612 capitals; the lit key is filled cyan.
-- Annunciator labels and status tags in B612 Mono capitals.
-- Flat: one-pixel rules and tick scales, 2px corners, no shadows, gradients or glow.
+**Key characteristics:**
+- Products are the proof. Each one appears as an app window with its screen, its "AI computes / People decide" checkpoint, and an edge code saying whether the image is demo data or an illustration.
+- A cyan brand with a violet far end, used for actions, the headline highlight and the glows.
+- Four role colours, each with one job, always printed with a word.
+- Rounded, layered and calm: 16px cards, pill controls, one-pixel borders, no drop shadows.
+- Atkinson Hyperlegible Next for headings and text, B612 Mono capitals for labels and codes.
 
 ## Colors
 
-A neutral instrument panel in two lightings, with five role colours that each say one thing.
+All colours are CSS variables (RGB triplets in `src/index.css`) read by Tailwind, so one class works in both themes. The frontmatter lists Day values under the plain names and Night values under `night-` names. Pages use only the plain token names.
 
-All colours are CSS variables (RGB triplets in `src/index.css`) read by Tailwind, so one class works in both themes. The frontmatter lists Day values under the plain names and Night values under `night-` names; pages use only the plain token names.
+### Brand
+- **Cyan** (`accent`): every action and link, focus outlines, the selected project tab, check marks, eyebrow dots, the start of the headline gradient, and the "People decide" label. Deep teal-cyan on paper, bright cyan on near-black.
+- **Pressed Cyan** (`accent-strong`): the hover state of cyan controls and links.
+- **Violet** (`glow`): the far end of the brand gradient (`.text-gradient`) and the hero and offer glows. Never used for text on its own, never for a state.
 
-### Primary
-- **Control Cyan** (`accent`; Night `night-accent`): every control and every human decision. Primary keys, the selected softkey and Day/Night half, inline links, the active nav item, focus outlines, the text caret, the "People decide" label. Deep teal-cyan on paper, bright cyan on glass.
-- **Pressed Cyan** (`accent-strong`; Night `night-accent-strong`): hover state of cyan controls and links only.
-- **On-Cyan** (`on-accent`; Night `night-on-accent`): text on a cyan fill (white by day, near-black by night).
-
-### Secondary
-- **Computed Magenta** (`computed`; Night `night-computed`): what the AI computed. Used for the "AI computes" label in a system's trace and nothing else.
-
-### Tertiary
-- **Live Green** (`live`; Night `night-live`): in use, live, sent. The "In use" status tag and the "Sent" confirmation.
-- **Advisory Amber** (`caution`; Night `night-caution`): pilot, beta, "Demo data" on edge codes, "Awaiting capture" in capture slots.
-- **Warning Red** (`warning`; Night `night-warning`): errors ("Not sent", "Error 404", "Page error") and required-field asterisks. Nothing decorative.
+### Roles
+- **Computed Magenta** (`computed`): what the AI computed. Used only for the "AI computes" label and its tinted cell.
+- **Live Green** (`live`): in use, live, sent. The "In use" status pill, the "Sent" confirmation, and the pulsing dot on the hero's in-use count.
+- **Advisory Amber** (`caution`): pilot, beta, "Illustration", "Demo data" and "Awaiting capture".
+- **Warning Red** (`warning`): errors and required-field asterisks.
 
 ### Neutral
-- **Chart Paper / Night Ground** (`paper`): page and section ground.
-- **Panel White / Panel Slate** (`surface`): cards, the closing offer panel, the readout band, unlit softkeys.
-- **Bezel Grey** (`bezel`): the frame around a display, and the footer panel.
-- **Display Glass** (`glass`): inside a display: screens, capture slots, form fields.
-- **Ink** (`ink`): headings, primary text, ghost-key labels.
-- **Body** (`body`): paragraph text.
-- **Muted** (`muted`): annunciator labels, codes, metadata. The lightest text allowed (5.5:1 on Day paper, 6.4:1 on Night paper).
-- **Rule** (`rule`): every divider, panel edge and minor tick.
-- **Field Edge** (`field`): edges of things you type into or press (inputs, ghost keys, crop marks) and major ticks; 3:1 against paper in both themes.
+- **Paper** (`paper`): the page ground.
+- **Surface** (`surface`): cards, panels, forms, the footer.
+- **Bezel** (`bezel`): one step above surface. Used for the active nav pill, the lit Day/Night half and the footer wordmark.
+- **Glass** (`glass`): inside a frame. Used for screens, inputs, inset result cells and icon tiles.
+- **Ink / Body / Muted**: headings, paragraphs, labels. `muted` is the lightest readable text (about 6:1 on paper in both themes).
+- **Rule** (`rule`): every card edge and divider. **Field** (`field`): input edges, and card edges on hover.
 
-### Named Rules
-**The One Job Rule.** Each role colour has exactly one meaning. Cyan never marks AI output; magenta never marks a control; amber never decorates. If a colour has no job on a surface, it does not appear.
+### Named rules
+**The Real Proof Rule.** Every number, product and status on the page comes from `src/data/*` and has been approved. Missing evidence stays missing.
 
-**The Printed State Rule.** No state is carried by colour alone. Every role colour sits on a word: "In use", "Pilot", "Demo data", "Sent", "Not sent", "AI computes", "People decide".
+**The One Job Rule.** Magenta only marks what the AI computed, and the role colours never decorate. Cyan is the brand and may decorate. Violet only glows.
 
-**The Two Lightings Rule.** Every token has a Day and a Night value, and every surface is checked in both. Never style one theme with a raw colour or a `dark:` override that the other lacks; change the variable instead.
+**The Printed State Rule.** A role colour always sits on a word: "In use", "Beta", "Illustration", "Sent", "AI computes".
+
+**The Two Lightings Rule.** Every token has a Day and a Night value. Never style one theme with a raw colour or a `dark:` override that the other lacks.
 
 ## Typography
 
-**Display Font:** B612 (with ui-sans-serif, system-ui)
-**Body Font:** Atkinson Hyperlegible Next Variable (with ui-sans-serif, system-ui)
-**Label/Mono Font:** B612 Mono (with ui-monospace)
-
-**Character:** B612 is a cockpit-display face, square-shouldered and plain; it sets headings, controls and figures in bold. Atkinson Hyperlegible Next is built for legibility and carries all reading text. B612 Mono in spaced capitals is the annunciator voice for labels, codes and status.
+**Face:** Atkinson Hyperlegible Next (variable, self-hosted). Bold with tight tracking for headings and figures (`font-display`), regular for reading (`font-sans`).
+**Label face:** B612 Mono for eyebrows, annunciator labels, status pills and codes ("SYS 05/08").
 
 ### Hierarchy
-- **Display** (B612 700, 2.25rem rising to 3rem from 640px, line-height 1.08, tight tracking): the one page h1.
-- **Headline** (B612 700, 1.875rem rising to 2.25rem from 768px, line-height 1.25, tight tracking): section h2 in the left four columns; system titles on the Products page. The closing offer uses a step down (1.5rem to 1.875rem).
-- **Title** (B612 700, 1.125rem): card and list-row titles; capture-slot titles.
-- **Control** (B612 700, 0.875rem, uppercase, 0.05em tracking): key labels, the display title strip, nav items (0.75rem, 0.1em tracking), "System page →" action links.
-- **Lead** (Atkinson 400, 1.25rem rising to 1.5rem, line-height 1.375): interior page hero paragraph. The Home hero lead is body-sized, rising to 1.125rem, at line-height 1.625; section intros are 1.125rem at 1.625.
-- **Body** (Atkinson 400, 1rem, line-height 1.625): paragraphs, max width 42rem; long-form legal and FAQ text up to 68ch.
-- **Label** (B612 Mono 400, 0.75rem, uppercase, 0.1em tracking): annunciator labels, edge codes, SYS codes, readout lines ("Toronto · 30 min · NDA available"), form labels, status tags.
+- **Hero** (700, 3rem → 3.75rem → 4.5rem, line-height 1.04): the Home h1. One phrase carries `.text-gradient`.
+- **Display** (700, 2.25rem → 3rem → 3.75rem, line-height 1.05): interior h1.
+- **Headline** (700, 1.875rem → 3rem, line-height 1.1): section h2 on Home and in closing offers. Product pages use 1.875rem → 2.25rem; other interior pages 1.5rem → 1.875rem in the left four columns.
+- **Title** (700, 1.125–1.25rem): card titles.
+- **Control** (600, 0.875rem, sentence case): key labels, nav links, in-content actions.
+- **Lead** (400, 1.25rem → 1.5rem, line-height 1.375): interior hero paragraph. The Home hero lead is 1.125rem → 1.25rem at 1.625.
+- **Label** (B612 Mono, 0.75rem, uppercase, 0.1em tracking): eyebrows, annunciators, pills, codes, readouts ("Toronto · 30 min · NDA available").
 
-### Named Rules
-**The Heading Carries Itself Rule.** No kicker or eyebrow label above a heading. An annunciator label names a field, a readout or a block of data; it never introduces a heading.
-
-**The Readout Figures Rule.** B612 figures are tabular everywhere (`tnum` on every display-face element), so numbers line up like instrument readouts.
-
-**The Codes Don't Break Rule.** Labels and codes ("SYS 05/08") wrap only at spaces, never inside a code.
+Figures in `font-display` are tabular, so results line up. Codes and labels wrap only at spaces.
 
 ## Layout
 
-A 12-column grid inside a 72rem container (`max-w-6xl`, 16px side gutters); the navbar and footer use 80rem. Section headers put the heading in the left four columns and the intro in the right eight, where the section's content continues. Hero and system rows split five columns of text to seven of display.
+A 72rem container (`max-w-6xl`, 16px gutters). The navbar and footer use 80rem. The Home hero is centred, with the project showcase below it at full container width. Other sections put an eyebrow and headline on the left (7 of 12 columns) and the intro on the right (5), then a card grid (`gap-4`) or a 12-column split. Interior pages keep the "heading in the left four columns, content in the right eight" pattern for reading sections.
 
-Rhythm: sections at 80px vertical padding (96px from 768px), interior heroes 48 to 80px. Gaps: 6px between softkeys, 12px between keys, 16px between cards, 24px between columns, 40px between a text column and its display. A section break is a one-pixel `rule` border, not a background change; the one exception is the readout band and system index, which sit on `surface` between top and bottom rules.
+Rhythm: Home sections 80px → 112px vertical padding, interior sections 64px → 80px. Sections are separated by a one-pixel `rule` border.
 
-Responsive: below 640px the Home display moves its softkeys to the top bezel as one horizontally scrolling row, so the screen and the keys share the first viewport, and the computed/decides trace drops below the keys. Below 1024px the nav collapses to a menu panel with numbered entries and the Day/Night selector. A "Book a call" key stays in the bar at every width.
+Responsive: below 640px the project tabs become one horizontally scrolling row above the window. Below 1024px the showcase's info panel moves under the screen, and the nav collapses to a menu panel with numbered entries and the Day/Night switch. A "Book a call" key stays in the bar at every width.
 
 ## Elevation & Depth
 
-Flat. There are no shadows, gradients or glows in either theme. Depth is conveyed the way an instrument panel does it: a `bezel` frame around a `glass` screen, each edged in a one-pixel `rule`, and tick scales on readouts and the footer's top edge. Tonal steps between paper, surface, bezel and glass do the layering.
-
-### Named Rules
-**The Frame Not Float Rule.** Things are set into the panel, never lifted off it. To separate a region, frame it (bezel around glass) or rule it; never shadow it.
-
-**The No Bloom Rule.** Night is lit glass without glow. Bright role colours are text and fills, never light sources: no text-shadow, box-shadow halos or blurred colour fields.
+Depth comes from layered tones (paper → surface → glass), one-pixel edges and the glows, never from drop shadows.
+- **Glow:** two soft radial gradients (violet top-left, cyan top-right) behind hero headers (`Backdrop.tsx`), and corner glows in the closing offer (`.cta-glow`). Never behind reading text.
+- **Grid:** a 56px one-pixel grid that fades out from the top centre, behind the same heroes.
+- **Lift:** clickable cards rise 2px and brighten their edge on hover (`.card-link`). Reduced motion removes the lift.
+- **Wordmark:** the footer ends with "AydenAIT" set very large in `bezel` on `surface`, cropped by the bottom edge. It's decorative and `aria-hidden`.
 
 ## Shapes
 
-One corner radius: 2px (`rounded-sm`) on keys, softkeys, tags, inputs, cards, frames and panels. Nothing is pill-shaped or circular. Borders are one pixel: `rule` for panels and dividers, `field` for things you type into or press, dashed `rule` for reserved slots ("To be published"). Recurring geometry: the tick scale (minor ticks every 8px, major every 40px), corner crop marks on capture slots, and a 16:10 screen aspect for every capture. Menu glyph strokes are square-capped.
+- Pills (`rounded-full`): keys, tags, project tabs, nav, Day/Night switch, the search field.
+- 24px (`rounded-3xl`): the closing offer panel and the Home consultation panel.
+- 16px (`rounded-2xl`): cards and app windows.
+- 12px (`rounded-xl`): screens inside a window, inputs, inset cells and icon tiles.
+- Borders are one pixel. Dashed `rule` marks reserved slots ("To be published").
 
 ## Components
 
 ### Buttons
-Softkeys: square, bold, capitalised, and lit only when they are the action.
-- **Shape:** 2px corners.
-- **Primary (key):** cyan fill, on-cyan B612 Bold capitals at 0.875rem, 12px by 20px padding. One per view region, almost always "Book a free consultation".
-- **Hover / Focus:** fill shifts to pressed cyan; focus is the global 2px cyan outline at 2px offset.
-- **Secondary (key-ghost):** unlit softkey: transparent with a `field` edge and ink label; hover turns edge and label cyan.
-- **Tertiary:** inline action links in B612 Bold capitals at 0.75rem, cyan, with a hidden-from-readers arrow ("System page →", "Try it live ↗").
+- **Primary (`.key`):** cyan pill, on-cyan semibold 0.875rem label, 12px × 20px padding. The ask is almost always "Book a free consultation".
+- **Secondary (`.key-ghost`):** outlined pill on translucent surface; the edge brightens on hover.
+- **In-content action:** semibold cyan text with an arrow icon ("View case study →").
 
-### Chips (status tags)
-- **Style:** a boxed word: one-pixel `currentColor` border, B612 Mono capitals at 0.75rem, 2px by 6px padding, 2px corners, text in its role colour.
-- **State:** live ("In use", "Sent"), caution ("Pilot", "Beta"), warning ("Not sent", "Error 404"). The word is the state; the colour confirms it.
+### Status pills (`.tag`)
+A dot and a mono caps word in a pill, with the border and a light fill mixed from the role colour. Used for live ("In use", "Sent"), caution ("Pilot", "Beta", "Illustration") and warning ("Not sent", "Error 404").
 
-### Cards / Containers
-- **Corner Style:** 2px.
-- **Background:** `surface`, with a `glass` screen area on system cards.
-- **Shadow Strategy:** none (see Elevation & Depth).
-- **Border:** one-pixel `rule`; on a card link it turns cyan on hover.
-- **Internal Padding:** 16px on system cards; 24 to 40px on the closing offer panel.
+### Cards
+`.card`: surface, 16px corners, one-pixel rule edge, 20–32px padding. `.card-link` adds the hover lift. Icon tiles inside cards are 44px glass squares with 12px corners.
 
-### Inputs / Fields
-- **Style:** `glass` ground, one-pixel `field` edge, 2px corners, 10px by 12px padding; labels above in B612 Mono capitals.
-- **Focus:** edge turns cyan with a 2px cyan ring at 30% opacity; the caret is cyan.
-- **Error / Required:** required marks are red asterisks. Results appear above the form as a ruled box tinted 10% in its role colour with a status tag ("Sent" in green, "Not sent" in red), and receive focus.
+### Project showcase (signature)
+On Home, pill tabs choose a product (tabs pattern: arrow keys move, Home/End jump). Below them is a card with an app window: three window dots, a "SYS 05/08 · Title" bar, a 16:10 screen and its edge code. Next to the window, a panel gives the sector, status, summary, the AI computes / People decide checkpoint, the disclaimer and the actions ("View case study", "Try it live"). Changing product wipes the screen in from the left (480ms); with reduced motion the change is instant. Reserved systems appear as a dashed "+2 to be published" pill.
+
+`SystemFrame` is the same window without the tabs, used on Products, each case study and each service page (showing the product that proves the service).
+
+### Case studies
+Product pages read as case studies. The hero has an eyebrow ("Case study · SYS 03"), the title, summary and actions, with the window alongside. Below it come an at-a-glance facts strip, the results as large figures in cards, the challenge, the solution as numbered step cards, a cyan-tinted "People decide" panel, phone screens and "More case studies".
+
+### Edge code and capture slot
+Every image carries an edge code: "SYS 03 · SCR 01 · Demo data". "Demo data" is amber; a drawn mock-up reads "Illustration" instead and also has an "Illustration" pill on cards. A product with no image shows a capture slot: glass ground, four crop marks, "Screen capture", the title and "Awaiting capture" in amber.
+
+### Inputs
+Glass ground, one-pixel field edge, 12px corners, 12px × 16px padding, semibold labels above. On focus the edge turns cyan with a soft cyan ring. Results appear above the form in a tinted box with a status pill, and receive focus.
 
 ### Navigation
-- **Style:** a sticky 64px bar on paper; it gains a bottom rule once scrolled. Desktop items are B612 Bold capitals at 0.75rem with wide tracking, in body colour; hover and active turn cyan, and the active page gets a 2px cyan bar on the bar's bottom edge, like a selected display page.
-- **Controls:** the Day/Night selector (a two-half segmented switch; the lit half is filled cyan) and a primary key sit at the right.
-- **Mobile:** below 1024px, a "Book a call" key and a menu button; the menu panel lists items with mono index numbers (01 to 05) and the Day/Night selector under a "Display" label.
-
-### Multi-function Display (signature)
-The system display on Home, and the system frames on Products and product pages. A `bezel` frame (8 to 12px) holds a `glass` screen with a title strip (mono SYS code, B612 capitals title, status tag), a 16:10 screen, and a two-cell trace: "AI computes" in magenta beside "People decide" in cyan. On Home, eight softkeys in a 4 by 2 bank select the system (tabs pattern, arrow keys move); the selected key is filled cyan, reserved slots are dashed and read "To be published". Changing system wipes the screen in left to right (`clip-path` scan, 360ms, `cubic-bezier(0.16, 1, 0.3, 1)`), instant under reduced motion.
-
-### Edge Code and Capture Slot
-Every capture carries an edge code beneath it in B612 Mono capitals: "SYS 03 · SCR 01 · Demo data", with "Demo data" in amber. Until a real capture is supplied, a system may show a drawn **illustration** (`illustration: true` in `src/data/projects.ts`, SVGs in `public/projects/mock/`): its edge code reads "Illustration" in amber instead of "Demo data", Home tiles carry an "Illustration" tag, the image itself carries an "Illustrative mock-up · Sample data" mark, and its alt text says it is not a real screen. A system with neither shows a capture slot: `glass` ground, four `field` crop marks, "Screen capture", the system title and "Awaiting capture" in amber.
-
-### Tick Scale
-A one-pixel rule with minor ticks every 8px and major ticks every 40px. It sits above each figure in a readout row and along the top of the footer.
+A sticky 64px bar. Once scrolled it gains a frosted ground and a bottom rule. Desktop links sit inside one outlined pill, and the current page is a raised `bezel` pill. The Day/Night switch and a primary key sit on the right.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** give every role colour exactly one job: cyan for controls and people, magenta for AI-computed, green for live, amber for advisory, red for errors and required marks.
-- **Do** print every state as a word, with the colour confirming it.
-- **Do** use only the token names (`paper`, `surface`, `bezel`, `glass`, `ink`, `body`, `muted`, `rule`, `field`, `accent`, `computed`, `live`, `caution`, `warning`, `on-accent`) so one class works in Day and Night.
+- **Do** lead with the products: real screens or labelled illustrations, measured results, and the human checkpoint.
+- **Do** use the primitives (`key`, `key-ghost`, `card`, `card-link`, `tag`, `eyebrow`, `annun`, `link`) and the shared components (`Backdrop`, `SystemFrame`, `ProductCard`, `ServiceCard`, `PageCTA`).
 - **Do** check every surface in both themes, at 375px and desktop.
-- **Do** put a labelled illustration or a capture slot where a system has no screen capture yet, and an edge code under every image.
-- **Do** use the `key` and `key-ghost` softkeys for actions, `tag` for status, `annun` for labels, `link` for inline links and `ticks` for scales, without adding variants.
-- **Do** keep every corner at 2px and every border at one pixel.
-- **Do** keep `muted` as the lightest text colour.
+- **Do** print every state as a word, with its colour confirming it.
 
 ### Don't:
-- **Don't** put a kicker or eyebrow label above a heading.
-- **Don't** use colour as the only signal of a state.
-- **Don't** add shadows, gradients, glows, bloom or blurred colour fields, in either theme.
+- **Don't** add client logos, testimonials, ratings, client names or figures that aren't approved and in `src/data/*`.
+- **Don't** show a mock screen without its "Illustration" labels, or present one as a capture.
+- **Don't** use drop shadows, or put glows or grids behind reading text.
+- **Don't** use magenta for anything but what the AI computed, or role colours as decoration.
 - **Don't** use raw Tailwind palette colours or hex values in page files.
-- **Don't** use magenta for anything but what the AI computed, or cyan for AI output.
-- **Don't** round corners beyond 2px or make pill or circular controls.
-- **Don't** show a mock product screen without its "Illustration" labels; never present one as a capture.
-- **Don't** set headings, controls or figures in anything but B612, or labels in anything but B612 Mono.

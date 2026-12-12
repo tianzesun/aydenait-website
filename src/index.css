@@ -3,22 +3,23 @@
 @tailwind utilities;
 
 /* Theme tokens (RGB triplets, read by tailwind.config.js).
-   Light is approach-chart paper; dark is display glass. Both are first-class.
-   public/theme-init.js sets data-theme before first paint: the visitor's saved choice, else the OS setting.
-   Without JavaScript the media query below still follows the OS. */
+   Night is the signature look: near-black ground, slate panels, a cyan-to-violet glow. Day is the same system on
+   cool white paper. Both are first-class. public/theme-init.js sets data-theme before first paint: the visitor's
+   saved choice, else the OS setting. Without JavaScript the media query below still follows the OS. */
 :root {
   color-scheme: light;
-  --c-paper: 240 242 244;
+  --c-paper: 246 247 250;
   --c-surface: 255 255 255;
-  --c-bezel: 226 230 234;
-  --c-glass: 250 251 252;
-  --c-ink: 10 16 23;
-  --c-body: 51 64 77;
-  --c-muted: 86 98 111;
-  --c-rule: 201 208 215;
+  --c-bezel: 238 241 245;
+  --c-glass: 250 251 253;
+  --c-ink: 10 15 24;
+  --c-body: 55 65 81;
+  --c-muted: 87 96 110;
+  --c-rule: 222 227 234;
   --c-field: 122 133 145;
   --c-accent: 8 104 127;
   --c-accent-strong: 5 75 92;
+  --c-glow: 99 82 230;
   --c-computed: 161 25 127;
   --c-live: 17 112 63;
   --c-caution: 134 85 0;
@@ -29,17 +30,18 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --c-paper: 7 11 16;
-    --c-surface: 14 20 28;
-    --c-bezel: 21 29 39;
-    --c-glass: 3 6 10;
-    --c-ink: 233 238 243;
-    --c-body: 179 191 203;
-    --c-muted: 135 148 162;
-    --c-rule: 34 45 58;
+    --c-paper: 6 8 13;
+    --c-surface: 13 17 25;
+    --c-bezel: 18 23 33;
+    --c-glass: 3 5 9;
+    --c-ink: 238 242 247;
+    --c-body: 176 187 201;
+    --c-muted: 136 148 163;
+    --c-rule: 30 38 51;
     --c-field: 90 104 120;
     --c-accent: 76 211 234;
     --c-accent-strong: 155 233 246;
+    --c-glow: 150 130 255;
     --c-computed: 232 106 214;
     --c-live: 82 217 144;
     --c-caution: 240 180 64;
@@ -50,17 +52,18 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --c-paper: 7 11 16;
-  --c-surface: 14 20 28;
-  --c-bezel: 21 29 39;
-  --c-glass: 3 6 10;
-  --c-ink: 233 238 243;
-  --c-body: 179 191 203;
-  --c-muted: 135 148 162;
-  --c-rule: 34 45 58;
+  --c-paper: 6 8 13;
+  --c-surface: 13 17 25;
+  --c-bezel: 18 23 33;
+  --c-glass: 3 5 9;
+  --c-ink: 238 242 247;
+  --c-body: 176 187 201;
+  --c-muted: 136 148 163;
+  --c-rule: 30 38 51;
   --c-field: 90 104 120;
   --c-accent: 76 211 234;
   --c-accent-strong: 155 233 246;
+  --c-glow: 150 130 255;
   --c-computed: 232 106 214;
   --c-live: 82 217 144;
   --c-caution: 240 180 64;
@@ -94,55 +97,99 @@
   }
 
   /* Codes and labels ("01", "SYS 05/08") break only at spaces, never inside a code */
-  .font-mono, .annun, .tag {
+  .font-mono, .annun, .eyebrow, .tag {
     overflow-wrap: normal;
   }
 
-  /* Figures line up like instrument readouts */
+  /* Figures line up in results and step numbers */
   .font-display {
     font-variant-numeric: tabular-nums;
   }
 }
 
-/* The system's primitives. Pages compose these with plain Tailwind; don't add variants. */
+/* The system's primitives. Pages compose these with plain Tailwind. */
 @layer components {
-  /* Primary action: a lit softkey */
+  /* Primary action: a filled pill */
   .key {
-    @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-sm bg-accent text-on-accent font-display font-bold text-sm uppercase tracking-wider transition-colors hover:bg-accent-strong;
+    @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-accent text-on-accent font-semibold text-sm transition-colors hover:bg-accent-strong;
   }
-  /* Secondary action: an unlit softkey */
+  /* Secondary action: an outlined pill */
   .key-ghost {
-    @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-sm border border-field text-ink font-display font-bold text-sm uppercase tracking-wider transition-colors hover:border-accent hover:text-accent;
+    @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-rule bg-surface/70 text-ink font-semibold text-sm transition-colors hover:border-field;
   }
-  /* Annunciator label: what a section, field or readout is */
+  /* Mono caps label: what a field, a readout or a block of data is */
   .annun {
     @apply font-mono text-xs uppercase tracking-widest text-muted;
   }
-  /* Status annunciation: a boxed word in its role colour (text-live, text-caution, text-computed, text-accent) */
+  /* Section label above a heading: a lit dot and a mono caps word ("Our work") */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-muted;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: rgb(var(--c-accent));
+  }
+  /* Status pill: a dot and a word in its role colour (text-live, text-caution, text-warning) */
   .tag {
-    @apply inline-flex items-center px-1.5 py-0.5 rounded-sm border border-current font-mono text-xs uppercase tracking-wider leading-none;
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-mono text-xs uppercase tracking-wider leading-none whitespace-nowrap;
+    border: 1px solid currentColor;
+    border-color: color-mix(in srgb, currentColor 40%, transparent);
+    background-color: color-mix(in srgb, currentColor 8%, transparent);
+  }
+  .tag::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: currentColor;
   }
   /* Inline link inside text */
   .link {
     @apply text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:text-accent-strong hover:decoration-current;
   }
-  /* A row that scrolls sideways without showing a scrollbar (the softkeys on phones) */
+  /* A panel: cards, forms, frames */
+  .card {
+    @apply rounded-2xl border border-rule bg-surface;
+  }
+  /* A card that is a link: the edge brightens and the card lifts slightly */
+  .card-link {
+    @apply transition duration-300 hover:border-field hover:-translate-y-0.5;
+  }
+  /* A row that scrolls sideways without showing a scrollbar (the project tabs on phones) */
   .no-scrollbar {
     scrollbar-width: none;
   }
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
-  /* A tick scale: a one-pixel rule with minor ticks every 8px and major ticks every 40px */
-  .ticks {
-    height: 7px;
-    border-bottom: 1px solid rgb(var(--c-rule));
+  /* Headline highlight: cyan into violet */
+  .text-gradient {
+    background-image: linear-gradient(100deg, rgb(var(--c-accent)), rgb(var(--c-glow)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* Decorative layers behind the hero and the closing offer (aria-hidden, pointer-events-none) */
+  .bg-grid {
     background-image:
-      repeating-linear-gradient(to right, rgb(var(--c-field)) 0 1px, transparent 1px 40px),
-      repeating-linear-gradient(to right, rgb(var(--c-rule)) 0 1px, transparent 1px 8px);
-    background-size: 100% 7px, 100% 3px;
-    background-position: left bottom, left bottom;
-    background-repeat: no-repeat;
+      linear-gradient(to right, rgb(var(--c-rule) / 0.55) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(var(--c-rule) / 0.55) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
+  }
+  .hero-glow {
+    background:
+      radial-gradient(45% 40% at 30% 8%, rgb(var(--c-glow) / 0.22), transparent 70%),
+      radial-gradient(45% 45% at 72% 18%, rgb(var(--c-accent) / 0.2), transparent 70%);
+  }
+  .cta-glow {
+    background:
+      radial-gradient(50% 70% at 0% 0%, rgb(var(--c-glow) / 0.16), transparent 70%),
+      radial-gradient(50% 70% at 100% 100%, rgb(var(--c-accent) / 0.14), transparent 70%);
   }
 }
 
@@ -174,14 +221,14 @@ body {
 
 ::-webkit-scrollbar-thumb {
   background: rgb(var(--c-ink) / 0.2);
-  border-radius: 2px;
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
   background: rgb(var(--c-ink) / 0.35);
 }
 
-/* Respect the OS "reduce motion" setting: stop entrance animations, the display wipe and smooth scrolling */
+/* Respect the OS "reduce motion" setting: stop entrance animations, the screen wipe, card lifts and smooth scrolling */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -190,6 +237,9 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .card-link:hover {
+    transform: none;
   }
 }
 
@@ -203,16 +253,25 @@ body {
     --c-glass: 255 255 255;
     --c-ink: 0 0 0;
     --c-body: 30 30 30;
-    --c-muted: 86 98 111;
+    --c-muted: 87 96 110;
     --c-rule: 201 208 215;
     --c-field: 122 133 145;
     --c-accent: 8 104 127;
     --c-accent-strong: 5 75 92;
+    --c-glow: 99 82 230;
     --c-computed: 161 25 127;
     --c-live: 17 112 63;
     --c-caution: 134 85 0;
     --c-warning: 179 38 30;
     --c-on-accent: 255 255 255;
+  }
+  /* Background images often don't print, which would leave clipped-gradient text invisible */
+  .text-gradient {
+    background: none;
+    color: inherit;
+  }
+  .bg-grid, .hero-glow, .cta-glow {
+    display: none;
   }
 }
 

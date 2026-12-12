@@ -40,7 +40,7 @@ const LegalPage = ({ label, title, updated, lead, children }: {
     <ol className="space-y-0.5 text-sm">
       {sections.map((s, i) => (
         <li key={s.id}>
-          <a href={`#${s.id}`} className="flex py-1 text-body hover:text-accent transition-colors">
+          <a href={`#${s.id}`} className="flex py-1 text-body hover:text-ink transition-colors">
             <span className="w-8 shrink-0 font-mono text-xs text-muted pt-0.5" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
             {s.title}
           </a>
@@ -52,7 +52,7 @@ const LegalPage = ({ label, title, updated, lead, children }: {
   return (
     <article className="bg-paper text-body">
       <header className="max-w-6xl mx-auto px-4 pt-16 md:pt-20 pb-12">
-        <h1 className="text-4xl sm:text-5xl font-display font-bold tracking-tight leading-[1.08] text-ink mb-6">{title}</h1>
+        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold tracking-tight leading-[1.05] text-ink mb-6">{title}</h1>
         <p className="font-mono text-xs uppercase tracking-widest text-muted">
           {label} · Last updated <time dateTime={updated}>{formatDate(updated)}</time>
         </p>
@@ -66,7 +66,7 @@ const LegalPage = ({ label, title, updated, lead, children }: {
               <p className="annun mb-3">On this page</p>
               {contents}
             </div>
-            <details className="lg:hidden mb-10 rounded-sm border border-rule bg-surface px-4 py-3">
+            <details className="lg:hidden mb-10 card px-5 py-4">
               <summary className="cursor-pointer annun text-ink">On this page</summary>
               <div className="mt-3">{contents}</div>
             </details>

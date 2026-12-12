@@ -12,15 +12,15 @@ const navLinks = [
 ];
 // Careers, FAQ and the policy pages are in the footer
 
-// The active page is lit like a selected display page: cyan text over a cyan bar
+// Desktop links sit in one pill; the current page is a raised pill inside it
 const desktopLinkClass = ({ isActive }: { isActive: boolean }) =>
-  `relative py-2 font-display font-bold text-xs uppercase tracking-widest transition-colors hover:text-accent after:absolute after:left-0 after:right-0 after:-bottom-px after:h-0.5 after:transition-colors ${
-    isActive ? "text-accent after:bg-accent" : "text-body after:bg-transparent"
+  `block px-4 py-1.5 rounded-full text-sm font-semibold transition-colors ${
+    isActive ? "bg-bezel text-ink" : "text-body hover:text-ink"
   }`;
 
 const mobileLinkClass = ({ isActive }: { isActive: boolean }) =>
-  `flex items-center justify-between px-3 py-3 rounded-sm font-display font-bold text-sm uppercase tracking-widest transition-colors ${
-    isActive ? "text-accent bg-surface" : "text-ink hover:text-accent"
+  `flex items-center justify-between px-4 py-3 rounded-xl text-base font-semibold transition-colors ${
+    isActive ? "text-ink bg-surface border border-rule" : "text-body hover:text-ink border border-transparent"
   }`;
 
 const Navbar = () => {
@@ -53,21 +53,21 @@ const Navbar = () => {
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [isMenuOpen]);
 
-  // The bar keeps one height; scrolling only gives it a panel ground and a bottom rule
+  // The bar keeps one height; scrolling only gives it a frosted ground and a bottom rule
   return (
     <nav
       className={`print:hidden sticky top-0 z-50 border-b transition-colors duration-300 ${
-        isScrolled || isMenuOpen ? "bg-paper/90 backdrop-blur-md border-rule" : "bg-paper border-transparent"
+        isScrolled || isMenuOpen ? "bg-paper/80 backdrop-blur-md border-rule" : "bg-paper border-transparent"
       }`}
     >
       <div className="max-w-7xl mx-auto h-16 flex items-center justify-between gap-6 px-4">
-        <Link to="/" className="flex items-center gap-3 shrink-0">
+        <Link to="/" className="flex items-center gap-2.5 shrink-0">
           <img src="/logo.svg" width={32} height={32} className="h-8 w-8" alt="" />
           {/* Phones show the logo alone to make room for the booking key; the name stays for screen readers */}
-          <span className="sr-only sm:not-sr-only font-display font-bold text-base tracking-wide text-ink">AydenAIT</span>
+          <span className="sr-only sm:not-sr-only font-display font-bold text-lg tracking-tight text-ink">AydenAIT</span>
         </Link>
 
-        <ul className="hidden lg:flex h-full items-center gap-8">
+        <ul className="hidden lg:flex items-center gap-1 rounded-full border border-rule bg-surface/70 p-1">
           {navLinks.map((link) => (
             <li key={link.to}>
               <NavLink to={link.to} end={link.to === "/"} className={desktopLinkClass}>
@@ -77,19 +77,19 @@ const Navbar = () => {
           ))}
         </ul>
 
-        <div className="hidden lg:flex items-center gap-4">
+        <div className="hidden lg:flex items-center gap-3">
           <ThemeSwitch />
           <BookingLink className="key py-2.5">Book a consultation</BookingLink>
         </div>
 
         {/* Phones and small tablets: the booking key beside the menu, so the next step is always one tap away */}
         <div className="lg:hidden flex items-center gap-2">
-          <BookingLink arrow className="key px-3 py-2 text-xs">
+          <BookingLink arrow className="key px-4 py-2 text-xs">
             Book a call
           </BookingLink>
           <button
             ref={menuButtonRef}
-            className="p-2 -mr-2 rounded-sm text-ink hover:text-accent"
+            className="p-2 -mr-2 rounded-full text-ink hover:text-accent"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-label={isMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={isMenuOpen}
@@ -97,9 +97,9 @@ const Navbar = () => {
           >
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               {isMenuOpen ? (
-                <path strokeLinecap="square" strokeWidth={1.75} d="M6 18L18 6M6 6l12 12" />
+                <path strokeLinecap="round" strokeWidth={1.75} d="M6 18L18 6M6 6l12 12" />
               ) : (
-                <path strokeLinecap="square" strokeWidth={1.75} d="M4 7h16M4 12h16M4 17h16" />
+                <path strokeLinecap="round" strokeWidth={1.75} d="M4 8h16M4 16h16" />
               )}
             </svg>
           </button>
@@ -119,7 +119,7 @@ const Navbar = () => {
             ))}
           </ul>
           <div className="max-w-7xl mx-auto px-4 pb-5 flex items-center justify-between">
-            <span className="annun">Display</span>
+            <span className="annun">Theme</span>
             <ThemeSwitch />
           </div>
         </div>

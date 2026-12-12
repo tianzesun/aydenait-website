@@ -1,7 +1,7 @@
 import type { Project } from "../data/projects";
 import { statusOf, sysCode } from "../lib/systems";
 
-// Small shared pieces of the system displays: status annunciations, edge codes and capture slots.
+// Small shared pieces of the project showcases: status pills, edge codes, capture slots and the window frame.
 
 export const StatusTag = ({ project, className = "" }: { project: Project; className?: string }) => {
   const status = statusOf(project);
@@ -31,6 +31,15 @@ export const EdgeCode = ({ index, screen, device, illustration = false, classNam
   </p>
 );
 
+// The three window dots of an app frame. Decorative.
+export const WindowDots = () => (
+  <span aria-hidden="true" className="flex shrink-0 gap-1.5">
+    <span className="w-2.5 h-2.5 rounded-full bg-rule" />
+    <span className="w-2.5 h-2.5 rounded-full bg-rule" />
+    <span className="w-2.5 h-2.5 rounded-full bg-rule" />
+  </span>
+);
+
 // Where a system's screen capture will go until the client supplies it. Says so plainly; never fakes a UI.
 // Callers position it ("absolute inset-0" inside an aspect-ratio box); the crop marks are placed against it.
 export const CaptureSlot = ({ title, compact = false, className = "" }: { title: string; compact?: boolean; className?: string }) => (
@@ -50,24 +59,43 @@ export const CaptureSlot = ({ title, compact = false, className = "" }: { title:
   </div>
 );
 
-// A system's main screen in its display frame: bezel, title strip, the capture (or its slot),
-// the computes/decides trace and the edge code. Used on the Products page and each product page.
-export const SystemFrame = ({ project, index, sizes, priority = false }: {
+// What the AI computes and what people decide: the human checkpoint every system has.
+export const Checkpoint = ({ project, className = "" }: { project: Project; className?: string }) => {
+  const checkpoint = project.productPage?.checkpoint;
+  if (!checkpoint) return null;
+  return (
+    <dl className={`grid gap-2 ${className}`}>
+      <div className="rounded-xl border border-rule bg-glass px-4 py-3">
+        <dt className="annun text-computed mb-1">AI computes</dt>
+        <dd className="text-sm text-body leading-snug">{checkpoint.computes}</dd>
+      </div>
+      <div className="rounded-xl border border-rule bg-glass px-4 py-3">
+        <dt className="annun text-accent mb-1">People decide</dt>
+        <dd className="text-sm text-body leading-snug">{checkpoint.decides}</dd>
+      </div>
+    </dl>
+  );
+};
+
+// A system's main screen in an app window: title bar, the capture (or its slot), the edge code, and the
+// computes/decides checkpoint. Used on the Products page, each product page and each service page.
+export const SystemFrame = ({ project, index, sizes, priority = false, checkpoint = true }: {
   project: Project;
   index: number;
   sizes: string;
   // The first frame on a page loads eagerly; the rest wait until they are near the viewport
   priority?: boolean;
+  checkpoint?: boolean;
 }) => {
   const capture = project.screenshots?.find((s) => s.device !== "phone");
-  const checkpoint = project.productPage?.checkpoint;
   return (
-    <figure className="rounded-sm border border-rule bg-bezel p-2 sm:p-3">
-      <div className="rounded-sm border border-rule bg-glass overflow-hidden">
-        <div className="flex items-center justify-between gap-3 px-3 py-2 border-b border-rule">
-          <p className="flex items-baseline gap-3 min-w-0">
+    <figure className="card p-2 sm:p-3">
+      <div className="rounded-xl border border-rule bg-glass overflow-hidden">
+        <div className="flex items-center gap-3 px-4 py-2.5 border-b border-rule">
+          <WindowDots />
+          <p className="flex-1 min-w-0 flex items-baseline justify-center gap-2">
             <span className="font-mono text-xs text-muted shrink-0">SYS {sysCode(index)}</span>
-            <span className="font-display font-bold text-sm uppercase tracking-wider text-ink truncate">{project.title}</span>
+            <span className="text-xs font-semibold text-ink truncate">{project.title}</span>
           </p>
           <StatusTag project={project} className="shrink-0" />
         </div>
@@ -87,19 +115,8 @@ export const SystemFrame = ({ project, index, sizes, priority = false }: {
             <CaptureSlot title={project.title} className="absolute inset-0" />
           )}
         </div>
-        {checkpoint && (
-          <dl className="grid sm:grid-cols-2 border-t border-rule">
-            <div className="px-3 py-3">
-              <dt className="annun text-computed mb-1">AI computes</dt>
-              <dd className="text-sm text-body leading-snug">{checkpoint.computes}</dd>
-            </div>
-            <div className="px-3 py-3 border-t sm:border-t-0 sm:border-l border-rule">
-              <dt className="annun text-accent mb-1">People decide</dt>
-              <dd className="text-sm text-body leading-snug">{checkpoint.decides}</dd>
-            </div>
-          </dl>
-        )}
       </div>
+      {checkpoint && <Checkpoint project={project} className="sm:grid-cols-2 mt-2" />}
       <figcaption className="mt-3 px-1">
         <EdgeCode index={index} screen={capture ? 1 : undefined} illustration={capture?.illustration} />
       </figcaption>

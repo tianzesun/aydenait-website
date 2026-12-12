@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Icon from "../components/Icon";
 import { Link, useParams } from "react-router-dom";
 import SEO from "../components/SEO";
@@ -7,11 +8,15 @@ import NotFound from "./NotFound";
 import BookingLink from "../components/BookingLink";
 import ResultValue from "../components/ResultValue";
 import PageCTA from "../components/PageCTA";
+import Backdrop from "../components/Backdrop";
+import ProductCard from "../components/ProductCard";
 import { EdgeCode, StatusTag, SystemFrame } from "../components/SystemParts";
-import { sysCode } from "../lib/systems";
+import { statusOf, sysCode } from "../lib/systems";
 
+// One row of facts from md up: as many columns as there are facts (class names spelled out for Tailwind)
+const factColumns: Record<number, string> = { 2: "md:grid-cols-2", 3: "md:grid-cols-3", 4: "md:grid-cols-4", 5: "md:grid-cols-5" };
 
-// Product page for any project with a productPage entry in src/data/projects.ts
+// Case-study page for any project with a productPage entry in src/data/projects.ts
 const ProductPage = () => {
   const { slug } = useParams();
   const project = projects.find((p) => p.productPage?.slug === slug);
@@ -43,6 +48,26 @@ const ProductPage = () => {
   const liveHost = project.liveUrl ? new URL(project.liveUrl).host : undefined;
   const index = projects.indexOf(project);
   const phoneShots = project.screenshots?.filter((s) => s.device === "phone") ?? [];
+  const status = statusOf(project);
+
+  // The facts a reviewer looks for first, as a strip under the hero
+  const facts: { label: string; value: ReactNode }[] = [
+    { label: "Sector", value: project.sector },
+    ...(status ? [{ label: "Status", value: <StatusTag project={project} /> }] : []),
+    ...(project.deployment ? [{ label: "In use at", value: project.deployment }] : []),
+    { label: "Human checkpoint", value: "Built in" },
+    ...(liveHost
+      ? [{
+          label: "Live demo",
+          value: (
+            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="link">
+              {liveHost}
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          ),
+        }]
+      : []),
+  ];
 
   return (
     <>
@@ -57,46 +82,53 @@ const ProductPage = () => {
       <StructuredData data={productSchema} />
       <StructuredData data={breadcrumbSchema} />
 
-      <article className="bg-paper text-body">
-        <header className="max-w-6xl mx-auto px-4 pt-8 md:pt-12 pb-16">
-          <nav className="font-mono text-xs uppercase tracking-widest text-muted mb-10" aria-label="Breadcrumb">
-            <Link to="/" className="hover:text-accent transition-colors">Home</Link>
-            <span className="mx-2" aria-hidden="true">/</span>
-            <Link to="/products" className="hover:text-accent transition-colors">Products</Link>
-            <span className="mx-2" aria-hidden="true">/</span>
-            <span className="text-body">{project.title}</span>
-          </nav>
+      <article className="text-body">
+        <header className="relative overflow-hidden">
+          <Backdrop />
+          <div className="relative max-w-6xl mx-auto px-4 pt-8 md:pt-12 pb-12 md:pb-16">
+            <nav className="font-mono text-xs uppercase tracking-widest text-muted mb-10" aria-label="Breadcrumb">
+              <Link to="/" className="hover:text-ink transition-colors">Home</Link>
+              <span className="mx-2" aria-hidden="true">/</span>
+              <Link to="/products" className="hover:text-ink transition-colors">Products</Link>
+              <span className="mx-2" aria-hidden="true">/</span>
+              <span className="text-body">{project.title}</span>
+            </nav>
 
-          <div className="grid lg:grid-cols-12 gap-10 items-start">
-            <div className="lg:col-span-5 min-w-0">
-              {/* overflow-wrap: anywhere so a one-word name like CodeProvenance fits a 320px screen */}
-              <h1 className="text-4xl sm:text-5xl font-display font-bold tracking-tight leading-[1.08] text-ink mb-4 [overflow-wrap:anywhere]">{project.title}</h1>
-              <p className="flex flex-wrap items-center gap-3 mb-6">
-                <span className="annun">
-                  <span className="text-ink">SYS {sysCode(index)}</span> · {project.sector}
-                </span>
-                <StatusTag project={project} />
-              </p>
-              <p className="text-xl md:text-2xl leading-snug text-ink mb-6">{project.summary}</p>
-              <p className="text-body leading-relaxed mb-8">{project.desc}</p>
-              <div className="flex flex-wrap gap-3">
-                <BookingLink arrow className="key">Book a free consultation</BookingLink>
-                {project.liveUrl ? (
-                  <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="key-ghost">
-                    Try it live <span aria-hidden="true">↗</span>
-                    <span className="sr-only"> (opens {liveHost} in a new tab)</span>
-                  </a>
-                ) : (
-                  <Link to={`/contact?topic=${page.slug}`} className="key-ghost">
-                    Send us a message
-                  </Link>
-                )}
+            <div className="grid lg:grid-cols-12 gap-10 items-start">
+              <div className="lg:col-span-5 min-w-0">
+                <p className="eyebrow mb-5">Case study · SYS {sysCode(index)}</p>
+                {/* overflow-wrap: anywhere so a one-word name like CodeProvenance fits a 320px screen */}
+                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold tracking-tight leading-[1.05] text-ink mb-6 [overflow-wrap:anywhere]">{project.title}</h1>
+                <p className="text-xl md:text-2xl leading-snug text-ink mb-5">{project.summary}</p>
+                <p className="text-body leading-relaxed mb-8">{project.desc}</p>
+                <div className="flex flex-wrap gap-3">
+                  <BookingLink arrow className="key">Book a free consultation</BookingLink>
+                  {project.liveUrl ? (
+                    <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="key-ghost">
+                      Try it live <Icon name="arrowUpRight" className="w-4 h-4" />
+                      <span className="sr-only"> (opens {liveHost} in a new tab)</span>
+                    </a>
+                  ) : (
+                    <Link to={`/contact?topic=${page.slug}`} className="key-ghost">
+                      Ask for a demo
+                    </Link>
+                  )}
+                </div>
               </div>
-              {project.deployment && <p className="mt-6 font-mono text-xs uppercase tracking-widest text-live">{project.deployment}</p>}
+              <div className="lg:col-span-7 min-w-0">
+                <SystemFrame project={project} index={index} sizes="(min-width: 1024px) 640px, calc(100vw - 3rem)" priority />
+              </div>
             </div>
-            <div className="lg:col-span-7 min-w-0">
-              <SystemFrame project={project} index={index} sizes="(min-width: 1024px) 640px, calc(100vw - 3rem)" priority />
-            </div>
+
+            {/* At a glance */}
+            <dl className={`mt-12 card grid divide-y md:divide-y-0 md:divide-x divide-rule ${factColumns[facts.length] ?? "md:grid-cols-4"}`}>
+              {facts.map((fact) => (
+                <div key={fact.label} className="min-w-0 px-5 py-4">
+                  <dt className="annun mb-1.5">{fact.label}</dt>
+                  <dd className="text-sm font-semibold text-ink">{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </header>
 
@@ -105,16 +137,16 @@ const ProductPage = () => {
             {/* Results first: the measured proof, right under the promise */}
             {page.results && page.results.length > 0 && (
               <section className="grid lg:grid-cols-12 gap-6 py-16 md:py-20">
-                <h2 className="lg:col-span-4 text-2xl font-display font-bold tracking-tight text-ink">Results</h2>
-                <dl className={`lg:col-span-8 grid gap-x-8 gap-y-10 ${page.results.length > 1 ? "sm:grid-cols-2" : ""}`}>
+                <div className="lg:col-span-4">
+                  <p className="eyebrow mb-4">Results</p>
+                  <h2 className="text-3xl md:text-4xl font-display font-bold tracking-tight text-ink">Measured, not promised</h2>
+                </div>
+                <dl className={`lg:col-span-8 grid gap-4 ${page.results.length > 1 ? "sm:grid-cols-2" : ""}`}>
                   {page.results.map((result) => (
                     // Long values such as "21.3% → 2.3%" take the full width so they stay on one line
-                    <div key={result.label} className={`flex flex-col-reverse ${result.value.length > 6 ? "sm:col-span-2" : ""}`}>
-                      <dt className="text-body mt-2 max-w-md">{result.label}</dt>
-                      <dd>
-                        <div className="ticks mb-4" aria-hidden="true" />
-                        <span className="block whitespace-nowrap text-4xl sm:text-5xl font-display font-bold tracking-tight text-ink"><ResultValue value={result.value} /></span>
-                      </dd>
+                    <div key={result.label} className={`card p-6 md:p-8 flex flex-col-reverse ${result.value.length > 6 ? "sm:col-span-2" : ""}`}>
+                      <dt className="text-body mt-3 max-w-md">{result.label}</dt>
+                      <dd className="whitespace-nowrap text-4xl sm:text-6xl font-display font-bold tracking-tight text-ink"><ResultValue value={result.value} /></dd>
                     </div>
                   ))}
                 </dl>
@@ -123,54 +155,57 @@ const ProductPage = () => {
 
             {/* The challenge */}
             <section className={`grid lg:grid-cols-12 gap-6 py-16 md:py-20 ${page.results?.length ? "border-t border-rule" : ""}`}>
-              <h2 className="lg:col-span-4 text-2xl font-display font-bold tracking-tight text-ink">The challenge</h2>
+              <div className="lg:col-span-4">
+                <p className="eyebrow mb-4">The challenge</p>
+                <h2 className="text-3xl md:text-4xl font-display font-bold tracking-tight text-ink">What needed solving</h2>
+              </div>
               <div className="lg:col-span-8 space-y-5">
                 {page.challenge.map((paragraph, idx) => (
-                  <p key={paragraph} className={idx === 0 ? "text-xl leading-relaxed text-ink" : "text-lg leading-relaxed text-body"}>
+                  <p key={paragraph} className={idx === 0 ? "text-xl md:text-2xl leading-snug text-ink" : "text-lg leading-relaxed text-body"}>
                     {paragraph}
                   </p>
                 ))}
               </div>
             </section>
 
-            {/* What it does, traced step by step, ending where people check and decide */}
+            {/* What it does, step by step, ending where people check and decide */}
             <section className="grid lg:grid-cols-12 gap-6 py-16 md:py-20 border-t border-rule">
-              <h2 className="lg:col-span-4 text-2xl font-display font-bold tracking-tight text-ink">What it does</h2>
-              <ol className="lg:col-span-8 relative">
-                {page.approach.map((step, idx) => (
-                  <li key={step.title} className="relative flex gap-x-5 pb-10">
-                    {/* The trace from this node down to the next one */}
-                    <span aria-hidden="true" className="absolute left-3 top-7 bottom-0 w-px bg-rule" />
-                    <span aria-hidden="true" className="relative shrink-0 mt-0.5 w-6 h-6 rounded-sm border border-field bg-paper flex items-center justify-center font-mono text-xs text-muted">
-                      {idx + 1}
-                    </span>
-                    <div className="flex-1 min-w-0">
-                      <h3 className="font-display font-bold text-lg text-ink mb-2">{step.title}</h3>
-                      <p className="text-body leading-relaxed">{step.text}</p>
-                    </div>
-                  </li>
-                ))}
-                <li className="relative flex gap-x-5">
-                  <span aria-hidden="true" className="relative shrink-0 mt-1 w-6 h-6 rounded-sm border-2 border-accent bg-accent/15" />
-                  <div className="flex-1 min-w-0 rounded-sm border border-accent/50 bg-accent/5 p-5 md:p-6">
-                    <p className="annun text-accent mb-3">People decide</p>
-                    <h3 className="font-display font-bold text-lg text-ink mb-3">Where people check and decide</h3>
-                    <p className="text-lg md:text-xl leading-snug text-ink">{page.humanReview}</p>
-                  </div>
-                </li>
-              </ol>
+              <div className="lg:col-span-4">
+                <p className="eyebrow mb-4">The solution</p>
+                <h2 className="text-3xl md:text-4xl font-display font-bold tracking-tight text-ink">What it does</h2>
+              </div>
+              <div className="lg:col-span-8">
+                <ol className="grid sm:grid-cols-2 gap-4">
+                  {page.approach.map((step, idx) => (
+                    <li key={step.title} className="card p-6">
+                      <span className="inline-flex w-9 h-9 items-center justify-center rounded-lg border border-rule bg-glass font-mono text-xs text-muted">
+                        {sysCode(idx)}
+                      </span>
+                      <h3 className="mt-4 font-display font-bold text-lg tracking-tight text-ink">{step.title}</h3>
+                      <p className="mt-2 text-sm text-body leading-relaxed">{step.text}</p>
+                    </li>
+                  ))}
+                </ol>
+                <div className="mt-4 rounded-2xl border border-accent/40 bg-accent/5 p-6 md:p-8">
+                  <h3 className="annun text-accent mb-3">People decide</h3>
+                  <p className="text-lg md:text-xl leading-snug text-ink">{page.humanReview}</p>
+                </div>
+              </div>
             </section>
 
             {/* Phone screens */}
             {phoneShots.length > 0 && (
               <section className="grid lg:grid-cols-12 gap-6 py-16 md:py-20 border-t border-rule">
-                <h2 className="lg:col-span-4 text-2xl font-display font-bold tracking-tight text-ink">Screens</h2>
+                <div className="lg:col-span-4">
+                  <p className="eyebrow mb-4">On a phone</p>
+                  <h2 className="text-3xl md:text-4xl font-display font-bold tracking-tight text-ink">Screens</h2>
+                </div>
                 <ul className="lg:col-span-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
                   {phoneShots.map((shot, idx) => (
                     <li key={shot.src}>
                       <figure className="max-w-xs">
-                        <div className="rounded-sm border border-rule bg-bezel p-1.5">
-                          <img src={shot.src} srcSet={shot.srcSet} sizes="(min-width: 1024px) 230px, (min-width: 640px) 320px, calc(100vw - 2rem)" width={shot.width} height={shot.height} alt={shot.alt} loading="lazy" className="w-full h-auto rounded-sm" />
+                        <div className="rounded-3xl border border-rule bg-surface p-2">
+                          <img src={shot.src} srcSet={shot.srcSet} sizes="(min-width: 1024px) 230px, (min-width: 640px) 320px, calc(100vw - 2rem)" width={shot.width} height={shot.height} alt={shot.alt} loading="lazy" className="w-full h-auto rounded-2xl" />
                         </div>
                         <figcaption className="mt-3">
                           <EdgeCode index={index} screen={idx + 2} device="Phone" className="mb-1.5" />
@@ -184,35 +219,29 @@ const ProductPage = () => {
             )}
 
             {page.quote && (
-              <figure className="py-16 md:py-20 border-t border-rule max-w-4xl">
-                <blockquote className="text-2xl md:text-3xl leading-snug text-ink">“{page.quote.text}”</blockquote>
-                <figcaption className="mt-6 annun">
-                  {page.quote.name}, {page.quote.role}
-                </figcaption>
+              <figure className="py-16 md:py-20 border-t border-rule">
+                <div className="card p-8 md:p-12 max-w-4xl">
+                  <blockquote className="text-2xl md:text-3xl leading-snug text-ink">“{page.quote.text}”</blockquote>
+                  <figcaption className="mt-6 annun">
+                    {page.quote.name}, {page.quote.role}
+                  </figcaption>
+                </div>
               </figure>
             )}
 
             {/* Other products */}
             {otherProducts.length > 0 && (
-              <section className="py-16 border-t border-rule">
-                <h2 className="annun mb-6">More products</h2>
-                <ul className="border-t border-rule">
+              <section className="py-16 md:py-20 border-t border-rule">
+                <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+                  <h2 className="text-3xl md:text-4xl font-display font-bold tracking-tight text-ink">More case studies</h2>
+                  <Link to="/products" className="key-ghost">
+                    All products <Icon name="arrowRight" className="w-4 h-4" />
+                  </Link>
+                </div>
+                <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   {otherProducts.map((other) => (
-                    <li key={other.title} className="border-b border-rule">
-                      <Link
-                        to={`/products/${other.productPage!.slug}`}
-                        className="group grid md:grid-cols-12 gap-2 items-baseline py-5"
-                      >
-                        <span className="md:col-span-4 flex flex-wrap items-center gap-3">
-                          <span className="font-mono text-xs text-muted">SYS {sysCode(projects.indexOf(other))}</span>
-                          <span className="font-display font-bold text-base text-ink group-hover:text-accent transition-colors">{other.title}</span>
-                          <StatusTag project={other} />
-                        </span>
-                        <span className="md:col-span-7 text-body">{other.summary}</span>
-                        <span className="hidden md:block md:col-span-1 justify-self-end text-muted group-hover:text-accent group-hover:translate-x-1 transition">
-                      <Icon name="arrowRight" className="w-5 h-5" />
-                    </span>
-                      </Link>
+                    <li key={other.title}>
+                      <ProductCard project={other} />
                     </li>
                   ))}
                 </ul>
