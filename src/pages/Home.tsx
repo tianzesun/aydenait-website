@@ -176,9 +176,9 @@ const Home = () => (
           <ul className="lg:col-start-5 lg:col-span-8 border-t border-rule">
             {solutions.map((item, i) => (
               <li key={item.slug} className="border-b border-rule">
-                <Link to={`/services/${item.slug}`} className="group grid grid-cols-[2.25rem_1fr] sm:grid-cols-[2.25rem_1fr_2rem] gap-x-3 py-6">
-                  <span className="font-mono text-xs text-muted pt-1.5">{sysCode(i)}</span>
-                  <span>
+                <Link to={`/services/${item.slug}`} className="group flex gap-x-3 py-6">
+                  <span className="w-9 shrink-0 font-mono text-xs text-muted pt-1.5">{sysCode(i)}</span>
+                  <span className="flex-1 min-w-0">
                     <span className="flex items-center gap-3">
                       <Icon name={item.icon} className="w-5 h-5 shrink-0 text-body" />
                       <span className="font-display font-bold text-lg text-ink group-hover:text-accent transition-colors">{item.title}</span>
@@ -186,7 +186,7 @@ const Home = () => (
                     <span className="block text-body leading-relaxed mt-2">{item.desc}</span>
                     <span className="block text-sm text-muted mt-2">{item.proof}</span>
                   </span>
-                  <span className="hidden sm:block justify-self-end text-muted group-hover:text-accent group-hover:translate-x-1 transition">
+                  <span className="hidden sm:flex w-8 shrink-0 justify-end text-muted group-hover:text-accent group-hover:translate-x-1 transition">
                       <Icon name="arrowRight" className="w-5 h-5" />
                     </span>
                 </Link>
@@ -269,8 +269,8 @@ const Home = () => (
               "Realistic effort, cost and risk for each option",
               "An actionable plan you can carry out with or without us",
             ].map((point, i) => (
-              <li key={point} className="grid grid-cols-[2.25rem_1fr] py-3 border-b border-rule text-body">
-                <span className="font-mono text-xs text-muted pt-1" aria-hidden="true">{sysCode(i)}</span>
+              <li key={point} className="flex py-3 border-b border-rule text-body">
+                <span className="w-9 shrink-0 font-mono text-xs text-muted pt-1" aria-hidden="true">{sysCode(i)}</span>
                 {point}
               </li>
             ))}

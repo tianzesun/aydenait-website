@@ -40,8 +40,8 @@ const LegalPage = ({ label, title, updated, lead, children }: {
     <ol className="space-y-0.5 text-sm">
       {sections.map((s, i) => (
         <li key={s.id}>
-          <a href={`#${s.id}`} className="grid grid-cols-[2rem_1fr] py-1 text-body hover:text-accent transition-colors">
-            <span className="font-mono text-xs text-muted pt-0.5" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+          <a href={`#${s.id}`} className="flex py-1 text-body hover:text-accent transition-colors">
+            <span className="w-8 shrink-0 font-mono text-xs text-muted pt-0.5" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
             {s.title}
           </a>
         </li>
@@ -52,7 +52,7 @@ const LegalPage = ({ label, title, updated, lead, children }: {
   return (
     <article className="bg-paper text-body">
       <header className="max-w-6xl mx-auto px-4 pt-16 md:pt-20 pb-12">
-        <h1 className="text-4xl md:text-5xl font-display font-bold tracking-tight leading-tight text-ink mb-6">{title}</h1>
+        <h1 className="text-4xl sm:text-5xl font-display font-bold tracking-tight leading-[1.08] text-ink mb-6">{title}</h1>
         <p className="font-mono text-xs uppercase tracking-widest text-muted">
           {label} · Last updated <time dateTime={updated}>{formatDate(updated)}</time>
         </p>

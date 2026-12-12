@@ -13,9 +13,12 @@
     for (var i = 0; i < metas.length; i++) metas[i].setAttribute("content", theme === "dark" ? "#070B10" : "#F0F2F4");
   }
   apply(saved === "light" || saved === "dark" ? saved : media.matches ? "dark" : "light");
-  media.addEventListener("change", function (e) {
+  function follow(e) {
     var current = null;
     try { current = localStorage.getItem("theme"); } catch (err) { /* ignore */ }
     if (current !== "light" && current !== "dark") apply(e.matches ? "dark" : "light");
-  });
+  }
+  // Safari 13 and older only have addListener
+  if (media.addEventListener) media.addEventListener("change", follow);
+  else if (media.addListener) media.addListener(follow);
 })();

@@ -126,6 +126,13 @@
   .link {
     @apply text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:text-accent-strong hover:decoration-current;
   }
+  /* A row that scrolls sideways without showing a scrollbar (the softkeys on phones) */
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
   /* A tick scale: a one-pixel rule with minor ticks every 8px and major ticks every 40px */
   .ticks {
     height: 7px;
@@ -186,12 +193,30 @@ body {
   }
 }
 
+/* Print on white in the Day palette whatever theme is on screen, so links and labels stay readable */
 @media print {
-  :root, :root[data-theme="dark"] {
+  :root, :root[data-theme="dark"], :root:not([data-theme="light"]) {
     color-scheme: light;
     --c-paper: 255 255 255;
     --c-surface: 255 255 255;
+    --c-bezel: 255 255 255;
+    --c-glass: 255 255 255;
     --c-ink: 0 0 0;
     --c-body: 30 30 30;
+    --c-muted: 86 98 111;
+    --c-rule: 201 208 215;
+    --c-field: 122 133 145;
+    --c-accent: 8 104 127;
+    --c-accent-strong: 5 75 92;
+    --c-computed: 161 25 127;
+    --c-live: 17 112 63;
+    --c-caution: 134 85 0;
+    --c-warning: 179 38 30;
+    --c-on-accent: 255 255 255;
   }
+}
+
+/* Without JavaScript the Day/Night switch can't work (and can't know the theme), so it isn't shown */
+html:not([data-theme]) .theme-switch {
+  display: none;
 }

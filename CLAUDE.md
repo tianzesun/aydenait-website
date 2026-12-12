@@ -49,7 +49,7 @@ Each role colour has one job. Never use cyan as decoration (labels, numerals, ic
 - In-content action: `font-display font-bold text-xs uppercase tracking-widest text-accent hover:text-accent-strong`
 - Systems: `SystemsDisplay.tsx` (Home display), `SystemParts.tsx` (`SystemFrame`, `CaptureSlot`, `StatusTag`, `EdgeCode`). Until a real capture arrives, a system shows a labelled illustration (`illustration: true`, SVGs in `public/projects/mock/`) or `CaptureSlot`; never an unlabelled mock-up. Captures carry an `EdgeCode` (`DEMO DATA`).
 - Row links end in `<Icon name="arrowRight" />`; arrows inside a label (`→`, `↗`) are wrapped in `<span aria-hidden="true">`.
-- Icons: only `src/components/Icon.tsx` (Heroicons v2 outline), `w-5 h-5 text-body`.
+- Icons: only `src/components/Icon.tsx` (Heroicons v2 outline), `w-5 h-5 text-body` (`w-7 h-7` only for the About values, where each icon leads its own column).
 - Forms: reuse `inputClass` / `labelClass` from `ContactForm.tsx`. Long-form pages: `LegalPage.tsx`. Every interior page ends with `PageCTA.tsx`.
 
 ### Layout

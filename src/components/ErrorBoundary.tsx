@@ -23,8 +23,8 @@ class ErrorBoundary extends Component<{ children: ReactNode }, State> {
     return (
       <section className="min-h-[70vh] flex items-center justify-center px-4 py-16">
         <div className="max-w-md text-center">
-          <p className="annun text-warning mb-4">Page error</p>
-          <h1 className="text-3xl font-display font-bold tracking-tight text-ink mb-4">Something went wrong</h1>
+          <h1 className="text-3xl font-display font-bold tracking-tight text-ink mb-3">Something went wrong</h1>
+          <p className="mb-5"><span className="tag text-warning">Page error</span></p>
           <p className="text-body mb-8">
             This page couldn't be displayed. Please reload it, or email{" "}
             <a className="link" href="mailto:contact@aydenait.com">contact@aydenait.com</a> if the

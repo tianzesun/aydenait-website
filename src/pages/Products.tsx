@@ -81,22 +81,22 @@ const Products = () => (
             className="scroll-mt-20 grid lg:grid-cols-12 gap-10 py-16 md:py-20 border-b border-rule"
           >
             <div className="lg:col-span-5 min-w-0">
-              <p className="flex flex-wrap items-center gap-3 mb-4">
+              <h2 id={`${project.productPage?.slug ?? sysCode(i)}-title`} className="text-3xl md:text-4xl font-display font-bold tracking-tight leading-tight text-ink mb-3 [overflow-wrap:anywhere]">
+                {project.title}
+              </h2>
+              <p className="flex flex-wrap items-center gap-3 mb-5">
                 <span className="annun">
                   <span className="text-ink">SYS {sysCode(i)}</span> · {project.sector}
                 </span>
                 <StatusTag project={project} />
               </p>
-              <h2 id={`${project.productPage?.slug ?? sysCode(i)}-title`} className="text-3xl md:text-4xl font-display font-bold tracking-tight leading-tight text-ink mb-4 [overflow-wrap:anywhere]">
-                {project.title}
-              </h2>
               <p className="text-lg leading-snug text-ink mb-4">{project.summary}</p>
               {project.deployment && <p className="font-mono text-xs uppercase tracking-widest text-live mb-4">{project.deployment}</p>}
               <p className="text-body leading-relaxed mb-6">{project.desc}</p>
               <ul className="border-t border-rule mb-6">
                 {project.highlights.map((h) => (
-                  <li key={h} className="grid grid-cols-[1.25rem_1fr] py-2.5 border-b border-rule text-sm text-body">
-                    <span className="text-muted" aria-hidden="true">·</span>
+                  <li key={h} className="flex py-2.5 border-b border-rule text-sm text-body">
+                    <span className="w-5 shrink-0 text-muted" aria-hidden="true">·</span>
                     {h}
                   </li>
                 ))}

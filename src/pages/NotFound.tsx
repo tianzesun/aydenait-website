@@ -10,8 +10,8 @@ const NotFound = () => (
     />
     <article className="relative overflow-hidden bg-paper text-body">
       <div className="relative max-w-6xl mx-auto px-4 pt-16 md:pt-24 pb-24">
-        <p className="mb-5"><span className="tag text-warning">Error 404</span></p>
-        <h1 className="text-4xl sm:text-5xl font-display font-bold tracking-tight leading-[1.08] text-ink mb-6">Page not found</h1>
+        <h1 className="text-4xl sm:text-5xl font-display font-bold tracking-tight leading-[1.08] text-ink mb-4">Page not found</h1>
+        <p className="mb-6"><span className="tag text-warning">Error 404</span></p>
         <p className="text-xl md:text-2xl leading-snug text-body max-w-2xl mb-10">
           The page you requested does not exist or has been moved.
         </p>

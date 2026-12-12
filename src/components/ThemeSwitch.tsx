@@ -32,7 +32,7 @@ const ThemeSwitch = ({ className = "" }: { className?: string }) => {
 
   const half = "px-2.5 py-1.5 font-mono text-xs uppercase tracking-widest transition-colors";
   return (
-    <div role="group" aria-label="Colour theme" className={`inline-flex rounded-sm border border-rule bg-surface p-0.5 ${className}`}>
+    <div role="group" aria-label="Colour theme" className={`theme-switch inline-flex rounded-sm border border-rule bg-surface p-0.5 ${className}`}>
       <button
         type="button"
         onClick={() => choose("light")}

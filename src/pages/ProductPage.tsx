@@ -69,14 +69,14 @@ const ProductPage = () => {
 
           <div className="grid lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-5 min-w-0">
-              <p className="flex flex-wrap items-center gap-3 mb-5">
+              {/* overflow-wrap: anywhere so a one-word name like CodeProvenance fits a 320px screen */}
+              <h1 className="text-4xl sm:text-5xl font-display font-bold tracking-tight leading-[1.08] text-ink mb-4 [overflow-wrap:anywhere]">{project.title}</h1>
+              <p className="flex flex-wrap items-center gap-3 mb-6">
                 <span className="annun">
                   <span className="text-ink">SYS {sysCode(index)}</span> · {project.sector}
                 </span>
                 <StatusTag project={project} />
               </p>
-              {/* overflow-wrap: anywhere so a one-word name like CodeProvenance fits a 320px screen */}
-              <h1 className="text-4xl sm:text-5xl font-display font-bold tracking-tight leading-[1.08] text-ink mb-6 [overflow-wrap:anywhere]">{project.title}</h1>
               <p className="text-xl md:text-2xl leading-snug text-ink mb-6">{project.summary}</p>
               <p className="text-body leading-relaxed mb-8">{project.desc}</p>
               <div className="flex flex-wrap gap-3">
@@ -108,11 +108,12 @@ const ProductPage = () => {
                 <h2 className="lg:col-span-4 text-2xl font-display font-bold tracking-tight text-ink">Results</h2>
                 <dl className={`lg:col-span-8 grid gap-x-8 gap-y-10 ${page.results.length > 1 ? "sm:grid-cols-2" : ""}`}>
                   {page.results.map((result) => (
-                    <div key={result.label} className="flex flex-col-reverse">
+                    // Long values such as "21.3% → 2.3%" take the full width so they stay on one line
+                    <div key={result.label} className={`flex flex-col-reverse ${result.value.length > 6 ? "sm:col-span-2" : ""}`}>
                       <dt className="text-body mt-2 max-w-md">{result.label}</dt>
                       <dd>
                         <div className="ticks mb-4" aria-hidden="true" />
-                        <span className="block text-4xl sm:text-5xl font-display font-bold tracking-tight text-ink"><ResultValue value={result.value} /></span>
+                        <span className="block whitespace-nowrap text-4xl sm:text-5xl font-display font-bold tracking-tight text-ink"><ResultValue value={result.value} /></span>
                       </dd>
                     </div>
                   ))}
@@ -137,21 +138,21 @@ const ProductPage = () => {
               <h2 className="lg:col-span-4 text-2xl font-display font-bold tracking-tight text-ink">What it does</h2>
               <ol className="lg:col-span-8 relative">
                 {page.approach.map((step, idx) => (
-                  <li key={step.title} className="relative grid grid-cols-[1.5rem_1fr] gap-x-5 pb-10">
+                  <li key={step.title} className="relative flex gap-x-5 pb-10">
                     {/* The trace from this node down to the next one */}
                     <span aria-hidden="true" className="absolute left-3 top-7 bottom-0 w-px bg-rule" />
-                    <span aria-hidden="true" className="relative mt-0.5 w-6 h-6 rounded-sm border border-field bg-paper flex items-center justify-center font-mono text-xs text-muted">
+                    <span aria-hidden="true" className="relative shrink-0 mt-0.5 w-6 h-6 rounded-sm border border-field bg-paper flex items-center justify-center font-mono text-xs text-muted">
                       {idx + 1}
                     </span>
-                    <div>
+                    <div className="flex-1 min-w-0">
                       <h3 className="font-display font-bold text-lg text-ink mb-2">{step.title}</h3>
                       <p className="text-body leading-relaxed">{step.text}</p>
                     </div>
                   </li>
                 ))}
-                <li className="relative grid grid-cols-[1.5rem_1fr] gap-x-5">
-                  <span aria-hidden="true" className="relative mt-1 w-6 h-6 rounded-sm border-2 border-accent bg-accent/15" />
-                  <div className="rounded-sm border border-accent/50 bg-accent/5 p-5 md:p-6">
+                <li className="relative flex gap-x-5">
+                  <span aria-hidden="true" className="relative shrink-0 mt-1 w-6 h-6 rounded-sm border-2 border-accent bg-accent/15" />
+                  <div className="flex-1 min-w-0 rounded-sm border border-accent/50 bg-accent/5 p-5 md:p-6">
                     <p className="annun text-accent mb-3">People decide</p>
                     <h3 className="font-display font-bold text-lg text-ink mb-3">Where people check and decide</h3>
                     <p className="text-lg md:text-xl leading-snug text-ink">{page.humanReview}</p>

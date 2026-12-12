@@ -30,13 +30,54 @@ const SystemsDisplay = ({ initial = 0 }: { initial?: number }) => {
   };
 
   return (
-    // On phones the softkeys sit on the top bezel (order-first) so the screen and the keys share the first viewport
+    // On phones the softkeys sit on the top bezel so the screen and the keys share the first viewport
     <div className="flex flex-col rounded-sm border border-rule bg-bezel p-2 sm:p-3">
+      {/* Softkeys */}
+      {/* One scrolling row of keys on phones (above the screen), a 4 x 2 bank below it from sm up.
+          First in the markup, so keyboard and screen-reader users meet the tabs before the panel they control */}
+      <div role="tablist" aria-label="Systems" className="mb-1 sm:mb-0 -mx-2 -mt-1 px-2 py-1 sm:m-0 sm:mt-3 sm:p-0 flex sm:grid sm:grid-cols-4 gap-1.5 overflow-x-auto sm:overflow-visible snap-x no-scrollbar">
+          {projects.map((p, i) => {
+            const isSelected = i === selected;
+            return (
+              <button
+                key={p.title}
+                ref={(el) => {
+                  tabRefs.current[i] = el;
+                }}
+                id={`system-tab-${i}`}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                aria-controls="systems-display"
+                tabIndex={isSelected ? 0 : -1}
+                onClick={() => select(i)}
+                onKeyDown={(e) => onKeyDown(e, i)}
+                className={`group shrink-0 sm:shrink snap-start w-36 sm:w-auto min-h-14 flex flex-col items-start justify-between gap-1 px-2.5 py-2 rounded-sm border text-left transition-colors ${
+                  isSelected ? "border-accent bg-accent text-on-accent" : "border-rule bg-surface text-ink hover:border-field"
+                }`}
+              >
+                <span className={`shrink-0 font-mono text-xs ${isSelected ? "text-on-accent" : "text-muted"}`}>{sysCode(i)}</span>
+                <span className="font-display font-bold text-xs uppercase leading-tight">{p.shortTitle ?? p.title}</span>
+              </button>
+            );
+          })}
+        {/* Reserved slots for systems not yet published; announced once, below, instead of as fake tabs */}
+        {Array.from({ length: reserved }, (_, k) => (
+          <div
+            key={k}
+            aria-hidden="true"
+            className="shrink-0 sm:shrink snap-start w-36 sm:w-auto min-h-14 flex flex-col items-start justify-between gap-1 px-2.5 py-2 rounded-sm border border-dashed border-rule text-muted"
+          >
+            <span className="font-mono text-xs">{sysCode(projects.length + k)}</span>
+            <span className="font-mono text-xs uppercase leading-tight">To be published</span>
+          </div>
+        ))}
+      </div>
       <div
         id="systems-display"
         role="tabpanel"
         aria-labelledby={`system-tab-${selected}`}
-        className="rounded-sm border border-rule bg-glass overflow-hidden"
+        className="sm:order-first rounded-sm border border-rule bg-glass overflow-hidden"
       >
         {/* Page title strip */}
         <div className="flex items-center justify-between gap-3 px-3 py-2 border-b border-rule">
@@ -82,46 +123,6 @@ const SystemsDisplay = ({ initial = 0 }: { initial?: number }) => {
         )}
       </div>
 
-      {/* Softkeys */}
-      {/* One scrolling row of keys on phones, a 4 x 2 bank from sm up */}
-      <div role="tablist" aria-label="Systems" className="order-first sm:order-none mb-1 sm:mb-0 sm:mt-3 -mx-2 -mt-1 px-2 py-1 sm:m-0 sm:mt-3 sm:p-0 flex sm:grid sm:grid-cols-4 gap-1.5 overflow-x-auto sm:overflow-visible snap-x [scrollbar-width:none]">
-          {projects.map((p, i) => {
-            const isSelected = i === selected;
-            return (
-              <button
-                key={p.title}
-                ref={(el) => {
-                  tabRefs.current[i] = el;
-                }}
-                id={`system-tab-${i}`}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                aria-controls="systems-display"
-                tabIndex={isSelected ? 0 : -1}
-                onClick={() => select(i)}
-                onKeyDown={(e) => onKeyDown(e, i)}
-                className={`group shrink-0 sm:shrink snap-start w-36 sm:w-auto min-h-14 flex flex-col items-start justify-between gap-1 px-2.5 py-2 rounded-sm border text-left transition-colors ${
-                  isSelected ? "border-accent bg-accent text-on-accent" : "border-rule bg-surface text-ink hover:border-field"
-                }`}
-              >
-                <span className={`shrink-0 font-mono text-xs ${isSelected ? "text-on-accent" : "text-muted"}`}>{sysCode(i)}</span>
-                <span className="font-display font-bold text-xs uppercase leading-tight">{p.shortTitle ?? p.title}</span>
-              </button>
-            );
-          })}
-        {/* Reserved slots for systems not yet published; announced once, below, instead of as fake tabs */}
-        {Array.from({ length: reserved }, (_, k) => (
-          <div
-            key={k}
-            aria-hidden="true"
-            className="shrink-0 sm:shrink snap-start w-36 sm:w-auto min-h-14 flex flex-col items-start justify-between gap-1 px-2.5 py-2 rounded-sm border border-dashed border-rule text-muted"
-          >
-            <span className="font-mono text-xs">{sysCode(projects.length + k)}</span>
-            <span className="font-mono text-xs uppercase leading-tight">To be published</span>
-          </div>
-        ))}
-      </div>
       {reserved > 0 && <p className="sr-only">{reserved} more systems will be published here.</p>}
 
       {project.productPage && (
