@@ -48,12 +48,11 @@ const Services = () => (
     <article className="bg-paper text-body">
       {/* Hero */}
       <header className="relative overflow-hidden">
-        <div className="relative max-w-6xl mx-auto px-4 pt-20 pb-20">
-          <div className="grid lg:grid-cols-12 gap-10 items-end">
+        <div className="relative max-w-6xl mx-auto px-4 pt-12 md:pt-20 pb-16">
+          <div className="grid lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-7">
-              <p className="text-sm font-medium text-accent mb-4">Services</p>
-              <h1 className="text-5xl md:text-6xl font-display font-semibold tracking-tight text-ink mb-6">Services & solutions</h1>
-              <p className="text-2xl md:text-[1.7rem] leading-snug text-body">
+              <h1 className="text-4xl sm:text-5xl font-display font-bold tracking-tight leading-[1.08] text-ink mb-6">Services & solutions</h1>
+              <p className="text-xl md:text-2xl leading-snug text-body">
                 We help organizations scope, build, launch and operate AI solutions.
               </p>
             </div>
@@ -62,11 +61,11 @@ const Services = () => (
                 Our core expertise is in higher education, and we apply the same approach to civic services, finance and business.
                 Every engagement includes strategy, development, integration with your systems and ongoing support.
               </p>
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-                <BookingLink arrow className="px-6 py-3 rounded-full bg-ink text-white font-semibold hover:bg-accent transition-colors">
+              <div className="flex flex-wrap items-center gap-3">
+                <BookingLink arrow className="key">
                   Book a free consultation
                 </BookingLink>
-                <Link to="/contact" className="font-semibold text-ink hover:text-accent transition-colors">
+                <Link to="/contact" className="key-ghost">
                   Send us a message <span aria-hidden="true">→</span>
                 </Link>
               </div>
@@ -79,19 +78,19 @@ const Services = () => (
         <div className="max-w-6xl mx-auto px-4">
           {/* What we build */}
           <section className="grid lg:grid-cols-12 gap-6 py-20">
-            <h2 className="lg:col-span-4 text-2xl font-display font-semibold text-ink">What we build</h2>
+            <h2 className="lg:col-span-4 text-2xl font-display font-bold tracking-tight text-ink">What we build</h2>
             <ul className="lg:col-span-8 divide-y divide-rule [&>li:first-child>a]:pt-0">
               {solutions.map((item) => (
                 <li key={item.slug}>
                   <Link to={`/services/${item.slug}`} className="group grid sm:grid-cols-[3rem_1fr_2rem] gap-x-2 gap-y-3 py-7">
-                    <Icon name={item.icon} className="w-5 h-5 text-accent mt-1.5" />
+                    <Icon name={item.icon} className="w-5 h-5 text-body mt-1.5" />
                     <span>
-                      <span className="block text-xl font-semibold text-ink group-hover:text-accent transition-colors mb-2">{item.title}</span>
+                      <span className="block font-display font-bold text-lg text-ink group-hover:text-accent transition-colors mb-2">{item.title}</span>
                       <span className="block text-body leading-relaxed mb-2">{item.desc}</span>
-                      <span className="block text-sm text-accent">{item.proof}</span>
+                      <span className="block text-sm text-muted">{item.proof}</span>
                     </span>
-                    <span className="hidden sm:block text-right text-muted group-hover:text-accent group-hover:translate-x-1 transition" aria-hidden="true">
-                      →
+                    <span className="hidden sm:block justify-self-end text-muted group-hover:text-accent group-hover:translate-x-1 transition">
+                      <Icon name="arrowRight" className="w-5 h-5" />
                     </span>
                   </Link>
                 </li>
@@ -102,8 +101,8 @@ const Services = () => (
           {/* Education */}
           <section className="grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
             <div className="lg:col-span-4">
-              <h2 className="text-2xl font-display font-semibold text-ink mb-2">Core expertise</h2>
-              <p className="text-lg font-semibold text-ink">Education solutions</p>
+              <h2 className="text-2xl font-display font-bold tracking-tight text-ink mb-2">Core expertise</h2>
+              <p className="font-display font-bold text-base md:text-lg text-ink">Education solutions</p>
             </div>
             <div className="lg:col-span-8">
               <p className="text-xl md:text-2xl leading-relaxed text-ink mb-10">
@@ -113,12 +112,12 @@ const Services = () => (
               <dl className="grid sm:grid-cols-2 gap-x-10 gap-y-8">
                 {educationSolutions.map(([title, desc]) => (
                   <div key={title} className="border-t border-rule pt-4">
-                    <dt className="font-semibold text-ink mb-1">{title}</dt>
+                    <dt className="font-display font-bold text-ink mb-1">{title}</dt>
                     <dd className="text-body leading-relaxed">{desc}</dd>
                   </div>
                 ))}
               </dl>
-              <Link to="/products" className="inline-block mt-10 font-semibold text-accent hover:text-accent-strong transition-colors">
+              <Link to="/products" className="inline-block mt-10 font-display font-bold text-xs uppercase tracking-widest text-accent hover:text-accent-strong transition-colors">
                 See our education products <span aria-hidden="true">→</span>
               </Link>
             </div>
@@ -126,11 +125,11 @@ const Services = () => (
 
           {/* Other sectors */}
           <section className="grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
-            <h2 className="lg:col-span-4 text-2xl font-display font-semibold text-ink">Other sectors we serve</h2>
+            <h2 className="lg:col-span-4 text-2xl font-display font-bold tracking-tight text-ink">Other sectors we serve</h2>
             <ul className="lg:col-span-8 grid md:grid-cols-3 gap-10">
               {otherSectors.map(([title, desc]) => (
                 <li key={title}>
-                  <h3 className="text-xl font-semibold text-ink mb-2">{title}</h3>
+                  <h3 className="font-display font-bold text-lg text-ink mb-2">{title}</h3>
                   <p className="text-body leading-relaxed">{desc}</p>
                 </li>
               ))}
@@ -140,17 +139,17 @@ const Services = () => (
           {/* Ways to work with us */}
           <section className="grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
             <div className="lg:col-span-4">
-              <h2 className="text-2xl font-display font-semibold text-ink mb-2">Ways to work with us</h2>
+              <h2 className="text-2xl font-display font-bold tracking-tight text-ink mb-2">Ways to work with us</h2>
               <p className="text-body">Begin with a focused engagement, evaluate the results, then decide on next steps.</p>
             </div>
             <ol className="lg:col-span-8 divide-y divide-rule">
               {engagements.map(([title, tag, desc], idx) => (
                 <li key={title} className="grid sm:grid-cols-[4rem_1fr] gap-2 py-7 first:pt-0">
-                  <span className="text-lg font-display font-semibold tabular-nums text-accent">{String(idx + 1).padStart(2, "0")}</span>
+                  <span className="font-mono text-sm text-muted">{String(idx + 1).padStart(2, "0")}</span>
                   <div>
                     <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between gap-x-4 gap-y-1 mb-2">
-                      <h3 className="text-xl font-semibold text-ink">{title}</h3>
-                      <span className="text-sm font-medium text-muted">{tag}</span>
+                      <h3 className="font-display font-bold text-lg text-ink">{title}</h3>
+                      <span className="annun">{tag}</span>
                     </div>
                     <p className="text-body leading-relaxed">{desc}</p>
                   </div>
@@ -161,11 +160,11 @@ const Services = () => (
 
           {/* Why work with us */}
           <section className="grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
-            <h2 className="lg:col-span-4 text-2xl font-display font-semibold text-ink">Why work with us</h2>
+            <h2 className="lg:col-span-4 text-2xl font-display font-bold tracking-tight text-ink">Why work with us</h2>
             <ul className="lg:col-span-8 grid md:grid-cols-3 gap-10">
               {reasons.map(([title, desc]) => (
                 <li key={title}>
-                  <h3 className="text-xl font-semibold text-ink mb-2">{title}</h3>
+                  <h3 className="font-display font-bold text-lg text-ink mb-2">{title}</h3>
                   <p className="text-body leading-relaxed">{desc}</p>
                 </li>
               ))}

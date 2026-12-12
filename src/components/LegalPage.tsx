@@ -6,7 +6,7 @@ import { Link, useLocation } from "react-router-dom";
 
 export const LegalSection = ({ id, title, children }: { id: string; title: string; children: ReactNode }) => (
   <section id={id} aria-labelledby={`${id}-heading`} className="scroll-mt-28 pt-10 mt-10 border-t border-rule first:mt-0 first:pt-0 first:border-t-0">
-    <h2 id={`${id}-heading`} className="text-2xl font-display font-semibold text-ink mb-4">{title}</h2>
+    <h2 id={`${id}-heading`} className="text-xl md:text-2xl font-display font-bold tracking-tight text-ink mb-4">{title}</h2>
     {children}
   </section>
 );
@@ -37,10 +37,13 @@ const LegalPage = ({ label, title, updated, lead, children }: {
     .map((child) => (child as ReactElement<{ id: string; title: string }>).props);
 
   const contents = (
-    <ol className="space-y-1 text-sm">
-      {sections.map((s) => (
+    <ol className="space-y-0.5 text-sm">
+      {sections.map((s, i) => (
         <li key={s.id}>
-          <a href={`#${s.id}`} className="block py-1 text-muted hover:text-accent transition-colors">{s.title}</a>
+          <a href={`#${s.id}`} className="grid grid-cols-[2rem_1fr] py-1 text-body hover:text-accent transition-colors">
+            <span className="font-mono text-xs text-muted pt-0.5" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+            {s.title}
+          </a>
         </li>
       ))}
     </ol>
@@ -48,11 +51,10 @@ const LegalPage = ({ label, title, updated, lead, children }: {
 
   return (
     <article className="bg-paper text-body">
-      <header className="max-w-6xl mx-auto px-4 pt-20 pb-14">
-        <p className="text-sm font-medium text-accent mb-4">{label}</p>
-        <h1 className="text-5xl md:text-6xl font-display font-semibold tracking-tight text-ink mb-6">{title}</h1>
-        <p className="text-sm text-muted">
-          Last updated <time dateTime={updated}>{formatDate(updated)}</time>
+      <header className="max-w-6xl mx-auto px-4 pt-16 md:pt-20 pb-12">
+        <h1 className="text-4xl md:text-5xl font-display font-bold tracking-tight leading-tight text-ink mb-6">{title}</h1>
+        <p className="font-mono text-xs uppercase tracking-widest text-muted">
+          {label} · Last updated <time dateTime={updated}>{formatDate(updated)}</time>
         </p>
       </header>
 
@@ -61,26 +63,26 @@ const LegalPage = ({ label, title, updated, lead, children }: {
           {/* Contents: sticky beside the text on large screens, collapsible above it on small ones */}
           <nav aria-label="On this page" className="lg:col-span-3 print:hidden">
             <div className="hidden lg:block sticky top-28">
-              <p className="text-sm font-semibold text-ink mb-3">On this page</p>
+              <p className="annun mb-3">On this page</p>
               {contents}
             </div>
-            <details className="lg:hidden mb-10 rounded-lg border border-rule bg-surface px-4 py-3">
-              <summary className="cursor-pointer text-sm font-semibold text-ink">On this page</summary>
+            <details className="lg:hidden mb-10 rounded-sm border border-rule bg-surface px-4 py-3">
+              <summary className="cursor-pointer annun text-ink">On this page</summary>
               <div className="mt-3">{contents}</div>
             </details>
           </nav>
 
           <div
-            className="lg:col-span-8 lg:col-start-5 max-w-[68ch] text-lg leading-relaxed text-body
+            className="lg:col-span-8 lg:col-start-5 max-w-[68ch] text-base md:text-lg leading-relaxed text-body
               [&_p]:mb-4 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-4 [&_li]:mb-2 [&_li]:pl-1 [&_li]:marker:text-muted
               [&_strong]:font-semibold [&_strong]:text-ink
               [&_a]:text-accent [&_a]:underline [&_a]:decoration-accent/40 [&_a]:underline-offset-4 [&_a:hover]:decoration-current"
           >
-            <p className="!mb-12 text-2xl leading-snug text-ink">{lead}</p>
+            <p className="!mb-12 text-xl md:text-2xl leading-snug text-ink">{lead}</p>
             {children}
 
             <aside className="mt-14 pt-10 border-t border-rule print:hidden">
-              <h2 className="text-sm font-semibold text-ink mb-3">Related</h2>
+              <h2 className="annun mb-3">Related</h2>
               <ul className="!list-none !pl-0 flex flex-wrap gap-x-6 gap-y-1 text-base">
                 {related.filter((r) => r.to !== pathname).map((r) => (
                   <li key={r.to} className="!pl-0"><Link to={r.to}>{r.label}</Link></li>

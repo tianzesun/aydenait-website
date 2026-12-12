@@ -3,10 +3,12 @@ import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import { Analytics } from "@vercel/analytics/react";
 import App from "./App";
-// Inter is self-hosted (no request to Google Fonts); the body font is set in index.css
-import "@fontsource-variable/inter";
-// Source Serif 4 is the display face for headings (font-display in tailwind.config.js)
-import "@fontsource-variable/source-serif-4";
+// Atkinson Hyperlegible Next (Braille Institute, designed for legibility) is the text face; self-hosted, set in index.css
+import "@fontsource-variable/atkinson-hyperlegible-next";
+// B612 (headings, controls, figures) and B612 Mono (labels, codes): font-display and font-mono in tailwind.config.js
+import "@fontsource/b612/latin-400.css";
+import "@fontsource/b612/latin-700.css";
+import "@fontsource/b612-mono/latin-400.css";
 import "./index.css";
 
 const app = (

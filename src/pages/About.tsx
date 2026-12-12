@@ -32,12 +32,11 @@ const About = () => (
     <article className="bg-paper text-body">
       {/* Hero */}
       <header className="relative overflow-hidden">
-        <div className="relative max-w-6xl mx-auto px-4 pt-20 pb-20">
-          <div className="grid lg:grid-cols-12 gap-10 items-end">
+        <div className="relative max-w-6xl mx-auto px-4 pt-12 md:pt-20 pb-16">
+          <div className="grid lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-7">
-              <p className="text-sm font-medium text-accent mb-4">About us · Toronto</p>
-              <h1 className="text-5xl md:text-6xl font-display font-semibold tracking-tight text-ink mb-6">About AydenAIT</h1>
-              <p className="text-2xl md:text-[1.7rem] leading-snug text-body">
+              <h1 className="text-4xl sm:text-5xl font-display font-bold tracking-tight leading-[1.08] text-ink mb-6">About AydenAIT</h1>
+              <p className="text-xl md:text-2xl leading-snug text-body">
                 A Toronto-based AI product engineering company. We build AI products and custom AI solutions that people can check.
               </p>
             </div>
@@ -46,11 +45,11 @@ const About = () => (
                 Our grading, academic-integrity and workload platforms are in use in higher education, and we bring
                 the same standards to civic services, finance and business.
               </p>
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-                <BookingLink arrow className="px-6 py-3 rounded-full bg-ink text-white font-semibold hover:bg-accent transition-colors">
+              <div className="flex flex-wrap items-center gap-3">
+                <BookingLink arrow className="key">
                   Book a free consultation
                 </BookingLink>
-                <Link to="/products" className="font-semibold text-ink hover:text-accent transition-colors">
+                <Link to="/products" className="key-ghost">
                   See our products <span aria-hidden="true">→</span>
                 </Link>
               </div>
@@ -63,7 +62,7 @@ const About = () => (
         <div className="max-w-6xl mx-auto px-4">
           {/* Our story */}
           <section className="grid lg:grid-cols-12 gap-6 py-20">
-            <h2 className="lg:col-span-4 text-2xl font-display font-semibold text-ink">Our story</h2>
+            <h2 className="lg:col-span-4 text-2xl font-display font-bold tracking-tight text-ink">Our story</h2>
             <div className="lg:col-span-8 space-y-5">
               <p className="text-xl md:text-2xl leading-relaxed text-ink">
                 Our work began inside the university, with challenges faculty and staff face every term:
@@ -86,19 +85,19 @@ const About = () => (
           {/* Our team (hidden until src/data/team.ts has entries) */}
           {team.length > 0 && (
             <section className="grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
-              <h2 className="lg:col-span-4 text-2xl font-display font-semibold text-ink">Our team</h2>
+              <h2 className="lg:col-span-4 text-2xl font-display font-bold tracking-tight text-ink">Our team</h2>
               <ul className="lg:col-span-8 grid sm:grid-cols-2 gap-10">
                 {team.map((person) => (
                   <li key={person.name} className="flex gap-5">
                     {person.photo && (
-                      <img src={person.photo} alt="" loading="lazy" className="w-20 h-20 shrink-0 rounded-full object-cover border border-rule" />
+                      <img src={person.photo} alt="" loading="lazy" className="w-20 h-20 shrink-0 rounded-sm object-cover border border-rule" />
                     )}
                     <div>
-                      <h3 className="text-xl font-semibold text-ink">{person.name}</h3>
-                      <p className="text-accent text-sm font-medium mb-3">{person.role}</p>
+                      <h3 className="font-display font-bold text-lg text-ink">{person.name}</h3>
+                      <p className="font-mono text-xs uppercase tracking-widest text-muted mb-3">{person.role}</p>
                       <p className="text-body text-sm leading-relaxed">{person.bio}</p>
                       {person.linkedin && (
-                        <a href={person.linkedin} target="_blank" rel="noopener noreferrer" className="inline-block mt-3 text-sm text-accent hover:text-accent-strong transition-colors">
+                        <a href={person.linkedin} target="_blank" rel="noopener noreferrer" className="inline-block mt-3 text-sm link">
                           {person.name} on LinkedIn <span aria-hidden="true">↗</span>
                         </a>
                       )}
@@ -111,25 +110,25 @@ const About = () => (
 
           {/* What we do */}
           <section className="grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
-            <h2 className="lg:col-span-4 text-2xl font-display font-semibold text-ink">What we do</h2>
+            <h2 className="lg:col-span-4 text-2xl font-display font-bold tracking-tight text-ink">What we do</h2>
             <div className="lg:col-span-8">
               <p className="text-xl md:text-2xl leading-relaxed text-ink mb-10">We work in two complementary ways.</p>
               <div className="grid md:grid-cols-2 gap-10">
                 <div>
-                  <h3 className="text-xl font-semibold text-ink mb-3">We build products</h3>
+                  <h3 className="font-display font-bold text-lg text-ink mb-3">We build products</h3>
                   <p className="text-body leading-relaxed mb-4">
                     Our own platforms for grading, academic integrity, workload planning, civic information and financial
                     analysis. Each is designed, built and supported by our team.
                   </p>
-                  <Link to="/products" className="font-semibold text-accent hover:text-accent-strong transition-colors">See our products <span aria-hidden="true">→</span></Link>
+                  <Link to="/products" className="font-display font-bold text-xs uppercase tracking-widest text-accent hover:text-accent-strong transition-colors">See our products <span aria-hidden="true">→</span></Link>
                 </div>
                 <div>
-                  <h3 className="text-xl font-semibold text-ink mb-3">We consult and build for clients</h3>
+                  <h3 className="font-display font-bold text-lg text-ink mb-3">We consult and build for clients</h3>
                   <p className="text-body leading-relaxed mb-4">
                     AI readiness assessments, strategy, custom development and integration for institutions and businesses
                     that want AI working inside their own systems.
                   </p>
-                  <Link to="/services" className="font-semibold text-accent hover:text-accent-strong transition-colors">Explore our services <span aria-hidden="true">→</span></Link>
+                  <Link to="/services" className="font-display font-bold text-xs uppercase tracking-widest text-accent hover:text-accent-strong transition-colors">Explore our services <span aria-hidden="true">→</span></Link>
                 </div>
               </div>
             </div>
@@ -137,20 +136,20 @@ const About = () => (
 
           {/* What we've built */}
           <section className="grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
-            <h2 className="lg:col-span-4 text-2xl font-display font-semibold text-ink">What we've built</h2>
+            <h2 className="lg:col-span-4 text-2xl font-display font-bold tracking-tight text-ink">What we've built</h2>
             <ul className="lg:col-span-8 divide-y divide-rule [&>li:first-child>a]:pt-0">
               {projects.filter((p) => p.productPage).map((project) => (
                 <li key={project.title}>
                   <Link to={`/products/${project.productPage!.slug}`} className="group grid sm:grid-cols-12 gap-2 items-baseline py-5">
-                    <span className="sm:col-span-5 text-lg font-semibold text-ink group-hover:text-accent transition-colors">
+                    <span className="sm:col-span-5 font-display font-bold text-base md:text-lg text-ink group-hover:text-accent transition-colors">
                       {project.title}
                       {project.stage && (
-                        <span className="ml-2 align-middle text-xs font-semibold px-2 py-0.5 rounded-full border border-mark-ink/20 bg-mark text-mark-ink">{project.stage}</span>
+                        <span className="ml-2 align-middle tag text-caution">{project.stage}</span>
                       )}
                     </span>
                     <span className="sm:col-span-6 text-body">{project.summary}</span>
-                    <span className="hidden sm:block sm:col-span-1 text-right text-muted group-hover:text-accent group-hover:translate-x-1 transition" aria-hidden="true">
-                      →
+                    <span className="hidden sm:block sm:col-span-1 justify-self-end text-muted group-hover:text-accent group-hover:translate-x-1 transition">
+                      <Icon name="arrowRight" className="w-5 h-5" />
                     </span>
                   </Link>
                 </li>
@@ -160,13 +159,13 @@ const About = () => (
 
           {/* How we work */}
           <section className="grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
-            <h2 className="lg:col-span-4 text-2xl font-display font-semibold text-ink">How we work</h2>
+            <h2 className="lg:col-span-4 text-2xl font-display font-bold tracking-tight text-ink">How we work</h2>
             <ol className="lg:col-span-8 divide-y divide-rule">
               {workingPrinciples.map(([title, desc], idx) => (
                 <li key={title} className="grid sm:grid-cols-[4rem_1fr] gap-2 py-7 first:pt-0">
-                  <span className="text-lg font-display font-semibold tabular-nums text-accent">{String(idx + 1).padStart(2, "0")}</span>
+                  <span className="font-mono text-sm text-muted">{String(idx + 1).padStart(2, "0")}</span>
                   <div>
-                    <h3 className="text-xl font-semibold text-ink mb-2">{title}</h3>
+                    <h3 className="font-display font-bold text-lg text-ink mb-2">{title}</h3>
                     <p className="text-body leading-relaxed">{desc}</p>
                   </div>
                 </li>
@@ -176,12 +175,12 @@ const About = () => (
 
           {/* Values */}
           <section className="grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
-            <h2 className="lg:col-span-4 text-2xl font-display font-semibold text-ink">Our core values</h2>
+            <h2 className="lg:col-span-4 text-2xl font-display font-bold tracking-tight text-ink">Our core values</h2>
             <ul className="lg:col-span-8 grid md:grid-cols-3 gap-10">
               {values.map((value) => (
                 <li key={value.title}>
-                  <Icon name={value.icon} className="w-7 h-7 text-accent mb-4" />
-                  <h3 className="text-xl font-semibold text-ink mb-2">{value.title}</h3>
+                  <Icon name={value.icon} className="w-7 h-7 text-body mb-4" />
+                  <h3 className="font-display font-bold text-lg text-ink mb-2">{value.title}</h3>
                   <p className="text-body leading-relaxed">{value.desc}</p>
                 </li>
               ))}

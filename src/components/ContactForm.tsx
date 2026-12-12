@@ -17,8 +17,8 @@ interface ContactFormProps {
 const emptyForm = { name: "", email: "", organization: "", phone: "", message: "", website: "" };
 
 const inputClass =
-  "w-full border bg-surface px-3 py-2.5 text-ink placeholder-muted border-field hover:border-muted rounded-lg focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/30 transition";
-const labelClass = "block mb-1 font-semibold text-body";
+  "w-full border bg-glass px-3 py-2.5 text-ink placeholder-muted border-field hover:border-muted rounded-sm focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/30 transition";
+const labelClass = "block mb-1.5 font-mono text-xs uppercase tracking-widest text-body";
 
 // The single enquiry form used on the Contact page and the Home page assessment section.
 const ContactForm = ({
@@ -73,12 +73,12 @@ const ContactForm = ({
   return (
     <>
       {submitted && (
-        <div ref={resultRef} tabIndex={-1} role="status" className="mb-6 p-3 bg-green-50 border border-green-700/30 rounded-lg text-green-900">
-          <span aria-hidden="true">✓ </span>Thanks, we've received your message and will reply within 1 business day.
+        <div ref={resultRef} tabIndex={-1} role="status" className="mb-6 p-3 bg-live/10 border border-live/50 rounded-sm text-ink">
+          <span className="tag text-live mr-2">Sent</span>Thanks, we've received your message and will reply within 1 business day.
           {BOOKING_URL && (
             <>
               {" "}Want to pick a time now?{" "}
-              <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-4">
+              <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="link font-semibold">
                 Book a call<span className="sr-only"> (opens Calendly in a new tab)</span>
               </a>
             </>
@@ -86,29 +86,29 @@ const ContactForm = ({
         </div>
       )}
       {error && (
-        <div ref={resultRef} tabIndex={-1} role="alert" className="mb-6 p-3 bg-red-50 border border-red-700/30 rounded-lg text-red-900">
-          <span aria-hidden="true">✗ </span>{error}
+        <div ref={resultRef} tabIndex={-1} role="alert" className="mb-6 p-3 bg-warning/10 border border-warning/50 rounded-sm text-ink">
+          <span className="tag text-warning mr-2">Not sent</span>{error}
         </div>
       )}
       <form method="post" onSubmit={handleSubmit} className="grid md:grid-cols-2 gap-5">
         <div className={half}>
-          <label htmlFor={id("name")} className={labelClass}>Name<span className="text-red-700">*</span></label>
+          <label htmlFor={id("name")} className={labelClass}>Name<span className="text-warning" aria-hidden="true"> *</span></label>
           <input type="text" id={id("name")} name="name" autoComplete="name" maxLength={200}
             value={formData.name} onChange={handleChange} required className={inputClass} />
         </div>
         <div className={half}>
-          <label htmlFor={id("email")} className={labelClass}>Email<span className="text-red-700">*</span></label>
+          <label htmlFor={id("email")} className={labelClass}>Email<span className="text-warning" aria-hidden="true"> *</span></label>
           <input type="email" id={id("email")} name="email" autoComplete="email" maxLength={254}
             value={formData.email} onChange={handleChange} required className={inputClass} />
         </div>
         <div className={half}>
-          <label htmlFor={id("organization")} className={labelClass}>Organization <span className="font-normal text-muted">(optional)</span></label>
+          <label htmlFor={id("organization")} className={labelClass}>Organization <span className="normal-case tracking-normal font-sans text-muted">(optional)</span></label>
           <input type="text" id={id("organization")} name="organization" autoComplete="organization" maxLength={200}
             placeholder="University, city or company"
             value={formData.organization} onChange={handleChange} className={inputClass} />
         </div>
         <div className={half}>
-          <label htmlFor={id("phone")} className={labelClass}>Phone <span className="font-normal text-muted">(optional)</span></label>
+          <label htmlFor={id("phone")} className={labelClass}>Phone <span className="normal-case tracking-normal font-sans text-muted">(optional)</span></label>
           <input type="tel" id={id("phone")} name="phone" autoComplete="tel" maxLength={50}
             value={formData.phone} onChange={handleChange} className={inputClass} />
         </div>
@@ -118,7 +118,7 @@ const ContactForm = ({
             value={formData.website} onChange={handleChange} />
         </div>
         <div className="md:col-span-2">
-          <label htmlFor={id("message")} className={labelClass}>Message<span className="text-red-700">*</span></label>
+          <label htmlFor={id("message")} className={labelClass}>Message<span className="text-warning" aria-hidden="true"> *</span></label>
           {/* The placeholder disappears once typing starts, so the guidance also lives here */}
           <p id={id("message-hint")} className="mb-2 text-sm text-muted">A sentence or two is enough: the task, who does it now, and any constraints.</p>
           <textarea id={id("message")} name="message" rows={layout === "split" ? 7 : 5} maxLength={5000}
@@ -128,12 +128,12 @@ const ContactForm = ({
         </div>
         <div className="md:col-span-2 flex flex-col md:flex-row md:items-center md:justify-between gap-4 mt-1">
           <p className="text-xs text-muted">
-            We reply within 1 business day. Your information is kept confidential and an NDA is available on request. See our <Link to="/privacy" className="underline hover:text-body">privacy policy</Link> and <Link to="/security" className="underline hover:text-body">security practices</Link>.
+            We reply within 1 business day. Your information is kept confidential and an NDA is available on request. See our <Link to="/privacy" className="link">privacy policy</Link> and <Link to="/security" className="link">security practices</Link>.
           </p>
           <button
             type="submit"
             disabled={isSubmitting || !isReady}
-            className="shrink-0 whitespace-nowrap px-8 py-3 rounded-full bg-ink text-white font-semibold hover:bg-accent transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="key shrink-0 whitespace-nowrap px-8 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {/* Before the script loads the button can't send yet; say so instead of just looking greyed out */}
             {!isReady ? "Loading…" : isSubmitting ? "Sending…" : submitLabel}

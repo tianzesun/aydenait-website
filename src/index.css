@@ -2,16 +2,77 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Visible keyboard focus everywhere. In the base layer so focus:outline-none + ring utilities still win. */
-@layer base {
-  :focus-visible {
-    outline: 2px solid theme('colors.accent.DEFAULT');
-    outline-offset: 2px;
-  }
+/* Theme tokens (RGB triplets, read by tailwind.config.js).
+   Light is approach-chart paper; dark is display glass. Both are first-class.
+   public/theme-init.js sets data-theme before first paint: the visitor's saved choice, else the OS setting.
+   Without JavaScript the media query below still follows the OS. */
+:root {
+  color-scheme: light;
+  --c-paper: 240 242 244;
+  --c-surface: 255 255 255;
+  --c-bezel: 226 230 234;
+  --c-glass: 250 251 252;
+  --c-ink: 10 16 23;
+  --c-body: 51 64 77;
+  --c-muted: 86 98 111;
+  --c-rule: 201 208 215;
+  --c-field: 122 133 145;
+  --c-accent: 8 104 127;
+  --c-accent-strong: 5 75 92;
+  --c-computed: 161 25 127;
+  --c-live: 17 112 63;
+  --c-caution: 134 85 0;
+  --c-warning: 179 38 30;
+  --c-on-accent: 255 255 255;
+}
 
-  /* The footer is dark, so its focus outline is white */
-  footer :focus-visible {
-    outline-color: theme('colors.white');
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --c-paper: 7 11 16;
+    --c-surface: 14 20 28;
+    --c-bezel: 21 29 39;
+    --c-glass: 3 6 10;
+    --c-ink: 233 238 243;
+    --c-body: 179 191 203;
+    --c-muted: 135 148 162;
+    --c-rule: 34 45 58;
+    --c-field: 90 104 120;
+    --c-accent: 76 211 234;
+    --c-accent-strong: 155 233 246;
+    --c-computed: 232 106 214;
+    --c-live: 82 217 144;
+    --c-caution: 240 180 64;
+    --c-warning: 255 107 94;
+    --c-on-accent: 4 20 26;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --c-paper: 7 11 16;
+  --c-surface: 14 20 28;
+  --c-bezel: 21 29 39;
+  --c-glass: 3 6 10;
+  --c-ink: 233 238 243;
+  --c-body: 179 191 203;
+  --c-muted: 135 148 162;
+  --c-rule: 34 45 58;
+  --c-field: 90 104 120;
+  --c-accent: 76 211 234;
+  --c-accent-strong: 155 233 246;
+  --c-computed: 232 106 214;
+  --c-live: 82 217 144;
+  --c-caution: 240 180 64;
+  --c-warning: 255 107 94;
+  --c-on-accent: 4 20 26;
+}
+
+@layer base {
+  /* Visible keyboard focus everywhere, in the control colour */
+  :focus-visible {
+    outline: 2px solid rgb(var(--c-accent));
+    outline-offset: 2px;
   }
 
   /* A long unbroken string (a URL, an email, a product name) wraps inside its box instead of
@@ -20,28 +81,61 @@
     overflow-wrap: anywhere;
   }
 
-  /* Paragraphs avoid ending on a single word (Chrome, Safari; other browsers wrap as before) */
   p, li, dd {
     text-wrap: pretty;
   }
 
-  /* The text cursor in fields carries the accent, like focus */
   input, textarea {
-    caret-color: theme('colors.accent.DEFAULT');
+    caret-color: rgb(var(--c-accent));
   }
 
-  /* Even line lengths in headings, so a title never ends on a single orphaned word */
   h1, h2, h3 {
     text-wrap: balance;
   }
+
+  /* Codes and labels ("01", "SYS 05/08") break only at spaces, never inside a code */
+  .font-mono, .annun, .tag {
+    overflow-wrap: normal;
+  }
+
+  /* Figures line up like instrument readouts */
+  .font-display {
+    font-variant-numeric: tabular-nums;
+  }
 }
 
-/* Serif display face for page and section headings. Slightly tighter than its default spacing at large sizes.
-   In the components layer so tracking-* utilities (e.g. tracking-tight on page h1s) still win. */
+/* The system's primitives. Pages compose these with plain Tailwind; don't add variants. */
 @layer components {
-  .font-display {
-    letter-spacing: -0.012em;
-    font-optical-sizing: auto;
+  /* Primary action: a lit softkey */
+  .key {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-sm bg-accent text-on-accent font-display font-bold text-sm uppercase tracking-wider transition-colors hover:bg-accent-strong;
+  }
+  /* Secondary action: an unlit softkey */
+  .key-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-sm border border-field text-ink font-display font-bold text-sm uppercase tracking-wider transition-colors hover:border-accent hover:text-accent;
+  }
+  /* Annunciator label: what a section, field or readout is */
+  .annun {
+    @apply font-mono text-xs uppercase tracking-widest text-muted;
+  }
+  /* Status annunciation: a boxed word in its role colour (text-live, text-caution, text-computed, text-accent) */
+  .tag {
+    @apply inline-flex items-center px-1.5 py-0.5 rounded-sm border border-current font-mono text-xs uppercase tracking-wider leading-none;
+  }
+  /* Inline link inside text */
+  .link {
+    @apply text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:text-accent-strong hover:decoration-current;
+  }
+  /* A tick scale: a one-pixel rule with minor ticks every 8px and major ticks every 40px */
+  .ticks {
+    height: 7px;
+    border-bottom: 1px solid rgb(var(--c-rule));
+    background-image:
+      repeating-linear-gradient(to right, rgb(var(--c-field)) 0 1px, transparent 1px 40px),
+      repeating-linear-gradient(to right, rgb(var(--c-rule)) 0 1px, transparent 1px 8px);
+    background-size: 100% 7px, 100% 3px;
+    background-position: left bottom, left bottom;
+    background-repeat: no-repeat;
   }
 }
 
@@ -50,16 +144,16 @@ html {
 }
 
 body {
-  font-family: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-  background: theme('colors.paper');
-  color: theme('colors.ink');
+  font-family: 'Atkinson Hyperlegible Next Variable', ui-sans-serif, system-ui, sans-serif;
+  background: rgb(var(--c-paper));
+  color: rgb(var(--c-ink));
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
-  background-color: theme('colors.mark.DEFAULT');
-  color: theme('colors.ink');
+  background-color: rgb(var(--c-accent) / 0.28);
+  color: rgb(var(--c-ink));
 }
 
 ::-webkit-scrollbar {
@@ -68,29 +162,19 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: theme('colors.paper');
+  background: rgb(var(--c-paper));
 }
 
 ::-webkit-scrollbar-thumb {
-  background: theme('colors.ink / 20%');
-  border-radius: 4px;
+  background: rgb(var(--c-ink) / 0.2);
+  border-radius: 2px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: theme('colors.ink / 35%');
+  background: rgb(var(--c-ink) / 0.35);
 }
 
-/* Page fade-in on route changes (App.tsx). The reduced-motion rule below turns it off. */
-@keyframes page-in {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: none; }
-}
-
-.animate-page-in {
-  animation: page-in 0.3s ease-out;
-}
-
-/* Respect the OS "reduce motion" setting: stop looping and entrance animations and smooth scrolling */
+/* Respect the OS "reduce motion" setting: stop entrance animations, the display wipe and smooth scrolling */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -99,5 +183,15 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  :root, :root[data-theme="dark"] {
+    color-scheme: light;
+    --c-paper: 255 255 255;
+    --c-surface: 255 255 255;
+    --c-ink: 0 0 0;
+    --c-body: 30 30 30;
   }
 }

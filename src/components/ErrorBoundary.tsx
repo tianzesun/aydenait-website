@@ -23,26 +23,27 @@ class ErrorBoundary extends Component<{ children: ReactNode }, State> {
     return (
       <section className="min-h-[70vh] flex items-center justify-center px-4 py-16">
         <div className="max-w-md text-center">
-          <h1 className="text-3xl font-display font-semibold text-ink mb-4">Something went wrong</h1>
+          <p className="annun text-warning mb-4">Page error</p>
+          <h1 className="text-3xl font-display font-bold tracking-tight text-ink mb-4">Something went wrong</h1>
           <p className="text-body mb-8">
             This page couldn't be displayed. Please reload it, or email{" "}
-            <a className="text-accent underline" href="mailto:contact@aydenait.com">contact@aydenait.com</a> if the
+            <a className="link" href="mailto:contact@aydenait.com">contact@aydenait.com</a> if the
             problem continues.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="px-6 py-3 rounded-full bg-ink text-white font-semibold hover:bg-accent transition-colors"
+              className="key"
             >
               Reload the page
             </button>
             {/* Plain link, not <Link>: a full page load starts the app fresh */}
-            <a href="/" className="px-6 py-3 rounded-full border border-rule text-ink font-semibold hover:bg-ink/5 transition-colors">
+            <a href="/" className="key-ghost">
               Go to Home
             </a>
           </div>
-          <p className="mt-8 text-xs text-muted">Reference: {this.state.refId}</p>
+          <p className="mt-8 font-mono text-xs uppercase tracking-widest text-muted">Reference: {this.state.refId}</p>
         </div>
       </section>
     );

@@ -2,19 +2,28 @@
 // Keep claims here to what has been approved for public use.
 export type Project = {
   title: string;
+  // Label for the softkeys on the Home display, when the title is too long for one (e.g. "Faculty Workload")
+  shortTitle?: string;
   sector: "Higher education" | "Civic services" | "Financial services";
   summary: string;
   desc: string;
   highlights: string[];
   // Where it is in use, shown on the card and product page. Only with that institution's approval.
   deployment?: string;
+  // A line that must travel with the product wherever it is shown, e.g. that it is independent of a public body
+  disclaimer?: string;
   // Release stage when it isn't in full production yet, e.g. "Pilot" or "Beta"
   stage?: string;
   // Public live site or demo, linked from the card and product page
   liveUrl?: string;
   // Images live in public/projects/. Use demo data only: no real student, staff or client details.
   // srcSet: the same image at other widths (WebP in public/projects/), so phones download a smaller file
-  screenshots?: { src: string; srcSet?: string; alt: string }[];
+  // The first screenshot is a desktop capture, shown in a browser frame on the Products and product pages.
+  // Phone captures (device: "phone", with their pixel size and a short caption) are shown in the product page's
+  // "Screens" section; the first one is also the Home hero when the product is featured.
+  // illustration: true marks a drawn mock-up standing in until a real capture is supplied. It is captioned
+  // "Illustration" (not "Demo data") everywhere it appears, and its alt text says it is not a real screen.
+  screenshots?: { src: string; srcSet?: string; alt: string; device?: "phone"; width?: number; height?: number; caption?: string; illustration?: boolean }[];
   // Optional detail page at /products/<slug> (also add the URL to public/sitemap.xml).
   // Sections left out are not shown, so only fill in what has been approved for publication.
   productPage?: {
@@ -22,6 +31,9 @@ export type Project = {
     challenge: string[];
     approach: { title: string; text: string }[];
     humanReview: string;
+    // The two halves of humanReview, one line each, for the display's trace strip:
+    // what the system computes (magenta) and what people decide (cyan). Restate humanReview; add no new claims.
+    checkpoint: { computes: string; decides: string };
     // Measured outcomes only, e.g. { value: "40%", label: "less time per review" }
     results?: { value: string; label: string }[];
     // Only with the person's written approval
@@ -29,13 +41,21 @@ export type Project = {
   };
 };
 
+// Systems AydenAIT has built. The Home display and the Products page show this many slots; the ones not yet
+// in the list above appear as "to be published" until their entries (and approval to publish) are added.
+export const TOTAL_SYSTEMS = 8;
+
 export const projects: Project[] = [
   {
     title: "Faculty Workload Management System",
+    shortTitle: "Faculty Workload",
     sector: "Higher education",
     summary: "Course assignments, workload tracking and term planning for academic departments.",
     desc: "Built for a department covering Computer Science, Mathematics and Statistics, it replaces spreadsheets and manual steps with one system, from planning next term to the dean's office paperwork.",
     highlights: ["Course assignments and term planning", "Faculty workload and service-role tracking", "Policy-based workload calculations"],
+    screenshots: [
+      { src: "/projects/mock/faculty-workload.svg", alt: "Illustrative mock-up of Faculty Workload Management System (sample data, not a real screen): term planning: a faculty workload table with load bars against the department norm, and a policy-check panel of three flags waiting for the chair", illustration: true },
+    ],
     productPage: {
       slug: "faculty-workload",
       challenge: [
@@ -50,6 +70,7 @@ export const projects: Project[] = [
         { title: "Approvals and reports", text: "Assignments move from draft to submitted to approved, and the system produces the reports and letters a dean's office needs." },
       ],
       humanReview: "The system does the calculations; people make the decisions. Course assignments and workload decisions stay with the department.",
+      checkpoint: { computes: "Calculates workloads and plans the term.", decides: "Course assignments and workload decisions stay with the department." },
     },
   },
   {
@@ -58,6 +79,9 @@ export const projects: Project[] = [
     summary: "Code similarity and AI-authorship detection that produces evidence, not just a score.",
     desc: "Built for programming courses at schools and universities. Faculty review the riskiest cases first, and each case comes with the evidence an academic-integrity committee needs.",
     highlights: ["Multiple similarity engines combined by a learned fusion model", "AI-generated code detector", "Professor-facing review workspace"],
+    screenshots: [
+      { src: "/projects/mock/codeprovenance.svg", alt: "Illustrative mock-up of CodeProvenance (sample data, not a real screen): ranked similarity cases, two submissions side by side with matching structure highlighted, the signal scores, and the instructor decision still pending", illustration: true },
+    ],
     productPage: {
       slug: "codeprovenance",
       challenge: [
@@ -75,6 +99,7 @@ export const projects: Project[] = [
         { value: "8", label: "similarity signals combined into one evidence-backed result" },
       ],
       humanReview: "CodeProvenance flags cases; people decide them. A faculty member reviews the evidence before anything goes further, and the outcome rests with the instructor and the institution's own integrity process.",
+      checkpoint: { computes: "Flags cases with similarity and AI-authorship evidence.", decides: "A faculty member reviews the evidence; the outcome rests with the instructor." },
     },
   },
   {
@@ -83,6 +108,9 @@ export const projects: Project[] = [
     summary: "AI-assisted, rubric-based grading for programming courses, with a human in the loop.",
     desc: "Professors build the rubric, students submit code, and an AI pipeline scores each submission against the professor's own criteria. The whole teaching team grades together, each in their own role.",
     highlights: ["Human-in-the-loop review of every score", "Academic-integrity checks", "Course and rubric analytics"],
+    screenshots: [
+      { src: "/projects/mock/deeprubric.svg", alt: "Illustrative mock-up of DeepRubric (sample data, not a real screen): a submission with its test results beside the rubric, AI-proposed scores next to the final scores a grader confirms", illustration: true },
+    ],
     productPage: {
       slug: "deeprubric",
       challenge: [
@@ -96,6 +124,7 @@ export const projects: Project[] = [
         { title: "Course and rubric analytics", text: "Analytics show where students struggle and where grading is inconsistent, across the course and each rubric." },
       ],
       humanReview: "Every score is reviewed by a person. The AI proposes a score against the rubric; the professor and teaching team decide the grade.",
+      checkpoint: { computes: "Proposes a score against the rubric.", decides: "The professor and teaching team decide the grade." },
     },
   },
   {
@@ -105,6 +134,9 @@ export const projects: Project[] = [
     summary: "Exam administration: rosters, seating and personalized exam documents.",
     desc: "Built for courses large enough that preparing an exam by hand takes days. It handles everything from the roster to the exam-day package, and works alongside Crowdmark rather than replacing it.",
     highlights: ["Roster import and automatic seating", "Personalized exam PDFs with QR verification", "Seating maps, signature lists and exam-day packages"],
+    screenshots: [
+      { src: "/projects/mock/examflow.svg", alt: "Illustrative mock-up of ExamFlow (sample data, not a real screen): a room list, the seating map for one hall, and the generated exam documents waiting for staff approval", illustration: true },
+    ],
     productPage: {
       slug: "examflow",
       challenge: [
@@ -117,6 +149,7 @@ export const projects: Project[] = [
         { title: "Everything for exam day", text: "Seating maps, signature lists and a complete administration package are produced in one step." },
       ],
       humanReview: "ExamFlow prepares the documents; staff check and approve them. Access is limited by role, and every action is recorded in an audit log.",
+      checkpoint: { computes: "Prepares rosters, seating and exam documents.", decides: "Staff check and approve them." },
     },
   },
   {
@@ -126,8 +159,29 @@ export const projects: Project[] = [
     desc: "Residents ask by typing or by voice, on a phone or computer. When the assistant doesn't know an answer, it says so instead of guessing. An independent project, not affiliated with or endorsed by the City of Markham.",
     highlights: ["Conversational access to city information", "Answers grounded in published municipal data", "Source citations for every answer"],
     stage: "Beta",
+    disclaimer: "Independent project, not affiliated with or endorsed by the City of Markham.",
     liveUrl: "https://heymarkham.vercel.app/",
-    screenshots: [{ src: "/projects/hey-markham-1440.webp", srcSet: "/projects/hey-markham-800.webp 800w, /projects/hey-markham-1440.webp 1440w", alt: "Hey Markham home page with the assistant chat window" }],
+    screenshots: [
+      { src: "/projects/hey-markham-1440.webp", srcSet: "/projects/hey-markham-800.webp 800w, /projects/hey-markham-1440.webp 1440w", alt: "Hey Markham home page with the assistant chat window" },
+      {
+        src: "/projects/hey-markham-phone-1080.webp",
+        srcSet: "/projects/hey-markham-phone-576.webp 576w, /projects/hey-markham-phone-1080.webp 1080w",
+        alt: "Hey Markham on a phone: today's weather, a curbside pickup reminder, a pool closure and two road notices, a local offer, and the question box with \"When is property tax due?\"",
+        device: "phone",
+        width: 1080,
+        height: 2318,
+        caption: "Home: today's pickup, local notices and the question box",
+      },
+      {
+        src: "/projects/hey-markham-phone-my-markham-1080.webp",
+        srcSet: "/projects/hey-markham-phone-my-markham-576.webp 576w, /projects/hey-markham-phone-my-markham-1080.webp 1080w",
+        alt: "The My Markham screen on a phone: ward and pickup day, winter rules for snow plows and street parking, the ward councillor's contact buttons, and upcoming council meetings",
+        device: "phone",
+        width: 1080,
+        height: 2312,
+        caption: "My Markham: ward, pickup day, winter parking rules and council meetings",
+      },
+    ],
     productPage: {
       slug: "hey-markham",
       challenge: [
@@ -145,6 +199,7 @@ export const projects: Project[] = [
         { value: "41", label: "answers checked against official sources in the beta demo, and growing" },
       ],
       humanReview: "Every answer shows its source, so residents can check it for themselves. The city's own published information remains the authority.",
+      checkpoint: { computes: "Answers from published city data, citing the source.", decides: "Residents check the source; the city's own information remains the authority." },
     },
   },
   {
@@ -153,6 +208,9 @@ export const projects: Project[] = [
     summary: "Options-strategy analysis and risk management with news and sentiment AI.",
     desc: "Built for research and decision support. It combines market data, news and sentiment, and keeps the analysis behind each signal visible. It does not execute trades.",
     highlights: ["News-analysis AI agent", "Multimodal market-sentiment analyzer", "Real-time sentiment quantification for strategy analysis"],
+    screenshots: [
+      { src: "/projects/mock/alphopt.svg", alt: "Illustrative mock-up of AlphOpt (sample data, not a real screen): an iron-condor payoff chart, position risk, a market-sentiment gauge and news headlines scored by the news agent, under a research-only banner", illustration: true },
+    ],
     productPage: {
       slug: "alphopt",
       challenge: [
@@ -165,6 +223,7 @@ export const projects: Project[] = [
         { title: "Real-time sentiment for strategy analysis", text: "Sentiment is quantified in real time and combined with market data for options-strategy and risk analysis." },
       ],
       humanReview: "AlphOpt is for research and decision support; it does not execute trades. Every trading decision stays with the person using it.",
+      checkpoint: { computes: "Analyzes news, sentiment and market data. It does not execute trades.", decides: "Every trading decision stays with the person using it." },
     },
   },
 ];

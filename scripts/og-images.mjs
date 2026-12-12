@@ -1,4 +1,4 @@
-// Renders the brand images in the site's light editorial style:
+// Renders the brand images in the site's Flight Deck style (the dark display theme):
 //   public/og-image.png               site-wide share image (1200x630)
 //   public/og/products/<slug>.png     share image for each product page (1200x630)
 //   public/apple-touch-icon.png       iOS home-screen icon (180x180), from public/logo.svg
@@ -15,26 +15,28 @@ import { projects } from "../src/data/projects.ts";
 
 const root = path.resolve(import.meta.dirname, "..");
 const chrome = process.env.CHROME ?? "google-chrome";
-const fontUrl = (p) => pathToFileURL(path.join(root, "node_modules/@fontsource-variable", p)).href;
-const inter = fontUrl("inter/files/inter-latin-wght-normal.woff2");
-const serif = fontUrl("source-serif-4/files/source-serif-4-latin-wght-normal.woff2");
+const fontUrl = (p) => pathToFileURL(path.join(root, "node_modules", p)).href;
+const text = fontUrl("@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2");
+const b612 = fontUrl("@fontsource/b612/files/b612-latin-700-normal.woff2");
+const b612Mono = fontUrl("@fontsource/b612-mono/files/b612-mono-latin-400-normal.woff2");
 const logoSvg = await fs.readFile(path.join(root, "public", "logo.svg"), "utf8");
 const logo = `data:image/svg+xml;base64,${Buffer.from(logoSvg).toString("base64")}`;
 
 const escape = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-// Colours match the tokens in tailwind.config.js
+// Colours match the dark theme tokens in src/index.css
 const shareCard = ({ label, title, titleSize, summary, footLeft, footRight = "" }) => `<!doctype html><html><head><style>
-@font-face { font-family: Inter; src: url(${inter}) format("woff2"); font-weight: 100 900; }
-@font-face { font-family: "Source Serif"; src: url(${serif}) format("woff2"); font-weight: 200 900; }
-body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #F7F7F5; font-family: Inter; color: #0E1726; }
-.wrap { position: absolute; inset: 0; padding: 76px 90px; box-sizing: border-box; }
-.brand { display: flex; align-items: center; gap: 18px; font-size: 30px; font-weight: 700; letter-spacing: -.01em; }
-.label { display: flex; align-items: center; gap: 14px; margin-top: 54px; font-size: 24px; font-weight: 500; color: #1D4ED8; }
-.stage { font-size: 19px; font-weight: 600; padding: 3px 14px; border-radius: 999px; border: 1px solid rgba(107,78,0,.2); background: #FBEFC4; color: #6B4E00; }
-h1 { font-family: "Source Serif"; font-size: ${titleSize}px; line-height: 1.04; font-weight: 600; letter-spacing: -.015em; margin: 14px 0 26px; max-width: 1000px; text-wrap: balance; }
-p { font-size: 28px; line-height: 1.4; color: #3B4657; margin: 0; max-width: 960px; }
-.rule { position: absolute; left: 90px; right: 90px; bottom: 64px; display: flex; justify-content: space-between; border-top: 1px solid #DDE0E4; padding-top: 22px; font-size: 22px; color: #5F6B7C; }
+@font-face { font-family: Atkinson; src: url(${text}) format("woff2"); font-weight: 200 800; }
+@font-face { font-family: B612; src: url(${b612}) format("woff2"); font-weight: 700; }
+@font-face { font-family: "B612 Mono"; src: url(${b612Mono}) format("woff2"); font-weight: 400; }
+body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #070B10; font-family: Atkinson; color: #E9EEF3; }
+.wrap { position: absolute; inset: 24px; border: 1px solid #222D3A; border-radius: 3px; padding: 52px 66px; box-sizing: border-box; background: #0E141C; }
+.brand { display: flex; align-items: center; gap: 18px; font-family: B612; font-size: 28px; font-weight: 700; letter-spacing: .02em; }
+.label { display: flex; align-items: center; gap: 16px; margin-top: 50px; font-family: "B612 Mono"; font-size: 21px; letter-spacing: .14em; text-transform: uppercase; color: #4CD3EA; }
+.stage { font-size: 18px; padding: 4px 10px; border-radius: 2px; border: 1px solid #F0B440; color: #F0B440; letter-spacing: .1em; }
+h1 { font-family: B612; font-size: ${titleSize}px; line-height: 1.06; font-weight: 700; letter-spacing: -.02em; margin: 16px 0 26px; max-width: 1000px; text-wrap: balance; }
+p { font-size: 27px; line-height: 1.4; color: #B3BFCB; margin: 0; max-width: 960px; }
+.rule { position: absolute; left: 66px; right: 66px; bottom: 44px; display: flex; justify-content: space-between; border-top: 1px solid #222D3A; padding-top: 20px; font-family: "B612 Mono"; font-size: 19px; letter-spacing: .12em; text-transform: uppercase; color: #8794A2; }
 </style></head><body><div class="wrap">
 <div class="brand"><img src="${logo}" width="60" height="60" alt="">AydenAIT Solution</div>
 <div class="label">${label}</div>
@@ -56,7 +58,7 @@ const images = [
     html: shareCard({
       label: "AI products and custom AI solutions",
       title: "AI that people can check, built to run every day",
-      titleSize: 76,
+      titleSize: 66,
       summary: "Grading, academic integrity and workload planning in higher education, plus AI for civic services and finance.",
       footLeft: "aydenait.com",
       footRight: "Toronto, Canada",
@@ -68,7 +70,7 @@ const images = [
     html: shareCard({
       label: escape(p.sector) + (p.stage ? ` <span class="stage">${escape(p.stage)}</span>` : ""),
       title: p.title,
-      titleSize: p.title.length > 24 ? 64 : 88,
+      titleSize: p.title.length > 24 ? 56 : 80,
       summary: p.summary,
       footLeft: `aydenait.com/products/${p.productPage.slug}`,
     }),

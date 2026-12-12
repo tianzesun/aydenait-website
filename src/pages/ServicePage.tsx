@@ -1,7 +1,7 @@
+import Icon from "../components/Icon";
 import { Link, useParams } from "react-router-dom";
 import SEO from "../components/SEO";
 import StructuredData from "../components/StructuredData";
-import Icon from "../components/Icon";
 import BookingLink from "../components/BookingLink";
 import { engagementSteps, solutions } from "../data/solutions";
 import { projects } from "../data/projects";
@@ -50,8 +50,8 @@ const ServicePage = () => {
       <article className="bg-paper text-body">
         {/* Hero */}
         <header className="relative overflow-hidden">
-          <div className="relative max-w-6xl mx-auto px-4 pt-14 pb-20">
-            <nav className="text-sm text-muted mb-12" aria-label="Breadcrumb">
+          <div className="relative max-w-6xl mx-auto px-4 pt-8 md:pt-12 pb-16">
+            <nav className="font-mono text-xs uppercase tracking-widest text-muted mb-10" aria-label="Breadcrumb">
               <Link to="/" className="hover:text-accent transition-colors">Home</Link>
               <span className="mx-2" aria-hidden="true">/</span>
               <Link to="/services" className="hover:text-accent transition-colors">Services</Link>
@@ -59,17 +59,13 @@ const ServicePage = () => {
               <span className="text-body">{service.title}</span>
             </nav>
 
-            <div className="grid lg:grid-cols-12 gap-10 items-end">
+            <div className="grid lg:grid-cols-12 gap-10 items-start">
               <div className="lg:col-span-7">
-                <p className="flex items-center gap-2 text-sm font-medium text-accent mb-4">
-                  <Icon name={service.icon} className="w-5 h-5" />
-                  Service
-                </p>
-                <h1 className="text-5xl md:text-6xl font-display font-semibold tracking-tight text-ink">{service.title}</h1>
+                <h1 className="text-4xl sm:text-5xl font-display font-bold tracking-tight leading-[1.08] text-ink">{service.title}</h1>
               </div>
               <div className="lg:col-span-5">
                 <p className="text-xl leading-relaxed text-body mb-8">{service.desc}</p>
-                <BookingLink arrow className="inline-block px-6 py-3 rounded-full bg-ink text-white font-semibold hover:bg-accent transition-colors">
+                <BookingLink arrow className="inline-block key">
                   Book a free consultation
                 </BookingLink>
               </div>
@@ -81,11 +77,11 @@ const ServicePage = () => {
           <div className="max-w-6xl mx-auto px-4">
             {/* What we can build */}
             <section className="grid lg:grid-cols-12 gap-6 py-20">
-              <h2 className="lg:col-span-4 text-2xl font-display font-semibold text-ink">What we can build</h2>
+              <h2 className="lg:col-span-4 text-2xl font-display font-bold tracking-tight text-ink">What we can build</h2>
               <dl className="lg:col-span-8 grid sm:grid-cols-2 gap-x-10 gap-y-10">
                 {service.useCases.map((useCase) => (
                   <div key={useCase.title} className="border-t border-rule pt-5">
-                    <dt className="text-xl font-semibold text-ink mb-2">{useCase.title}</dt>
+                    <dt className="font-display font-bold text-lg text-ink mb-2">{useCase.title}</dt>
                     <dd className="text-body leading-relaxed">{useCase.text}</dd>
                   </div>
                 ))}
@@ -94,7 +90,7 @@ const ServicePage = () => {
 
             {/* Proof */}
             <section className="grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
-              <h2 className="lg:col-span-4 text-2xl font-display font-semibold text-ink">
+              <h2 className="lg:col-span-4 text-2xl font-display font-bold tracking-tight text-ink">
                 {product ? "Proven in our own products" : "Built to fit"}
               </h2>
               <div className="lg:col-span-8 border-l-2 border-accent pl-6">
@@ -102,7 +98,7 @@ const ServicePage = () => {
                 {product && (
                   <Link
                     to={`/products/${product.productPage!.slug}`}
-                    className="inline-block mt-6 font-semibold text-accent hover:text-accent-strong transition-colors"
+                    className="inline-block mt-6 font-display font-bold text-xs uppercase tracking-widest text-accent hover:text-accent-strong transition-colors"
                   >
                     See how {product.title} works <span aria-hidden="true">→</span>
                   </Link>
@@ -112,14 +108,14 @@ const ServicePage = () => {
 
             {/* How we work */}
             <section className="grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
-              <h2 className="lg:col-span-4 text-2xl font-display font-semibold text-ink">How we work</h2>
+              <h2 className="lg:col-span-4 text-2xl font-display font-bold tracking-tight text-ink">How we work</h2>
               <div className="lg:col-span-8">
                 <ol className="divide-y divide-rule">
                   {engagementSteps.map((step, idx) => (
                     <li key={step.title} className="grid sm:grid-cols-[4rem_1fr] gap-2 py-7 first:pt-0">
-                      <span className="text-lg font-display font-semibold tabular-nums text-accent">{String(idx + 1).padStart(2, "0")}</span>
+                      <span className="font-mono text-sm text-muted">{String(idx + 1).padStart(2, "0")}</span>
                       <div>
-                        <h3 className="text-xl font-semibold text-ink mb-2">{step.title}</h3>
+                        <h3 className="font-display font-bold text-lg text-ink mb-2">{step.title}</h3>
                         <p className="text-body leading-relaxed">{step.desc}</p>
                       </div>
                     </li>
@@ -127,7 +123,7 @@ const ServicePage = () => {
                 </ol>
                 <p className="mt-6 text-body">
                   People stay in control: every system has a clear point where a person reviews the result.{" "}
-                  <Link to="/security" className="font-semibold text-accent hover:text-accent-strong transition-colors">
+                  <Link to="/security" className="link">
                     How we protect your data <span aria-hidden="true">→</span>
                   </Link>
                 </p>
@@ -136,18 +132,18 @@ const ServicePage = () => {
 
             {/* Other services */}
             <section className="py-16 border-t border-rule">
-              <h2 className="text-xl font-display font-semibold text-ink mb-6">Other services</h2>
+              <h2 className="text-xl font-display font-bold tracking-tight text-ink mb-6">Other services</h2>
               <ul className="divide-y divide-rule">
                 {otherServices.map((other) => (
                   <li key={other.slug}>
                     <Link to={`/services/${other.slug}`} className="group grid md:grid-cols-12 gap-2 items-baseline py-5">
-                      <span className="md:col-span-4 text-lg font-semibold text-ink group-hover:text-accent transition-colors">
+                      <span className="md:col-span-4 font-display font-bold text-base md:text-lg text-ink group-hover:text-accent transition-colors">
                         {other.title}
                       </span>
                       <span className="md:col-span-7 text-body">{other.desc}</span>
-                      <span className="hidden md:block md:col-span-1 text-right text-muted group-hover:text-accent group-hover:translate-x-1 transition" aria-hidden="true">
-                        →
-                      </span>
+                      <span className="hidden md:block md:col-span-1 justify-self-end text-muted group-hover:text-accent group-hover:translate-x-1 transition">
+                      <Icon name="arrowRight" className="w-5 h-5" />
+                    </span>
                     </Link>
                   </li>
                 ))}

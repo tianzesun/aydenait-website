@@ -1,3 +1,4 @@
+import Icon from "../components/Icon";
 import { Link, useParams } from "react-router-dom";
 import SEO from "../components/SEO";
 import StructuredData from "../components/StructuredData";
@@ -6,9 +7,9 @@ import NotFound from "./NotFound";
 import BookingLink from "../components/BookingLink";
 import ResultValue from "../components/ResultValue";
 import PageCTA from "../components/PageCTA";
+import { EdgeCode, StatusTag, SystemFrame } from "../components/SystemParts";
+import { sysCode } from "../lib/systems";
 
-const primaryButton = "px-6 py-3 rounded-full bg-ink text-white font-semibold hover:bg-accent transition-colors";
-const secondaryLink = "font-semibold text-ink hover:text-accent transition-colors";
 
 // Product page for any project with a productPage entry in src/data/projects.ts
 const ProductPage = () => {
@@ -40,7 +41,8 @@ const ProductPage = () => {
   };
 
   const liveHost = project.liveUrl ? new URL(project.liveUrl).host : undefined;
-  const screenshot = project.screenshots?.[0];
+  const index = projects.indexOf(project);
+  const phoneShots = project.screenshots?.filter((s) => s.device === "phone") ?? [];
 
   return (
     <>
@@ -56,79 +58,62 @@ const ProductPage = () => {
       <StructuredData data={breadcrumbSchema} />
 
       <article className="bg-paper text-body">
-        {/* Hero */}
-        <header className="relative overflow-hidden">
-          <div className="relative max-w-6xl mx-auto px-4 pt-14 pb-16">
-            <nav className="text-sm text-muted mb-12" aria-label="Breadcrumb">
-              <Link to="/" className="hover:text-accent transition-colors">Home</Link>
-              <span className="mx-2" aria-hidden="true">/</span>
-              <Link to="/products" className="hover:text-accent transition-colors">Products</Link>
-              <span className="mx-2" aria-hidden="true">/</span>
-              <span className="text-body">{project.title}</span>
-            </nav>
+        <header className="max-w-6xl mx-auto px-4 pt-8 md:pt-12 pb-16">
+          <nav className="font-mono text-xs uppercase tracking-widest text-muted mb-10" aria-label="Breadcrumb">
+            <Link to="/" className="hover:text-accent transition-colors">Home</Link>
+            <span className="mx-2" aria-hidden="true">/</span>
+            <Link to="/products" className="hover:text-accent transition-colors">Products</Link>
+            <span className="mx-2" aria-hidden="true">/</span>
+            <span className="text-body">{project.title}</span>
+          </nav>
 
-            <div className="grid lg:grid-cols-12 gap-10 items-end">
-              <div className="lg:col-span-7">
-                <p className="text-sm font-medium text-accent mb-4">
-                  {project.sector}
-                  {project.stage && (
-                    <span className="ml-3 text-xs font-semibold px-2 py-0.5 rounded-full border border-mark-ink/20 bg-mark text-mark-ink">{project.stage}</span>
-                  )}
-                </p>
-                {/* overflow-wrap: anywhere so a one-word name like CodeProvenance fits a 320px screen */}
-                <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-semibold tracking-tight text-ink mb-6 [overflow-wrap:anywhere]">{project.title}</h1>
-                <p className="text-2xl md:text-[1.7rem] leading-snug text-body">{project.summary}</p>
+          <div className="grid lg:grid-cols-12 gap-10 items-start">
+            <div className="lg:col-span-5 min-w-0">
+              <p className="flex flex-wrap items-center gap-3 mb-5">
+                <span className="annun">
+                  <span className="text-ink">SYS {sysCode(index)}</span> · {project.sector}
+                </span>
+                <StatusTag project={project} />
+              </p>
+              {/* overflow-wrap: anywhere so a one-word name like CodeProvenance fits a 320px screen */}
+              <h1 className="text-4xl sm:text-5xl font-display font-bold tracking-tight leading-[1.08] text-ink mb-6 [overflow-wrap:anywhere]">{project.title}</h1>
+              <p className="text-xl md:text-2xl leading-snug text-ink mb-6">{project.summary}</p>
+              <p className="text-body leading-relaxed mb-8">{project.desc}</p>
+              <div className="flex flex-wrap gap-3">
+                <BookingLink arrow className="key">Book a free consultation</BookingLink>
+                {project.liveUrl ? (
+                  <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="key-ghost">
+                    Try it live <span aria-hidden="true">↗</span>
+                    <span className="sr-only"> (opens {liveHost} in a new tab)</span>
+                  </a>
+                ) : (
+                  <Link to={`/contact?topic=${page.slug}`} className="key-ghost">
+                    Send us a message
+                  </Link>
+                )}
               </div>
-              <div className="lg:col-span-5">
-                <p className="text-body leading-relaxed mb-8">{project.desc}</p>
-                <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-                  <BookingLink arrow className={primaryButton}>Book a free consultation</BookingLink>
-                  {project.liveUrl ? (
-                    <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className={secondaryLink}>
-                      Try it live <span aria-hidden="true">↗</span>
-                      <span className="sr-only"> (opens in a new tab)</span>
-                    </a>
-                  ) : (
-                    <Link to={`/contact?topic=${page.slug}`} className={secondaryLink}>
-                      Send us a message
-                    </Link>
-                  )}
-                </div>
-                {project.deployment && <p className="mt-6 text-sm text-muted">{project.deployment}</p>}
-              </div>
+              {project.deployment && <p className="mt-6 font-mono text-xs uppercase tracking-widest text-live">{project.deployment}</p>}
+            </div>
+            <div className="lg:col-span-7 min-w-0">
+              <SystemFrame project={project} index={index} sizes="(min-width: 1024px) 640px, calc(100vw - 3rem)" priority />
             </div>
           </div>
-
-          {/* Screenshot in a browser window */}
-          {screenshot && (
-            <div className="relative max-w-6xl mx-auto px-4">
-              <figure className="rounded-t-xl overflow-hidden border border-b-0 border-rule bg-surface">
-                <div className="flex items-center gap-2 px-4 h-10 border-b border-rule">
-                  <span className="w-3 h-3 rounded-full bg-rule" />
-                  <span className="w-3 h-3 rounded-full bg-rule" />
-                  <span className="w-3 h-3 rounded-full bg-rule" />
-                  {liveHost && (
-                    <span className="mx-auto px-4 py-0.5 rounded-md bg-surface text-xs text-muted">{liveHost}</span>
-                  )}
-                </div>
-                <img src={screenshot.src} srcSet={screenshot.srcSet} sizes="(min-width: 1152px) 1120px, calc(100vw - 2rem)" width={1440} height={900} alt={screenshot.alt} className="w-full aspect-[16/9] object-cover object-top" />
-              </figure>
-            </div>
-          )}
         </header>
 
         <div className="border-t border-rule">
           <div className="max-w-6xl mx-auto px-4">
             {/* Results first: the measured proof, right under the promise */}
             {page.results && page.results.length > 0 && (
-              <section className="grid lg:grid-cols-12 gap-6 py-20">
-                <h2 className="lg:col-span-4 text-2xl font-display font-semibold text-ink">Results</h2>
-                <dl className="lg:col-span-8 grid sm:grid-cols-3 gap-8">
+              <section className="grid lg:grid-cols-12 gap-6 py-16 md:py-20">
+                <h2 className="lg:col-span-4 text-2xl font-display font-bold tracking-tight text-ink">Results</h2>
+                <dl className={`lg:col-span-8 grid gap-x-8 gap-y-10 ${page.results.length > 1 ? "sm:grid-cols-2" : ""}`}>
                   {page.results.map((result) => (
-                    // Long values such as "21.3% → 2.3%" get two columns so they stay on one line
-                    <div key={result.label} className={`flex flex-col-reverse ${result.value.length > 6 ? "sm:col-span-2" : ""}`}>
-                      <dt className="text-sm text-body mt-2">{result.label}</dt>
-                      <dd className="text-4xl sm:text-5xl font-display font-semibold tracking-tight text-ink whitespace-nowrap"><ResultValue value={result.value} /></dd>
+                    <div key={result.label} className="flex flex-col-reverse">
+                      <dt className="text-body mt-2 max-w-md">{result.label}</dt>
+                      <dd>
+                        <div className="ticks mb-4" aria-hidden="true" />
+                        <span className="block text-4xl sm:text-5xl font-display font-bold tracking-tight text-ink"><ResultValue value={result.value} /></span>
+                      </dd>
                     </div>
                   ))}
                 </dl>
@@ -136,8 +121,8 @@ const ProductPage = () => {
             )}
 
             {/* The challenge */}
-            <section className={`grid lg:grid-cols-12 gap-6 py-20 ${page.results?.length ? "border-t border-rule" : ""}`}>
-              <h2 className="lg:col-span-4 text-2xl font-display font-semibold text-ink">The challenge</h2>
+            <section className={`grid lg:grid-cols-12 gap-6 py-16 md:py-20 ${page.results?.length ? "border-t border-rule" : ""}`}>
+              <h2 className="lg:col-span-4 text-2xl font-display font-bold tracking-tight text-ink">The challenge</h2>
               <div className="lg:col-span-8 space-y-5">
                 {page.challenge.map((paragraph, idx) => (
                   <p key={paragraph} className={idx === 0 ? "text-xl leading-relaxed text-ink" : "text-lg leading-relaxed text-body"}>
@@ -147,31 +132,60 @@ const ProductPage = () => {
               </div>
             </section>
 
-            {/* What it does */}
-            <section className="grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
-              <h2 className="lg:col-span-4 text-2xl font-display font-semibold text-ink">What it does</h2>
-              <ul className="lg:col-span-8 divide-y divide-rule">
-                {page.approach.map((step) => (
-                  <li key={step.title} className="py-7 first:pt-0 last:pb-0">
-                    <h3 className="text-lg font-semibold text-ink mb-2">{step.title}</h3>
-                    <p className="text-body leading-relaxed">{step.text}</p>
+            {/* What it does, traced step by step, ending where people check and decide */}
+            <section className="grid lg:grid-cols-12 gap-6 py-16 md:py-20 border-t border-rule">
+              <h2 className="lg:col-span-4 text-2xl font-display font-bold tracking-tight text-ink">What it does</h2>
+              <ol className="lg:col-span-8 relative">
+                {page.approach.map((step, idx) => (
+                  <li key={step.title} className="relative grid grid-cols-[1.5rem_1fr] gap-x-5 pb-10">
+                    {/* The trace from this node down to the next one */}
+                    <span aria-hidden="true" className="absolute left-3 top-7 bottom-0 w-px bg-rule" />
+                    <span aria-hidden="true" className="relative mt-0.5 w-6 h-6 rounded-sm border border-field bg-paper flex items-center justify-center font-mono text-xs text-muted">
+                      {idx + 1}
+                    </span>
+                    <div>
+                      <h3 className="font-display font-bold text-lg text-ink mb-2">{step.title}</h3>
+                      <p className="text-body leading-relaxed">{step.text}</p>
+                    </div>
                   </li>
                 ))}
-              </ul>
+                <li className="relative grid grid-cols-[1.5rem_1fr] gap-x-5">
+                  <span aria-hidden="true" className="relative mt-1 w-6 h-6 rounded-sm border-2 border-accent bg-accent/15" />
+                  <div className="rounded-sm border border-accent/50 bg-accent/5 p-5 md:p-6">
+                    <p className="annun text-accent mb-3">People decide</p>
+                    <h3 className="font-display font-bold text-lg text-ink mb-3">Where people check and decide</h3>
+                    <p className="text-lg md:text-xl leading-snug text-ink">{page.humanReview}</p>
+                  </div>
+                </li>
+              </ol>
             </section>
 
-            {/* Human review */}
-            <section className="grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
-              <h2 className="lg:col-span-4 text-2xl font-display font-semibold text-ink">Where people check and decide</h2>
-              <p className="lg:col-span-8 text-2xl md:text-3xl font-display leading-snug text-ink">
-                {page.humanReview}
-              </p>
-            </section>
+            {/* Phone screens */}
+            {phoneShots.length > 0 && (
+              <section className="grid lg:grid-cols-12 gap-6 py-16 md:py-20 border-t border-rule">
+                <h2 className="lg:col-span-4 text-2xl font-display font-bold tracking-tight text-ink">Screens</h2>
+                <ul className="lg:col-span-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {phoneShots.map((shot, idx) => (
+                    <li key={shot.src}>
+                      <figure className="max-w-xs">
+                        <div className="rounded-sm border border-rule bg-bezel p-1.5">
+                          <img src={shot.src} srcSet={shot.srcSet} sizes="(min-width: 1024px) 230px, (min-width: 640px) 320px, calc(100vw - 2rem)" width={shot.width} height={shot.height} alt={shot.alt} loading="lazy" className="w-full h-auto rounded-sm" />
+                        </div>
+                        <figcaption className="mt-3">
+                          <EdgeCode index={index} screen={idx + 2} device="Phone" className="mb-1.5" />
+                          {shot.caption && <span className="block text-sm text-body">{shot.caption}</span>}
+                        </figcaption>
+                      </figure>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
 
             {page.quote && (
-              <figure className="py-20 border-t border-rule max-w-4xl">
-                <blockquote className="text-3xl leading-snug text-ink">“{page.quote.text}”</blockquote>
-                <figcaption className="mt-6 text-muted">
+              <figure className="py-16 md:py-20 border-t border-rule max-w-4xl">
+                <blockquote className="text-2xl md:text-3xl leading-snug text-ink">“{page.quote.text}”</blockquote>
+                <figcaption className="mt-6 annun">
                   {page.quote.name}, {page.quote.role}
                 </figcaption>
               </figure>
@@ -180,35 +194,34 @@ const ProductPage = () => {
             {/* Other products */}
             {otherProducts.length > 0 && (
               <section className="py-16 border-t border-rule">
-                <h2 className="text-xl font-display font-semibold text-ink mb-6">More products</h2>
-                <ul className="divide-y divide-rule">
+                <h2 className="annun mb-6">More products</h2>
+                <ul className="border-t border-rule">
                   {otherProducts.map((other) => (
-                    <li key={other.title}>
+                    <li key={other.title} className="border-b border-rule">
                       <Link
                         to={`/products/${other.productPage!.slug}`}
                         className="group grid md:grid-cols-12 gap-2 items-baseline py-5"
                       >
-                        <span className="md:col-span-4 flex flex-wrap items-center gap-2">
-                          <span className="text-lg font-semibold text-ink group-hover:text-accent transition-colors">{other.title}</span>
-                          {other.stage && (
-                            <span className="text-xs font-semibold px-2 py-0.5 rounded-full border border-mark-ink/20 bg-mark text-mark-ink">{other.stage}</span>
-                          )}
+                        <span className="md:col-span-4 flex flex-wrap items-center gap-3">
+                          <span className="font-mono text-xs text-muted">SYS {sysCode(projects.indexOf(other))}</span>
+                          <span className="font-display font-bold text-base text-ink group-hover:text-accent transition-colors">{other.title}</span>
+                          <StatusTag project={other} />
                         </span>
                         <span className="md:col-span-7 text-body">{other.summary}</span>
-                        <span className="hidden md:block md:col-span-1 text-right text-muted group-hover:text-accent group-hover:translate-x-1 transition" aria-hidden="true">
-                          →
-                        </span>
+                        <span className="hidden md:block md:col-span-1 justify-self-end text-muted group-hover:text-accent group-hover:translate-x-1 transition">
+                      <Icon name="arrowRight" className="w-5 h-5" />
+                    </span>
                       </Link>
                     </li>
                   ))}
                 </ul>
               </section>
             )}
+
             {/* Call to action: the page's close */}
             <PageCTA heading={`See ${project.title} in action`} topic={page.slug} procurement>
               We'd be glad to walk you through it and talk about how it could work for your organization.
             </PageCTA>
-
           </div>
         </div>
       </article>
