@@ -10,10 +10,10 @@ const links = [
 
 const ProcurementLinks = ({ className = "" }: { className?: string }) => (
   <div className={`flex flex-wrap items-baseline gap-x-6 gap-y-3 ${className}`}>
-    <h3 className="text-sm font-medium text-muted">For procurement</h3>
+    <h3 className="annun">For procurement</h3>
     {links.map((l) => (
-      <Link key={l.to} to={l.to} className="font-semibold text-ink hover:text-accent transition-colors">
-        {l.label}
+      <Link key={l.to} to={l.to} className="font-display font-bold text-xs uppercase tracking-widest text-ink hover:text-accent transition-colors">
+        {l.label} <span aria-hidden="true" className="text-muted">→</span>
       </Link>
     ))}
   </div>

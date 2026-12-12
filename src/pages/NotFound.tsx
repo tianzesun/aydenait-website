@@ -9,17 +9,17 @@ const NotFound = () => (
       noindex={true}
     />
     <article className="relative overflow-hidden bg-paper text-body">
-      <div className="relative max-w-6xl mx-auto px-4 pt-24 pb-28">
-        <p className="text-sm font-medium text-accent mb-4">Error 404</p>
-        <h1 className="text-5xl md:text-6xl font-display font-semibold tracking-tight text-ink mb-6">Page not found</h1>
-        <p className="text-2xl leading-snug text-body max-w-2xl mb-10">
+      <div className="relative max-w-6xl mx-auto px-4 pt-16 md:pt-24 pb-24">
+        <h1 className="text-4xl sm:text-5xl font-display font-bold tracking-tight leading-[1.08] text-ink mb-4">Page not found</h1>
+        <p className="mb-6"><span className="tag text-warning">Error 404</span></p>
+        <p className="text-xl md:text-2xl leading-snug text-body max-w-2xl mb-10">
           The page you requested does not exist or has been moved.
         </p>
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-4 mb-16">
-          <Link to="/" className="px-6 py-3 rounded-full bg-ink text-white font-semibold hover:bg-accent transition-colors">
+        <div className="flex flex-wrap items-center gap-3 mb-16">
+          <Link to="/" className="key">
             Return to Home <span aria-hidden="true">→</span>
           </Link>
-          <Link to="/contact" className="font-semibold text-ink hover:text-accent transition-colors">
+          <Link to="/contact" className="key-ghost">
             Contact us <span aria-hidden="true">→</span>
           </Link>
         </div>
@@ -31,7 +31,7 @@ const NotFound = () => (
           ].map(([to, label, desc]) => (
             <li key={to}>
               <Link to={to} className="group block">
-                <span className="block font-semibold text-ink group-hover:text-accent transition-colors">{label} <span aria-hidden="true">→</span></span>
+                <span className="block font-display font-bold text-ink group-hover:text-accent transition-colors">{label} <span aria-hidden="true">→</span></span>
                 <span className="block text-sm text-body">{desc}</span>
               </Link>
             </li>
