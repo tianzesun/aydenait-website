@@ -49,107 +49,118 @@ export const TOTAL_SYSTEMS = 8;
 
 export const projects: Project[] = [
   {
+    // From the cms-workload repo (README, docs/PRD.md, routes and services). Workload maths is deterministic rules;
+    // the AI features (policy reading, assistant) are optional and off until an admin sets a provider. No measured figures.
     title: "Faculty Workload Management System",
     sector: "Higher education",
-    summary: "Course assignments, workload tracking and term planning for academic departments.",
-    desc: "Built for a department covering Computer Science, Mathematics and Statistics, it replaces spreadsheets and manual steps with one system, from planning next term to the dean's office paperwork.",
-    highlights: ["Course assignments and term planning", "Faculty workload and service-role tracking", "Policy-based workload calculations"],
+    summary: "Course assignments, workload calculation and year-end sign-off for academic departments.",
+    desc: "Built for a department covering Computer Science, Mathematics and Statistics, it replaces the workload spreadsheet with one system. Course data comes in from the registrar's system, workload is calculated from the department's published policy, and each year closes with a statement that faculty acknowledge and the chair signs off.",
+    highlights: ["Course assignments and term planning", "Policy-based workload calculations", "Year-end statements and sign-off"],
     screenshots: [
       { src: "/projects/mock/faculty-workload.svg", alt: "Illustrative mock-up of Faculty Workload Management System (sample data, not a real screen): term planning: a faculty workload table with load bars against the department norm, and a policy-check panel of three flags waiting for the chair", caption: "Term planning: workload against the department norm", illustration: true },
     ],
     productPage: {
       slug: "faculty-workload",
       challenge: [
-        "Every term, academic departments have to assign courses, track service roles and keep each faculty member's teaching load in line with workload policy.",
-        "When that work lives in spreadsheets and manual steps, it is slow to update and hard to check, and a mistake affects real people's workloads.",
+        "Every term, academic departments have to assign courses, record service roles, releases and supervision, and keep each faculty member's load in line with workload policy.",
+        "When that work lives in a spreadsheet copied from term to term, formulas are hard to check, policy is applied a little differently by each person, and there is no record of who changed what. Disagreements are settled by email, and the official numbers don't always change.",
       ],
       approach: [
-        { title: "Course assignments and term planning", text: "Departments plan each term and assign courses in one system instead of separate spreadsheets." },
-        { title: "Workload and service-role tracking", text: "Teaching and service roles are tracked for each faculty member, so current workloads are always visible." },
-        { title: "Policy-based calculations", text: "Workloads are calculated from the department's own policy rules, including releases, bonuses and overload checks, so every result can be traced back to the rule behind it." },
-        { title: "What-if planning", text: "Chairs can model future terms before committing, and see the effect on every faculty member's workload." },
-        { title: "Approvals and reports", text: "Assignments move from draft to submitted to approved, and the system produces the reports and letters a dean's office needs." },
+        { title: "Course data stays in step", text: "Courses, sections and enrolment sync from the registrar's system as read-only data, so nothing is retyped and nothing is written back." },
+        { title: "Assign and plan", text: "Staff assign instructors to sections, split co-taught courses and try staffing options in what-if scenarios. Every save is checked against term locks, splits, leave and overload rules." },
+        { title: "Policy as readable rules", text: "The department's workload policy is written as rules, versioned for each term and tried in a simulator before it is published. Every total shows the line-by-line breakdown behind it." },
+        { title: "Approvals and term lock", text: "Assignments move from draft to submitted to approved, and only approved work counts. When a term is final, the chair locks it and its figures are kept as a snapshot." },
+        { title: "Year-end sign-off", text: "Faculty see their own statement line by line and acknowledge it or flag the item they disagree with. The year can't be signed off while a problem is open." },
+        { title: "Reports and letters", text: "Staff produce the dean's office report, teaching letters in PDF or Word, and data exports, and every change is recorded in an audit log." },
       ],
-      humanReview: "The system does the calculations; people make the decisions. Course assignments and workload decisions stay with the department.",
-      checkpoint: { computes: "Calculates workloads and plans the term.", decides: "Course assignments and workload decisions stay with the department." },
+      humanReview: "The system calculates; people decide. Workload totals come from the department's own published rules, assignments need the chair's approval, and each faculty member reviews their own statement before the year is signed off. When AI is switched on, staff check every rule it reads from a policy document before saving it.",
+      checkpoint: { computes: "When switched on, reads a policy document into draft workload rules and answers staff questions about the department's data.", decides: "Staff review and save every rule; assignments, approvals and sign-off stay with the department." },
     },
   },
   {
+    // From the CodeProvenance repo (README, docs/BENCHMARK_WORK.md, docs/HUMAN_FP_BASELINE.md, the fusion model file).
+    // AI-authorship screening is off by default and modest outside its training data, so it is presented as optional.
     title: "CodeProvenance",
     sector: "Higher education",
-    summary: "Code similarity and AI-authorship detection that produces evidence, not just a score.",
-    desc: "Built for programming courses at schools and universities. Faculty review the riskiest cases first, and each case comes with the evidence an academic-integrity committee needs.",
-    highlights: ["Multiple similarity engines combined by a learned fusion model", "AI-generated code detector", "Professor-facing review workspace"],
+    summary: "Code similarity and AI-authorship screening for programming courses that produces evidence, not just a score.",
+    desc: "Built for programming courses at colleges and universities. It compares every pair of submissions in a class, ranks the pairs worth a closer look and shows faculty why each one scored as it did. A flagged case becomes a per-student evidence file with follow-up questions, ready for the institution's integrity process.",
+    highlights: ["Eight similarity signals combined by a learned model", "An explanation behind every score", "Evidence file and follow-up questions for each case"],
     screenshots: [
       { src: "/projects/mock/codeprovenance.svg", alt: "Illustrative mock-up of CodeProvenance (sample data, not a real screen): ranked similarity cases, two submissions side by side with matching structure highlighted, the signal scores, and the instructor decision still pending", caption: "Ranked cases with the evidence side by side", illustration: true },
     ],
     productPage: {
       slug: "codeprovenance",
       challenge: [
-        "Programming courses now face two integrity questions at once: whether submissions were copied from each other, and whether they were written by AI.",
-        "A similarity score on its own doesn't answer either question. Faculty need evidence they can act on, and an academic-integrity committee needs a case it can defend.",
+        "Programming courses now face two integrity questions at once: whether students copied from each other, and whether code was written by AI.",
+        "A single similarity number answers neither. Classmates solving the same short exercise often write near-identical code, and AI detectors can misread novice code as machine-written. Faculty need evidence they can check, and a committee needs a case it can defend.",
       ],
       approach: [
-        { title: "Several similarity engines, one result", text: "Eight similarity signals, from syntax-tree and code-flow comparison to fingerprints and code embeddings, are combined by a learned fusion model into a single result." },
-        { title: "AI-authorship detection", text: "A dedicated detector flags code that is likely to be AI-generated, reported in likelihood bands with an honest confidence level." },
-        { title: "A review workspace for professors", text: "Professors work through a risk-ordered queue with side-by-side comparison and an explanation of what each engine found." },
-        { title: "Evidence a committee can use", text: "Each case produces a per-student evidence file and a printable report with a clear evidence chain, ready for the institution's integrity process." },
+        { title: "Every pair, compared eight ways", text: "Each pair of submissions is compared on eight signals, from shared program structure and matched lines to logic flow and code embeddings. A learned model combines them into one score." },
+        { title: "Shared code set aside", text: "Starter code, and code most of the class has in common, is left out before scoring. Very small files and pairs that overlap mostly on boilerplate are held for review with a stated reason." },
+        { title: "A review workspace for faculty", text: "Faculty work through pairs in order of risk, with side-by-side code, matched blocks and the signals that raised each score, strongest first." },
+        { title: "Optional AI-authorship screening", text: "When a department turns it on, a detector reports AI likelihood in bands, with its confidence and the signals behind it. It does not score files under 15 lines." },
+        { title: "Evidence a committee can use", text: "A flagged pair becomes a case with a per-student evidence file, questions for an oral follow-up and a record of the outcome. A printable report sets out the evidence chain for the institution's integrity process." },
       ],
       results: [
-        { value: "21.3% → 2.3%", label: "false positives on human-written student code, after retraining the AI detector (internal benchmark)" },
-        { value: "8", label: "similarity signals combined into one evidence-backed result" },
+        { value: "1.5%", label: "of independently written pairs reach the high-similarity band (911 annotated pairs, internal benchmark)" },
+        { value: "2.9%", label: "of human-written student code reaches the AI detector's high band (174 files, internal benchmark)" },
       ],
-      humanReview: "CodeProvenance flags cases; people decide them. A faculty member reviews the evidence before anything goes further, and the outcome rests with the instructor and the institution's own integrity process.",
-      checkpoint: { computes: "Flags cases with similarity and AI-authorship evidence.", decides: "A faculty member reviews the evidence; the outcome rests with the instructor." },
+      humanReview: "CodeProvenance flags pairs for a closer look; people decide. A faculty member reviews the evidence and hears the student's explanation before anything goes further, and the outcome rests with the instructor and the institution's own integrity process. Thresholds change only from reviewed cases, never automatically.",
+      checkpoint: { computes: "Scores every pair and shows the evidence behind each flag.", decides: "A faculty member reviews the evidence; the outcome rests with the instructor." },
     },
   },
   {
+    // From the DeepRubric repo (PRODUCT.md, routes and services). Grades homework and paper exams; the programming
+    // autograder is planned, not built. AI is opt-in and only suggests. No measured figures exist.
     title: "DeepRubric",
     sector: "Higher education",
-    summary: "AI-assisted, rubric-based grading for programming courses, with a human in the loop.",
-    desc: "Professors build the rubric, students submit code, and an AI pipeline scores each submission against the professor's own criteria. The whole teaching team grades together, each in their own role.",
-    highlights: ["Human-in-the-loop review of every score", "Academic-integrity checks", "Course and rubric analytics"],
-    screenshots: [
-      { src: "/projects/mock/deeprubric.svg", alt: "Illustrative mock-up of DeepRubric (sample data, not a real screen): a submission with its test results beside the rubric, AI-proposed scores next to the final scores a grader confirms", caption: "A submission scored against the professor's rubric", illustration: true },
-    ],
+    summary: "Rubric-based grading for homework and paper exams, where AI suggests marks and the teaching team decides.",
+    desc: "Professors build the rubric, students hand in work as a PDF or phone photos, and scanned exam pages are sorted to the right student and question on their own. Graders mark one question at a time while AI suggests marks, answer groups and feedback for them to accept or override. It is built to run on the university's own servers, storage and AI model, so student work stays in-house.",
+    highlights: ["AI suggests, people decide", "Homework and paper exams in one course", "Built to keep student work in-house"],
     productPage: {
       slug: "deeprubric",
       challenge: [
-        "Grading a large programming course fairly takes a great deal of time, and keeping marks consistent across many submissions and graders is hard.",
-        "AI can speed up grading, but a score nobody has checked is not one a professor can stand behind.",
+        "Marking a large course means many graders applying the same rubric to hundreds of submissions, and homework and paper exams often live in two separate vendor tools.",
+        "Those tools send student work to an outside company, and an AI mark nobody has checked is not one a professor can stand behind.",
       ],
       approach: [
-        { title: "Professors build the rubric", text: "Each assignment is graded against criteria the professor defines, not a generic model of good code." },
-        { title: "AI scores every submission", text: "An AI pipeline scores each submission against the rubric criteria, with academic-integrity checks alongside." },
-        { title: "Grading as a team", text: "Professors, teaching assistants and graders work on the same course at once, each with the access their role needs." },
-        { title: "Course and rubric analytics", text: "Analytics show where students struggle and where grading is inconsistent, across the course and each rubric." },
+        { title: "Professors set the rubric", text: "Professors write the rubric items and question outline for each homework or exam. AI can draft a rubric for them to edit." },
+        { title: "Work arrives sorted", text: "Students upload a PDF or phone photos and tag pages to questions. Exam booklets carry a code on every page, so scans in any order land on the right student and question." },
+        { title: "AI drafts, where the professor allows it", text: "The AI suggests a mark, how sure it is and why, groups alike answers and drafts feedback. It sees the work and the rubric, not the student's record." },
+        { title: "Graders mark by question", text: "Graders mark one question across every student, applying rubric items from the keyboard, marking whole answer groups at once and reusing saved comments. Grading is anonymous by default." },
+        { title: "Regrades and release", text: "Students ask for a regrade per question and the professor decides. Released marks and graded pages go back to students, and exam marks can be sent to the course gradebook." },
+        { title: "Similarity checks and exam insight", text: "Code and text similarity checks flag pairs for staff to review, even with renamed variables. Exam analytics show how each question performed." },
       ],
-      humanReview: "Every score is reviewed by a person. The AI proposes a score against the rubric; the professor and teaching team decide the grade.",
-      checkpoint: { computes: "Proposes a score against the rubric.", decides: "The professor and teaching team decide the grade." },
+      humanReview: "Every AI suggestion is a draft. A suggested mark, answer group or comment counts only when a grader or the professor accepts it, every one can be overridden, and the professor decides every regrade request.",
+      checkpoint: { computes: "Suggests marks, answer groups and feedback against the rubric.", decides: "Graders and the professor accept or override; the professor decides regrades." },
     },
   },
   {
+    // From the ExamFlow repo (README, PRODUCT.md, CHANGELOG, docs/crowdmark-integration.md). Seating and stamping are
+    // rule-based automation, not AI, so there is no computes/decides checkpoint. No measured client figures exist.
     title: "ExamFlow",
     sector: "Higher education",
-    summary: "Exam administration: rosters, seating and personalized exam documents.",
-    desc: "Built for courses large enough that preparing an exam by hand takes days. It handles everything from the roster to the exam-day package, and works alongside Crowdmark rather than replacing it.",
-    highlights: ["Roster import and automatic seating", "Personalized exam PDFs with QR verification", "Seating maps, signature lists and exam-day packages"],
+    summary: "Exam administration: class lists, seating and a paper for every student stamped with their room and seat.",
+    desc: "ExamFlow turns a class list, the exam rooms and the exam PDF into a paper for every student, printed with their room and seat, plus everything the rooms need on exam day. When a student moves or the paper changes late, it remakes only the papers affected. It works alongside Crowdmark rather than replacing it.",
+    highlights: ["Automatic seating by the exam's rules", "Papers stamped with room, seat and a QR code", "Exam-day lists, maps, check-in and reports"],
     screenshots: [
       { src: "/projects/mock/examflow.svg", alt: "Illustrative mock-up of ExamFlow (sample data, not a real screen): a room list, the seating map for one hall, and the generated exam documents waiting for staff approval", caption: "Room list, seating map and exam documents", illustration: true },
     ],
     productPage: {
       slug: "examflow",
       challenge: [
-        "Before every exam, staff build rosters, assign seats, prepare a personalized paper for each student and print signature lists and room maps.",
-        "Done by hand for large courses, that work takes days, and a single mismatch between a student, a seat and a paper causes problems on exam day.",
+        "Before every exam, the office has to give each student a room and a seat, put that seat on the student's paper, and print signature lists, seating maps and door signs for every room.",
+        "Done by hand, seats get double-booked and rooms overfill. When a student moves or the paper changes late, someone has to find and pull the old copies, and afterwards it is hard to say who changed what.",
       ],
       approach: [
-        { title: "Rosters and rooms", text: "Import the student roster, set up rooms and seats, and let ExamFlow assign seating automatically." },
-        { title: "Personalized exam papers", text: "Generate a PDF for each student from the Crowdmark template, with a QR code that can be verified on the day." },
-        { title: "Everything for exam day", text: "Seating maps, signature lists and a complete administration package are produced in one step." },
+        { title: "Class lists and rooms", text: "Import the class list, record accommodations such as extra time, and choose the exam's rooms from their floor plans, with accessible, left-handed and tablet-arm seats marked." },
+        { title: "Seating by rules", text: "ExamFlow seats every student by the rules staff set: order, spacing, an empty front row, an accommodation room. Two exams at the same time never share a seat, and any seat can be changed on the map." },
+        { title: "Stamped papers", text: "Upload the exam PDF exported from Crowdmark, with up to four versions that alternate by seat. Each paper gets the student's room, seat and a QR code, placed clear of the exam content and Crowdmark's own codes." },
+        { title: "Late changes", text: "When a student moves or a new PDF arrives, only the affected papers are marked out of date and remade, with a list of printed copies to pull." },
+        { title: "Exam day", text: "Signature lists, seating maps, door signs, a projector chart and a print-ready file come room by room. Scanning a paper's QR code checks the student in and catches any out-of-date copy." },
+        { title: "After the exam", text: "Attendance by room, an incident log and an after-exam report give the office a record of every sitting." },
       ],
-      humanReview: "ExamFlow prepares the documents; staff check and approve them. Access is limited by role, and every action is recorded in an audit log.",
-      checkpoint: { computes: "Prepares rosters, seating and exam documents.", decides: "Staff check and approve them." },
+      humanReview: "ExamFlow does the seating and stamping; the exam office approves a stamped proof of each paper version before any papers are made, and seating can be locked so nothing printed shifts. Access follows four roles, from the exam office to view-only instructors and room-only invigilators, and an activity log records changes, sign-ins and document downloads.",
     },
   },
   {
@@ -245,27 +256,31 @@ export const projects: Project[] = [
     },
   },
   {
+    // From the AlphOpt repo after PR #15 (16 Nov 2026), which removed the news and sentiment signal features. It is now
+    // options analysis for scenarios the member enters, on delayed data, with an optional AI explainer. No results:
+    // no figure is measured product performance, and AlphOpt's own rules forbid return claims.
     title: "AlphOpt",
     sector: "Financial services",
-    summary: "Options-strategy analysis and risk management with news and sentiment AI.",
-    desc: "Built for research and decision support. It combines market data, news and sentiment, and keeps the analysis behind each signal visible. It does not execute trades.",
-    highlights: ["News-analysis AI agent", "Multimodal market-sentiment analyzer", "Real-time sentiment quantification for strategy analysis"],
-    screenshots: [
-      { src: "/projects/mock/alphopt.svg", alt: "Illustrative mock-up of AlphOpt (sample data, not a real screen): an iron-condor payoff chart, position risk, a market-sentiment gauge and news headlines scored by the news agent, under a research-only banner", caption: "Payoff, position risk and news sentiment", illustration: true },
-    ],
+    summary: "Options analysis and risk tools for the scenarios you enter, with a plain-language AI explainer.",
+    desc: "AlphOpt shows how an option or a multi-leg strategy could behave as the stock, time and volatility move, with the risks first. An AI explainer puts the figures in plain language. It never tells anyone what or when to trade, and it does not execute trades.",
+    highlights: ["Greeks lab and strategy builder", "Stress tests and model probability estimates", "AI explainer that never gives trade advice"],
+    disclaimer: "Educational analysis only; not investment advice or a recommendation to buy or sell any security.",
     productPage: {
       slug: "alphopt",
       challenge: [
-        "Options strategies depend on market data, news and sentiment that change by the minute, far faster than anyone can follow by hand.",
-        "Signals are only useful for research if the analysis behind them is visible.",
+        "An option's price depends on the stock, the clock and volatility all at once, and it can lose its whole value quickly. Most people learn that the expensive way.",
+        "Tools that tell people what to trade hide the reasoning and the risk. A cautious trader needs to see what could happen to their own idea before they act on it.",
       ],
       approach: [
-        { title: "News-analysis AI agent", text: "An AI agent analyzes market news and pulls out the signals that matter for strategy analysis." },
-        { title: "Multimodal sentiment analysis", text: "A market-sentiment analyzer works across multiple types of input, not only text." },
-        { title: "Real-time sentiment for strategy analysis", text: "Sentiment is quantified in real time and combined with market data for options-strategy and risk analysis." },
+        { title: "Market events, stated as facts", text: "Delayed prices, implied volatility, earnings and ex-dividend dates and recent headlines for ten heavily traded U.S. names. Moves are described, never explained away or predicted." },
+        { title: "Greeks lab", text: "Price a listed contract or your own, then move the stock, time and volatility. Stress tests and the chance of a profit or loss at expiry show the downside alongside the upside." },
+        { title: "Strategy builder and compare", text: "Build spreads, straddles, covered calls and cash-secured puts from listed quotes, with payoff, break-evens and worst case. Compare up to three side by side." },
+        { title: "Income goals and your own plan", text: "See what a yearly income goal would take with covered calls or cash-secured puts, and the chance of assignment. Record your own rules and positions and get a reminder when a rule is met." },
+        { title: "Ask AlphOpt", text: "An AI explainer answers questions about the contract on screen in plain language. Answers that drift into trade advice are replaced with a plain refusal." },
+        { title: "Alerts on your conditions", text: "Price and daily-move alerts fire only on levels the member sets, in the app and by email." },
       ],
-      humanReview: "AlphOpt is for research and decision support; it does not execute trades. Every trading decision stays with the person using it.",
-      checkpoint: { computes: "Analyzes news, sentiment and market data. It does not execute trades.", decides: "Every trading decision stays with the person using it." },
+      humanReview: "AlphOpt analyses only the scenarios the member enters. It never outputs buy, sell or hold calls, signals or timing, and its AI explainer is limited to explaining the figures. Every trading decision stays with the person using it.",
+      checkpoint: { computes: "Explains the figures on screen in plain language, never as trade advice.", decides: "The member chooses every scenario and every trade." },
     },
   },
   {
