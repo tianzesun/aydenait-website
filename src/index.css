@@ -25,6 +25,10 @@
   --c-caution: 134 85 0;
   --c-warning: 179 38 30;
   --c-on-accent: 255 255 255;
+  /* Hero light: stronger on Day paper, where the same glow would wash out */
+  --glow-a: 0.32;
+  --glow-b: 0.26;
+  --grid-a: 0.9;
   /* Collection hues: one per product, in collection order (src/lib/systems.ts hueStyle). Mid-tones that read on
      both grounds; used only for glows, dots and thin edges, never for text a visitor has to read. */
   --c-hue-1: 99 102 241;
@@ -59,6 +63,9 @@
     --c-caution: 240 180 64;
     --c-warning: 255 107 94;
     --c-on-accent: 4 20 26;
+    --glow-a: 0.22;
+    --glow-b: 0.2;
+    --grid-a: 0.55;
   }
 }
 
@@ -81,6 +88,9 @@
   --c-caution: 240 180 64;
   --c-warning: 255 107 94;
   --c-on-accent: 4 20 26;
+  --glow-a: 0.22;
+  --glow-b: 0.2;
+  --grid-a: 0.55;
 }
 
 @layer base {
@@ -187,16 +197,16 @@
   /* Decorative layers behind the hero and the closing offer (aria-hidden, pointer-events-none) */
   .bg-grid {
     background-image:
-      linear-gradient(to right, rgb(var(--c-rule) / 0.55) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(var(--c-rule) / 0.55) 1px, transparent 1px);
+      linear-gradient(to right, rgb(var(--c-rule) / var(--grid-a)) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(var(--c-rule) / var(--grid-a)) 1px, transparent 1px);
     background-size: 56px 56px;
     -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
     mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
   }
   .hero-glow {
     background:
-      radial-gradient(45% 40% at 30% 8%, rgb(var(--c-glow) / 0.22), transparent 70%),
-      radial-gradient(45% 45% at 72% 18%, rgb(var(--c-accent) / 0.2), transparent 70%);
+      radial-gradient(45% 40% at 30% 8%, rgb(var(--c-glow) / var(--glow-a)), transparent 70%),
+      radial-gradient(45% 45% at 72% 18%, rgb(var(--c-accent) / var(--glow-b)), transparent 70%);
   }
   .cta-glow {
     background:

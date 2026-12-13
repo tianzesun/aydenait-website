@@ -133,7 +133,7 @@ const Navbar = () => {
 
         <div className="hidden lg:flex items-center gap-3">
           <ThemeSwitch />
-          <BookingLink className="key py-2.5">Book a consultation</BookingLink>
+          <BookingLink className="key py-2.5">Book a free consultation</BookingLink>
         </div>
 
         {/* Phones and small tablets: the booking key beside the menu, so the next step is always one tap away */}

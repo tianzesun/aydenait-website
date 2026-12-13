@@ -1,4 +1,4 @@
-import { useId, useRef, useState, type KeyboardEvent, type TouchEvent } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type TouchEvent } from "react";
 import { Link } from "react-router-dom";
 import { projects } from "../data/projects";
 import { hueStyle } from "../lib/systems";
@@ -19,19 +19,39 @@ const arrowClass =
 
 // The product collection, one product at a time: its name and summary beside its cover screen, in the product's
 // own collection hue. Previous/next arrows beside the slide (under it on phones), the arrow keys while focus is on
-// them, a swipe on touch screens, or the dots under the slide move between products; clicking the cover opens the
+// them, a swipe on touch screens, or the product names under the slide move between products; clicking the cover opens the
 // product page.
 // No autoplay. Carousel pattern (WAI-ARIA APG): every slide is in the prerendered page, stacked in one grid cell
 // so the height never jumps; the hidden ones are `invisible`, which also takes them out of the tab order and the
 // accessibility tree. A polite live region names the new product after each move. Slides slide in from the side
 // they were called from; prefers-reduced-motion makes it instant.
-const ProductCarousel = ({ initial = 0, label = "Product collection" }: { initial?: number; label?: string }) => {
+// Under the slide, the collection is listed by name (tabs in each product's hue), so a visitor can see every
+// product at once and jump straight to one. headingLevel: "h3" when the carousel sits under a section heading.
+// priority: whether the first cover is the page's main image (false where a bigger image leads the page).
+const ProductCarousel = ({ initial = 0, label = "Product collection", headingLevel = "h2", priority = true }: {
+  initial?: number;
+  label?: string;
+  headingLevel?: "h2" | "h3";
+  priority?: boolean;
+}) => {
+  const Heading = headingLevel;
   const [selected, setSelected] = useState(initial);
   const [direction, setDirection] = useState<Direction | null>(null);
   // Covers load only once their slide is shown or next to the one shown, so the first view stays light
   const [seen, setSeen] = useState<ReadonlySet<number>>(() => new Set([initial]));
   const touch = useRef<{ x: number; y: number } | null>(null);
   const slidesId = `${useId()}-slides`;
+  const tabsRef = useRef<HTMLUListElement>(null);
+
+  // After a move, keep the current name in view in the scrolling row of names (phones), without scrolling the page
+  useEffect(() => {
+    const row = tabsRef.current;
+    const tab = row?.children[selected] as HTMLElement | undefined;
+    if (!row || !tab || !direction || row.scrollWidth <= row.clientWidth) return;
+    const left = tab.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    row.scrollTo({ left, behavior: reduce ? "auto" : "smooth" });
+  }, [selected, direction]);
 
   const warm = (i: number) =>
     setSeen((s) => (s.has(wrap(i - 1)) && s.has(wrap(i + 1)) ? s : new Set(s).add(wrap(i - 1)).add(wrap(i + 1))));
@@ -132,7 +152,7 @@ const ProductCarousel = ({ initial = 0, label = "Product collection" }: { initia
                                   height={900}
                                   alt=""
                                   // The first slide's cover is often the page's largest image: fetch it first
-                                  fetchPriority={i === initial ? "high" : undefined}
+                                  fetchPriority={priority && i === initial ? "high" : undefined}
                                   className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]"
                                 />
                               )
@@ -151,9 +171,9 @@ const ProductCarousel = ({ initial = 0, label = "Product collection" }: { initia
                     {/* What it is */}
                     <div className="lg:col-span-5 min-w-0 flex flex-col px-6 pb-8 pt-4 sm:px-10 sm:pb-10 lg:p-12">
                       <p className="annun">{project.sector}</p>
-                      <h2 className="mt-4 text-3xl sm:text-4xl font-display font-bold tracking-tight leading-[1.08] text-ink [overflow-wrap:anywhere]">
+                      <Heading className="mt-4 text-3xl sm:text-4xl font-display font-bold tracking-tight leading-[1.08] text-ink [overflow-wrap:anywhere]">
                         {project.title}
-                      </h2>
+                      </Heading>
                       <p className="mt-4 text-lg text-body leading-relaxed">{project.summary}</p>
                       {project.highlights.length > 0 && (
                         <ul className="mt-6 space-y-2.5">
@@ -188,34 +208,39 @@ const ProductCarousel = ({ initial = 0, label = "Product collection" }: { initia
         {count > 1 && arrow("next", "hidden sm:inline-flex")}
       </div>
 
-      {/* Where you are in the collection: one dot per product (names for screen readers only); on phones the
-          arrows sit either side of the dots */}
+      {/* The collection by name: the current product is lit in its hue. From 1024px the names wrap under the
+          slide; below that they scroll sideways, with the arrows under them */}
       {count > 1 && (
-        <div className="mt-5 flex items-center justify-center gap-4">
-          {arrow("prev", "sm:hidden")}
-          <ul className="flex items-center" onKeyDown={onKeyDown}>
+        <div className="mt-6">
+          <ul
+            ref={tabsRef}
+            onKeyDown={onKeyDown}
+            className="flex gap-2 overflow-x-auto -mx-4 px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:mx-0 lg:px-0 lg:flex-wrap lg:justify-center lg:overflow-visible"
+          >
             {projects.map((p, i) => {
               const isSelected = i === selected;
               return (
-                <li key={p.title} style={hueStyle(i)}>
+                <li key={p.title} style={hueStyle(i)} className="shrink-0">
                   <button
                     type="button"
                     aria-controls={slidesId}
                     aria-current={isSelected ? "true" : undefined}
                     onClick={() => pick(i)}
-                    className="group flex h-6 min-w-6 items-center justify-center px-1"
+                    className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm font-semibold whitespace-nowrap transition-colors ${
+                      isSelected ? "border-hue/70 bg-bezel text-ink" : "border-rule text-muted hover:border-field hover:text-ink"
+                    }`}
                   >
-                    <span
-                      aria-hidden="true"
-                      className={`block h-2 rounded-full transition-all duration-300 ${isSelected ? "w-6 bg-hue" : "w-2 bg-field group-hover:bg-muted"}`}
-                    />
-                    <span className="sr-only">Show {p.title}</span>
+                    <span aria-hidden="true" className={`w-2 h-2 rounded-full transition-colors ${isSelected ? "bg-hue" : "bg-field"}`} />
+                    {p.title}
                   </button>
                 </li>
               );
             })}
           </ul>
-          {arrow("next", "sm:hidden")}
+          <div className="mt-4 flex justify-center gap-3 sm:hidden">
+            {arrow("prev")}
+            {arrow("next")}
+          </div>
         </div>
       )}
       <p aria-live="polite" className="sr-only">

@@ -21,7 +21,9 @@ export type Project = {
   // pixel size (width, height).
   // illustration: true marks a drawn mock-up standing in until a real capture is supplied. It is captioned
   // "Illustration" (not "Demo data") everywhere it appears, and its alt text says it is not a real screen.
-  screenshots?: { src: string; srcSet?: string; alt: string; device?: "phone"; width?: number; height?: number; caption?: string; illustration?: boolean }[];
+  // proof: true marks the one real capture Home's hero shows as proof that people can check the AI (a phone
+  // capture whose top shows a result and its evidence). Only one capture in the collection should carry it.
+  screenshots?: { src: string; srcSet?: string; alt: string; device?: "phone"; width?: number; height?: number; caption?: string; illustration?: boolean; proof?: boolean }[];
   // Optional detail page at /products/<slug> (also add the URL to public/sitemap.xml, and run
   // scripts/og-images.mjs to make its share image, public/og/products/<slug>.png).
   // Sections left out are not shown, so only fill in what has been approved for publication.
@@ -196,6 +198,7 @@ export const projects: Project[] = [
         width: 1080,
         height: 2424,
         caption: "An answer with its five official sources",
+        proof: true,
       },
       {
         src: "/projects/hey-markham-services-1080.webp",
