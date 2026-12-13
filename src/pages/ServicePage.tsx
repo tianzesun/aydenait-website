@@ -8,7 +8,7 @@ import { projects } from "../data/projects";
 import NotFound from "./NotFound";
 import PageCTA from "../components/PageCTA";
 import Backdrop from "../components/Backdrop";
-import { SystemFrame } from "../components/SystemParts";
+import { Checkpoint, SystemFrame } from "../components/SystemParts";
 
 // Detail page for each service in src/data/solutions.ts
 const ServicePage = () => {
@@ -100,16 +100,21 @@ const ServicePage = () => {
             {/* Proof */}
             <section className="grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
               <h2 className="lg:col-span-4 text-2xl md:text-3xl font-display font-bold tracking-tight text-ink">
-                {product ? "Proven in our own products" : "Built to fit"}
+                {product ? "Built into our own products" : "Built to fit"}
               </h2>
               <div className="lg:col-span-8 min-w-0">
                 <p className="text-2xl md:text-3xl leading-snug text-ink max-w-2xl">{service.proof}</p>
                 {product && (
                   <>
-                    {/* The product that proves the service, shown by its own screen and human checkpoint */}
-                    <div className="mt-8">
-                      <SystemFrame project={product} sizes="(min-width: 1024px) 740px, calc(100vw - 3rem)" />
-                    </div>
+                    {/* The product that proves the service: its own screen and human checkpoint, or the checkpoint alone
+                        until a screen is supplied (an empty "coming soon" frame proves nothing) */}
+                    {product.screenshots?.some((s) => s.device !== "phone") ? (
+                      <div className="mt-8">
+                        <SystemFrame project={product} sizes="(min-width: 1024px) 740px, calc(100vw - 3rem)" />
+                      </div>
+                    ) : (
+                      <Checkpoint project={product} className="mt-8 sm:grid-cols-2" />
+                    )}
                     {product.disclaimer && <p className="mt-3 px-1 text-xs text-muted">{product.disclaimer}</p>}
                     <Link to={`/products/${product.productPage!.slug}`} className="key-ghost mt-6">
                       See how {product.title} works <Icon name="arrowRight" className="w-4 h-4" />

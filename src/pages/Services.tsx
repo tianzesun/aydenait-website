@@ -14,13 +14,13 @@ const educationSolutions = [
   ["Academic integrity", "Code similarity and AI-authorship detection that produces reviewable evidence, not just a percentage."],
   ["Workload & term planning", "Course assignments, service roles and policy-based workload calculations in one place."],
   ["Student & staff assistants", "Assistants that answer from your official policies and course material, with sources shown."],
-  ["Learning analytics", "Course and rubric analytics that show where students struggle and where grading is inconsistent."],
+  ["Learning analytics", "Exam and question analytics that show how each question performed and where students struggle."],
   ["Integration", "Connects with the learning management, identity and student systems you already run."],
 ];
 
 const otherSectors = [
   ["Public sector & civic services", "Assistants that answer residents' questions from official data, with sources, like our Hey Markham project."],
-  ["Financial services", "Analysis and decision-support tools that combine market data, news and sentiment, like our AlphOpt platform."],
+  ["Financial services", "Analysis and decision-support tools that show what could happen and why, like our AlphOpt platform."],
   ["Businesses & organizations", "AI strategy, custom applications and integration with your existing systems and data."],
 ];
 

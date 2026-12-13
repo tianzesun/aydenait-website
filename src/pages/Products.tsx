@@ -16,8 +16,8 @@ const Products = () => (
   <>
     <SEO
       title="Products - AI platforms | AydenAIT"
-      description="AI products built by AydenAIT: CodeProvenance, DeepRubric, ExamFlow, a faculty workload system and a TA onboarding and training system for universities, the Hey Markham assistant and AlphOpt."
-      keywords="AI products, AI in higher education, code similarity detection, AI grading, TA training, AI city services assistant, options analysis AI"
+      description="AI products built by AydenAIT: Faculty Workload, CodeProvenance, DeepRubric, ExamFlow, ExamSlot, and TA and faculty onboarding portals for universities, the Hey Markham assistant and AlphOpt options analysis."
+      keywords="AI products, AI in higher education, code similarity detection, AI grading, exam seating, makeup exam scheduling, faculty onboarding, TA training, AI city services assistant, options analysis"
       ogUrl="https://aydenait.com/products"
       canonical="https://aydenait.com/products"
     />
