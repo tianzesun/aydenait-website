@@ -1,5 +1,5 @@
-// The product collection: every product AydenAIT sells, in collection order (the array position is the product's
-// number, "No. 01" onwards). Shared by the Home and Products pages and each product page.
+// The product collection: every product AydenAIT sells, in collection order (the array position also picks the
+// product's collection hue). Shared by the Home and Products pages and each product page.
 // Keep claims here to what has been approved for public use. Products carry no release status on the site
 // (no "In use", "Pilot" or "Beta" labels): they are all products for sale.
 export type Project = {
@@ -11,8 +11,6 @@ export type Project = {
   desc: string;
   // Key features, shown on the carousel and the product page's overview. Leave empty until approved.
   highlights: string[];
-  // Counted in Home's "platforms in daily use in higher education" figure. Only with approval to say so.
-  inDailyUse?: boolean;
   // A line that must travel with the product wherever it is shown, e.g. that it is independent of a public body
   disclaimer?: string;
   // Public live site or demo, linked from the card and product page
@@ -56,7 +54,6 @@ export const projects: Project[] = [
     title: "Faculty Workload Management System",
     shortTitle: "Faculty Workload",
     sector: "Higher education",
-    inDailyUse: true,
     summary: "Course assignments, workload tracking and term planning for academic departments.",
     desc: "Built for a department covering Computer Science, Mathematics and Statistics, it replaces spreadsheets and manual steps with one system, from planning next term to the dean's office paperwork.",
     highlights: ["Course assignments and term planning", "Faculty workload and service-role tracking", "Policy-based workload calculations"],
@@ -83,7 +80,6 @@ export const projects: Project[] = [
   {
     title: "CodeProvenance",
     sector: "Higher education",
-    inDailyUse: true,
     summary: "Code similarity and AI-authorship detection that produces evidence, not just a score.",
     desc: "Built for programming courses at schools and universities. Faculty review the riskiest cases first, and each case comes with the evidence an academic-integrity committee needs.",
     highlights: ["Multiple similarity engines combined by a learned fusion model", "AI-generated code detector", "Professor-facing review workspace"],
@@ -113,7 +109,6 @@ export const projects: Project[] = [
   {
     title: "DeepRubric",
     sector: "Higher education",
-    inDailyUse: true,
     summary: "AI-assisted, rubric-based grading for programming courses, with a human in the loop.",
     desc: "Professors build the rubric, students submit code, and an AI pipeline scores each submission against the professor's own criteria. The whole teaching team grades together, each in their own role.",
     highlights: ["Human-in-the-loop review of every score", "Academic-integrity checks", "Course and rubric analytics"],

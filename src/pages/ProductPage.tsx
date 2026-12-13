@@ -15,11 +15,10 @@ import { hueStyle, sysCode } from "../lib/systems";
 
 // One row of facts from md up: as many columns as there are facts (class names spelled out for Tailwind)
 const factColumns: Record<number, string> = { 2: "md:grid-cols-2", 3: "md:grid-cols-3", 4: "md:grid-cols-4" };
-const countCode = String(projects.length).padStart(2, "0");
 const withPages = projects.filter((p) => p.productPage);
 
 // The page for each product in the collection (any project with a productPage entry in src/data/projects.ts),
-// set in the product's own hue: its number and name, the cover screen, a label of facts like the card beside a
+// set in the product's own hue: its name, the cover screen, a label of facts like the card beside a
 // piece in a gallery, what it is, every screen (with a lightbox), then results, why we built it and how it works
 // when they have been supplied, and the products either side of it in the collection.
 const ProductPage = () => {
@@ -53,7 +52,6 @@ const ProductPage = () => {
 
   const liveHost = project.liveUrl ? new URL(project.liveUrl).host : undefined;
   const index = projects.indexOf(project);
-  const code = sysCode(index);
   const shots = project.screenshots ?? [];
   const coverIndex = shots.findIndex((s) => s.device !== "phone");
   const cover = coverIndex >= 0 ? shots[coverIndex] : undefined;
@@ -71,7 +69,6 @@ const ProductPage = () => {
 
   // The label beside the piece: the facts a reviewer looks for first
   const facts: { label: string; value: ReactNode }[] = [
-    { label: "Collection", value: `No. ${code} of ${countCode}` },
     { label: "Sector", value: project.sector },
     ...(page.humanReview ? [{ label: "Human checkpoint", value: "Built in" }] : []),
     {
@@ -115,9 +112,8 @@ const ProductPage = () => {
               <span className="text-body">{project.title}</span>
             </nav>
 
-            <div className="grid lg:grid-cols-12 gap-x-10 gap-y-8 items-end">
-              <div className="lg:col-span-8 min-w-0">
-                <p className="eyebrow mb-5">Product No. {code}</p>
+            <div className="max-w-4xl min-w-0">
+                <p className="eyebrow mb-5">Product</p>
                 {/* overflow-wrap: anywhere so a one-word name like CodeProvenance fits a 320px screen */}
                 <h1 className="text-4xl sm:text-5xl lg:text-7xl font-display font-bold tracking-tight leading-[1.02] text-ink mb-6 [overflow-wrap:anywhere]">{project.title}</h1>
                 <p className="max-w-2xl text-xl md:text-2xl leading-snug text-body">{project.summary}</p>
@@ -135,11 +131,6 @@ const ProductPage = () => {
                   )}
                 </div>
                 {project.disclaimer && <p className="mt-5 text-xs text-muted">{project.disclaimer}</p>}
-              </div>
-              {/* The collection number, large */}
-              <div aria-hidden="true" className="hidden lg:flex lg:col-span-4 justify-end">
-                <span className="numeral text-[13rem] -mb-5">{code}</span>
-              </div>
             </div>
 
             {/* The cover: the product's main screen, large; opens the lightbox */}
@@ -148,10 +139,7 @@ const ProductPage = () => {
                 <div className="rounded-xl border border-rule bg-glass overflow-hidden">
                   <div className="flex items-center gap-3 px-4 py-2.5 border-b border-rule">
                     <WindowDots />
-                    <p className="flex-1 min-w-0 flex items-baseline justify-center gap-2">
-                      <span className="font-mono text-xs text-muted shrink-0">No. {code}</span>
-                      <span className="text-xs font-semibold text-ink truncate">{project.title}</span>
-                    </p>
+                    <p className="flex-1 min-w-0 truncate text-center text-xs font-semibold text-ink">{project.title}</p>
                     <span aria-hidden="true" className="w-12 shrink-0" />
                   </div>
                   {cover ? (
@@ -182,7 +170,7 @@ const ProductPage = () => {
               </div>
               {cover && (
                 <figcaption className="mt-3 px-1 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                  <EdgeCode index={index} screen={coverIndex + 1} illustration={cover.illustration} />
+                  <EdgeCode screen={coverIndex + 1} illustration={cover.illustration} />
                   {cover.caption && <span className="text-sm text-body">{cover.caption}</span>}
                 </figcaption>
               )}
@@ -239,7 +227,7 @@ const ProductPage = () => {
                       : "Captures use demo data only. Select a screen to see it full size."}
                 </p>
               </div>
-              <ScreenGallery project={project} index={index} onOpen={setCurrent} />
+              <ScreenGallery project={project} onOpen={setCurrent} />
             </section>
 
             {/* Results: the measured proof */}
@@ -337,10 +325,9 @@ const ProductPage = () => {
                         <Link
                           to={`/products/${product.productPage!.slug}`}
                           style={hueStyle(i)}
-                          className="group card card-link relative h-full overflow-hidden p-6 sm:p-8 flex items-center gap-6 hover:border-hue/50"
+                          className="group card card-link relative h-full overflow-hidden p-6 sm:p-8 flex items-center hover:border-hue/50"
                         >
                           <span aria-hidden="true" className="absolute inset-0 hue-glow pointer-events-none" />
-                          <span aria-hidden="true" className="relative numeral text-7xl sm:text-8xl shrink-0">{sysCode(i)}</span>
                           <span className="relative min-w-0">
                             <span className="annun inline-flex items-center gap-2">
                               {icon === "arrowLeft" && <Icon name={icon} className="w-4 h-4" />}
@@ -368,7 +355,7 @@ const ProductPage = () => {
         </div>
       </article>
 
-      <Lightbox project={project} index={index} current={current} onChange={setCurrent} onClose={() => setCurrent(null)} />
+      <Lightbox project={project} current={current} onChange={setCurrent} onClose={() => setCurrent(null)} />
     </>
   );
 };

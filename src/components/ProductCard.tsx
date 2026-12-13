@@ -1,12 +1,12 @@
 import { Link } from "react-router-dom";
 import type { Project } from "../data/projects";
 import { projects } from "../data/projects";
-import { hueStyle, sysCode } from "../lib/systems";
+import { hueStyle } from "../lib/systems";
 import Icon from "./Icon";
 import ResultValue from "./ResultValue";
 import { CaptureSlot } from "./SystemParts";
 
-// A product as a collection card: its number in its own hue, its cover screen, summary, first measured result and
+// A product as a collection card, lit by its own hue: its cover screen, summary, first measured result and
 // a link to its page. Used for the catalogue grid on the Products page.
 const ProductCard = ({ project }: { project: Project }) => {
   const index = projects.indexOf(project);
@@ -19,11 +19,8 @@ const ProductCard = ({ project }: { project: Project }) => {
       className="group card card-link relative flex flex-col h-full overflow-hidden hover:border-hue/50"
     >
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-56 hue-glow pointer-events-none opacity-80 transition-opacity duration-500 group-hover:opacity-100" />
-      <div className="relative flex items-end justify-between gap-3 px-5 sm:px-6 pt-5 sm:pt-6">
-        <span aria-hidden="true" className="numeral text-6xl">{sysCode(index)}</span>
-        <span className="annun pb-1 text-right">{project.sector}</span>
-      </div>
-      <div className="relative mx-5 sm:mx-6 mt-5 aspect-[16/10] rounded-xl border border-rule bg-glass overflow-hidden">
+      <p className="relative annun px-5 sm:px-6 pt-5 sm:pt-6">{project.sector}</p>
+      <div className="relative mx-5 sm:mx-6 mt-4 aspect-[16/10] rounded-xl border border-rule bg-glass overflow-hidden">
         {cover ? (
           <>
             <img
@@ -44,7 +41,6 @@ const ProductCard = ({ project }: { project: Project }) => {
       </div>
       <div className="relative flex flex-col flex-1 p-5 sm:p-6">
         <h3 className="text-xl font-display font-bold tracking-tight text-ink group-hover:text-accent transition-colors">
-          <span className="sr-only">No. {sysCode(index)}: </span>
           {project.title}
         </h3>
         <p className="mt-2 text-sm text-body leading-relaxed">{project.summary}</p>

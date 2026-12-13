@@ -131,9 +131,8 @@ components:
     rounded: "{rounded.pill}"
     size: "48px"
   nav-link-active:
-    backgroundColor: "{colors.bezel}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.pill}"
+    underline: "{colors.accent}"
 ---
 
 # Design System: AydenAIT Solution
@@ -142,7 +141,7 @@ components:
 
 **Creative North Star: "Showcase"**
 
-The site is an AI product studio's portfolio, presented as a collection: every product the company sells has a number ("No. 05"), its own colour and its own page, like the pieces of a curated set. Its job is to make a cautious buyer trust a small company. It does that by showing the products themselves, in large app windows with their real screens, results and human checkpoints. The look follows current AI-consulting landing pages: a large hero, a soft cyan-to-violet glow over a faint grid, rounded cards in a bento rhythm, pill buttons and status pills, and big result figures. It differs from that category on one point: every piece of proof on the page is real. There are no client logo walls, invented testimonials or vanity numbers. Where a template would show logos, the site lists the sectors it builds for.
+The site is an AI product studio's portfolio, presented as a collection: every product the company sells has its own colour and its own page (products are not numbered), like the pieces of a curated set. Its job is to make a cautious buyer trust a small company. It does that by showing the products themselves, in large app windows with their real screens, results and human checkpoints. The look follows current AI-consulting landing pages: a large hero, a soft cyan-to-violet glow over a faint grid, rounded cards in a bento rhythm, pill buttons and status pills, and big result figures. It differs from that category on one point: every piece of proof on the page is real. There are no client logo walls, invented testimonials or vanity numbers. Where a template would show logos, the site lists the sectors it builds for.
 
 Both themes are first-class. Night (near-black ground, slate cards) is the signature look. Day is the same system on cool white paper. The theme is set before first paint from the visitor's saved choice, else the OS setting, and a Day/Night switch in the navbar changes it.
 
@@ -164,7 +163,7 @@ All colours are CSS variables (RGB triplets in `src/index.css`) read by Tailwind
 - **Violet** (`glow`): the far end of the brand gradient (`.text-gradient`) and the hero and offer glows. Never used for text on its own, never for a state.
 
 ### Collection hues
-Each product has its own colour, like the spine of a volume in a set: `--c-hue-1` to `--c-hue-8` in `src/index.css`, one per collection number (indigo, teal, violet, orange, sky, emerald, rose, slate). `hueStyle(index)` (`src/lib/systems.ts`) sets `--hue` on a wrapper, and inside it the `hue` Tailwind colour, `.hue-glow` and `.numeral` follow that product. Mid-tones that read on both grounds. Decoration only: the glow behind a slide, card or product hero, the big collection numeral, a picker underline, highlight dots and hover edges. Never the colour of a word a visitor has to read.
+Each product has its own colour, like the spine of a volume in a set: `--c-hue-1` to `--c-hue-8` in `src/index.css`, one per position in the collection (indigo, teal, violet, orange, sky, emerald, rose, slate). `hueStyle(index)` (`src/lib/systems.ts`) sets `--hue` on a wrapper, and inside it the `hue` Tailwind colour, `.hue-glow` follow that product. Mid-tones that read on both grounds. Decoration only: the glow behind a slide, card or product hero, a picker underline, highlight dots and hover edges. Never the colour of a word a visitor has to read.
 
 ### Roles
 - **Computed Magenta** (`computed`): what the AI computed. Used only for the "AI computes" label and its tinted cell.
@@ -175,7 +174,7 @@ Each product has its own colour, like the spine of a volume in a set: `--c-hue-1
 ### Neutral
 - **Paper** (`paper`): the page ground.
 - **Surface** (`surface`): cards, panels, forms, the footer.
-- **Bezel** (`bezel`): one step above surface. Used for the active nav pill, the lit Day/Night half and the footer wordmark.
+- **Bezel** (`bezel`): one step above surface. Used for the lit Day/Night half and the footer wordmark.
 - **Glass** (`glass`): inside a frame. Used for screens, inputs, inset result cells and icon tiles.
 - **Ink / Body / Muted**: headings, paragraphs, labels. `muted` is the lightest readable text (about 6:1 on paper in both themes).
 - **Rule** (`rule`): every card edge and divider. **Field** (`field`): input edges, and card edges on hover.
@@ -192,12 +191,11 @@ Each product has its own colour, like the spine of a volume in a set: `--c-hue-1
 ## Typography
 
 **Face:** Atkinson Hyperlegible Next (variable, self-hosted). Bold with tight tracking for headings and figures (`font-display`), regular for reading (`font-sans`).
-**Label face:** B612 Mono for eyebrows, annunciator labels, pills and codes ("No. 05 · Screen 01").
+**Label face:** B612 Mono for eyebrows, annunciator labels, pills and codes ("Screen 01 · Demo data").
 
 ### Hierarchy
 - **Hero** (700, 3rem → 3.75rem → 4.5rem, line-height 1.04): the Home h1. One phrase carries `.text-gradient`.
-- **Display** (700, 2.25rem → 3rem → 3.75rem, line-height 1.05): interior h1. A product page's h1 goes to 4.5rem on large screens, beside its numeral.
-- **Numeral** (700, 3.75rem → 13rem, line-height 1, `.numeral`): the collection number, filled with the product's hue fading into the ground. Always `aria-hidden`; a screen-reader-only "No. 05" goes with the title instead.
+- **Display** (700, 2.25rem → 3rem → 3.75rem, line-height 1.05): interior h1. A product page's h1 goes to 4.5rem on large screens.
 - **Headline** (700, 1.875rem → 3rem, line-height 1.1): section h2 on Home and in closing offers. Product pages use 1.875rem → 2.25rem; other interior pages 1.5rem → 1.875rem in the left four columns.
 - **Title** (700, 1.125–1.25rem): card titles.
 - **Control** (600, 0.875rem, sentence case): key labels, nav links, in-content actions.
@@ -212,7 +210,7 @@ A 72rem container (`max-w-6xl`, 16px gutters). The navbar and footer use 80rem. 
 
 Rhythm: Home sections 80px → 112px vertical padding, interior sections 64px → 80px. Sections are separated by a one-pixel `rule` border.
 
-Responsive: below 1024px the carousel's text moves under the cover screen and its picker becomes one horizontally scrolling row under the arrows; on touch screens a sideways swipe also moves between products. Below 1024px the nav collapses to a menu panel with numbered entries and the Day/Night switch. A "Book a call" key stays in the bar at every width.
+Responsive: below 1024px the carousel's text moves under the cover screen and its picker becomes one horizontally scrolling row under the slide; on touch screens a sideways swipe also moves between products. Below 1024px the nav collapses to a menu panel with the links and the Day/Night switch. A "Book a call" key stays in the bar at every width.
 
 ## Elevation & Depth
 
@@ -224,7 +222,7 @@ Depth comes from layered tones (paper → surface → glass), one-pixel edges an
 
 ## Shapes
 
-- Pills (`rounded-full`): keys, tags, carousel arrows, nav, Day/Night switch, the search field.
+- Pills (`rounded-full`): keys, tags, carousel arrows, Day/Night switch, the search field.
 - 24px (`rounded-3xl`): carousel slides, the closing offer panel and the Home consultation panel.
 - 16px (`rounded-2xl`): cards and app windows.
 - 12px (`rounded-xl`): screens inside a window, inputs, inset cells and icon tiles.
@@ -244,13 +242,13 @@ A dot and a mono caps word in a pill, with the border and a light fill mixed fro
 `.card`: surface, 16px corners, one-pixel rule edge, 20–32px padding. `.card-link` adds the hover lift. Icon tiles inside cards are 44px glass squares with 12px corners.
 
 ### Product carousel (signature, `ProductCarousel.tsx`)
-On Home (under the hero, opening on the featured product) and at the top of Products. One product at a time in a 24px-corner slide lit by its own hue: the cover screen in an app window on the right (a link to the product page; it lifts and offers "View product" on hover), and on the left the big numeral, the sector, the title, summary, up to three highlights with hue dots, any disclaimer, and the actions ("View product", "Try it live"). Under the slide: round previous/next arrow buttons, the count ("05 / 07") and a picker of every product (number, short name, a hue underline on the current one). Arrow keys work while focus is on the controls; a sideways swipe works on touch screens; there is no autoplay. All slides are in the prerendered page, stacked in one grid cell so the height never jumps; hidden ones are `invisible`. A new slide slides in from the side it was called from (560ms); reduced motion makes it instant. Covers load only once their slide or a neighbour is shown.
+On Home (under the hero, opening on the featured product) and at the top of Products. One product at a time in a 24px-corner slide lit by its own hue: the cover screen in an app window on the right (a link to the product page; it lifts and offers "View product" on hover) with round previous/next arrow buttons on its left and right edges, and on the left the sector, the title, summary, up to three highlights with hue dots, any disclaimer, and the actions ("View product", "Try it live"). Under the slide: a picker of every product (short name, a hue underline on the current one). Each slide carries its own arrows; after a move, focus passes to the same arrow on the new slide. Arrow keys work while focus is on the arrows or the picker; a sideways swipe works on touch screens; there is no autoplay. All slides are in the prerendered page, stacked in one grid cell so the height never jumps; hidden ones are `invisible`. A new slide slides in from the side it was called from (560ms); reduced motion makes it instant. Covers load only once their slide or a neighbour is shown.
 
 ### Collection cards (`ProductCard.tsx`)
-The Products catalogue: the numeral and sector over the cover screen, then title, summary, the first measured result, any disclaimer and "View product". The hue glows at the top and edges the card on hover. A number not yet published is a dashed card, "Next in the collection".
+The Products catalogue: the sector over the cover screen, then title, summary, the first measured result, any disclaimer and "View product". The hue glows at the top and edges the card on hover. A place held for a product not yet published is a dashed card, "Next in the collection".
 
 ### Product pages
-Each product's page, set in its hue. The hero has the eyebrow "Product No. 05", the title (up to 4.5rem), summary, actions and any disclaimer, with the numeral at 13rem on the right from 1024px. Below it, the cover screen full width (it opens the lightbox), then a label of facts like the card beside a piece in a gallery (collection number, sector, human checkpoint, demo). Then: Overview (the description and numbered highlight cards), Screens (the gallery), results as large figures, Why we built it, How it works with the cyan "People decide" panel, an approved quote, and "More from the collection" (the previous and next products, each with its numeral and glow). Sections without approved content are left out.
+Each product's page, set in its hue. The hero has the eyebrow "Product", the title (up to 4.5rem), summary, actions and any disclaimer. Below it, the cover screen full width (it opens the lightbox), then a label of facts like the card beside a piece in a gallery (sector, human checkpoint, demo). Then: Overview (the description and numbered highlight cards), Screens (the gallery), results as large figures, Why we built it, How it works with the cyan "People decide" panel, an approved quote, and "More from the collection" (the previous and next products, each with its glow). Sections without approved content are left out.
 
 `SystemFrame` is the cover in an app window with the checkpoint, used on each service page (showing the product that proves the service).
 
@@ -258,19 +256,19 @@ Each product's page, set in its hue. The hero has the eyebrow "Product No. 05", 
 Every capture of a product: desktop screens at 16:10 in framed tiles (the first full width when they don't pair up), then phone screens in rounded device frames, centred. Each tile is a button that opens the lightbox, with an enlarge badge on hover and focus, and a caption: the edge code and a short description. Until at least three captures are supplied, the rest are dashed "Coming soon" slots. The lightbox is a modal `<dialog>` on a dark blurred surround in both themes: count, title, previous/next and close buttons, the screen as large as the window allows, and its caption. Escape closes it, the arrow keys step through, and the page behind stops scrolling.
 
 ### Edge code and capture slot
-Every image carries an edge code: "No. 03 · Screen 01 · Demo data". "Demo data" is amber; a drawn mock-up reads "Illustration" instead and also has an "Illustration" pill on cards and slides. A screen not yet supplied shows a capture slot: glass ground, four crop marks, "Screen capture", the title and "Coming soon" in amber.
+Every image carries an edge code: "Screen 01 · Demo data". "Demo data" is amber; a drawn mock-up reads "Illustration" instead and also has an "Illustration" pill on cards and slides. A screen not yet supplied shows a capture slot: glass ground, four crop marks, "Screen capture", the title and "Coming soon" in amber.
 
 ### Inputs
 Glass ground, one-pixel field edge, 12px corners, 12px × 16px padding, semibold labels above. On focus the edge turns cyan with a soft cyan ring. Results appear above the form in a tinted box with a status pill, and receive focus.
 
 ### Navigation
-A sticky 64px bar. Once scrolled it gains a frosted ground and a bottom rule. Desktop links sit inside one outlined pill, and the current page is a raised `bezel` pill. The Day/Night switch and a primary key sit on the right.
+A sticky 64px bar. Once scrolled it fades in a frosted ground and a bottom rule. Desktop links are plain text with no frame; a 2px cyan underline sits under the current page and glides (300ms) to whichever link the pointer or keyboard focus is on, then back. Below 1024px the menu slides open and shut, and the current page is marked with a cyan dot. The Day/Night switch and a primary key sit on the right.
 
 ## Do's and Don'ts
 
 ### Do:
 - **Do** lead with the products: real screens or labelled illustrations, measured results, and the human checkpoint.
-- **Do** use the primitives (`key`, `key-ghost`, `card`, `card-link`, `tag`, `eyebrow`, `annun`, `link`, `numeral`, `hue-glow`) and the shared components (`Backdrop`, `ProductCarousel`, `ProductCard`, `ScreenGallery`, `SystemFrame`, `ServiceCard`, `PageCTA`).
+- **Do** use the primitives (`key`, `key-ghost`, `card`, `card-link`, `tag`, `eyebrow`, `annun`, `link`, `hue-glow`) and the shared components (`Backdrop`, `ProductCarousel`, `ProductCard`, `ScreenGallery`, `SystemFrame`, `ServiceCard`, `PageCTA`).
 - **Do** check every surface in both themes, at 375px and desktop.
 - **Do** print every state as a word, with its colour confirming it.
 

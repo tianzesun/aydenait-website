@@ -108,7 +108,7 @@ const ServicePage = () => {
                   <>
                     {/* The product that proves the service, shown by its own screen and human checkpoint */}
                     <div className="mt-8">
-                      <SystemFrame project={product} index={projects.indexOf(product)} sizes="(min-width: 1024px) 740px, calc(100vw - 3rem)" />
+                      <SystemFrame project={product} sizes="(min-width: 1024px) 740px, calc(100vw - 3rem)" />
                     </div>
                     {product.disclaimer && <p className="mt-3 px-1 text-xs text-muted">{product.disclaimer}</p>}
                     <Link to={`/products/${product.productPage!.slug}`} className="key-ghost mt-6">

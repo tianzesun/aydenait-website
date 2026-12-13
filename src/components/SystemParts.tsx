@@ -1,28 +1,21 @@
 import type { Project } from "../data/projects";
-import { sysCode } from "../lib/systems";
 
 // Small shared pieces of the product showcases: edge codes, capture slots, the computes/decides checkpoint and
 // the window frame.
 
-// The caption code on every capture: which product, which screen, and that the data is for demonstration.
-// A drawn mock-up says "Illustration" instead. No screen number means no image yet, so there is nothing to label.
-export const EdgeCode = ({ index, screen, device, illustration = false, className = "" }: {
-  index: number;
-  screen?: number;
+// The caption code on every capture: which screen, and that the data is for demonstration.
+// A drawn mock-up says "Illustration" instead.
+export const EdgeCode = ({ screen, device, illustration = false, className = "" }: {
+  screen: number;
   device?: string;
   illustration?: boolean;
   className?: string;
 }) => (
   <p className={`font-mono text-xs uppercase tracking-widest text-muted ${className}`}>
-    No. {sysCode(index)}
-    {screen !== undefined && (
-      <>
-        {" · "}Screen {String(screen).padStart(2, "0")}
-        {device && <> · {device}</>}
-        {" · "}
-        <span className="text-caution">{illustration ? "Illustration" : "Demo data"}</span>
-      </>
-    )}
+    Screen {String(screen).padStart(2, "0")}
+    {device && <> · {device}</>}
+    {" · "}
+    <span className="text-caution">{illustration ? "Illustration" : "Demo data"}</span>
   </p>
 );
 
@@ -74,9 +67,8 @@ export const Checkpoint = ({ project, className = "" }: { project: Project; clas
 
 // A product's cover screen in an app window: title bar, the capture (or its slot), the edge code, and the
 // computes/decides checkpoint. Used on each service page, as proof of the service.
-export const SystemFrame = ({ project, index, sizes, priority = false, checkpoint = true }: {
+export const SystemFrame = ({ project, sizes, priority = false, checkpoint = true }: {
   project: Project;
-  index: number;
   sizes: string;
   // The first frame on a page loads eagerly; the rest wait until they are near the viewport
   priority?: boolean;
@@ -88,10 +80,7 @@ export const SystemFrame = ({ project, index, sizes, priority = false, checkpoin
       <div className="rounded-xl border border-rule bg-glass overflow-hidden">
         <div className="flex items-center gap-3 px-4 py-2.5 border-b border-rule">
           <WindowDots />
-          <p className="flex-1 min-w-0 flex items-baseline justify-center gap-2">
-            <span className="font-mono text-xs text-muted shrink-0">No. {sysCode(index)}</span>
-            <span className="text-xs font-semibold text-ink truncate">{project.title}</span>
-          </p>
+          <p className="flex-1 min-w-0 truncate text-center text-xs font-semibold text-ink">{project.title}</p>
           <span aria-hidden="true" className="w-12 shrink-0" />
         </div>
         <div className="relative aspect-[16/10]">
@@ -112,9 +101,11 @@ export const SystemFrame = ({ project, index, sizes, priority = false, checkpoin
         </div>
       </div>
       {checkpoint && <Checkpoint project={project} className="sm:grid-cols-2 mt-2" />}
-      <figcaption className="mt-3 px-1">
-        <EdgeCode index={index} screen={capture ? 1 : undefined} illustration={capture?.illustration} />
-      </figcaption>
+      {capture && (
+        <figcaption className="mt-3 px-1">
+          <EdgeCode screen={1} illustration={capture.illustration} />
+        </figcaption>
+      )}
     </figure>
   );
 };

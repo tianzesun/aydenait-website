@@ -15,7 +15,7 @@ const deviceLabel = (shot: Shot) => (shot.device === "phone" ? "Phone" : undefin
 // The product page's screen gallery: every capture, desktop screens first (the first one full width when they
 // don't pair up), then phone screens in device frames. Each opens the lightbox. Captions carry the edge code
 // (screen number, Demo data or Illustration) so it is always clear what a visitor is looking at.
-export const ScreenGallery = ({ project, index, onOpen }: { project: Project; index: number; onOpen: (shot: number) => void }) => {
+export const ScreenGallery = ({ project, onOpen }: { project: Project; onOpen: (shot: number) => void }) => {
   const shots = (project.screenshots ?? []).map((shot, i) => ({ shot, i }));
   const desktop = shots.filter(({ shot }) => shot.device !== "phone");
   const phones = shots.filter(({ shot }) => shot.device === "phone");
@@ -49,7 +49,7 @@ export const ScreenGallery = ({ project, index, onOpen }: { project: Project; in
                   </span>
                   <EnlargeBadge />
                 </button>
-                <Caption shot={shot} index={index} screen={i + 1} />
+                <Caption shot={shot} screen={i + 1} />
               </figure>
             </li>
           ))}
@@ -87,7 +87,7 @@ export const ScreenGallery = ({ project, index, onOpen }: { project: Project; in
                   />
                   <EnlargeBadge />
                 </button>
-                <Caption shot={shot} index={index} screen={i + 1} />
+                <Caption shot={shot} screen={i + 1} />
               </figure>
             </li>
           ))}
@@ -110,9 +110,9 @@ const EnlargeBadge = () => (
   </>
 );
 
-const Caption = ({ shot, index, screen }: { shot: Shot; index: number; screen: number }) => (
+const Caption = ({ shot, screen }: { shot: Shot; screen: number }) => (
   <figcaption className="mt-3 px-1">
-    <EdgeCode index={index} screen={screen} device={deviceLabel(shot)} illustration={shot.illustration} />
+    <EdgeCode screen={screen} device={deviceLabel(shot)} illustration={shot.illustration} />
     {shot.caption && <span className="mt-1 block text-sm text-body">{shot.caption}</span>}
   </figcaption>
 );
@@ -123,9 +123,8 @@ const navClass =
 // One screen at a time, as large as the window allows, in a modal <dialog>: Escape or the close button closes it
 // (focus returns to the screen that opened it), the arrow keys and buttons step through the screens, and a click
 // on the dark surround closes it. The page behind stops scrolling while it is open (index.css).
-export const Lightbox = ({ project, index, current, onChange, onClose }: {
+export const Lightbox = ({ project, current, onChange, onClose }: {
   project: Project;
-  index: number;
   // The open screen's position in project.screenshots, or null when closed
   current: number | null;
   onChange: (shot: number) => void;
@@ -204,7 +203,7 @@ export const Lightbox = ({ project, index, current, onChange, onClose }: {
             />
           </div>
           <figcaption className="px-4 py-3 border-t border-rule">
-            <EdgeCode index={index} screen={current + 1} device={deviceLabel(shot)} illustration={shot.illustration} />
+            <EdgeCode screen={current + 1} device={deviceLabel(shot)} illustration={shot.illustration} />
             {shot.caption && <span className="mt-1 block text-sm text-body">{shot.caption}</span>}
           </figcaption>
         </figure>

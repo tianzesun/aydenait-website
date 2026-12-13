@@ -6,7 +6,6 @@ import { team } from "../data/team";
 import PageCTA from "../components/PageCTA";
 import BookingLink from "../components/BookingLink";
 import Backdrop from "../components/Backdrop";
-import { sysCode } from "../lib/systems";
 
 const workingPrinciples = [
   ["Senior people, start to finish", "The people who scope your project are the people who build it. There are no hand-offs to an unfamiliar team."],
@@ -145,10 +144,7 @@ const About = () => (
               {projects.filter((p) => p.productPage).map((project) => (
                 <li key={project.title}>
                   <Link to={`/products/${project.productPage!.slug}`} className="group grid sm:grid-cols-12 gap-2 items-baseline py-5">
-                    <span className="sm:col-span-5 flex flex-wrap items-center gap-x-3 gap-y-1">
-                      <span className="font-mono text-xs text-muted">No. {sysCode(projects.indexOf(project))}</span>
-                      <span className="font-display font-bold text-base md:text-lg text-ink group-hover:text-accent transition-colors">{project.title}</span>
-                    </span>
+                    <span className="sm:col-span-5 font-display font-bold text-base md:text-lg text-ink group-hover:text-accent transition-colors">{project.title}</span>
                     <span className="sm:col-span-6 text-body">{project.summary}</span>
                     <span className="hidden sm:block sm:col-span-1 justify-self-end text-muted group-hover:text-accent group-hover:translate-x-1 transition">
                       <Icon name="arrowRight" className="w-5 h-5" />

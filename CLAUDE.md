@@ -8,10 +8,10 @@ Vite + React 19 + React Router 7 + Tailwind 3, prerendered to static HTML (`scri
 
 ## UI rules
 
-Read this before any UI change. The visual system is **Showcase** (full rationale and tokens: `DESIGN.md`): a modern AI-studio look whose job is to show the products we've built as proof and earn a cautious client's trust. The products are presented as a **collection**: each has a number ("No. 05", its position in `src/data/projects.ts`), its own collection hue and its own page. Match existing screens; reuse the primitives below before inventing new ones.
+Read this before any UI change. The visual system is **Showcase** (full rationale and tokens: `DESIGN.md`): a modern AI-studio look whose job is to show the products we've built as proof and earn a cautious client's trust. The products are presented as a **collection**: each has its own collection hue (from its position in `src/data/projects.ts`) and its own page. Products are **not numbered**: no "No. 05", no big numerals, no "05 / 07" counts. Match existing screens; reuse the primitives below before inventing new ones.
 
 ### Products are for sale, not on a status board
-Never label a product with a release status ("In use", "Pilot", "Beta", "In use at …"). The data has no stage field; don't add one back. Company-level claims in prose (e.g. Home's "platforms in daily use", counted from `inDailyUse`) are separate and must stay approved.
+Never label a product with a release status ("In use", "Pilot", "Beta", "In use at …"). The data has no stage field; don't add one back. Company-level claims in prose are separate and must stay approved.
 
 ### Look
 Night is the signature: near-black ground, slate cards, a soft cyan-to-violet glow and a faint grid behind heroes. Day is the same system on cool white paper. Both are first-class: every change must work in both. Rounded cards (16px), pill buttons and tags, one-pixel borders, generous whitespace. Glow and grid appear only behind heroes and the closing offer (`Backdrop.tsx`, `.cta-glow`), never behind reading text. No drop shadows.
@@ -24,7 +24,7 @@ Colours are CSS variables in `src/index.css` (light on `:root`, dark on `[data-t
 |---|---|
 | `paper` | page ground |
 | `surface` | cards, panels, forms |
-| `bezel` | a raised step above surface: active nav pill, lit Day/Night half, footer wordmark |
+| `bezel` | a raised step above surface: lit Day/Night half, footer wordmark |
 | `glass` | inside a frame: screens, inputs, inset cells, icon tiles |
 | `ink` / `body` / `muted` | headings / paragraphs / labels and metadata (`muted` is the lightest readable text allowed) |
 | `rule` | every divider and card edge |
@@ -36,15 +36,14 @@ Colours are CSS variables in `src/index.css` (light on `:root`, dark on `[data-t
 | `caution` (amber) | illustration, demo data, a screen "coming soon" |
 | `warning` (red) | errors and required marks |
 | `on-accent` | text on an `accent` fill |
-| `hue` | the current product's collection hue (`--c-hue-1`…`8`, set with `hueStyle(index)` from `src/lib/systems.ts`): glows, the numeral, picker underlines, highlight dots, hover edges. **Never text.** |
+| `hue` | the current product's collection hue (`--c-hue-1`…`8`, set with `hueStyle(index)` from `src/lib/systems.ts`): glows, picker underlines, highlight dots, hover edges. **Never text.** |
 
 Role colours (`computed`, `live`, `caution`, `warning`) each have one job and always sit on a word ("Illustration", "Sent", "AI computes"); colour is never the only signal.
 
 ### Type
 - Atkinson Hyperlegible Next for everything readable; `font-display` is the same face set bold and tight for headings and figures. `font-mono` (B612 Mono): codes, labels, status.
 - Home h1: `text-5xl sm:text-6xl lg:text-7xl font-display font-bold tracking-tight leading-[1.04]`, with `.text-gradient` on the key phrase only.
-- Interior h1: `text-4xl sm:text-5xl lg:text-6xl font-display font-bold tracking-tight leading-[1.05]` (product pages go to `lg:text-7xl`, beside the numeral).
-- Collection numeral: `<span aria-hidden="true" className="numeral text-6xl">05</span>` (sizes up to `text-[13rem]` in a product hero), always paired with a screen-reader-only "No. 05".
+- Interior h1: `text-4xl sm:text-5xl lg:text-6xl font-display font-bold tracking-tight leading-[1.05]` (product pages go to `lg:text-7xl`).
 - Section h2: `text-3xl md:text-5xl` via `SectionHead.tsx` (Home), `text-3xl md:text-4xl` on product pages, `text-2xl md:text-3xl` in the left 4 columns of other interior pages.
 - Lead: `text-xl md:text-2xl leading-snug text-body` (Home hero: `text-lg md:text-xl`).
 - Eyebrows are allowed above page and section headings: `<p className="eyebrow">Our work</p>` (one or two words).
@@ -53,11 +52,11 @@ Role colours (`computed`, `live`, `caution`, `warning`) each have one job and al
 - `.key`: primary action (filled cyan pill). `.key-ghost`: secondary action (outlined pill). Don't create other button styles; `px-4 py-2.5` is the compact size.
 - `.card` (rounded-2xl surface with a rule edge) and `.card-link` (hover lift) for every panel and clickable card.
 - `.eyebrow`: section label with a cyan dot. `.annun`: mono caps label for data. `.tag text-live|text-caution|text-warning`: pill with a dot ("Illustration", "Sent"), never a product status.
-- `.numeral`: the big collection number in the product's hue. `.hue-glow`: the product's own glow behind a slide, card or product hero (inside a `hueStyle` wrapper).
+- `.hue-glow`: the product's own glow behind a slide, card or product hero (inside a `hueStyle` wrapper).
 - `.link`: inline text link. In-content action: `inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:text-accent-strong` ending in `<Icon name="arrowRight" className="w-4 h-4" />`.
 - Heroes: `Backdrop.tsx` first inside a `relative overflow-hidden` header.
-- Products: `ProductCarousel.tsx` (the collection one product at a time: arrows, picker, swipe; Home and Products), `ProductCard.tsx` (collection card, Products catalogue), `ScreenGallery.tsx` (`ScreenGallery` and the `<dialog>` `Lightbox`, product pages), `SystemParts.tsx` (`SystemFrame` app window for service pages, `Checkpoint`, `CaptureSlot`, `EdgeCode`, `WindowDots`), `ServiceCard.tsx`. Until a real capture arrives, a product shows a labelled illustration (`illustration: true`, SVGs in `public/projects/mock/`) or `CaptureSlot` ("Coming soon"); never an unlabelled or invented screen. Captures carry an `EdgeCode` (`NO. 05 · SCREEN 01 · DEMO DATA` / `ILLUSTRATION`) and a short `caption`.
-- New product: add it to the end of `projects` (its number), add `/products/<slug>` to `public/sitemap.xml`, and run `scripts/og-images.mjs` for its share image. Product-page sections (`challenge`, `approach`, `humanReview`, `checkpoint`, `results`, `quote`) are optional and hidden when absent: leave them out rather than write unapproved copy.
+- Products: `ProductCarousel.tsx` (the collection one product at a time: arrows on the cover's left and right edges, picker, swipe; Home and Products), `ProductCard.tsx` (collection card, Products catalogue), `ScreenGallery.tsx` (`ScreenGallery` and the `<dialog>` `Lightbox`, product pages), `SystemParts.tsx` (`SystemFrame` app window for service pages, `Checkpoint`, `CaptureSlot`, `EdgeCode`, `WindowDots`), `ServiceCard.tsx`. Until a real capture arrives, a product shows a labelled illustration (`illustration: true`, SVGs in `public/projects/mock/`) or `CaptureSlot` ("Coming soon"); never an unlabelled or invented screen. Captures carry an `EdgeCode` (`SCREEN 01 · DEMO DATA` / `ILLUSTRATION`) and a short `caption`.
+- New product: add it to the end of `projects` (its hue), add `/products/<slug>` to `public/sitemap.xml`, and run `scripts/og-images.mjs` for its share image. Product-page sections (`challenge`, `approach`, `humanReview`, `checkpoint`, `results`, `quote`) are optional and hidden when absent: leave them out rather than write unapproved copy.
 - Icons: only `src/components/Icon.tsx` (Heroicons v2 outline). `w-5 h-5`; inside an icon tile `inline-flex w-11 h-11 items-center justify-center rounded-xl border border-rule bg-glass`.
 - Forms: reuse `inputClass` / `labelClass` from `ContactForm.tsx`. Long-form pages: `LegalPage.tsx`. Every interior page ends with `PageCTA.tsx`.
 

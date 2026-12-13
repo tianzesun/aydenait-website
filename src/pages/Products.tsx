@@ -6,12 +6,12 @@ import BookingLink from "../components/BookingLink";
 import Backdrop from "../components/Backdrop";
 import ProductCarousel from "../components/ProductCarousel";
 import ProductCard from "../components/ProductCard";
-import { hueStyle, sysCode } from "../lib/systems";
+import { hueStyle } from "../lib/systems";
 
 const reserved = Math.max(0, TOTAL_SYSTEMS - projects.length);
 
 // The collection: the carousel first (one product at a time, arrows to browse, the cover opens the product
-// page), then the catalogue of every product at a glance, with the numbers still to be published held open.
+// page), then the catalogue of every product at a glance, with places held for products still to be published.
 const Products = () => (
   <>
     <SEO
@@ -70,16 +70,14 @@ const Products = () => (
                   <ProductCard project={project} />
                 </li>
               ))}
-              {/* Numbers held for products still to be published */}
+              {/* Places held for products still to be published */}
               {Array.from({ length: reserved }, (_, k) => (
                 <li
                   key={`reserved-${k}`}
                   style={hueStyle(projects.length + k)}
                   className="rounded-2xl border border-dashed border-rule p-5 sm:p-6 flex flex-col min-h-72"
                 >
-                  <span aria-hidden="true" className="numeral text-6xl">{sysCode(projects.length + k)}</span>
-                  <p className="mt-auto pt-10 text-xl font-display font-bold tracking-tight text-ink">
-                    <span className="sr-only">No. {sysCode(projects.length + k)}: </span>
+                  <p className="mt-auto text-xl font-display font-bold tracking-tight text-ink">
                     Next in the collection
                   </p>
                   <p className="mt-2 text-sm text-body leading-relaxed">A product we have built, shown here once it is ready to publish.</p>

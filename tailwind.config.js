@@ -14,7 +14,7 @@ module.exports = {
       colors: {
         paper: token("paper"), // page ground
         surface: token("surface"), // cards, panels, forms
-        bezel: token("bezel"), // a raised step above surface: active nav pill, footer wordmark ground
+        bezel: token("bezel"), // a raised step above surface: lit Day/Night half, footer wordmark ground
         glass: token("glass"), // inside a frame: screens, inputs, inset cells
         ink: token("ink"), // headings and primary text
         body: token("body"), // paragraph text

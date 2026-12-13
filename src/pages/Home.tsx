@@ -33,17 +33,12 @@ const sectorIcons: Record<Project["sector"], IconName> = {
 };
 const sectors = [...new Set(projects.map((p) => p.sector))];
 
-// Counts and results come from src/data/projects.ts so the page stays in step with the product list
-const inProduction = projects.filter((p) => p.inDailyUse).length;
 // The collection opens on the product with a public live demo and real screen captures (Hey Markham, PRODUCT.md)
 const featuredIndex = Math.max(0, projects.findIndex((p) => p.screenshots?.length && p.liveUrl));
-const measuredResults = projects.flatMap((p) =>
+// Every measured result from src/data/projects.ts, so the page stays in step with the product list
+const inNumbers = projects.flatMap((p) =>
   (p.productPage?.results ?? []).map((r) => ({ ...r, product: p.title, slug: p.productPage!.slug })),
 );
-const inNumbers: { value: string; label: string; product?: string; slug?: string }[] = [
-  { value: String(inProduction), label: "platforms in daily use in higher education" },
-  ...measuredResults,
-];
 
 const Home = () => (
   <>
@@ -62,15 +57,6 @@ const Home = () => (
       <Backdrop />
       <div className="relative max-w-6xl mx-auto px-4 pt-10 md:pt-20 pb-16 md:pb-24">
         <div className="max-w-4xl mx-auto text-center">
-          <p className="mb-6 md:mb-8 flex justify-center">
-            <span className="inline-flex items-center gap-2.5 rounded-full border border-rule bg-surface/70 px-4 py-1.5 text-sm text-body">
-              <span aria-hidden="true" className="relative flex w-2 h-2">
-                <span className="absolute inline-flex h-full w-full rounded-full bg-live opacity-60 animate-ping" />
-                <span className="relative inline-flex w-2 h-2 rounded-full bg-live" />
-              </span>
-              {inProduction} platforms in daily use in higher education
-            </span>
-          </p>
           <h1 className="text-5xl sm:text-6xl lg:text-7xl font-display font-bold tracking-tight leading-[1.04] text-ink">
             AI that <span className="text-gradient">people can check</span>, built to run every day
           </h1>
@@ -116,18 +102,16 @@ const Home = () => (
     <section aria-labelledby="in-numbers" className="py-16 md:py-20 border-t border-rule">
       <div className="max-w-6xl mx-auto px-4">
         <h2 id="in-numbers" className="eyebrow mb-8">In numbers</h2>
-        <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {inNumbers.map((r) => (
             <li key={r.label} className="card p-6 flex flex-col">
               <p className="text-4xl sm:text-3xl font-display font-bold tracking-tight text-ink whitespace-nowrap">
                 <ResultValue value={r.value} />
               </p>
               <p className="mt-3 text-sm text-body leading-relaxed">{r.label}</p>
-              {r.slug && (
-                <Link to={`/products/${r.slug}`} className="mt-auto pt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:text-accent-strong transition-colors">
-                  {r.product} <Icon name="arrowRight" className="w-4 h-4" />
-                </Link>
-              )}
+              <Link to={`/products/${r.slug}`} className="mt-auto pt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:text-accent-strong transition-colors">
+                {r.product} <Icon name="arrowRight" className="w-4 h-4" />
+              </Link>
             </li>
           ))}
         </ul>
