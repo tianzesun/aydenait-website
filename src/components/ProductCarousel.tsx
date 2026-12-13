@@ -131,6 +131,8 @@ const ProductCarousel = ({ initial = 0, label = "Product collection" }: { initia
                                   width={1440}
                                   height={900}
                                   alt=""
+                                  // The first slide's cover is often the page's largest image: fetch it first
+                                  fetchPriority={i === initial ? "high" : undefined}
                                   className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]"
                                 />
                               )

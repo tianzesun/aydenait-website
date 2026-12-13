@@ -1,5 +1,5 @@
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import BookingLink from "./BookingLink";
 import ThemeSwitch from "./ThemeSwitch";
 
@@ -11,9 +11,6 @@ const navLinks = [
   { to: "/contact", label: "Contact" },
 ];
 // Careers, FAQ and the policy pages are in the footer
-
-// useLayoutEffect warns during prerendering, where there is no layout to measure
-const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 // Desktop links are plain text; a cyan underline glides under the current page and follows the pointer
 const desktopLinkClass = ({ isActive }: { isActive: boolean }) =>
@@ -49,7 +46,12 @@ const Navbar = () => {
     setBar((b) => ({ left: el.offsetLeft + inset, width: el.offsetWidth - inset * 2, ready: b !== null }));
   }, [target]);
 
-  useIsoLayoutEffect(placeBar, [placeBar]);
+  // Measure on the next frame, after the browser has laid the page out, so placing the underline never forces an
+  // extra layout while the page is starting up
+  useEffect(() => {
+    const frame = requestAnimationFrame(placeBar);
+    return () => cancelAnimationFrame(frame);
+  }, [placeBar]);
 
   // Re-measure when the layout changes (window size, web fonts arriving)
   useEffect(() => {

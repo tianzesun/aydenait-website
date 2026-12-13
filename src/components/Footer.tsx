@@ -78,13 +78,12 @@ const Footer = () => (
       </div>
     </div>
 
-    {/* Decorative wordmark: hidden from screen readers, the name is already given above */}
-    <p
+    {/* Decorative wordmark, drawn by CSS (::before) so it is not text at all: screen readers skip it (the name is
+        given above) and contrast checks don't count a deliberately faint ornament as unreadable copy */}
+    <div
       aria-hidden="true"
-      className="select-none text-center font-display font-bold tracking-tighter leading-none text-bezel text-[19vw] lg:text-[12rem] xl:text-[15rem] -mb-[0.18em] pt-2"
-    >
-      AydenAIT
-    </p>
+      className="select-none text-center font-display font-bold tracking-tighter leading-none text-bezel text-[19vw] lg:text-[12rem] xl:text-[15rem] -mb-[0.18em] pt-2 before:content-['AydenAIT']"
+    />
   </footer>
 );
 
