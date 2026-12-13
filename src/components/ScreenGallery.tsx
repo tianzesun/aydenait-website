@@ -17,11 +17,16 @@ const deviceLabel = (shot: Shot) => (shot.device === "phone" ? "Phone" : undefin
 // (screen number, Demo data or Illustration) so it is always clear what a visitor is looking at.
 export const ScreenGallery = ({ project, onOpen }: { project: Project; onOpen: (shot: number) => void }) => {
   const shots = (project.screenshots ?? []).map((shot, i) => ({ shot, i }));
-  const desktop = shots.filter(({ shot }) => shot.device !== "phone");
   const phones = shots.filter(({ shot }) => shot.device === "phone");
+  // A lone desktop capture is already the page's cover; with a full set of phone screens it isn't shown again
+  // here (it stays in the lightbox)
+  const allDesktop = shots.filter(({ shot }) => shot.device !== "phone");
+  const desktop = allDesktop.length === 1 && phones.length > 3 ? [] : allDesktop;
   const slots = Math.max(0, GALLERY_MIN - shots.length);
   const desktopCount = desktop.length + slots;
   const firstWide = desktopCount % 2 === 1;
+  // More than three phone screens sit small in one row (six across from 1024px); open one to see it full size
+  const manyPhones = phones.length > 3;
 
   return (
     <div className="space-y-10 md:space-y-14">
@@ -66,24 +71,24 @@ export const ScreenGallery = ({ project, onOpen }: { project: Project; onOpen: (
       )}
 
       {phones.length > 0 && (
-        <ul className="flex flex-wrap justify-center gap-6 md:gap-10">
+        <ul className={manyPhones ? "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 md:gap-5" : "flex flex-wrap justify-center gap-6 md:gap-10"}>
           {phones.map(({ shot, i }) => (
-            <li key={shot.src} className="w-[calc(50%-0.75rem)] sm:w-56 lg:w-64">
+            <li key={shot.src} className={manyPhones ? "min-w-0" : "w-[calc(50%-0.75rem)] sm:w-56 lg:w-64"}>
               <figure>
                 <button
                   type="button"
                   onClick={() => onOpen(i)}
-                  className="group relative block w-full rounded-[2rem] border border-rule bg-surface p-2 text-left transition-colors hover:border-hue/50"
+                  className={`group relative block w-full border border-rule bg-surface text-left transition-colors hover:border-hue/50 ${manyPhones ? "rounded-[1.5rem] p-1.5" : "rounded-[2rem] p-2"}`}
                 >
                   <img
                     src={shot.src}
                     srcSet={shot.srcSet}
-                    sizes="(min-width: 1024px) 240px, (min-width: 640px) 208px, 45vw"
+                    sizes={manyPhones ? "(min-width: 1024px) 180px, (min-width: 640px) 30vw, 45vw" : "(min-width: 1024px) 240px, (min-width: 640px) 208px, 45vw"}
                     width={shot.width}
                     height={shot.height}
                     alt={shot.alt}
                     loading="lazy"
-                    className="block w-full h-auto rounded-[1.5rem]"
+                    className={`block w-full h-auto ${manyPhones ? "rounded-[1.125rem]" : "rounded-[1.5rem]"}`}
                   />
                   <EnlargeBadge />
                 </button>
