@@ -1,5 +1,5 @@
 ---
-name: AydenAIT Solution
+name: AydenAIT Solutions
 description: An AI product studio's showcase, where the products themselves are the proof and people decide.
 colors:
   paper: "#F6F7FA"
@@ -135,7 +135,7 @@ components:
     underline: "{colors.accent}"
 ---
 
-# Design System: AydenAIT Solution
+# Design System: AydenAIT Solutions
 
 ## Overview
 
@@ -248,12 +248,12 @@ On Home (under the hero, opening on the featured product) and at the top of Prod
 The Products catalogue: the sector over the cover screen, then title, summary, the first measured result, any disclaimer and "View product". The hue glows at the top and edges the card on hover. A place held for a product not yet published is a dashed card, "Next in the collection".
 
 ### Product pages
-Each product's page, set in its hue. The hero has the eyebrow "Product", the title (up to 4.5rem), summary, actions and any disclaimer. Below it, the cover screen full width (it opens the lightbox), then a label of facts like the card beside a piece in a gallery (sector, human checkpoint, demo). Then: Overview (the description and numbered highlight cards), Screens (the gallery; left out for a product with a live demo and no screens beyond its cover), results as large figures, Why we built it, How it works with the cyan "People decide" panel, an approved quote, and "More from the collection" (the previous and next products, each with its glow). Sections without approved content are left out.
+Each product's page, set in its hue. The hero has the eyebrow "Product", the title (up to 4.5rem), summary, actions and any disclaimer. Below it, the cover screen full width (it opens the lightbox), then a label of facts like the card beside a piece in a gallery (sector, human checkpoint, demo). Then: Overview (the description and numbered highlight cards), Screens (the gallery; left out until there are screens beyond the cover), results as large figures, Why we built it, How it works with the cyan "People decide" panel, an approved quote, and "More from the collection" (the previous and next products, each with its glow). Sections without approved content are left out.
 
 `SystemFrame` is the cover in an app window with the checkpoint, used on each service page (showing the product that proves the service).
 
 ### Screen gallery and lightbox (`ScreenGallery.tsx`)
-Every capture of a product: desktop screens at 16:10 in framed tiles (the first full width when they don't pair up), then phone screens in rounded device frames, centred; more than three phone screens sit small in one row (six across from 1024px, three on tablets, two on phones), and a lone desktop cover is not repeated above them. Each tile is a button that opens the lightbox, with an enlarge badge on hover and focus, and a caption: the edge code and a short description. Until at least three captures are supplied, the rest are dashed "Coming soon" slots. The lightbox is a modal `<dialog>` on a dark blurred surround in both themes: count, title, previous/next and close buttons, the screen as large as the window allows, and its caption. Escape closes it, the arrow keys step through, and the page behind stops scrolling.
+Every capture of a product: desktop screens at 16:10 in framed tiles (the first full width when they don't pair up), then phone screens in rounded device frames, centred; more than three phone screens sit small in one row (six across from 1024px, three on tablets, two on phones), and a lone desktop cover is not repeated above them. Each tile is a button that opens the lightbox, with an enlarge badge on hover and focus, and a caption: the edge code and a short description. The gallery appears only when there are screens beyond the cover (which the hero already shows), and never pads itself with empty slots. The lightbox is a modal `<dialog>` on a dark blurred surround in both themes: count, title, previous/next and close buttons, the screen as large as the window allows, and its caption. Escape closes it, the arrow keys step through, and the page behind stops scrolling.
 
 ### Edge code and capture slot
 Every image carries an edge code: "Screen 01 · Demo data". "Demo data" is amber; a drawn mock-up reads "Illustration" instead and also has an "Illustration" pill on cards and slides. A screen not yet supplied shows a capture slot: glass ground, four crop marks, "Screen capture", the title and "Coming soon" in amber.

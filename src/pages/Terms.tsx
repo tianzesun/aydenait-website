@@ -6,7 +6,7 @@ import LegalPage, { LegalSection } from "../components/LegalPage";
 const Terms = () => (
   <>
     <SEO
-      title="Terms of use - AydenAIT Solution"
+      title="Terms of use - AydenAIT Solutions"
       description="The terms that apply to your use of aydenait.com, including website content, enquiries, intellectual property, liability and governing law."
       keywords="AydenAIT terms of use, website terms, terms and conditions"
       ogUrl="https://aydenait.com/terms"
@@ -17,7 +17,7 @@ const Terms = () => (
       title="Terms of use"
       updated="2026-12-06"
       lead={<>
-        These terms apply to your use of aydenait.com (the "website"), operated by AydenAIT Solution Inc.
+        These terms apply to your use of aydenait.com (the "website"), operated by AydenAIT Solutions Inc.
         ("AydenAIT", "we"). By using the website, you agree to them. If you do not agree, please do not use the website.
       </>}
     >
@@ -117,7 +117,7 @@ const Terms = () => (
         <p>
           For questions about these terms, email <a href="mailto:contact@aydenait.com">contact@aydenait.com</a>.
           <br />
-          AydenAIT Solution Inc., Toronto, Ontario, Canada
+          AydenAIT Solutions Inc., Toronto, Ontario, Canada
         </p>
       </LegalSection>
     </LegalPage>

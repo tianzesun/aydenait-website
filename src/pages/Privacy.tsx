@@ -7,8 +7,8 @@ import { BOOKING_URL } from "../data/booking";
 const Privacy = () => (
   <>
     <SEO
-      title="Privacy policy - AydenAIT Solution"
-      description="How AydenAIT Solution collects, uses, shares and protects personal information submitted through aydenait.com, and how to exercise your privacy rights."
+      title="Privacy policy - AydenAIT Solutions"
+      description="How AydenAIT Solutions collects, uses, shares and protects personal information submitted through aydenait.com, and how to exercise your privacy rights."
       keywords="AydenAIT privacy policy, personal information, PIPEDA, data protection"
       ogUrl="https://aydenait.com/privacy"
       canonical="https://aydenait.com/privacy"
@@ -18,7 +18,7 @@ const Privacy = () => (
       title="Privacy policy"
       updated="2026-12-06"
       lead={<>
-        This policy explains how AydenAIT Solution Inc. ("AydenAIT", "we") collects, uses, shares and protects personal
+        This policy explains how AydenAIT Solutions Inc. ("AydenAIT", "we") collects, uses, shares and protects personal
         information through aydenait.com and when you contact us. We handle personal information in accordance with
         Canada's <i>Personal Information Protection and Electronic Documents Act</i> (PIPEDA).
       </>}
@@ -34,7 +34,7 @@ const Privacy = () => (
 
       <LegalSection id="accountability" title="Who is responsible">
         <p>
-          AydenAIT Solution Inc. is responsible for the personal information described in this policy. Our Privacy
+          AydenAIT Solutions Inc. is responsible for the personal information described in this policy. Our Privacy
           Officer oversees how we handle it and answers privacy questions and requests. You can reach the Privacy
           Officer at <a href="mailto:contact@aydenait.com?subject=Privacy%20request">contact@aydenait.com</a> (please
           put "Privacy" in the subject line).
@@ -168,7 +168,7 @@ const Privacy = () => (
 
       <LegalSection id="contact" title="Contact">
         <p>
-          Privacy Officer, AydenAIT Solution Inc.
+          Privacy Officer, AydenAIT Solutions Inc.
           <br />
           <a href="mailto:contact@aydenait.com?subject=Privacy%20request">contact@aydenait.com</a> ·{" "}
           <a href="tel:+12898599523">(289) 859-9523</a>

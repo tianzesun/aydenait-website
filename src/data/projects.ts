@@ -249,7 +249,7 @@ export const projects: Project[] = [
         { title: "In the browser or the app", text: "Anyone can ask in the browser, with nothing to install and no account needed. The iPhone and Android app adds reminders, photos, My Markham and reports." },
       ],
       results: [
-        { value: "41", label: "answers checked against official sources in the beta demo, and growing" },
+        { value: "41", label: "answers checked against official sources in the public demo, and growing" },
       ],
       humanReview: "Every answer shows its sources, so residents can check it for themselves, and answers published on the website are verified by a person against the official page first. The City's own published information remains the authority.",
       checkpoint: { computes: "Answers from official city pages, listing every source.", decides: "People verify published answers; residents check the source, and the City's information remains the authority." },

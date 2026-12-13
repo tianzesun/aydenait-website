@@ -25,7 +25,7 @@ export const HeadContext = createContext<HeadData | null>(null);
 // Shared by the SEO component (browser) and the prerender step (build) so both emit the same tags.
 export function resolveSEO({
   title = "AydenAIT - Custom AI solutions, from idea to production",
-  description = "AI products and custom AI solutions from Toronto: grading, academic integrity and workload platforms, plus AI consulting and development for civic services, finance and business.",
+  description = "AI consulting, products and custom AI solutions from Toronto: grading, academic integrity and workload platforms, plus AI strategy and development for civic services, finance and business.",
   keywords = "custom AI solutions, AI development company Toronto, AI consulting, AI chatbot development, AI in education, AI automation",
   ogType = "website",
   ogImage = "https://aydenait.com/og-image.png",
@@ -43,14 +43,14 @@ export function resolveSEO({
     meta: [
       name("description", description),
       name("keywords", keywords),
-      name("author", "AydenAIT Solution"),
+      name("author", "AydenAIT Solutions"),
       name("robots", noindex ? "noindex,nofollow" : "index,follow"),
       property("og:title", title),
       property("og:description", description),
       property("og:type", ogType),
       property("og:image", ogImage),
       property("og:url", ogUrl),
-      property("og:site_name", "AydenAIT Solution"),
+      property("og:site_name", "AydenAIT Solutions"),
       name("twitter:card", twitterCard),
       name("twitter:title", title),
       name("twitter:description", description),

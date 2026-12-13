@@ -36,7 +36,7 @@ const Footer = () => (
     <div className="max-w-7xl mx-auto px-4 pt-16 pb-10 grid gap-10 md:grid-cols-2 lg:grid-cols-12">
       <div className="lg:col-span-4">
         <Wordmark className="text-[26px] mb-5" />
-        <p className="text-sm text-body leading-relaxed max-w-xs mb-6">AI products and custom AI solutions, built in Toronto.</p>
+        <p className="text-sm text-body leading-relaxed max-w-xs mb-6">AI consulting, products and custom AI solutions, from Toronto.</p>
         <address className="not-italic text-sm space-y-1">
           <p className="annun mb-2">Contact</p>
           <p>
@@ -67,7 +67,7 @@ const Footer = () => (
       <div className="max-w-7xl mx-auto px-4 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         {/* Year is fixed at build time in the prerendered HTML and updated on hydration */}
         <p className="font-mono text-xs text-muted" suppressHydrationWarning>
-          © {new Date().getFullYear()} AydenAIT Solution Inc. All rights reserved.
+          © {new Date().getFullYear()} AydenAIT Solutions Inc. All rights reserved.
         </p>
         <p className="font-mono text-xs text-muted">Toronto · Canada</p>
       </div>

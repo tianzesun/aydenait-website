@@ -5,7 +5,7 @@ import { organizationSchema, websiteSchema } from "../data/schemas";
 import ContactForm from "../components/ContactForm";
 import Icon, { type IconName } from "../components/Icon";
 import { projects, type Project } from "../data/projects";
-import { engagementSteps, solutions } from "../data/solutions";
+import { buildServices, consultingService, engagementSteps } from "../data/solutions";
 import { BOOKING_URL } from "../data/booking";
 import BookingLink from "../components/BookingLink";
 import ProcurementLinks from "../components/ProcurementLinks";
@@ -15,7 +15,7 @@ import SectionHead from "../components/SectionHead";
 import { sysCode } from "../lib/systems";
 import Readout from "../components/Readout";
 import Backdrop from "../components/Backdrop";
-import ServiceCard from "../components/ServiceCard";
+import ServiceCard, { ConsultingCard } from "../components/ServiceCard";
 
 // What a client can count on, each with the commitment it makes
 const principles: { icon: IconName; title: string; response: string; desc: string }[] = [
@@ -43,9 +43,9 @@ const inNumbers = projects.flatMap((p) =>
 const Home = () => (
   <>
     <SEO
-      title="AydenAIT - AI products and custom AI solutions, Toronto"
-      description="AydenAIT is a Toronto AI product engineering company. We design, build and support AI products and custom AI solutions, and we have built our own platforms for higher education, civic services and finance. Book a free consultation."
-      keywords="AI product engineering, custom AI development, AI development company Toronto, AI solutions for education, AI assistants, workflow automation, AI integration"
+      title="AydenAIT Solutions - AI consulting, products and custom AI, Toronto"
+      description="AydenAIT Solutions is a Toronto AI consulting and product engineering company. We advise on AI, and design, build and support AI products and custom AI solutions for higher education, civic services, finance and business. Book a free consultation."
+      keywords="AI consulting Toronto, AI strategy, AI readiness assessment, AI product engineering, custom AI development, AI development company Toronto, AI solutions for education, AI assistants, workflow automation, AI integration"
       ogUrl="https://aydenait.com"
       canonical="https://aydenait.com"
     />
@@ -61,7 +61,8 @@ const Home = () => (
             AI that <span className="text-gradient">people can check</span>, built to run every day
           </h1>
           <p className="mt-6 md:mt-8 max-w-2xl mx-auto text-lg md:text-xl text-body leading-relaxed">
-            AydenAIT designs, builds and supports AI systems for education, civic services and finance. We have built
+            AydenAIT advises on, designs, builds and supports AI systems for education, civic services, finance and
+            business. We have built
             our own grading, academic-integrity and workload platforms for higher education, and we build the same kind
             of system for your organization.
           </p>
@@ -118,14 +119,16 @@ const Home = () => (
       </div>
     </section>
 
-    {/* What we can build */}
+    {/* How we can help: advice first, then what we build */}
     <section className="py-20 md:py-28 border-t border-rule">
       <div className="max-w-6xl mx-auto px-4">
-        <SectionHead eyebrow="Services" title="What we can build for you">
-          Each solution below is based on systems we have already built, and can be adapted to your organization.
+        <SectionHead eyebrow="Services" title="How we can help">
+          Advice when you are deciding what to do with AI, and engineering when you are ready to build. Each build
+          service is based on systems we have already built.
         </SectionHead>
-        <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {solutions.map((item) => (
+        <ConsultingCard service={consultingService} />
+        <ul className="mt-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {buildServices.map((item) => (
             <li key={item.slug}>
               <ServiceCard service={item} />
             </li>

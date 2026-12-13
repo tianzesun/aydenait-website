@@ -1,4 +1,5 @@
-// AI solutions we offer. Shared by the Home and Services pages, the service pages and the footer.
+// What we offer: AI consulting first (shown as a wide card above the rest, `consulting: true`), then the AI solutions
+// we build. Shared by the Home and Services pages, the service pages and the footer.
 import type { IconName } from "../components/Icon";
 
 export type Solution = {
@@ -11,9 +12,28 @@ export type Solution = {
   useCases: { title: string; text: string }[];
   // Slug of the product in src/data/projects.ts that shows this work, if there is one
   relatedProduct?: string;
+  // Heading over `proof` on the service page when there is no related product (default "Built to fit")
+  proofTitle?: string;
+  // The advisory service: shown as the wide card above the build services
+  consulting?: true;
 };
 
 export const solutions: Solution[] = [
+  {
+    icon: "presentationChart",
+    title: "AI strategy & consulting",
+    desc: "Independent advice on where AI fits in your organization, what it will take and how to adopt it responsibly, before you build or buy anything.",
+    proof: "Our advice comes from designing, building and supporting our own AI products, so it rests on what it takes to ship and run AI, not on theory.",
+    proofTitle: "Grounded in building",
+    slug: "ai-consulting",
+    consulting: true,
+    useCases: [
+      { title: "AI readiness assessment", text: "We review your goals, processes and data, and give you a written view of where AI can help, with realistic effort, cost and risk for each option." },
+      { title: "Strategy and roadmap", text: "Prioritize use cases, decide what to build, buy or leave alone, and plan the steps from a first pilot to production." },
+      { title: "Responsible AI and governance", text: "Set the human-review points, privacy, security and accessibility requirements that AI projects in your organization must meet." },
+      { title: "Vendor and model selection", text: "Compare AI tools, platforms and models against your requirements, so procurement decisions rest on evidence." },
+    ],
+  },
   {
     icon: "chat",
     title: "AI assistants & chatbots",
@@ -100,6 +120,9 @@ export const solutions: Solution[] = [
 ];
 
 // How an engagement runs. Shared by the Home page and the service pages.
+export const consultingService = solutions.find((s) => s.consulting)!;
+export const buildServices = solutions.filter((s) => !s.consulting);
+
 export const engagementSteps = [
   { title: "Free consultation", desc: "A 30-minute conversation about your objectives, data and constraints." },
   { title: "Assessment & proposal", desc: "A written recommendation covering scope, timeline, cost and risks." },

@@ -26,7 +26,7 @@ const ServicePage = () => {
     description: service.desc,
     url,
     areaServed: "CA",
-    provider: { "@type": "Organization", name: "AydenAIT Solution Inc.", url: "https://aydenait.com" },
+    provider: { "@type": "Organization", name: "AydenAIT Solutions Inc.", url: "https://aydenait.com" },
   };
   const breadcrumbSchema = {
     "@context": "https://schema.org",
@@ -55,9 +55,9 @@ const ServicePage = () => {
           <Backdrop />
           <div className="relative max-w-6xl mx-auto px-4 pt-8 md:pt-12 pb-16">
             <nav className="font-mono text-xs uppercase tracking-widest text-muted mb-10" aria-label="Breadcrumb">
-              <Link to="/" className="hover:text-ink transition-colors">Home</Link>
+              <Link to="/" className="inline-block py-1 hover:text-ink transition-colors">Home</Link>
               <span className="mx-2" aria-hidden="true">/</span>
-              <Link to="/services" className="hover:text-ink transition-colors">Services</Link>
+              <Link to="/services" className="inline-block py-1 hover:text-ink transition-colors">Services</Link>
               <span className="mx-2" aria-hidden="true">/</span>
               <span className="text-body">{service.title}</span>
             </nav>
@@ -86,7 +86,7 @@ const ServicePage = () => {
           <div className="max-w-6xl mx-auto px-4">
             {/* What we can build */}
             <section className="grid lg:grid-cols-12 gap-6 py-20">
-              <h2 className="lg:col-span-4 text-2xl md:text-3xl font-display font-bold tracking-tight text-ink">What we can build</h2>
+              <h2 className="lg:col-span-4 text-2xl md:text-3xl font-display font-bold tracking-tight text-ink">{service.consulting ? "What we advise on" : "What we can build"}</h2>
               <dl className="lg:col-span-8 grid sm:grid-cols-2 gap-4">
                 {service.useCases.map((useCase) => (
                   <div key={useCase.title} className="card p-6">
@@ -100,7 +100,7 @@ const ServicePage = () => {
             {/* Proof */}
             <section className="grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
               <h2 className="lg:col-span-4 text-2xl md:text-3xl font-display font-bold tracking-tight text-ink">
-                {product ? "Built into our own products" : "Built to fit"}
+                {product ? "Built into our own products" : (service.proofTitle ?? "Built to fit")}
               </h2>
               <div className="lg:col-span-8 min-w-0">
                 <p className="text-2xl md:text-3xl leading-snug text-ink max-w-2xl">{service.proof}</p>

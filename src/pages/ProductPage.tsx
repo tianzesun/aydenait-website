@@ -38,7 +38,7 @@ const ProductPage = () => {
     description: project.summary,
     url,
     applicationCategory: "BusinessApplication",
-    publisher: { "@type": "Organization", name: "AydenAIT Solution Inc.", url: "https://aydenait.com" },
+    publisher: { "@type": "Organization", name: "AydenAIT Solutions Inc.", url: "https://aydenait.com" },
   };
   const breadcrumbSchema = {
     "@context": "https://schema.org",
@@ -56,8 +56,9 @@ const ProductPage = () => {
   const coverIndex = shots.findIndex((s) => s.device !== "phone");
   const cover = coverIndex >= 0 ? shots[coverIndex] : undefined;
   const hasIllustration = shots.some((s) => s.illustration);
-  // A product with a live demo needs no gallery of its cover alone: the hero screen and "Try it live" do that job
-  const showScreens = !(project.liveUrl && shots.length <= 1);
+  // The gallery only earns its place with screens beyond the cover, which the hero already shows large; until then it
+  // would repeat the cover or show empty slots
+  const showScreens = shots.length > 1;
 
   // Neighbours in the collection, wrapping round at the ends
   const position = withPages.indexOf(project);
@@ -107,9 +108,9 @@ const ProductPage = () => {
           <div aria-hidden="true" className="absolute inset-0 hue-glow pointer-events-none" />
           <div className="relative max-w-6xl mx-auto px-4 pt-8 md:pt-12 pb-12 md:pb-16">
             <nav className="font-mono text-xs uppercase tracking-widest text-muted mb-10" aria-label="Breadcrumb">
-              <Link to="/" className="hover:text-ink transition-colors">Home</Link>
+              <Link to="/" className="inline-block py-1 hover:text-ink transition-colors">Home</Link>
               <span className="mx-2" aria-hidden="true">/</span>
-              <Link to="/products" className="hover:text-ink transition-colors">Products</Link>
+              <Link to="/products" className="inline-block py-1 hover:text-ink transition-colors">Products</Link>
               <span className="mx-2" aria-hidden="true">/</span>
               <span className="text-body">{project.title}</span>
             </nav>
@@ -203,10 +204,9 @@ const ProductPage = () => {
                 <p className="text-xl md:text-2xl leading-snug text-ink">{project.desc}</p>
                 {project.highlights.length > 0 && (
                   <ul className={`mt-10 grid gap-4 ${project.highlights.length % 3 === 0 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
-                    {project.highlights.map((h, k) => (
+                    {project.highlights.map((h) => (
                       <li key={h} className="card p-5 sm:p-6">
-                        <span className="font-mono text-xs text-muted">{sysCode(k)}</span>
-                        <span aria-hidden="true" className="block mt-3 h-0.5 w-8 rounded-full bg-hue" />
+                        <span aria-hidden="true" className="block h-0.5 w-8 rounded-full bg-hue" />
                         <p className="mt-4 font-display font-bold text-lg tracking-tight leading-snug text-ink">{h}</p>
                       </li>
                     ))}

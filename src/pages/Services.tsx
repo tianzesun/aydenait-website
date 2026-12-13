@@ -3,14 +3,14 @@ import Icon from "../components/Icon";
 import SEO from "../components/SEO";
 import StructuredData from "../components/StructuredData";
 import { serviceSchema } from "../data/schemas";
-import { solutions } from "../data/solutions";
+import { buildServices, consultingService } from "../data/solutions";
 import BookingLink from "../components/BookingLink";
 import PageCTA from "../components/PageCTA";
 import Backdrop from "../components/Backdrop";
-import ServiceCard from "../components/ServiceCard";
+import ServiceCard, { ConsultingCard } from "../components/ServiceCard";
 
 const educationSolutions = [
-  ["AI-assisted grading", "Rubric-based scoring for programming and written work, with instructor review before any mark is released."],
+  ["AI-assisted grading", "Rubric-based marking for homework and paper exams, with AI suggestions that graders accept or override before any mark is released."],
   ["Academic integrity", "Code similarity and AI-authorship detection that produces reviewable evidence, not just a percentage."],
   ["Workload & term planning", "Course assignments, service roles and policy-based workload calculations in one place."],
   ["Student & staff assistants", "Assistants that answer from your official policies and course material, with sources shown."],
@@ -40,9 +40,9 @@ const reasons = [
 const Services = () => (
   <>
     <SEO
-      title="AI services for education, public sector & business | AydenAIT"
-      description="Custom AI for education, civic services, finance and business: assistants, AI-assisted review, risk detection, workflow automation, analytics and integration."
-      keywords="custom AI solutions, AI chatbot development, AI-assisted grading, academic integrity software, AI workflow automation, AI analytics, AI integration, AI consulting Toronto"
+      title="AI consulting and services for education, public sector & business | AydenAIT"
+      description="AI strategy and consulting, and custom AI for education, civic services, finance and business: assistants, AI-assisted review, risk detection, workflow automation, analytics and integration."
+      keywords="AI consulting, AI strategy, AI readiness assessment, AI governance, custom AI solutions, AI chatbot development, AI-assisted grading, academic integrity software, AI workflow automation, AI analytics, AI integration, AI consulting Toronto"
       ogUrl="https://aydenait.com/services"
       canonical="https://aydenait.com/services"
     />
@@ -55,15 +55,16 @@ const Services = () => (
           <div className="grid lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-7">
               <p className="eyebrow mb-5">Services</p>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold tracking-tight leading-[1.05] text-ink mb-6">Services & solutions</h1>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold tracking-tight leading-[1.05] text-ink mb-6">Consulting & solutions</h1>
               <p className="text-xl md:text-2xl leading-snug text-body">
-                We help organizations scope, build, launch and operate AI solutions.
+                We advise organizations on AI, then scope, build, launch and operate the solutions that make sense.
               </p>
             </div>
             <div className="lg:col-span-5">
               <p className="text-body leading-relaxed mb-8">
                 Our core expertise is in higher education, and we apply the same approach to civic services, finance and business.
-                Every engagement includes strategy, development, integration with your systems and ongoing support.
+                Engagements can stop at advice, or carry on through development, integration with your systems and ongoing
+                support.
               </p>
               <div className="flex flex-wrap items-center gap-3">
                 <BookingLink arrow className="key">
@@ -80,11 +81,15 @@ const Services = () => (
 
       <div className="border-t border-rule">
         <div className="max-w-6xl mx-auto px-4">
-          {/* What we build */}
+          {/* Advice, then what we build */}
           <section className="grid lg:grid-cols-12 gap-6 py-20">
-            <h2 className="lg:col-span-4 text-2xl md:text-3xl font-display font-bold tracking-tight text-ink">What we build</h2>
-            <ul className="lg:col-span-8 grid sm:grid-cols-2 gap-4">
-              {solutions.map((item) => (
+            <h2 className="lg:col-span-4 text-2xl md:text-3xl font-display font-bold tracking-tight text-ink">How we can help</h2>
+            <div className="lg:col-span-8 min-w-0">
+              <ConsultingCard service={consultingService} />
+            </div>
+            <h2 className="lg:col-span-4 mt-10 text-2xl md:text-3xl font-display font-bold tracking-tight text-ink">What we build</h2>
+            <ul className="lg:col-span-8 lg:mt-10 grid sm:grid-cols-2 gap-4">
+              {buildServices.map((item) => (
                 <li key={item.slug}>
                   <ServiceCard service={item} />
                 </li>

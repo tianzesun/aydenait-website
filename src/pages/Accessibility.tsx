@@ -7,7 +7,7 @@ import LegalPage, { LegalSection } from "../components/LegalPage";
 const Accessibility = () => (
   <>
     <SEO
-      title="Accessibility - AydenAIT Solution"
+      title="Accessibility - AydenAIT Solutions"
       description="AydenAIT's accessibility statement: how this website supports keyboard, screen-reader and reduced-motion users, its known limitations, and how to request information in another format."
       keywords="AydenAIT accessibility, accessibility statement, WCAG 2.1 AA, AODA"
       ogUrl="https://aydenait.com/accessibility"

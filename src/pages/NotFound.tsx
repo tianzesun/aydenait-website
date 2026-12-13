@@ -5,7 +5,7 @@ import Backdrop from "../components/Backdrop";
 const NotFound = () => (
   <>
     <SEO
-      title="404 - Page not found - AydenAIT Solution"
+      title="404 - Page not found - AydenAIT Solutions"
       description="The page you're looking for doesn't exist or has been moved."
       noindex={true}
     />

@@ -2,8 +2,8 @@
 export const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "name": "AydenAIT Solution",
-  "legalName": "AydenAIT Solution Inc.",
+  "name": "AydenAIT Solutions",
+  "legalName": "AydenAIT Solutions Inc.",
   "url": "https://aydenait.com",
   "logo": "https://aydenait.com/logo.svg",
   "description": "AI solutions for education, civic services, finance and business: AI assistants, AI-assisted review, detection and risk analysis, workflow automation, analytics and AI integration",
@@ -25,14 +25,14 @@ export const organizationSchema = {
 export const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "name": "AydenAIT Solution",
+  "name": "AydenAIT Solutions",
   "url": "https://aydenait.com"
 };
 
 export const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  "name": "AydenAIT Solution",
+  "name": "AydenAIT Solutions",
   "image": "https://aydenait.com/logo.svg",
   "description": "AI solutions for education, civic services, finance and business: AI assistants, AI-assisted review, detection and risk analysis, workflow automation, analytics and AI integration",
   "address": {

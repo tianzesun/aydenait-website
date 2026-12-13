@@ -40,7 +40,7 @@ const About = () => (
               <p className="eyebrow mb-5">About</p>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold tracking-tight leading-[1.05] text-ink mb-6">About AydenAIT</h1>
               <p className="text-xl md:text-2xl leading-snug text-body">
-                A Toronto-based AI product engineering company. We build AI products and custom AI solutions that people can check.
+                A Toronto-based AI consulting and product engineering company. We advise on AI, and build products and custom solutions that people can check.
               </p>
             </div>
             <div className="lg:col-span-5">
@@ -79,8 +79,8 @@ const About = () => (
               <p className="text-lg leading-relaxed text-body">
                 That work taught us what makes AI succeed in practice: answers grounded in real sources, a person reviewing
                 every decision that matters, and results that can be explained. We now apply those lessons beyond education,
-                with an AI city-services assistant built on the City of Markham's publicly available data and an options-analysis
-                platform for financial research.
+                with an AI city-services assistant built on the City of Markham's publicly available data and options-analysis
+                tools that show how a strategy could behave, and we advise organizations that are deciding where AI fits.
               </p>
             </div>
           </section>
@@ -123,7 +123,7 @@ const About = () => (
                     Our own platforms for grading, academic integrity, workload planning, civic information and financial
                     analysis. Each is designed, built and supported by our team.
                   </p>
-                  <Link to="/products" className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:text-accent-strong transition-colors">See our products <Icon name="arrowRight" className="w-4 h-4" /></Link>
+                  <Link to="/products" className="inline-flex items-center gap-1.5 py-1 text-sm font-semibold text-accent hover:text-accent-strong transition-colors">See our products <Icon name="arrowRight" className="w-4 h-4" /></Link>
                 </div>
                 <div className="card p-6 md:p-8">
                   <h3 className="font-display font-bold text-lg text-ink mb-3">We consult and build for clients</h3>
@@ -131,7 +131,7 @@ const About = () => (
                     AI readiness assessments, strategy, custom development and integration for institutions and businesses
                     that want AI working inside their own systems.
                   </p>
-                  <Link to="/services" className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:text-accent-strong transition-colors">Explore our services <Icon name="arrowRight" className="w-4 h-4" /></Link>
+                  <Link to="/services" className="inline-flex items-center gap-1.5 py-1 text-sm font-semibold text-accent hover:text-accent-strong transition-colors">Explore our services <Icon name="arrowRight" className="w-4 h-4" /></Link>
                 </div>
               </div>
             </div>
@@ -158,17 +158,15 @@ const About = () => (
           {/* How we work */}
           <section className="grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
             <h2 className="lg:col-span-4 text-2xl md:text-3xl font-display font-bold tracking-tight text-ink">How we work</h2>
-            <ol className="lg:col-span-8 divide-y divide-rule">
-              {workingPrinciples.map(([title, desc], idx) => (
-                <li key={title} className="grid sm:grid-cols-[4rem_1fr] gap-2 py-7 first:pt-0">
-                  <span className="font-mono text-xs text-muted sm:pt-1.5">{String(idx + 1).padStart(2, "0")}</span>
-                  <div>
-                    <h3 className="font-display font-bold text-lg text-ink mb-2">{title}</h3>
-                    <p className="text-body leading-relaxed">{desc}</p>
-                  </div>
+            {/* Principles, not steps, so they carry no numbers */}
+            <ul className="lg:col-span-8 grid sm:grid-cols-2 gap-x-10 gap-y-8">
+              {workingPrinciples.map(([title, desc]) => (
+                <li key={title} className="border-t border-rule pt-6">
+                  <h3 className="font-display font-bold text-lg text-ink mb-2">{title}</h3>
+                  <p className="text-body leading-relaxed">{desc}</p>
                 </li>
               ))}
-            </ol>
+            </ul>
           </section>
 
           {/* Values */}

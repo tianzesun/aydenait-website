@@ -2,13 +2,9 @@ import { useEffect, useRef } from "react";
 import type { Project } from "../data/projects";
 import { sysCode } from "../lib/systems";
 import Icon from "./Icon";
-import { CaptureSlot, EdgeCode } from "./SystemParts";
+import { EdgeCode } from "./SystemParts";
 
 type Shot = NonNullable<Project["screenshots"]>[number];
-
-// A product page shows at least this many screen tiles; until enough captures are supplied, the rest are
-// "coming soon" slots, so the gallery keeps its shape and shows where the captures will go.
-const GALLERY_MIN = 3;
 
 const deviceLabel = (shot: Shot) => (shot.device === "phone" ? "Phone" : undefined);
 
@@ -22,8 +18,7 @@ export const ScreenGallery = ({ project, onOpen }: { project: Project; onOpen: (
   // here (it stays in the lightbox)
   const allDesktop = shots.filter(({ shot }) => shot.device !== "phone");
   const desktop = allDesktop.length === 1 && phones.length > 3 ? [] : allDesktop;
-  const slots = Math.max(0, GALLERY_MIN - shots.length);
-  const desktopCount = desktop.length + slots;
+  const desktopCount = desktop.length;
   const firstWide = desktopCount % 2 === 1;
   // More than three phone screens sit small in one row (six across from 1024px); open one to see it full size
   const manyPhones = phones.length > 3;
@@ -56,15 +51,6 @@ export const ScreenGallery = ({ project, onOpen }: { project: Project; onOpen: (
                 </button>
                 <Caption shot={shot} screen={i + 1} />
               </figure>
-            </li>
-          ))}
-          {Array.from({ length: slots }, (_, k) => (
-            <li key={`slot-${k}`} className={firstWide && desktop.length === 0 && k === 0 ? "sm:col-span-2" : ""}>
-              <div className="rounded-2xl border border-dashed border-rule p-2 sm:p-3">
-                <div className="relative aspect-[16/10] overflow-hidden rounded-xl">
-                  <CaptureSlot title={project.title} compact className="absolute inset-0" />
-                </div>
-              </div>
             </li>
           ))}
         </ul>
