@@ -304,7 +304,7 @@ body {
   }
 }
 
-/* Without JavaScript the Day/Night switch can't work (and can't know the theme), so it isn't shown */
+/* Without JavaScript the theme toggle can't work (and can't know the theme), so it isn't shown */
 html:not([data-theme]) .theme-switch {
   display: none;
 }

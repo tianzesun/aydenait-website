@@ -17,14 +17,14 @@ Never label a product with a release status ("In use", "Pilot", "Beta", "In use 
 Night is the signature: near-black ground, slate cards, a soft cyan-to-violet glow and a faint grid behind heroes. Day is the same system on cool white paper. Both are first-class: every change must work in both. Rounded cards (16px), pill buttons and tags, one-pixel borders, generous whitespace. Glow and grid appear only behind heroes and the closing offer (`Backdrop.tsx`, `.cta-glow`), never behind reading text. No drop shadows.
 
 ### Themes
-Colours are CSS variables in `src/index.css` (light on `:root`, dark on `[data-theme="dark"]` and `prefers-color-scheme`), exposed as Tailwind tokens in `tailwind.config.js`. `public/theme-init.js` sets `data-theme` before paint; `ThemeSwitch.tsx` (Day/Night) saves the choice. Never hard-code a colour or use raw Tailwind palette colours (`gray-*`, `blue-*`, `white`, `black`) in page files.
+Colours are CSS variables in `src/index.css` (light on `:root`, dark on `[data-theme="dark"]` and `prefers-color-scheme`), exposed as Tailwind tokens in `tailwind.config.js`. `public/theme-init.js` sets `data-theme` before paint; `ThemeSwitch.tsx` (a sun/moon toggle) saves the choice. Never hard-code a colour or use raw Tailwind palette colours (`gray-*`, `blue-*`, `white`, `black`) in page files.
 
 ### Colour tokens
 | Token | Use |
 |---|---|
 | `paper` | page ground |
 | `surface` | cards, panels, forms |
-| `bezel` | a raised step above surface: lit Day/Night half, footer wordmark |
+| `bezel` | a raised step above surface: the theme toggle's thumb, footer wordmark |
 | `glass` | inside a frame: screens, inputs, inset cells, icon tiles |
 | `ink` / `body` / `muted` | headings / paragraphs / labels and metadata (`muted` is the lightest readable text allowed) |
 | `rule` | every divider and card edge |

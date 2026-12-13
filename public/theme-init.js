@@ -1,5 +1,5 @@
 // Sets the theme before the page paints, so there is no flash of the wrong theme.
-// A saved choice (the navbar's Day/Night switch) wins; otherwise the OS setting, followed live.
+// A saved choice (the navbar's theme toggle) wins; otherwise the OS setting, followed live.
 // Loaded as a file, not inline, because the Content-Security-Policy allows scripts from this origin only.
 (function () {
   var root = document.documentElement;

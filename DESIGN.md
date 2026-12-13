@@ -143,7 +143,7 @@ components:
 
 The site is an AI product studio's portfolio, presented as a collection: every product the company sells has its own colour and its own page (products are not numbered), like the pieces of a curated set. Its job is to make a cautious buyer trust a small company. It does that by showing the products themselves, in large app windows with their real screens, results and human checkpoints. The look follows current AI-consulting landing pages: a large hero, a soft cyan-to-violet glow over a faint grid, rounded cards in a bento rhythm, pill buttons and status pills, and big result figures. It differs from that category on one point: every piece of proof on the page is real. There are no client logo walls, invented testimonials or vanity numbers. Where a template would show logos, the site lists the sectors it builds for.
 
-Both themes are first-class. Night (near-black ground, slate cards) is the signature look. Day is the same system on cool white paper. The theme is set before first paint from the visitor's saved choice, else the OS setting, and a Day/Night switch in the navbar changes it.
+Both themes are first-class. Night (near-black ground, slate cards) is the signature look. Day is the same system on cool white paper. The theme is set before first paint from the visitor's saved choice, else the OS setting, and a sun/moon toggle in the navbar flips it.
 
 **Key characteristics:**
 - Products are the proof. Each one appears as an app window with its screen and an edge code saying whether the image is demo data or an illustration; its page shows every screen and the "People decide" checkpoint.
@@ -174,7 +174,7 @@ Each product has its own colour, like the spine of a volume in a set: `--c-hue-1
 ### Neutral
 - **Paper** (`paper`): the page ground.
 - **Surface** (`surface`): cards, panels, forms, the footer.
-- **Bezel** (`bezel`): one step above surface. Used for the lit Day/Night half and the footer wordmark.
+- **Bezel** (`bezel`): one step above surface. Used for the theme toggle's thumb and the footer wordmark.
 - **Glass** (`glass`): inside a frame. Used for screens, inputs, inset result cells and icon tiles.
 - **Ink / Body / Muted**: headings, paragraphs, labels. `muted` is the lightest readable text (about 6:1 on paper in both themes).
 - **Rule** (`rule`): every card edge and divider. **Field** (`field`): input edges, and card edges on hover.
@@ -210,7 +210,7 @@ A 72rem container (`max-w-6xl`, 16px gutters). The navbar and footer use 80rem. 
 
 Rhythm: Home sections 80px → 112px vertical padding, interior sections 64px → 80px. Sections are separated by a one-pixel `rule` border.
 
-Responsive: below 1024px the carousel's text moves under the cover screen and its arrows move under it, either side of the dots; on touch screens a sideways swipe also moves between products. Below 1024px the nav collapses to a menu panel with the links and the Day/Night switch. A "Book a call" key stays in the bar at every width.
+Responsive: below 1024px the carousel's text moves under the cover screen and its arrows move under it, either side of the dots; on touch screens a sideways swipe also moves between products. Below 1024px the nav collapses to a menu panel with the links and the theme toggle. A "Book a call" key stays in the bar at every width.
 
 ## Elevation & Depth
 
@@ -222,7 +222,7 @@ Depth comes from layered tones (paper → surface → glass), one-pixel edges an
 
 ## Shapes
 
-- Pills (`rounded-full`): keys, tags, carousel arrows, Day/Night switch, the search field.
+- Pills (`rounded-full`): keys, tags, carousel arrows, the theme toggle, the search field.
 - 24px (`rounded-3xl`): carousel slides, the closing offer panel and the Home consultation panel.
 - 16px (`rounded-2xl`): cards and app windows.
 - 12px (`rounded-xl`): screens inside a window, inputs, inset cells and icon tiles.
@@ -262,7 +262,7 @@ Every image carries an edge code: "Screen 01 · Demo data". "Demo data" is amber
 Glass ground, one-pixel field edge, 12px corners, 12px × 16px padding, semibold labels above. On focus the edge turns cyan with a soft cyan ring. Results appear above the form in a tinted box with a status pill, and receive focus.
 
 ### Navigation
-A sticky 64px bar. Once scrolled it fades in a frosted ground and a bottom rule. Desktop links are plain text with no frame; a 2px cyan underline sits under the current page and glides (300ms) to whichever link the pointer or keyboard focus is on, then back. Below 1024px the menu slides open and shut, and the current page is marked with a cyan dot. The Day/Night switch and a primary key sit on the right.
+A sticky 64px bar. Once scrolled it fades in a frosted ground and a bottom rule. Desktop links are plain text with no frame; a 2px cyan underline sits under the current page and glides (300ms) to whichever link the pointer or keyboard focus is on, then back. Below 1024px the menu slides open and shut, and the current page is marked with a cyan dot. The theme toggle (a sun and a moon in one pill; the thumb sits under the theme in use) and a primary key sit on the right.
 
 ## Do's and Don'ts
 

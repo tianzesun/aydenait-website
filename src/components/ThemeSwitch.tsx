@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
+import Icon from "./Icon";
 
 type Theme = "light" | "dark";
 
-// Day/Night switch, like a cockpit's display mode selector. public/theme-init.js applies the theme before paint;
-// this only changes it and saves the choice. The lit half is styled from <html data-theme> in CSS terms
-// (dark: variants), so the prerendered HTML is correct before React hydrates.
+// Day/Night toggle: one pill holding a sun and a moon, with a thumb under the theme in use. One press flips it.
+// public/theme-init.js applies the theme before paint; this only changes it and saves the choice. The thumb and the
+// lit icon are styled from <html data-theme> (dark: variants), so the prerendered HTML is correct before React hydrates.
 const ThemeSwitch = ({ className = "" }: { className?: string }) => {
   const [theme, setTheme] = useState<Theme | null>(null);
 
@@ -18,7 +19,8 @@ const ThemeSwitch = ({ className = "" }: { className?: string }) => {
     return () => observer.disconnect();
   }, []);
 
-  const choose = (next: Theme) => {
+  const toggle = () => {
+    const next: Theme = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", next);
     // Keep the browser UI colour in step (values match --c-paper in src/index.css)
     document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", next === "dark" ? "#06080D" : "#F6F7FA"));
@@ -30,26 +32,27 @@ const ThemeSwitch = ({ className = "" }: { className?: string }) => {
     setTheme(next);
   };
 
-  const half = "px-3 py-1.5 rounded-full text-xs font-semibold transition-colors";
+  const cell = "relative inline-flex w-7 h-7 items-center justify-center rounded-full transition-colors";
   return (
-    <div role="group" aria-label="Colour theme" className={`theme-switch inline-flex rounded-full border border-rule bg-surface/70 p-1 ${className}`}>
-      <button
-        type="button"
-        onClick={() => choose("light")}
-        aria-pressed={theme === null ? undefined : theme === "light"}
-        className={`${half} bg-bezel text-ink dark:bg-transparent dark:text-muted dark:hover:text-ink`}
-      >
-        Day
-      </button>
-      <button
-        type="button"
-        onClick={() => choose("dark")}
-        aria-pressed={theme === null ? undefined : theme === "dark"}
-        className={`${half} text-muted hover:text-ink dark:bg-bezel dark:text-ink dark:hover:text-ink`}
-      >
-        Night
-      </button>
-    </div>
+    <button
+      type="button"
+      onClick={toggle}
+      aria-label="Night theme"
+      aria-pressed={theme === null ? undefined : theme === "dark"}
+      title={theme === null ? undefined : theme === "dark" ? "Switch to Day" : "Switch to Night"}
+      className={`theme-switch group relative inline-flex items-center rounded-full border border-rule bg-surface/70 p-1 hover:border-field ${className}`}
+    >
+      <span
+        aria-hidden="true"
+        className="absolute left-1 top-1 w-7 h-7 rounded-full bg-bezel transition-transform duration-300 ease-out dark:translate-x-7"
+      />
+      <span aria-hidden="true" className={`${cell} text-ink dark:text-muted dark:group-hover:text-ink`}>
+        <Icon name="sun" className="w-4 h-4" />
+      </span>
+      <span aria-hidden="true" className={`${cell} text-muted group-hover:text-ink dark:text-ink`}>
+        <Icon name="moon" className="w-4 h-4" />
+      </span>
+    </button>
   );
 };
 
