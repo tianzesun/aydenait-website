@@ -122,6 +122,14 @@ components:
     backgroundColor: "{colors.surface}"
     rounded: "{rounded.card}"
     padding: "12px"
+  carousel-slide:
+    backgroundColor: "{colors.surface}"
+    rounded: "{rounded.panel}"
+  carousel-arrow:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pill}"
+    size: "48px"
   nav-link-active:
     backgroundColor: "{colors.bezel}"
     textColor: "{colors.ink}"
@@ -134,12 +142,13 @@ components:
 
 **Creative North Star: "Showcase"**
 
-The site is an AI product studio's portfolio. Its job is to make a cautious buyer trust a small company. It does that by showing the products the company has built and runs, in large app windows with their real screens, results and human checkpoints. The look follows current AI-consulting landing pages: a large hero, a soft cyan-to-violet glow over a faint grid, rounded cards in a bento rhythm, pill buttons and status pills, and big result figures. It differs from that category on one point: every piece of proof on the page is real. There are no client logo walls, invented testimonials or vanity numbers. Where a template would show logos, the site lists the sectors it builds for.
+The site is an AI product studio's portfolio, presented as a collection: every product the company sells has a number ("No. 05"), its own colour and its own page, like the pieces of a curated set. Its job is to make a cautious buyer trust a small company. It does that by showing the products themselves, in large app windows with their real screens, results and human checkpoints. The look follows current AI-consulting landing pages: a large hero, a soft cyan-to-violet glow over a faint grid, rounded cards in a bento rhythm, pill buttons and status pills, and big result figures. It differs from that category on one point: every piece of proof on the page is real. There are no client logo walls, invented testimonials or vanity numbers. Where a template would show logos, the site lists the sectors it builds for.
 
 Both themes are first-class. Night (near-black ground, slate cards) is the signature look. Day is the same system on cool white paper. The theme is set before first paint from the visitor's saved choice, else the OS setting, and a Day/Night switch in the navbar changes it.
 
 **Key characteristics:**
-- Products are the proof. Each one appears as an app window with its screen, its "AI computes / People decide" checkpoint, and an edge code saying whether the image is demo data or an illustration.
+- Products are the proof. Each one appears as an app window with its screen and an edge code saying whether the image is demo data or an illustration; its page shows every screen and the "People decide" checkpoint.
+- A collection, not a status board. Products carry a number and a collection hue, never a release status ("In use", "Pilot", "Beta"): they are all for sale.
 - A cyan brand with a violet far end, used for actions, the headline highlight and the glows.
 - Four role colours, each with one job, always printed with a word.
 - Rounded, layered and calm: 16px cards, pill controls, one-pixel borders, no drop shadows.
@@ -154,10 +163,13 @@ All colours are CSS variables (RGB triplets in `src/index.css`) read by Tailwind
 - **Pressed Cyan** (`accent-strong`): the hover state of cyan controls and links.
 - **Violet** (`glow`): the far end of the brand gradient (`.text-gradient`) and the hero and offer glows. Never used for text on its own, never for a state.
 
+### Collection hues
+Each product has its own colour, like the spine of a volume in a set: `--c-hue-1` to `--c-hue-8` in `src/index.css`, one per collection number (indigo, teal, violet, orange, sky, emerald, rose, slate). `hueStyle(index)` (`src/lib/systems.ts`) sets `--hue` on a wrapper, and inside it the `hue` Tailwind colour, `.hue-glow` and `.numeral` follow that product. Mid-tones that read on both grounds. Decoration only: the glow behind a slide, card or product hero, the big collection numeral, a picker underline, highlight dots and hover edges. Never the colour of a word a visitor has to read.
+
 ### Roles
 - **Computed Magenta** (`computed`): what the AI computed. Used only for the "AI computes" label and its tinted cell.
-- **Live Green** (`live`): in use, live, sent. The "In use" status pill, the "Sent" confirmation, and the pulsing dot on the hero's in-use count.
-- **Advisory Amber** (`caution`): pilot, beta, "Illustration", "Demo data" and "Awaiting capture".
+- **Live Green** (`live`): live, sent. The "Sent" confirmation and the pulsing dot on the hero's daily-use count.
+- **Advisory Amber** (`caution`): "Illustration", "Demo data" and "Coming soon" on a screen still to be supplied.
 - **Warning Red** (`warning`): errors and required-field asterisks.
 
 ### Neutral
@@ -169,22 +181,23 @@ All colours are CSS variables (RGB triplets in `src/index.css`) read by Tailwind
 - **Rule** (`rule`): every card edge and divider. **Field** (`field`): input edges, and card edges on hover.
 
 ### Named rules
-**The Real Proof Rule.** Every number, product and status on the page comes from `src/data/*` and has been approved. Missing evidence stays missing.
+**The Real Proof Rule.** Every number, product and claim on the page comes from `src/data/*` and has been approved. Missing evidence stays missing: a screen not yet supplied is an empty "Coming soon" slot, never an invented one.
 
 **The One Job Rule.** Magenta only marks what the AI computed, and the role colours never decorate. Cyan is the brand and may decorate. Violet only glows.
 
-**The Printed State Rule.** A role colour always sits on a word: "In use", "Beta", "Illustration", "Sent", "AI computes".
+**The Printed State Rule.** A role colour always sits on a word: "Illustration", "Demo data", "Sent", "AI computes".
 
 **The Two Lightings Rule.** Every token has a Day and a Night value. Never style one theme with a raw colour or a `dark:` override that the other lacks.
 
 ## Typography
 
 **Face:** Atkinson Hyperlegible Next (variable, self-hosted). Bold with tight tracking for headings and figures (`font-display`), regular for reading (`font-sans`).
-**Label face:** B612 Mono for eyebrows, annunciator labels, status pills and codes ("SYS 05/08").
+**Label face:** B612 Mono for eyebrows, annunciator labels, pills and codes ("No. 05 · Screen 01").
 
 ### Hierarchy
 - **Hero** (700, 3rem → 3.75rem → 4.5rem, line-height 1.04): the Home h1. One phrase carries `.text-gradient`.
-- **Display** (700, 2.25rem → 3rem → 3.75rem, line-height 1.05): interior h1.
+- **Display** (700, 2.25rem → 3rem → 3.75rem, line-height 1.05): interior h1. A product page's h1 goes to 4.5rem on large screens, beside its numeral.
+- **Numeral** (700, 3.75rem → 13rem, line-height 1, `.numeral`): the collection number, filled with the product's hue fading into the ground. Always `aria-hidden`; a screen-reader-only "No. 05" goes with the title instead.
 - **Headline** (700, 1.875rem → 3rem, line-height 1.1): section h2 on Home and in closing offers. Product pages use 1.875rem → 2.25rem; other interior pages 1.5rem → 1.875rem in the left four columns.
 - **Title** (700, 1.125–1.25rem): card titles.
 - **Control** (600, 0.875rem, sentence case): key labels, nav links, in-content actions.
@@ -195,51 +208,57 @@ Figures in `font-display` are tabular, so results line up. Codes and labels wrap
 
 ## Layout
 
-A 72rem container (`max-w-6xl`, 16px gutters). The navbar and footer use 80rem. The Home hero is centred, with the project showcase below it at full container width. Other sections put an eyebrow and headline on the left (7 of 12 columns) and the intro on the right (5), then a card grid (`gap-4`) or a 12-column split. Interior pages keep the "heading in the left four columns, content in the right eight" pattern for reading sections.
+A 72rem container (`max-w-6xl`, 16px gutters). The navbar and footer use 80rem. The Home hero is centred, with the product carousel below it at full container width. Other sections put an eyebrow and headline on the left (7 of 12 columns) and the intro on the right (5), then a card grid (`gap-4`) or a 12-column split. Interior pages keep the "heading in the left four columns, content in the right eight" pattern for reading sections.
 
 Rhythm: Home sections 80px → 112px vertical padding, interior sections 64px → 80px. Sections are separated by a one-pixel `rule` border.
 
-Responsive: below 640px the project tabs become one horizontally scrolling row above the window. Below 1024px the showcase's info panel moves under the screen, and the nav collapses to a menu panel with numbered entries and the Day/Night switch. A "Book a call" key stays in the bar at every width.
+Responsive: below 1024px the carousel's text moves under the cover screen and its picker becomes one horizontally scrolling row under the arrows; on touch screens a sideways swipe also moves between products. Below 1024px the nav collapses to a menu panel with numbered entries and the Day/Night switch. A "Book a call" key stays in the bar at every width.
 
 ## Elevation & Depth
 
 Depth comes from layered tones (paper → surface → glass), one-pixel edges and the glows, never from drop shadows.
-- **Glow:** two soft radial gradients (violet top-left, cyan top-right) behind hero headers (`Backdrop.tsx`), and corner glows in the closing offer (`.cta-glow`). Never behind reading text.
+- **Glow:** two soft radial gradients (violet top-left, cyan top-right) behind hero headers (`Backdrop.tsx`), and corner glows in the closing offer (`.cta-glow`). A product's own glow (`.hue-glow`, in its collection hue) sits behind its carousel slide, its card, its page hero and its neighbour links, away from the reading column. Never behind long reading text.
 - **Grid:** a 56px one-pixel grid that fades out from the top centre, behind the same heroes.
 - **Lift:** clickable cards rise 2px and brighten their edge on hover (`.card-link`). Reduced motion removes the lift.
 - **Wordmark:** the footer ends with "AydenAIT" set very large in `bezel` on `surface`, cropped by the bottom edge. It's decorative and `aria-hidden`.
 
 ## Shapes
 
-- Pills (`rounded-full`): keys, tags, project tabs, nav, Day/Night switch, the search field.
-- 24px (`rounded-3xl`): the closing offer panel and the Home consultation panel.
+- Pills (`rounded-full`): keys, tags, carousel arrows, nav, Day/Night switch, the search field.
+- 24px (`rounded-3xl`): carousel slides, the closing offer panel and the Home consultation panel.
 - 16px (`rounded-2xl`): cards and app windows.
 - 12px (`rounded-xl`): screens inside a window, inputs, inset cells and icon tiles.
-- Borders are one pixel. Dashed `rule` marks reserved slots ("To be published").
+- Borders are one pixel. Dashed `rule` marks slots still to be filled: a collection number not yet published ("Next in the collection") and a screen still to be supplied.
 
 ## Components
 
 ### Buttons
 - **Primary (`.key`):** cyan pill, on-cyan semibold 0.875rem label, 12px × 20px padding. The ask is almost always "Book a free consultation".
 - **Secondary (`.key-ghost`):** outlined pill on translucent surface; the edge brightens on hover.
-- **In-content action:** semibold cyan text with an arrow icon ("View case study →").
+- **In-content action:** semibold cyan text with an arrow icon ("View product →").
 
-### Status pills (`.tag`)
-A dot and a mono caps word in a pill, with the border and a light fill mixed from the role colour. Used for live ("In use", "Sent"), caution ("Pilot", "Beta", "Illustration") and warning ("Not sent", "Error 404").
+### Pills (`.tag`)
+A dot and a mono caps word in a pill, with the border and a light fill mixed from the role colour. Used for live ("Sent"), caution ("Illustration") and warning ("Not sent", "Error 404"). Never for a product's release status.
 
 ### Cards
 `.card`: surface, 16px corners, one-pixel rule edge, 20–32px padding. `.card-link` adds the hover lift. Icon tiles inside cards are 44px glass squares with 12px corners.
 
-### Project showcase (signature)
-On Home, pill tabs choose a product (tabs pattern: arrow keys move, Home/End jump). Below them is a card with an app window: three window dots, a "SYS 05/08 · Title" bar, a 16:10 screen and its edge code. Next to the window, a panel gives the sector, status, summary, the AI computes / People decide checkpoint, the disclaimer and the actions ("View case study", "Try it live"). Changing product wipes the screen in from the left (480ms); with reduced motion the change is instant. Reserved systems appear as a dashed "+2 to be published" pill.
+### Product carousel (signature, `ProductCarousel.tsx`)
+On Home (under the hero, opening on the featured product) and at the top of Products. One product at a time in a 24px-corner slide lit by its own hue: the cover screen in an app window on the right (a link to the product page; it lifts and offers "View product" on hover), and on the left the big numeral, the sector, the title, summary, up to three highlights with hue dots, any disclaimer, and the actions ("View product", "Try it live"). Under the slide: round previous/next arrow buttons, the count ("05 / 07") and a picker of every product (number, short name, a hue underline on the current one). Arrow keys work while focus is on the controls; a sideways swipe works on touch screens; there is no autoplay. All slides are in the prerendered page, stacked in one grid cell so the height never jumps; hidden ones are `invisible`. A new slide slides in from the side it was called from (560ms); reduced motion makes it instant. Covers load only once their slide or a neighbour is shown.
 
-`SystemFrame` is the same window without the tabs, used on Products, each case study and each service page (showing the product that proves the service).
+### Collection cards (`ProductCard.tsx`)
+The Products catalogue: the numeral and sector over the cover screen, then title, summary, the first measured result, any disclaimer and "View product". The hue glows at the top and edges the card on hover. A number not yet published is a dashed card, "Next in the collection".
 
-### Case studies
-Product pages read as case studies. The hero has an eyebrow ("Case study · SYS 03"), the title, summary and actions, with the window alongside. Below it come an at-a-glance facts strip, the results as large figures in cards, the challenge, the solution as numbered step cards, a cyan-tinted "People decide" panel, phone screens and "More case studies".
+### Product pages
+Each product's page, set in its hue. The hero has the eyebrow "Product No. 05", the title (up to 4.5rem), summary, actions and any disclaimer, with the numeral at 13rem on the right from 1024px. Below it, the cover screen full width (it opens the lightbox), then a label of facts like the card beside a piece in a gallery (collection number, sector, human checkpoint, demo). Then: Overview (the description and numbered highlight cards), Screens (the gallery), results as large figures, Why we built it, How it works with the cyan "People decide" panel, an approved quote, and "More from the collection" (the previous and next products, each with its numeral and glow). Sections without approved content are left out.
+
+`SystemFrame` is the cover in an app window with the checkpoint, used on each service page (showing the product that proves the service).
+
+### Screen gallery and lightbox (`ScreenGallery.tsx`)
+Every capture of a product: desktop screens at 16:10 in framed tiles (the first full width when they don't pair up), then phone screens in rounded device frames, centred. Each tile is a button that opens the lightbox, with an enlarge badge on hover and focus, and a caption: the edge code and a short description. Until at least three captures are supplied, the rest are dashed "Coming soon" slots. The lightbox is a modal `<dialog>` on a dark blurred surround in both themes: count, title, previous/next and close buttons, the screen as large as the window allows, and its caption. Escape closes it, the arrow keys step through, and the page behind stops scrolling.
 
 ### Edge code and capture slot
-Every image carries an edge code: "SYS 03 · SCR 01 · Demo data". "Demo data" is amber; a drawn mock-up reads "Illustration" instead and also has an "Illustration" pill on cards. A product with no image shows a capture slot: glass ground, four crop marks, "Screen capture", the title and "Awaiting capture" in amber.
+Every image carries an edge code: "No. 03 · Screen 01 · Demo data". "Demo data" is amber; a drawn mock-up reads "Illustration" instead and also has an "Illustration" pill on cards and slides. A screen not yet supplied shows a capture slot: glass ground, four crop marks, "Screen capture", the title and "Coming soon" in amber.
 
 ### Inputs
 Glass ground, one-pixel field edge, 12px corners, 12px × 16px padding, semibold labels above. On focus the edge turns cyan with a soft cyan ring. Results appear above the form in a tinted box with a status pill, and receive focus.
@@ -251,13 +270,14 @@ A sticky 64px bar. Once scrolled it gains a frosted ground and a bottom rule. De
 
 ### Do:
 - **Do** lead with the products: real screens or labelled illustrations, measured results, and the human checkpoint.
-- **Do** use the primitives (`key`, `key-ghost`, `card`, `card-link`, `tag`, `eyebrow`, `annun`, `link`) and the shared components (`Backdrop`, `SystemFrame`, `ProductCard`, `ServiceCard`, `PageCTA`).
+- **Do** use the primitives (`key`, `key-ghost`, `card`, `card-link`, `tag`, `eyebrow`, `annun`, `link`, `numeral`, `hue-glow`) and the shared components (`Backdrop`, `ProductCarousel`, `ProductCard`, `ScreenGallery`, `SystemFrame`, `ServiceCard`, `PageCTA`).
 - **Do** check every surface in both themes, at 375px and desktop.
 - **Do** print every state as a word, with its colour confirming it.
 
 ### Don't:
 - **Don't** add client logos, testimonials, ratings, client names or figures that aren't approved and in `src/data/*`.
 - **Don't** show a mock screen without its "Illustration" labels, or present one as a capture.
+- **Don't** label a product with a release status ("In use", "Pilot", "Beta"), or use a collection hue for text.
 - **Don't** use drop shadows, or put glows or grids behind reading text.
 - **Don't** use magenta for anything but what the AI computed, or role colours as decoration.
 - **Don't** use raw Tailwind palette colours or hex values in page files.

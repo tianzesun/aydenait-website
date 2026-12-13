@@ -2,7 +2,7 @@
 //   public/og-image.png               site-wide share image (1200x630)
 //   public/og/products/<slug>.png     share image for each product page (1200x630)
 //   public/apple-touch-icon.png       iOS home-screen icon (180x180), from public/logo.svg
-// Run by hand after changing the logo, the home page headline, or a product's title, sector, stage or summary:
+// Run by hand after changing the logo, the home page headline, or a product's title, sector or summary:
 //   node scripts/og-images.mjs
 // Needs Node 22.18+ (to import the .ts data) and Chrome; set CHROME=/path/to/chrome if it isn't google-chrome.
 // Not part of the build, because the build environment has no browser. Commit the generated images.
@@ -33,7 +33,6 @@ body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #0
 .wrap { position: absolute; inset: 24px; border: 1px solid #222D3A; border-radius: 3px; padding: 52px 66px; box-sizing: border-box; background: #0E141C; }
 .brand { display: flex; align-items: center; gap: 18px; font-family: B612; font-size: 28px; font-weight: 700; letter-spacing: .02em; }
 .label { display: flex; align-items: center; gap: 16px; margin-top: 50px; font-family: "B612 Mono"; font-size: 21px; letter-spacing: .14em; text-transform: uppercase; color: #4CD3EA; }
-.stage { font-size: 18px; padding: 4px 10px; border-radius: 2px; border: 1px solid #F0B440; color: #F0B440; letter-spacing: .1em; }
 h1 { font-family: B612; font-size: ${titleSize}px; line-height: 1.06; font-weight: 700; letter-spacing: -.02em; margin: 16px 0 26px; max-width: 1000px; text-wrap: balance; }
 p { font-size: 27px; line-height: 1.4; color: #B3BFCB; margin: 0; max-width: 960px; }
 .rule { position: absolute; left: 66px; right: 66px; bottom: 44px; display: flex; justify-content: space-between; border-top: 1px solid #222D3A; padding-top: 20px; font-family: "B612 Mono"; font-size: 19px; letter-spacing: .12em; text-transform: uppercase; color: #8794A2; }
@@ -68,7 +67,7 @@ const images = [
     out: `public/og/products/${p.productPage.slug}.png`,
     size: [1200, 630],
     html: shareCard({
-      label: escape(p.sector) + (p.stage ? ` <span class="stage">${escape(p.stage)}</span>` : ""),
+      label: escape(p.sector),
       title: p.title,
       titleSize: p.title.length > 24 ? 56 : 80,
       summary: p.summary,

@@ -25,6 +25,16 @@
   --c-caution: 134 85 0;
   --c-warning: 179 38 30;
   --c-on-accent: 255 255 255;
+  /* Collection hues: one per product, in collection order (src/lib/systems.ts hueStyle). Mid-tones that read on
+     both grounds; used only for glows, numerals and thin edges, never for text a visitor has to read. */
+  --c-hue-1: 99 102 241;
+  --c-hue-2: 20 184 166;
+  --c-hue-3: 139 92 246;
+  --c-hue-4: 249 115 22;
+  --c-hue-5: 14 165 233;
+  --c-hue-6: 16 185 129;
+  --c-hue-7: 244 63 94;
+  --c-hue-8: 100 116 139;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -191,6 +201,32 @@
       radial-gradient(50% 70% at 0% 0%, rgb(var(--c-glow) / 0.16), transparent 70%),
       radial-gradient(50% 70% at 100% 100%, rgb(var(--c-accent) / 0.14), transparent 70%);
   }
+  /* A product's own light, in its collection hue (set --hue with hueStyle). Behind slides, cards and heroes. */
+  .hue-glow {
+    background:
+      radial-gradient(55% 60% at 85% 20%, rgb(var(--hue, var(--c-accent)) / 0.22), transparent 70%),
+      radial-gradient(40% 50% at 0% 100%, rgb(var(--hue, var(--c-accent)) / 0.1), transparent 70%);
+  }
+  /* The big collection number ("05"): the product's hue fading into the ground. Always aria-hidden. */
+  .numeral {
+    @apply font-display font-bold leading-none tracking-tighter select-none;
+    font-variant-numeric: lining-nums tabular-nums;
+    background-image: linear-gradient(180deg, rgb(var(--hue, var(--c-accent)) / 0.9), rgb(var(--hue, var(--c-accent)) / 0.08) 92%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* The screen lightbox (<dialog>): a dark gallery wall in both themes, so the screen is what you see */
+  .lightbox::backdrop {
+    background: rgb(3 5 9 / 0.88);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+}
+
+/* The page behind an open lightbox stays still */
+html:has(dialog[open]) {
+  overflow: hidden;
 }
 
 html {
@@ -270,8 +306,12 @@ body {
     background: none;
     color: inherit;
   }
-  .bg-grid, .hero-glow, .cta-glow {
+  .bg-grid, .hero-glow, .cta-glow, .hue-glow {
     display: none;
+  }
+  .numeral {
+    background: none;
+    color: rgb(var(--c-rule));
   }
 }
 

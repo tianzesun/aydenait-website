@@ -4,19 +4,17 @@ import StructuredData from "../components/StructuredData";
 import { organizationSchema, websiteSchema } from "../data/schemas";
 import ContactForm from "../components/ContactForm";
 import Icon, { type IconName } from "../components/Icon";
-import { projects, TOTAL_SYSTEMS, type Project } from "../data/projects";
+import { projects, type Project } from "../data/projects";
 import { engagementSteps, solutions } from "../data/solutions";
 import { BOOKING_URL } from "../data/booking";
 import BookingLink from "../components/BookingLink";
 import ProcurementLinks from "../components/ProcurementLinks";
 import ResultValue from "../components/ResultValue";
-import SystemsDisplay from "../components/SystemsDisplay";
+import ProductCarousel from "../components/ProductCarousel";
 import SectionHead from "../components/SectionHead";
-import { CaptureSlot, EdgeCode, StatusTag } from "../components/SystemParts";
 import { sysCode } from "../lib/systems";
 import Readout from "../components/Readout";
 import Backdrop from "../components/Backdrop";
-import ProductCard from "../components/ProductCard";
 import ServiceCard from "../components/ServiceCard";
 
 // What a client can count on, each with the commitment it makes
@@ -36,11 +34,9 @@ const sectorIcons: Record<Project["sector"], IconName> = {
 const sectors = [...new Set(projects.map((p) => p.sector))];
 
 // Counts and results come from src/data/projects.ts so the page stays in step with the product list
-const inProduction = projects.filter((p) => p.sector === "Higher education" && !p.stage).length;
-// The showcase opens on the product with a public live demo (Hey Markham, PRODUCT.md), which is also the featured case study
+const inProduction = projects.filter((p) => p.inDailyUse).length;
+// The collection opens on the product with a public live demo and real screen captures (Hey Markham, PRODUCT.md)
 const featuredIndex = Math.max(0, projects.findIndex((p) => p.screenshots?.length && p.liveUrl));
-const featured = projects[featuredIndex];
-const others = projects.map((project, index) => ({ project, index })).filter(({ index }) => index !== featuredIndex);
 const measuredResults = projects.flatMap((p) =>
   (p.productPage?.results ?? []).map((r) => ({ ...r, product: p.title, slug: p.productPage!.slug })),
 );
@@ -48,9 +44,6 @@ const inNumbers: { value: string; label: string; product?: string; slug?: string
   { value: String(inProduction), label: "platforms in daily use in higher education" },
   ...measuredResults,
 ];
-const reserved = Math.max(0, TOTAL_SYSTEMS - projects.length);
-const desktopCapture = (p: Project) => p.screenshots?.find((s) => s.device !== "phone");
-const caseStudyHref = (p: Project) => (p.productPage ? `/products/${p.productPage.slug}` : "/products");
 
 const Home = () => (
   <>
@@ -64,7 +57,7 @@ const Home = () => (
     <StructuredData data={organizationSchema} />
     <StructuredData data={websiteSchema} />
 
-    {/* Hero: the promise, then the products on a working showcase */}
+    {/* Hero: the promise, then the product collection, one product at a time */}
     <section className="relative overflow-hidden">
       <Backdrop />
       <div className="relative max-w-6xl mx-auto px-4 pt-10 md:pt-20 pb-16 md:pb-24">
@@ -95,8 +88,13 @@ const Home = () => (
           <Readout items={["Toronto", "30 min", "No commitment", "NDA available"]} className="mt-6 justify-center" />
         </div>
 
-        <div className="mt-14 md:mt-20">
-          <SystemsDisplay initial={featuredIndex} />
+        <div id="work" className="scroll-mt-20 mt-14 md:mt-20">
+          <ProductCarousel initial={featuredIndex} label="Our products" />
+          <div className="mt-10 flex justify-center">
+            <Link to="/products" className="key-ghost">
+              See the whole collection <Icon name="arrowRight" className="w-4 h-4" />
+            </Link>
+          </div>
         </div>
 
         {/* Sectors, where a logo wall would usually go */}
@@ -133,105 +131,6 @@ const Home = () => (
             </li>
           ))}
         </ul>
-      </div>
-    </section>
-
-    {/* Work: the featured case study, then every other product, with room for the ones still to be published */}
-    <section id="work" className="scroll-mt-20 py-20 md:py-28 border-t border-rule">
-      <div className="max-w-6xl mx-auto px-4">
-        <SectionHead eyebrow="Our work" title="Products we designed, built and run">
-          Every product below was designed, built and is supported by our team. The lessons from running them are what
-          we bring to client projects.
-        </SectionHead>
-
-        {/* Featured */}
-        {featured && (
-          <article aria-labelledby="featured-title" className="card overflow-hidden grid lg:grid-cols-12 mb-4">
-            <div className="lg:col-span-7 min-w-0 bg-glass border-b lg:border-b-0 lg:border-r border-rule p-3 sm:p-6 lg:p-8 flex flex-col justify-center">
-              <div className="relative aspect-[16/10] rounded-xl border border-rule overflow-hidden bg-surface">
-                {desktopCapture(featured) ? (
-                  <img
-                    src={desktopCapture(featured)!.src}
-                    srcSet={desktopCapture(featured)!.srcSet}
-                    sizes="(min-width: 1024px) 600px, calc(100vw - 3rem)"
-                    width={1440}
-                    height={900}
-                    alt={desktopCapture(featured)!.alt}
-                    loading="lazy"
-                    className="absolute inset-0 w-full h-full object-cover object-top"
-                  />
-                ) : (
-                  <CaptureSlot title={featured.title} className="absolute inset-0" />
-                )}
-              </div>
-              <EdgeCode
-                index={featuredIndex}
-                screen={desktopCapture(featured) ? 1 : undefined}
-                illustration={desktopCapture(featured)?.illustration}
-                className="mt-3 px-1"
-              />
-            </div>
-            <div className="lg:col-span-5 min-w-0 p-6 sm:p-8 lg:p-10 flex flex-col">
-              <div className="flex flex-wrap items-center gap-3 mb-5">
-                <span className="annun">Featured · {featured.sector}</span>
-                <StatusTag project={featured} />
-              </div>
-              <h3 id="featured-title" className="text-3xl md:text-4xl font-display font-bold tracking-tight text-ink">{featured.title}</h3>
-              <p className="mt-3 text-lg text-body leading-relaxed">{featured.summary}</p>
-              <ul className="mt-6 space-y-2.5">
-                {featured.highlights.map((h) => (
-                  <li key={h} className="flex gap-3 text-sm text-body">
-                    <Icon name="check" className="w-5 h-5 shrink-0 text-accent" />
-                    {h}
-                  </li>
-                ))}
-              </ul>
-              {featured.disclaimer && <p className="mt-5 text-xs text-muted">{featured.disclaimer}</p>}
-              <div className="mt-auto pt-8 flex flex-wrap gap-3">
-                {featured.productPage && (
-                  <Link to={caseStudyHref(featured)} className="key">
-                    View case study <Icon name="arrowRight" className="w-4 h-4" />
-                    <span className="sr-only">: {featured.title}</span>
-                  </Link>
-                )}
-                {featured.liveUrl && (
-                  <a href={featured.liveUrl} target="_blank" rel="noopener noreferrer" className="key-ghost">
-                    Try it live <Icon name="arrowUpRight" className="w-4 h-4" />
-                    <span className="sr-only"> (opens {new URL(featured.liveUrl).host} in a new tab)</span>
-                  </a>
-                )}
-              </div>
-            </div>
-          </article>
-        )}
-
-        {/* Every other product */}
-        <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {others.map(({ project }) => (
-            <li key={project.title}>
-              <ProductCard project={project} />
-            </li>
-          ))}
-          {reserved > 0 && (
-            <li className="rounded-2xl border border-dashed border-rule p-6 sm:p-8 flex flex-col justify-center min-h-64">
-              <span className="font-mono text-xs uppercase tracking-widest text-muted">
-                SYS {sysCode(projects.length)}–{String(TOTAL_SYSTEMS).padStart(2, "0")}
-              </span>
-              <p className="mt-3 text-xl font-display font-bold tracking-tight text-ink">
-                {reserved === 1 ? "One more system" : `${reserved} more systems`}
-              </p>
-              <p className="mt-2 text-sm text-body leading-relaxed">
-                Systems we have built, shown here once they are approved for publication.
-              </p>
-            </li>
-          )}
-        </ul>
-
-        <div className="mt-10 flex justify-center">
-          <Link to="/products" className="key-ghost">
-            Every product in detail <Icon name="arrowRight" className="w-4 h-4" />
-          </Link>
-        </div>
       </div>
     </section>
 

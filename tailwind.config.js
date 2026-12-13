@@ -24,6 +24,9 @@ module.exports = {
         // Brand and role colours. Each role colour is paired with a word, never the only signal.
         accent: { DEFAULT: token("accent"), strong: token("accent-strong") }, // cyan: actions, links, focus, "People decide"
         glow: token("glow"), // violet: the far end of the brand gradient and glows only
+        // The current product's collection hue (set --hue with hueStyle in src/lib/systems.ts); falls back to accent.
+        // Edges, dots and glows only, never text.
+        hue: "rgb(var(--hue, var(--c-accent)) / <alpha-value>)",
         computed: token("computed"), // magenta: what the AI computed
         live: token("live"), // green: in use, live, sent
         caution: token("caution"), // amber: pilot, beta, illustration, demo data
@@ -40,10 +43,15 @@ module.exports = {
       keyframes: {
         scan: { from: { clipPath: "inset(0 100% 0 0)" }, to: { clipPath: "inset(0 0 0 0)" } },
         "page-in": { from: { opacity: "0" }, to: { opacity: "1" } },
+        // A carousel slide arriving from the side it was called from
+        "slide-next": { from: { opacity: "0", transform: "translateX(32px)" }, to: { opacity: "1", transform: "none" } },
+        "slide-prev": { from: { opacity: "0", transform: "translateX(-32px)" }, to: { opacity: "1", transform: "none" } },
       },
       animation: {
         scan: "scan 480ms cubic-bezier(0.16, 1, 0.3, 1)",
         "page-in": "page-in 200ms ease-out",
+        "slide-next": "slide-next 560ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "slide-prev": "slide-prev 560ms cubic-bezier(0.16, 1, 0.3, 1)",
       },
     },
   },

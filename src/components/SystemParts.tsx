@@ -1,15 +1,10 @@
 import type { Project } from "../data/projects";
-import { statusOf, sysCode } from "../lib/systems";
+import { sysCode } from "../lib/systems";
 
-// Small shared pieces of the project showcases: status pills, edge codes, capture slots and the window frame.
+// Small shared pieces of the product showcases: edge codes, capture slots, the computes/decides checkpoint and
+// the window frame.
 
-export const StatusTag = ({ project, className = "" }: { project: Project; className?: string }) => {
-  const status = statusOf(project);
-  if (!status) return null;
-  return <span className={`tag ${status.tone === "live" ? "text-live" : "text-caution"} ${className}`}>{status.label}</span>;
-};
-
-// The caption code on every capture: which system, which screen, and that the data is for demonstration.
+// The caption code on every capture: which product, which screen, and that the data is for demonstration.
 // A drawn mock-up says "Illustration" instead. No screen number means no image yet, so there is nothing to label.
 export const EdgeCode = ({ index, screen, device, illustration = false, className = "" }: {
   index: number;
@@ -19,10 +14,10 @@ export const EdgeCode = ({ index, screen, device, illustration = false, classNam
   className?: string;
 }) => (
   <p className={`font-mono text-xs uppercase tracking-widest text-muted ${className}`}>
-    SYS {sysCode(index)}
+    No. {sysCode(index)}
     {screen !== undefined && (
       <>
-        {" · "}SCR {String(screen).padStart(2, "0")}
+        {" · "}Screen {String(screen).padStart(2, "0")}
         {device && <> · {device}</>}
         {" · "}
         <span className="text-caution">{illustration ? "Illustration" : "Demo data"}</span>
@@ -40,12 +35,12 @@ export const WindowDots = () => (
   </span>
 );
 
-// Where a system's screen capture will go until the client supplies it. Says so plainly; never fakes a UI.
+// Where a product's screen capture will go until it is supplied. Says so plainly; never fakes a UI.
 // Callers position it ("absolute inset-0" inside an aspect-ratio box); the crop marks are placed against it.
 export const CaptureSlot = ({ title, compact = false, className = "" }: { title: string; compact?: boolean; className?: string }) => (
   <div
     role="img"
-    aria-label={`Screen capture of ${title} to come`}
+    aria-label={`Screen capture of ${title}, coming soon`}
     className={`flex flex-col items-center justify-center gap-2 text-center bg-glass ${className}`}
   >
     {/* Corner crop marks */}
@@ -55,11 +50,11 @@ export const CaptureSlot = ({ title, compact = false, className = "" }: { title:
     <span aria-hidden="true" className="absolute right-3 bottom-3 w-3 h-3 border-r border-b border-field" />
     <span className="annun">Screen capture</span>
     {!compact && <span className="font-display font-bold text-lg md:text-xl text-ink px-4">{title}</span>}
-    <span className="font-mono text-xs uppercase tracking-widest text-caution">Awaiting capture</span>
+    <span className="font-mono text-xs uppercase tracking-widest text-caution">Coming soon</span>
   </div>
 );
 
-// What the AI computes and what people decide: the human checkpoint every system has.
+// What the AI computes and what people decide: the human checkpoint each product has.
 export const Checkpoint = ({ project, className = "" }: { project: Project; className?: string }) => {
   const checkpoint = project.productPage?.checkpoint;
   if (!checkpoint) return null;
@@ -77,8 +72,8 @@ export const Checkpoint = ({ project, className = "" }: { project: Project; clas
   );
 };
 
-// A system's main screen in an app window: title bar, the capture (or its slot), the edge code, and the
-// computes/decides checkpoint. Used on the Products page, each product page and each service page.
+// A product's cover screen in an app window: title bar, the capture (or its slot), the edge code, and the
+// computes/decides checkpoint. Used on each service page, as proof of the service.
 export const SystemFrame = ({ project, index, sizes, priority = false, checkpoint = true }: {
   project: Project;
   index: number;
@@ -94,10 +89,10 @@ export const SystemFrame = ({ project, index, sizes, priority = false, checkpoin
         <div className="flex items-center gap-3 px-4 py-2.5 border-b border-rule">
           <WindowDots />
           <p className="flex-1 min-w-0 flex items-baseline justify-center gap-2">
-            <span className="font-mono text-xs text-muted shrink-0">SYS {sysCode(index)}</span>
+            <span className="font-mono text-xs text-muted shrink-0">No. {sysCode(index)}</span>
             <span className="text-xs font-semibold text-ink truncate">{project.title}</span>
           </p>
-          <StatusTag project={project} className="shrink-0" />
+          <span aria-hidden="true" className="w-12 shrink-0" />
         </div>
         <div className="relative aspect-[16/10]">
           {capture ? (
