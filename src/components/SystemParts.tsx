@@ -11,11 +11,11 @@ export const EdgeCode = ({ screen, device, illustration = false, className = "" 
   illustration?: boolean;
   className?: string;
 }) => (
+  // Each part stays whole and keeps its separator, so narrow captions break between parts, never before a dot
   <p className={`font-mono text-xs uppercase tracking-widest text-muted ${className}`}>
-    Screen {String(screen).padStart(2, "0")}
-    {device && <> · {device}</>}
-    {" · "}
-    <span className="text-caution">{illustration ? "Illustration" : "Demo data"}</span>
+    <span className="whitespace-nowrap">Screen {String(screen).padStart(2, "0")} ·</span>{" "}
+    {device && <><span className="whitespace-nowrap">{device} ·</span>{" "}</>}
+    <span className="whitespace-nowrap text-caution">{illustration ? "Illustration" : "Demo data"}</span>
   </p>
 );
 

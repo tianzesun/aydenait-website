@@ -102,8 +102,8 @@ export const projects: Project[] = [
         { title: "Evidence a committee can use", text: "A flagged pair becomes a case with a per-student evidence file, questions for an oral follow-up and a record of the outcome. A printable report sets out the evidence chain for the institution's integrity process." },
       ],
       results: [
-        { value: "1.5%", label: "of independently written pairs reach the high-similarity band (911 annotated pairs, internal benchmark)" },
-        { value: "2.9%", label: "of human-written student code reaches the AI detector's high band (174 files, internal benchmark)" },
+        { value: "1.5%", label: "of independently written code pairs flagged as highly similar (911 hand-labelled pairs, internal benchmark)" },
+        { value: "2.9%", label: "of human-written student code flagged as likely AI-written (174 files, internal benchmark)" },
       ],
       humanReview: "CodeProvenance flags pairs for a closer look; people decide. A faculty member reviews the evidence and hears the student's explanation before anything goes further, and the outcome rests with the instructor and the institution's own integrity process. Thresholds change only from reviewed cases, never automatically.",
       checkpoint: { computes: "Scores every pair and shows the evidence behind each flag.", decides: "A faculty member reviews the evidence; the outcome rests with the instructor." },

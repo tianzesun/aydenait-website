@@ -14,13 +14,19 @@ export const faqGroups: { title: string; items: Faq[] }[] = [
       {
         id: "services",
         q: "What services does AydenAIT provide?",
-        a: "We design, build and support custom AI solutions: AI assistants and chatbots, AI-assisted review and scoring, detection and risk analysis, planning and workflow automation, analytics and decision support, and AI integration with your existing systems. Each engagement can begin with a complimentary AI readiness assessment.",
+        a: "We advise organizations on AI (strategy, readiness assessments, responsible-AI governance and vendor selection), and we design, build and support custom AI solutions: AI assistants and chatbots, AI-assisted review and scoring, detection and risk analysis, planning and workflow automation, analytics and decision support, and AI integration with your existing systems. Each engagement can begin with a complimentary AI readiness assessment.",
         more: { to: "/services", label: "See our services" },
+      },
+      {
+        id: "consulting",
+        q: "Can we get advice without committing to a build?",
+        a: "Yes. Advice can be the whole engagement: an AI readiness assessment, a strategy and roadmap, the governance and review requirements your AI projects should meet, or help comparing vendors and models. If you later decide to build, we can do that too, but there is no obligation.",
+        more: { to: "/services/ai-consulting", label: "AI strategy & consulting" },
       },
       {
         id: "sectors",
         q: "Which sectors do you work in?",
-        a: "Higher education is our primary focus: we have built grading, academic-integrity, exam and faculty workload platforms for universities and colleges. We also build for civic services (an AI assistant built on the City of Markham's publicly available data) and financial services (an options-strategy analysis platform), and we work with businesses that want AI integrated into their existing systems.",
+        a: "Higher education is our primary focus: we have built grading, academic-integrity, exam and faculty workload platforms for universities and colleges. We also build for civic services (an AI assistant built on the City of Markham's publicly available data) and financial services (options analysis tools), and we work with businesses that want AI integrated into their existing systems.",
         more: { to: "/products", label: "See our products" },
       },
       {

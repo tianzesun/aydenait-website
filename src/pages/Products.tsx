@@ -35,7 +35,7 @@ const Products = () => (
             <div className="lg:col-span-5 min-w-0">
               <p className="text-body leading-relaxed mb-8">
                 {projects.length} products for higher education, civic services and financial services, each keeping a person
-                in charge of the decisions that matter. Browse with the arrows, or open a product to see every screen.
+                in charge of the decisions that matter. Browse with the arrows, or open a product to see how it works.
               </p>
               <div className="flex flex-wrap gap-3">
                 <BookingLink arrow className="key">Book a free consultation</BookingLink>

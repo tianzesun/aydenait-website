@@ -24,7 +24,7 @@ const labelClass = "block mb-2 text-sm font-semibold text-ink";
 const ContactForm = ({
   source,
   submitLabel = "Send message",
-  messagePlaceholder = "What are you looking to build or improve?",
+  messagePlaceholder = "What would you like help with: advice, a build, or both?",
   layout = "split",
   topic,
 }: ContactFormProps) => {
