@@ -56,6 +56,8 @@ const ProductPage = () => {
   const coverIndex = shots.findIndex((s) => s.device !== "phone");
   const cover = coverIndex >= 0 ? shots[coverIndex] : undefined;
   const hasIllustration = shots.some((s) => s.illustration);
+  // A product with a live demo needs no gallery of its cover alone: the hero screen and "Try it live" do that job
+  const showScreens = !(project.liveUrl && shots.length <= 1);
 
   // Neighbours in the collection, wrapping round at the ends
   const position = withPages.indexOf(project);
@@ -213,22 +215,24 @@ const ProductPage = () => {
             </section>
 
             {/* Every screen: the proof that it exists */}
-            <section aria-labelledby="screens-title" className="py-16 md:py-20 border-t border-rule">
-              <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4 mb-10">
-                <div>
-                  <p className="eyebrow mb-4">Screens</p>
-                  <h2 id="screens-title" className="text-3xl md:text-4xl font-display font-bold tracking-tight text-ink">Inside {project.title}</h2>
+            {showScreens && (
+              <section aria-labelledby="screens-title" className="py-16 md:py-20 border-t border-rule">
+                <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4 mb-10">
+                  <div>
+                    <p className="eyebrow mb-4">Screens</p>
+                    <h2 id="screens-title" className="text-3xl md:text-4xl font-display font-bold tracking-tight text-ink">Inside {project.title}</h2>
+                  </div>
+                  <p className="max-w-sm text-sm text-muted leading-relaxed">
+                    {shots.length === 0
+                      ? "Screen captures will be published here. They use demo data only."
+                      : hasIllustration
+                        ? "Drawn illustrations stand in until screen captures are published. Captures use demo data only."
+                        : "Captures use demo data only. Select a screen to see it full size."}
+                  </p>
                 </div>
-                <p className="max-w-sm text-sm text-muted leading-relaxed">
-                  {shots.length === 0
-                    ? "Screen captures will be published here. They use demo data only."
-                    : hasIllustration
-                      ? "Drawn illustrations stand in until screen captures are published. Captures use demo data only."
-                      : "Captures use demo data only. Select a screen to see it full size."}
-                </p>
-              </div>
-              <ScreenGallery project={project} onOpen={setCurrent} />
-            </section>
+                <ScreenGallery project={project} onOpen={setCurrent} />
+              </section>
+            )}
 
             {/* Results: the measured proof */}
             {page.results && page.results.length > 0 && (

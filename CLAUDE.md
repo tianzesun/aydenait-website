@@ -36,7 +36,7 @@ Colours are CSS variables in `src/index.css` (light on `:root`, dark on `[data-t
 | `caution` (amber) | illustration, demo data, a screen "coming soon" |
 | `warning` (red) | errors and required marks |
 | `on-accent` | text on an `accent` fill |
-| `hue` | the current product's collection hue (`--c-hue-1`…`8`, set with `hueStyle(index)` from `src/lib/systems.ts`): glows, picker underlines, highlight dots, hover edges. **Never text.** |
+| `hue` | the current product's collection hue (`--c-hue-1`…`8`, set with `hueStyle(index)` from `src/lib/systems.ts`): glows, the current carousel dot, highlight dots, hover edges. **Never text.** |
 
 Role colours (`computed`, `live`, `caution`, `warning`) each have one job and always sit on a word ("Illustration", "Sent", "AI computes"); colour is never the only signal.
 
@@ -55,7 +55,7 @@ Role colours (`computed`, `live`, `caution`, `warning`) each have one job and al
 - `.hue-glow`: the product's own glow behind a slide, card or product hero (inside a `hueStyle` wrapper).
 - `.link`: inline text link. In-content action: `inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:text-accent-strong` ending in `<Icon name="arrowRight" className="w-4 h-4" />`.
 - Heroes: `Backdrop.tsx` first inside a `relative overflow-hidden` header.
-- Products: `ProductCarousel.tsx` (the collection one product at a time: arrows on the cover's left and right edges, picker, swipe; Home and Products), `ProductCard.tsx` (collection card, Products catalogue), `ScreenGallery.tsx` (`ScreenGallery` and the `<dialog>` `Lightbox`, product pages), `SystemParts.tsx` (`SystemFrame` app window for service pages, `Checkpoint`, `CaptureSlot`, `EdgeCode`, `WindowDots`), `ServiceCard.tsx`. Until a real capture arrives, a product shows a labelled illustration (`illustration: true`, SVGs in `public/projects/mock/`) or `CaptureSlot` ("Coming soon"); never an unlabelled or invented screen. Captures carry an `EdgeCode` (`SCREEN 01 · DEMO DATA` / `ILLUSTRATION`) and a short `caption`.
+- Products: `ProductCarousel.tsx` (the collection one product at a time: arrows beside the slide (under it on phones), dots, swipe, no autoplay; Home and Products), `ProductCard.tsx` (collection card, Products catalogue), `ScreenGallery.tsx` (`ScreenGallery` and the `<dialog>` `Lightbox`, product pages), `SystemParts.tsx` (`SystemFrame` app window for service pages, `Checkpoint`, `CaptureSlot`, `EdgeCode`, `WindowDots`), `ServiceCard.tsx`. Until a real capture arrives, a product shows a labelled illustration (`illustration: true`, SVGs in `public/projects/mock/`) or `CaptureSlot` ("Coming soon"); never an unlabelled or invented screen. Captures carry an `EdgeCode` (`SCREEN 01 · DEMO DATA` / `ILLUSTRATION`) and a short `caption`.
 - New product: add it to the end of `projects` (its hue), add `/products/<slug>` to `public/sitemap.xml`, and run `scripts/og-images.mjs` for its share image. Product-page sections (`challenge`, `approach`, `humanReview`, `checkpoint`, `results`, `quote`) are optional and hidden when absent: leave them out rather than write unapproved copy.
 - Icons: only `src/components/Icon.tsx` (Heroicons v2 outline). `w-5 h-5`; inside an icon tile `inline-flex w-11 h-11 items-center justify-center rounded-xl border border-rule bg-glass`.
 - Forms: reuse `inputClass` / `labelClass` from `ContactForm.tsx`. Long-form pages: `LegalPage.tsx`. Every interior page ends with `PageCTA.tsx`.

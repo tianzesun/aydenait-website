@@ -4,8 +4,6 @@
 // (no "In use", "Pilot" or "Beta" labels): they are all products for sale.
 export type Project = {
   title: string;
-  // Label for the collection picker, when the title is too long for one (e.g. "Faculty Workload")
-  shortTitle?: string;
   sector: "Higher education" | "Civic services" | "Financial services";
   summary: string;
   desc: string;
@@ -52,7 +50,6 @@ export const TOTAL_SYSTEMS = 8;
 export const projects: Project[] = [
   {
     title: "Faculty Workload Management System",
-    shortTitle: "Faculty Workload",
     sector: "Higher education",
     summary: "Course assignments, workload tracking and term planning for academic departments.",
     desc: "Built for a department covering Computer Science, Mathematics and Statistics, it replaces spreadsheets and manual steps with one system, from planning next term to the dean's office paperwork.",
@@ -156,52 +153,41 @@ export const projects: Project[] = [
     },
   },
   {
+    // From the HeyMarkham-website repo (README, PRODUCT.md, release notes). Keep claims to what a release note or
+    // the app supports, and keep the independence disclaimer wherever the product appears.
     title: "Hey Markham",
     sector: "Civic services",
-    summary: "A conversational assistant that answers residents' questions from publicly available city data.",
-    desc: "Residents ask by typing or by voice, on a phone or computer. When the assistant doesn't know an answer, it says so instead of guessing. An independent project, not affiliated with or endorsed by the City of Markham.",
-    highlights: ["Conversational access to city information", "Answers grounded in published municipal data", "Source citations for every answer"],
+    summary: "A city life assistant: residents ask by voice or text, and it answers from official city information, with its sources.",
+    desc: "Residents say what they need, by voice or text, in English, French, Mandarin or Cantonese. Hey Markham finds the answer in official City of Markham information and lists every page it used, points residents to whoever handles it, including agencies that aren't the City, and helps them get it done. When it doesn't know, it says so instead of guessing.",
+    highlights: [
+      "Answers from official city pages, with every source listed",
+      "Voice or text in English, French, Mandarin and Cantonese",
+      "Points residents to whoever handles it, and helps them get it done",
+    ],
     disclaimer: "Independent project, not affiliated with or endorsed by the City of Markham.",
     liveUrl: "https://heymarkham.vercel.app/",
     screenshots: [
       { src: "/projects/hey-markham-1440.webp", srcSet: "/projects/hey-markham-800.webp 800w, /projects/hey-markham-1440.webp 1440w", alt: "Hey Markham home page with the assistant chat window", caption: "Home page with the assistant" },
-      {
-        src: "/projects/hey-markham-phone-1080.webp",
-        srcSet: "/projects/hey-markham-phone-576.webp 576w, /projects/hey-markham-phone-1080.webp 1080w",
-        alt: "Hey Markham on a phone: today's weather, a curbside pickup reminder, a pool closure and two road notices, a local offer, and the question box with \"When is property tax due?\"",
-        device: "phone",
-        width: 1080,
-        height: 2318,
-        caption: "Home: today's pickup, local notices and the question box",
-      },
-      {
-        src: "/projects/hey-markham-phone-my-markham-1080.webp",
-        srcSet: "/projects/hey-markham-phone-my-markham-576.webp 576w, /projects/hey-markham-phone-my-markham-1080.webp 1080w",
-        alt: "The My Markham screen on a phone: ward and pickup day, winter rules for snow plows and street parking, the ward councillor's contact buttons, and upcoming council meetings",
-        device: "phone",
-        width: 1080,
-        height: 2312,
-        caption: "My Markham: ward, pickup day, winter parking rules and council meetings",
-      },
     ],
     productPage: {
       slug: "hey-markham",
       challenge: [
-        "City information is spread across many pages and documents, and residents often don't know where to look for a simple answer.",
-        "A general-purpose chatbot can sound confident and still be wrong. Residents need answers they can check.",
+        "City information is spread across many pages and documents. Residents often don't know where to look for a simple answer, or that the answer belongs to someone else altogether, such as the region, the transit agency or the waste collection contractor.",
+        "A general-purpose chatbot can sound confident and still be wrong. Residents need answers they can check, in the language they are most comfortable with.",
       ],
       approach: [
-        { title: "Ask in plain language", text: "Residents ask questions the way they would ask a person, without knowing which page or department to search." },
-        { title: "Grounded in published data", text: "Answers come from the City of Markham's publicly available data, not from the model's general knowledge." },
-        { title: "A source for every answer", text: "Each answer cites where it came from, so residents can go to the original information." },
-        { title: "Type or just say \"Hey Markham\"", text: "Residents can ask by voice in the browser on a phone or computer, with nothing to install and no account needed." },
-        { title: "No guessing", text: "If the assistant doesn't know, it says so and points residents to the City's Contact Centre." },
+        { title: "Ask in your own words and language", text: "Residents ask by voice or text, the way they would ask a person, in English, French, Mandarin or Cantonese. Answers can be read aloud in the language they asked in." },
+        { title: "Every answer shows its sources", text: "Answers come from official City of Markham pages, not the model's general knowledge, and list every page used. Answers published on the website are checked by a person against the official page and show when they were last verified." },
+        { title: "Honest limits, and the right place", text: "When it doesn't know, it says so instead of guessing. When something isn't run by the City, such as York Region, YRT or waste collection, it names who handles it and how to reach them." },
+        { title: "Knows your Markham", text: "With a home address set once in the app, answers are personal: the resident's pickup day, their ward and councillors, and the nearest facilities." },
+        { title: "Helps get it done", text: "Pickup reminders, City and York Region updates in an inbox, and problem reports sent to the City from the resident's own email, with photo location data removed first." },
+        { title: "In the browser or the app", text: "Anyone can ask in the browser, with nothing to install and no account needed. The iPhone and Android app adds reminders, photos, My Markham and reports." },
       ],
       results: [
         { value: "41", label: "answers checked against official sources in the beta demo, and growing" },
       ],
-      humanReview: "Every answer shows its source, so residents can check it for themselves. The city's own published information remains the authority.",
-      checkpoint: { computes: "Answers from published city data, citing the source.", decides: "Residents check the source; the city's own information remains the authority." },
+      humanReview: "Every answer shows its sources, so residents can check it for themselves, and answers published on the website are verified by a person against the official page first. The City's own published information remains the authority.",
+      checkpoint: { computes: "Answers from official city pages, listing every source.", decides: "People verify published answers; residents check the source, and the City's information remains the authority." },
     },
   },
   {
@@ -229,16 +215,28 @@ export const projects: Project[] = [
     },
   },
   {
-    // TODO(materials): replace with the approved description, highlights, screenshots and product-page sections.
-    // Until then it says only what the product is, and its page shows empty screen slots.
+    // From the product's own README and PRODUCT.md. It has no AI component, so no computes/decides checkpoint, and
+    // no usage figures or pilot results exist yet, so no results. Screenshots still to come (its page shows slots).
     title: "TA Onboarding & Training",
-    shortTitle: "TA Training",
     sector: "Higher education",
-    summary: "Onboarding and training for teaching assistants, in one system.",
-    desc: "Brings a department's onboarding and training for new teaching assistants together in one place.",
-    highlights: [],
+    summary: "Onboarding, training and day-to-day support for teaching assistants, in one place.",
+    desc: "Built for academic departments that welcome new teaching assistants every term. Each TA gets a guided path from accepting the offer to the end of term, their assigned training, and answers to \"who do I ask?\" and \"can I decide this?\" without chasing anyone by email. Department staff run all of the content themselves.",
+    highlights: ["Five-stage onboarding checklist with saved progress", "Assigned training and a printable training record", "Contacts, question routing and step-by-step guidance"],
     productPage: {
       slug: "ta-onboarding",
+      challenge: [
+        "Every term, a department brings in new teaching assistants, many of them graduate students new to the university. Before their first tutorial they need to accept the position, agree on duties and hours, finish required training and learn the systems they will use.",
+        "When that information is spread across email threads, web pages and documents, TAs don't know who to ask or what they can decide on their own, and staff can't see who is ready and who is falling behind.",
+      ],
+      approach: [
+        { title: "A guided onboarding checklist", text: "Five stages, from accepting the position to end-of-term wrap-up. Each task says why it matters, the steps, who can help and how long it takes, and progress is saved so TAs can pick up where they left off." },
+        { title: "Training that is tracked", text: "Staff assign training by term, course or person, with due dates. A module counts as complete only when the TA confirms it, and each TA can print a record of the training they have done." },
+        { title: "Who decides, and who to ask", text: "Each area of TA work sets out what the TA does, what the instructor does, and what to check first. A contacts directory routes \"I have a question about…\" to the right person." },
+        { title: "What to do when…", text: "Step-by-step guidance for common situations, such as mark challenges or suspected plagiarism, including what not to do and who to involve." },
+        { title: "Hours, support and feedback", text: "TAs log hours against their agreed duties, with a warning before they go over. They can send support requests and follow their status, and answer an anonymous end-of-term survey." },
+        { title: "Run by staff, no developer needed", text: "Department staff manage every page, task, module and contact from an administration console, see where each TA stands, and every change is recorded in an audit log." },
+      ],
+      humanReview: "The portal keeps track; people decide. Staff choose what TAs see and which training is required, a module is complete only when the TA confirms it, and each TA's hours log is visible to that TA alone.",
     },
   },
 ];

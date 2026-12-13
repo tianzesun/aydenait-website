@@ -163,7 +163,7 @@ All colours are CSS variables (RGB triplets in `src/index.css`) read by Tailwind
 - **Violet** (`glow`): the far end of the brand gradient (`.text-gradient`) and the hero and offer glows. Never used for text on its own, never for a state.
 
 ### Collection hues
-Each product has its own colour, like the spine of a volume in a set: `--c-hue-1` to `--c-hue-8` in `src/index.css`, one per position in the collection (indigo, teal, violet, orange, sky, emerald, rose, slate). `hueStyle(index)` (`src/lib/systems.ts`) sets `--hue` on a wrapper, and inside it the `hue` Tailwind colour, `.hue-glow` follow that product. Mid-tones that read on both grounds. Decoration only: the glow behind a slide, card or product hero, a picker underline, highlight dots and hover edges. Never the colour of a word a visitor has to read.
+Each product has its own colour, like the spine of a volume in a set: `--c-hue-1` to `--c-hue-8` in `src/index.css`, one per position in the collection (indigo, teal, violet, orange, sky, emerald, rose, slate). `hueStyle(index)` (`src/lib/systems.ts`) sets `--hue` on a wrapper, and inside it the `hue` Tailwind colour and `.hue-glow` follow that product. Mid-tones that read on both grounds. Decoration only: the glow behind a slide, card or product hero, the current carousel dot, highlight dots and hover edges. Never the colour of a word a visitor has to read.
 
 ### Roles
 - **Computed Magenta** (`computed`): what the AI computed. Used only for the "AI computes" label and its tinted cell.
@@ -210,7 +210,7 @@ A 72rem container (`max-w-6xl`, 16px gutters). The navbar and footer use 80rem. 
 
 Rhythm: Home sections 80px → 112px vertical padding, interior sections 64px → 80px. Sections are separated by a one-pixel `rule` border.
 
-Responsive: below 1024px the carousel's text moves under the cover screen and its picker becomes one horizontally scrolling row under the slide; on touch screens a sideways swipe also moves between products. Below 1024px the nav collapses to a menu panel with the links and the Day/Night switch. A "Book a call" key stays in the bar at every width.
+Responsive: below 1024px the carousel's text moves under the cover screen and its arrows move under it, either side of the dots; on touch screens a sideways swipe also moves between products. Below 1024px the nav collapses to a menu panel with the links and the Day/Night switch. A "Book a call" key stays in the bar at every width.
 
 ## Elevation & Depth
 
@@ -242,13 +242,13 @@ A dot and a mono caps word in a pill, with the border and a light fill mixed fro
 `.card`: surface, 16px corners, one-pixel rule edge, 20–32px padding. `.card-link` adds the hover lift. Icon tiles inside cards are 44px glass squares with 12px corners.
 
 ### Product carousel (signature, `ProductCarousel.tsx`)
-On Home (under the hero, opening on the featured product) and at the top of Products. One product at a time in a 24px-corner slide lit by its own hue: the cover screen in an app window on the right (a link to the product page; it lifts and offers "View product" on hover) with round previous/next arrow buttons on its left and right edges, and on the left the sector, the title, summary, up to three highlights with hue dots, any disclaimer, and the actions ("View product", "Try it live"). Under the slide: a picker of every product (short name, a hue underline on the current one). Each slide carries its own arrows; after a move, focus passes to the same arrow on the new slide. Arrow keys work while focus is on the arrows or the picker; a sideways swipe works on touch screens; there is no autoplay. All slides are in the prerendered page, stacked in one grid cell so the height never jumps; hidden ones are `invisible`. A new slide slides in from the side it was called from (560ms); reduced motion makes it instant. Covers load only once their slide or a neighbour is shown.
+On Home (under the hero, opening on the featured product) and at the top of Products. One product at a time in a 24px-corner slide lit by its own hue: the cover screen in an app window on the right (a link to the product page; it lifts and offers "View product" on hover), and on the left the sector, the title, summary, up to three highlights with hue dots, any disclaimer, and the actions ("View product", "Try it live"). Round previous/next arrow buttons sit either side of the slide from 640px (on phones, under it, either side of the dots). Under the slide: one dot per product, the current one a wider pill in its hue; product names are for screen readers only. Arrow keys work while focus is on the arrows or the dots; a sideways swipe works on touch screens; there is no autoplay. All slides are in the prerendered page, stacked in one grid cell so the height never jumps; hidden ones are `invisible`. A new slide slides in from the side it was called from (560ms); reduced motion makes it instant. Covers load only once their slide or a neighbour is shown.
 
 ### Collection cards (`ProductCard.tsx`)
 The Products catalogue: the sector over the cover screen, then title, summary, the first measured result, any disclaimer and "View product". The hue glows at the top and edges the card on hover. A place held for a product not yet published is a dashed card, "Next in the collection".
 
 ### Product pages
-Each product's page, set in its hue. The hero has the eyebrow "Product", the title (up to 4.5rem), summary, actions and any disclaimer. Below it, the cover screen full width (it opens the lightbox), then a label of facts like the card beside a piece in a gallery (sector, human checkpoint, demo). Then: Overview (the description and numbered highlight cards), Screens (the gallery), results as large figures, Why we built it, How it works with the cyan "People decide" panel, an approved quote, and "More from the collection" (the previous and next products, each with its glow). Sections without approved content are left out.
+Each product's page, set in its hue. The hero has the eyebrow "Product", the title (up to 4.5rem), summary, actions and any disclaimer. Below it, the cover screen full width (it opens the lightbox), then a label of facts like the card beside a piece in a gallery (sector, human checkpoint, demo). Then: Overview (the description and numbered highlight cards), Screens (the gallery; left out for a product with a live demo and no screens beyond its cover), results as large figures, Why we built it, How it works with the cyan "People decide" panel, an approved quote, and "More from the collection" (the previous and next products, each with its glow). Sections without approved content are left out.
 
 `SystemFrame` is the cover in an app window with the checkpoint, used on each service page (showing the product that proves the service).
 
