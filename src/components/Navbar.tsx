@@ -2,6 +2,7 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { useCallback, useEffect, useRef, useState } from "react";
 import BookingLink from "./BookingLink";
 import ThemeSwitch from "./ThemeSwitch";
+import Wordmark from "./Wordmark";
 
 const navLinks = [
   { to: "/", label: "Home" },
@@ -94,13 +95,9 @@ const Navbar = () => {
       }`}
     >
       <div className="max-w-7xl mx-auto h-16 flex items-center justify-between gap-6 px-4">
-        <Link to="/" className="flex items-center gap-2.5 shrink-0">
-          <img src="/logo.svg" width={32} height={32} className="h-8 w-8" alt="" />
-          {/* Phones show the logo alone to make room for the booking key; the name stays for screen readers */}
-          <span className="sr-only sm:not-sr-only sm:grid gap-1 leading-none">
-            <span className="font-display font-bold text-lg tracking-tight text-ink">AydenAIT</span>
-            <span className="font-mono text-[10px] uppercase tracking-[0.26em] text-muted">Solution</span>
-          </span>
+        {/* Phones show the logo tile alone to make room for the booking key; the name stays for screen readers */}
+        <Link to="/" className="shrink-0">
+          <Wordmark compactOnPhone className="text-[26px]" />
         </Link>
 
         <div ref={listRef} className="hidden lg:block relative" onMouseLeave={() => setHovered(null)}>

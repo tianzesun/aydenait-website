@@ -31,13 +31,15 @@ const shareCard = ({ label, title, titleSize, summary, footLeft, footRight = "" 
 @font-face { font-family: "B612 Mono"; src: url(${b612Mono}) format("woff2"); font-weight: 400; }
 body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #070B10; font-family: Atkinson; color: #E9EEF3; }
 .wrap { position: absolute; inset: 24px; border: 1px solid #222D3A; border-radius: 3px; padding: 52px 66px; box-sizing: border-box; background: #0E141C; }
-.brand { display: flex; align-items: center; gap: 18px; font-family: B612; font-size: 28px; font-weight: 700; letter-spacing: .02em; }
+.brand { display: flex; align-items: baseline; font-family: Atkinson; font-size: 40px; font-weight: 700; letter-spacing: -.02em; line-height: 1; }
+.brand img { width: .77em; height: .77em; margin-right: .04em; }
+.brand small { margin-left: 18px; font-family: "B612 Mono"; font-size: 17px; font-weight: 400; letter-spacing: .26em; text-transform: uppercase; color: #8794A2; }
 .label { display: flex; align-items: center; gap: 16px; margin-top: 50px; font-family: "B612 Mono"; font-size: 21px; letter-spacing: .14em; text-transform: uppercase; color: #4CD3EA; }
 h1 { font-family: B612; font-size: ${titleSize}px; line-height: 1.06; font-weight: 700; letter-spacing: -.02em; margin: 16px 0 26px; max-width: 1000px; text-wrap: balance; }
 p { font-size: 27px; line-height: 1.4; color: #B3BFCB; margin: 0; max-width: 960px; }
 .rule { position: absolute; left: 66px; right: 66px; bottom: 44px; display: flex; justify-content: space-between; border-top: 1px solid #222D3A; padding-top: 20px; font-family: "B612 Mono"; font-size: 19px; letter-spacing: .12em; text-transform: uppercase; color: #8794A2; }
 </style></head><body><div class="wrap">
-<div class="brand"><img src="${logo}" width="60" height="60" alt="">AydenAIT Solution</div>
+<div class="brand"><img src="${logo}" alt="">ydenAIT<small>Solution</small></div>
 <div class="label">${label}</div>
 <h1>${escape(title)}</h1>
 <p>${escape(summary)}</p>

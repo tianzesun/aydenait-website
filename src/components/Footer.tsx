@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { solutions } from "../data/solutions";
+import Wordmark from "./Wordmark";
 
 const linkClass = "inline-block py-1 text-body hover:text-ink transition-colors";
 
@@ -34,13 +35,7 @@ const Footer = () => (
   <footer className="print:hidden bg-surface border-t border-rule overflow-hidden">
     <div className="max-w-7xl mx-auto px-4 pt-16 pb-10 grid gap-10 md:grid-cols-2 lg:grid-cols-12">
       <div className="lg:col-span-4">
-        <div className="flex items-center gap-2.5 mb-4">
-          <img src="/logo.svg" width={32} height={32} className="h-8 w-8" alt="" />
-          <span className="grid gap-1 leading-none">
-            <span className="font-display font-bold text-lg tracking-tight text-ink">AydenAIT</span>
-            <span className="font-mono text-[10px] uppercase tracking-[0.26em] text-muted">Solution</span>
-          </span>
-        </div>
+        <Wordmark className="text-[26px] mb-5" />
         <p className="text-sm text-body leading-relaxed max-w-xs mb-6">AI products and custom AI solutions, built in Toronto.</p>
         <address className="not-italic text-sm space-y-1">
           <p className="annun mb-2">Contact</p>
