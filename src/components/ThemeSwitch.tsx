@@ -21,7 +21,7 @@ const ThemeSwitch = ({ className = "" }: { className?: string }) => {
   const choose = (next: Theme) => {
     document.documentElement.setAttribute("data-theme", next);
     // Keep the browser UI colour in step (values match --c-paper in src/index.css)
-    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", next === "dark" ? "#070B10" : "#F0F2F4"));
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", next === "dark" ? "#06080D" : "#F6F7FA"));
     try {
       localStorage.setItem("theme", next);
     } catch {
@@ -30,14 +30,14 @@ const ThemeSwitch = ({ className = "" }: { className?: string }) => {
     setTheme(next);
   };
 
-  const half = "px-2.5 py-1.5 font-mono text-xs uppercase tracking-widest transition-colors";
+  const half = "px-3 py-1.5 rounded-full text-xs font-semibold transition-colors";
   return (
-    <div role="group" aria-label="Colour theme" className={`theme-switch inline-flex rounded-sm border border-rule bg-surface p-0.5 ${className}`}>
+    <div role="group" aria-label="Colour theme" className={`theme-switch inline-flex rounded-full border border-rule bg-surface/70 p-1 ${className}`}>
       <button
         type="button"
         onClick={() => choose("light")}
         aria-pressed={theme === null ? undefined : theme === "light"}
-        className={`${half} rounded-sm bg-accent text-on-accent dark:bg-transparent dark:text-muted dark:hover:text-ink`}
+        className={`${half} bg-bezel text-ink dark:bg-transparent dark:text-muted dark:hover:text-ink`}
       >
         Day
       </button>
@@ -45,7 +45,7 @@ const ThemeSwitch = ({ className = "" }: { className?: string }) => {
         type="button"
         onClick={() => choose("dark")}
         aria-pressed={theme === null ? undefined : theme === "dark"}
-        className={`${half} rounded-sm text-muted hover:text-ink dark:bg-accent dark:text-on-accent dark:hover:text-on-accent`}
+        className={`${half} text-muted hover:text-ink dark:bg-bezel dark:text-ink dark:hover:text-ink`}
       >
         Night
       </button>

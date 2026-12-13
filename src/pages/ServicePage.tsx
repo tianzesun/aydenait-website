@@ -7,6 +7,8 @@ import { engagementSteps, solutions } from "../data/solutions";
 import { projects } from "../data/projects";
 import NotFound from "./NotFound";
 import PageCTA from "../components/PageCTA";
+import Backdrop from "../components/Backdrop";
+import { SystemFrame } from "../components/SystemParts";
 
 // Detail page for each service in src/data/solutions.ts
 const ServicePage = () => {
@@ -47,27 +49,34 @@ const ServicePage = () => {
       <StructuredData data={serviceSchema} />
       <StructuredData data={breadcrumbSchema} />
 
-      <article className="bg-paper text-body">
+      <article className="text-body">
         {/* Hero */}
         <header className="relative overflow-hidden">
+          <Backdrop />
           <div className="relative max-w-6xl mx-auto px-4 pt-8 md:pt-12 pb-16">
             <nav className="font-mono text-xs uppercase tracking-widest text-muted mb-10" aria-label="Breadcrumb">
-              <Link to="/" className="hover:text-accent transition-colors">Home</Link>
+              <Link to="/" className="hover:text-ink transition-colors">Home</Link>
               <span className="mx-2" aria-hidden="true">/</span>
-              <Link to="/services" className="hover:text-accent transition-colors">Services</Link>
+              <Link to="/services" className="hover:text-ink transition-colors">Services</Link>
               <span className="mx-2" aria-hidden="true">/</span>
               <span className="text-body">{service.title}</span>
             </nav>
 
-            <div className="grid lg:grid-cols-12 gap-10 items-start">
+            <div className="grid lg:grid-cols-12 gap-10 items-end">
               <div className="lg:col-span-7">
-                <h1 className="text-4xl sm:text-5xl font-display font-bold tracking-tight leading-[1.08] text-ink">{service.title}</h1>
+                <p className="eyebrow mb-5">Service</p>
+                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold tracking-tight leading-[1.05] text-ink">{service.title}</h1>
               </div>
               <div className="lg:col-span-5">
-                <p className="text-xl leading-relaxed text-body mb-8">{service.desc}</p>
-                <BookingLink arrow className="inline-block key">
-                  Book a free consultation
-                </BookingLink>
+                <p className="text-xl leading-snug text-body mb-8">{service.desc}</p>
+                <div className="flex flex-wrap gap-3">
+                  <BookingLink arrow className="key">
+                    Book a free consultation
+                  </BookingLink>
+                  <Link to={`/contact?topic=${service.slug}`} className="key-ghost">
+                    Send us a message
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
@@ -77,12 +86,12 @@ const ServicePage = () => {
           <div className="max-w-6xl mx-auto px-4">
             {/* What we can build */}
             <section className="grid lg:grid-cols-12 gap-6 py-20">
-              <h2 className="lg:col-span-4 text-2xl font-display font-bold tracking-tight text-ink">What we can build</h2>
-              <dl className="lg:col-span-8 grid sm:grid-cols-2 gap-x-10 gap-y-10">
+              <h2 className="lg:col-span-4 text-2xl md:text-3xl font-display font-bold tracking-tight text-ink">What we can build</h2>
+              <dl className="lg:col-span-8 grid sm:grid-cols-2 gap-4">
                 {service.useCases.map((useCase) => (
-                  <div key={useCase.title} className="border-t border-rule pt-5">
+                  <div key={useCase.title} className="card p-6">
                     <dt className="font-display font-bold text-lg text-ink mb-2">{useCase.title}</dt>
-                    <dd className="text-body leading-relaxed">{useCase.text}</dd>
+                    <dd className="text-sm text-body leading-relaxed">{useCase.text}</dd>
                   </div>
                 ))}
               </dl>
@@ -90,30 +99,34 @@ const ServicePage = () => {
 
             {/* Proof */}
             <section className="grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
-              <h2 className="lg:col-span-4 text-2xl font-display font-bold tracking-tight text-ink">
+              <h2 className="lg:col-span-4 text-2xl md:text-3xl font-display font-bold tracking-tight text-ink">
                 {product ? "Proven in our own products" : "Built to fit"}
               </h2>
-              <div className="lg:col-span-8 border-l-2 border-accent pl-6">
-                <p className="text-2xl md:text-3xl leading-snug text-ink">{service.proof}</p>
+              <div className="lg:col-span-8 min-w-0">
+                <p className="text-2xl md:text-3xl leading-snug text-ink max-w-2xl">{service.proof}</p>
                 {product && (
-                  <Link
-                    to={`/products/${product.productPage!.slug}`}
-                    className="inline-block mt-6 font-display font-bold text-xs uppercase tracking-widest text-accent hover:text-accent-strong transition-colors"
-                  >
-                    See how {product.title} works <span aria-hidden="true">→</span>
-                  </Link>
+                  <>
+                    {/* The product that proves the service, shown by its own screen and human checkpoint */}
+                    <div className="mt-8">
+                      <SystemFrame project={product} index={projects.indexOf(product)} sizes="(min-width: 1024px) 740px, calc(100vw - 3rem)" />
+                    </div>
+                    {product.disclaimer && <p className="mt-3 px-1 text-xs text-muted">{product.disclaimer}</p>}
+                    <Link to={`/products/${product.productPage!.slug}`} className="key-ghost mt-6">
+                      See how {product.title} works <Icon name="arrowRight" className="w-4 h-4" />
+                    </Link>
+                  </>
                 )}
               </div>
             </section>
 
             {/* How we work */}
             <section className="grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
-              <h2 className="lg:col-span-4 text-2xl font-display font-bold tracking-tight text-ink">How we work</h2>
+              <h2 className="lg:col-span-4 text-2xl md:text-3xl font-display font-bold tracking-tight text-ink">How we work</h2>
               <div className="lg:col-span-8">
                 <ol className="divide-y divide-rule">
                   {engagementSteps.map((step, idx) => (
                     <li key={step.title} className="grid sm:grid-cols-[4rem_1fr] gap-2 py-7 first:pt-0">
-                      <span className="font-mono text-sm text-muted">{String(idx + 1).padStart(2, "0")}</span>
+                      <span className="font-mono text-xs text-muted sm:pt-1.5">{String(idx + 1).padStart(2, "0")}</span>
                       <div>
                         <h3 className="font-display font-bold text-lg text-ink mb-2">{step.title}</h3>
                         <p className="text-body leading-relaxed">{step.desc}</p>
@@ -132,8 +145,8 @@ const ServicePage = () => {
 
             {/* Other services */}
             <section className="py-16 border-t border-rule">
-              <h2 className="text-xl font-display font-bold tracking-tight text-ink mb-6">Other services</h2>
-              <ul className="divide-y divide-rule">
+              <h2 className="text-2xl md:text-3xl font-display font-bold tracking-tight text-ink mb-6">Other services</h2>
+              <ul className="divide-y divide-rule border-y border-rule">
                 {otherServices.map((other) => (
                   <li key={other.slug}>
                     <Link to={`/services/${other.slug}`} className="group grid md:grid-cols-12 gap-2 items-baseline py-5">
@@ -142,8 +155,8 @@ const ServicePage = () => {
                       </span>
                       <span className="md:col-span-7 text-body">{other.desc}</span>
                       <span className="hidden md:block md:col-span-1 justify-self-end text-muted group-hover:text-accent group-hover:translate-x-1 transition">
-                      <Icon name="arrowRight" className="w-5 h-5" />
-                    </span>
+                        <Icon name="arrowRight" className="w-5 h-5" />
+                      </span>
                     </Link>
                   </li>
                 ))}

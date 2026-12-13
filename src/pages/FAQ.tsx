@@ -4,6 +4,7 @@ import SEO from "../components/SEO";
 import StructuredData from "../components/StructuredData";
 import { faqGroups, faqs } from "../data/faqs";
 import PageCTA from "../components/PageCTA";
+import Icon from "../components/Icon";
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -43,9 +44,10 @@ const FAQ = () => {
         canonical="https://aydenait.com/faq"
       />
       <StructuredData data={faqSchema} />
-      <article className="bg-paper text-body">
+      <article className="text-body">
         <header className="max-w-6xl mx-auto px-4 pt-12 md:pt-20 pb-12">
-          <h1 className="text-4xl sm:text-5xl font-display font-bold tracking-tight leading-[1.08] text-ink mb-6">Frequently asked questions</h1>
+          <p className="eyebrow mb-5">FAQ</p>
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold tracking-tight leading-[1.05] text-ink mb-6">Frequently asked questions</h1>
           <p className="text-xl md:text-2xl leading-snug text-body max-w-3xl">
             How we work, what projects cost and take, and how we handle your data.
           </p>
@@ -61,14 +63,14 @@ const FAQ = () => {
                   <ul className="flex flex-wrap gap-x-5 gap-y-1 lg:block lg:space-y-1 text-sm">
                     {faqGroups.map((g) => (
                       <li key={g.title}>
-                        <a href={`#${slug(g.title)}`} className="block py-1 text-muted hover:text-accent transition-colors">{g.title}</a>
+                        <a href={`#${slug(g.title)}`} className="block py-1 text-body hover:text-ink transition-colors">{g.title}</a>
                       </li>
                     ))}
                   </ul>
                   <button
                     type="button"
                     onClick={() => setOpen(allOpen ? new Set() : new Set(faqs.map((f) => f.id)))}
-                    className="mt-4 py-1 font-display font-bold text-xs uppercase tracking-widest text-accent hover:text-accent-strong transition-colors"
+                    className="mt-4 py-1 text-sm font-semibold text-accent hover:text-accent-strong transition-colors"
                   >
                     {allOpen ? "Collapse all" : "Expand all"}
                   </button>
@@ -78,30 +80,32 @@ const FAQ = () => {
               <div className="lg:col-span-8 lg:col-start-5 space-y-14">
                 {faqGroups.map((group) => (
                   <section key={group.title} id={slug(group.title)} aria-labelledby={`${slug(group.title)}-heading`} className="scroll-mt-28">
-                    <h2 id={`${slug(group.title)}-heading`} className="text-2xl font-display font-bold tracking-tight text-ink mb-4">{group.title}</h2>
-                    <ul className="divide-y divide-rule border-y border-rule">
+                    <h2 id={`${slug(group.title)}-heading`} className="text-2xl md:text-3xl font-display font-bold tracking-tight text-ink mb-4">{group.title}</h2>
+                    <ul className="space-y-2">
                       {group.items.map((f) => {
                         const isOpen = open.has(f.id);
                         return (
-                          <li key={f.id} id={f.id} className="scroll-mt-28">
+                          <li key={f.id} id={f.id} className="scroll-mt-28 card px-5">
                             <h3>
                               <button
                                 type="button"
-                                className="w-full grid grid-cols-[1fr_auto] gap-4 py-5 text-left font-display font-bold text-base md:text-lg text-ink hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors"
+                                className="group w-full grid grid-cols-[1fr_auto] gap-4 py-5 text-left font-display font-bold text-base md:text-lg text-ink hover:text-accent transition-colors"
                                 aria-expanded={isOpen}
                                 aria-controls={`${f.id}-answer`}
                                 onClick={() => toggle(f.id)}
                               >
                                 <span>{f.q}</span>
-                                <span className="text-2xl leading-none text-accent" aria-hidden="true">{isOpen ? "−" : "+"}</span>
+                                <span className="inline-flex w-7 h-7 items-center justify-center rounded-full border border-rule text-muted group-hover:text-accent group-hover:border-field transition-colors">
+                                  <Icon name={isOpen ? "minus" : "plus"} className="w-4 h-4" />
+                                </span>
                               </button>
                             </h3>
                             {/* Always rendered (hidden when closed) so answers are in the prerendered HTML for search and find-in-page */}
                             <div id={`${f.id}-answer`} hidden={!isOpen} className="pb-6 pr-10 text-body leading-relaxed max-w-[68ch]">
                               <p>{f.a}</p>
                               {f.more && (
-                                <Link to={f.more.to} className="inline-block mt-3 font-display font-bold text-xs uppercase tracking-widest text-accent hover:text-accent-strong transition-colors">
-                                  {f.more.label} <span aria-hidden="true">→</span>
+                                <Link to={f.more.to} className="inline-flex items-center gap-1.5 mt-3 text-sm font-semibold text-accent hover:text-accent-strong transition-colors">
+                                  {f.more.label} <Icon name="arrowRight" className="w-4 h-4" />
                                 </Link>
                               )}
                             </div>

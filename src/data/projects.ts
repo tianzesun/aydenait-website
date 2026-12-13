@@ -1,39 +1,45 @@
-// Products we've built. Shared by the Home and Products pages.
-// Keep claims here to what has been approved for public use.
+// The product collection: every product AydenAIT sells, in collection order (the array position is the product's
+// number, "No. 01" onwards). Shared by the Home and Products pages and each product page.
+// Keep claims here to what has been approved for public use. Products carry no release status on the site
+// (no "In use", "Pilot" or "Beta" labels): they are all products for sale.
 export type Project = {
   title: string;
-  // Label for the softkeys on the Home display, when the title is too long for one (e.g. "Faculty Workload")
+  // Label for the collection picker, when the title is too long for one (e.g. "Faculty Workload")
   shortTitle?: string;
   sector: "Higher education" | "Civic services" | "Financial services";
   summary: string;
   desc: string;
+  // Key features, shown on the carousel and the product page's overview. Leave empty until approved.
   highlights: string[];
-  // Where it is in use, shown on the card and product page. Only with that institution's approval.
-  deployment?: string;
+  // Counted in Home's "platforms in daily use in higher education" figure. Only with approval to say so.
+  inDailyUse?: boolean;
   // A line that must travel with the product wherever it is shown, e.g. that it is independent of a public body
   disclaimer?: string;
-  // Release stage when it isn't in full production yet, e.g. "Pilot" or "Beta"
-  stage?: string;
   // Public live site or demo, linked from the card and product page
   liveUrl?: string;
   // Images live in public/projects/. Use demo data only: no real student, staff or client details.
   // srcSet: the same image at other widths (WebP in public/projects/), so phones download a smaller file
-  // The first screenshot is a desktop capture, shown in a browser frame on the Products and product pages.
-  // Phone captures (device: "phone", with their pixel size and a short caption) are shown in the product page's
-  // "Screens" section; the first one is also the Home hero when the product is featured.
+  // The first desktop capture is the product's cover: the carousel slide, its card and the product page hero.
+  // Every capture (desktop and phone, in this order) is in the product page's screen gallery and its lightbox;
+  // give each a short caption. Desktop captures are shown at 16:10 (1440 x 900); phone captures need their
+  // pixel size (width, height).
   // illustration: true marks a drawn mock-up standing in until a real capture is supplied. It is captioned
   // "Illustration" (not "Demo data") everywhere it appears, and its alt text says it is not a real screen.
   screenshots?: { src: string; srcSet?: string; alt: string; device?: "phone"; width?: number; height?: number; caption?: string; illustration?: boolean }[];
-  // Optional detail page at /products/<slug> (also add the URL to public/sitemap.xml).
+  // Optional detail page at /products/<slug> (also add the URL to public/sitemap.xml, and run
+  // scripts/og-images.mjs to make its share image, public/og/products/<slug>.png).
   // Sections left out are not shown, so only fill in what has been approved for publication.
   productPage?: {
     slug: string;
-    challenge: string[];
-    approach: { title: string; text: string }[];
-    humanReview: string;
-    // The two halves of humanReview, one line each, for the display's trace strip:
-    // what the system computes (magenta) and what people decide (cyan). Restate humanReview; add no new claims.
-    checkpoint: { computes: string; decides: string };
+    // Why it was built: the problem, one paragraph each ("Why we built it")
+    challenge?: string[];
+    // How it works, step by step
+    approach?: { title: string; text: string }[];
+    // Where people check and decide ("People decide" panel)
+    humanReview?: string;
+    // The two halves of humanReview, one line each: what the system computes (magenta) and what people
+    // decide (cyan). Restate humanReview; add no new claims.
+    checkpoint?: { computes: string; decides: string };
     // Measured outcomes only, e.g. { value: "40%", label: "less time per review" }
     results?: { value: string; label: string }[];
     // Only with the person's written approval
@@ -41,8 +47,8 @@ export type Project = {
   };
 };
 
-// Systems AydenAIT has built. The Home display and the Products page show this many slots; the ones not yet
-// in the list above appear as "to be published" until their entries (and approval to publish) are added.
+// Products in the collection. The Products page shows this many slots; the ones not yet in the list below
+// appear as "Next in the collection" until their entries (and approval to publish) are added.
 export const TOTAL_SYSTEMS = 8;
 
 export const projects: Project[] = [
@@ -50,11 +56,12 @@ export const projects: Project[] = [
     title: "Faculty Workload Management System",
     shortTitle: "Faculty Workload",
     sector: "Higher education",
+    inDailyUse: true,
     summary: "Course assignments, workload tracking and term planning for academic departments.",
     desc: "Built for a department covering Computer Science, Mathematics and Statistics, it replaces spreadsheets and manual steps with one system, from planning next term to the dean's office paperwork.",
     highlights: ["Course assignments and term planning", "Faculty workload and service-role tracking", "Policy-based workload calculations"],
     screenshots: [
-      { src: "/projects/mock/faculty-workload.svg", alt: "Illustrative mock-up of Faculty Workload Management System (sample data, not a real screen): term planning: a faculty workload table with load bars against the department norm, and a policy-check panel of three flags waiting for the chair", illustration: true },
+      { src: "/projects/mock/faculty-workload.svg", alt: "Illustrative mock-up of Faculty Workload Management System (sample data, not a real screen): term planning: a faculty workload table with load bars against the department norm, and a policy-check panel of three flags waiting for the chair", caption: "Term planning: workload against the department norm", illustration: true },
     ],
     productPage: {
       slug: "faculty-workload",
@@ -76,11 +83,12 @@ export const projects: Project[] = [
   {
     title: "CodeProvenance",
     sector: "Higher education",
+    inDailyUse: true,
     summary: "Code similarity and AI-authorship detection that produces evidence, not just a score.",
     desc: "Built for programming courses at schools and universities. Faculty review the riskiest cases first, and each case comes with the evidence an academic-integrity committee needs.",
     highlights: ["Multiple similarity engines combined by a learned fusion model", "AI-generated code detector", "Professor-facing review workspace"],
     screenshots: [
-      { src: "/projects/mock/codeprovenance.svg", alt: "Illustrative mock-up of CodeProvenance (sample data, not a real screen): ranked similarity cases, two submissions side by side with matching structure highlighted, the signal scores, and the instructor decision still pending", illustration: true },
+      { src: "/projects/mock/codeprovenance.svg", alt: "Illustrative mock-up of CodeProvenance (sample data, not a real screen): ranked similarity cases, two submissions side by side with matching structure highlighted, the signal scores, and the instructor decision still pending", caption: "Ranked cases with the evidence side by side", illustration: true },
     ],
     productPage: {
       slug: "codeprovenance",
@@ -105,11 +113,12 @@ export const projects: Project[] = [
   {
     title: "DeepRubric",
     sector: "Higher education",
+    inDailyUse: true,
     summary: "AI-assisted, rubric-based grading for programming courses, with a human in the loop.",
     desc: "Professors build the rubric, students submit code, and an AI pipeline scores each submission against the professor's own criteria. The whole teaching team grades together, each in their own role.",
     highlights: ["Human-in-the-loop review of every score", "Academic-integrity checks", "Course and rubric analytics"],
     screenshots: [
-      { src: "/projects/mock/deeprubric.svg", alt: "Illustrative mock-up of DeepRubric (sample data, not a real screen): a submission with its test results beside the rubric, AI-proposed scores next to the final scores a grader confirms", illustration: true },
+      { src: "/projects/mock/deeprubric.svg", alt: "Illustrative mock-up of DeepRubric (sample data, not a real screen): a submission with its test results beside the rubric, AI-proposed scores next to the final scores a grader confirms", caption: "A submission scored against the professor's rubric", illustration: true },
     ],
     productPage: {
       slug: "deeprubric",
@@ -130,12 +139,11 @@ export const projects: Project[] = [
   {
     title: "ExamFlow",
     sector: "Higher education",
-    stage: "Pilot",
     summary: "Exam administration: rosters, seating and personalized exam documents.",
     desc: "Built for courses large enough that preparing an exam by hand takes days. It handles everything from the roster to the exam-day package, and works alongside Crowdmark rather than replacing it.",
     highlights: ["Roster import and automatic seating", "Personalized exam PDFs with QR verification", "Seating maps, signature lists and exam-day packages"],
     screenshots: [
-      { src: "/projects/mock/examflow.svg", alt: "Illustrative mock-up of ExamFlow (sample data, not a real screen): a room list, the seating map for one hall, and the generated exam documents waiting for staff approval", illustration: true },
+      { src: "/projects/mock/examflow.svg", alt: "Illustrative mock-up of ExamFlow (sample data, not a real screen): a room list, the seating map for one hall, and the generated exam documents waiting for staff approval", caption: "Room list, seating map and exam documents", illustration: true },
     ],
     productPage: {
       slug: "examflow",
@@ -158,11 +166,10 @@ export const projects: Project[] = [
     summary: "A conversational assistant that answers residents' questions from publicly available city data.",
     desc: "Residents ask by typing or by voice, on a phone or computer. When the assistant doesn't know an answer, it says so instead of guessing. An independent project, not affiliated with or endorsed by the City of Markham.",
     highlights: ["Conversational access to city information", "Answers grounded in published municipal data", "Source citations for every answer"],
-    stage: "Beta",
     disclaimer: "Independent project, not affiliated with or endorsed by the City of Markham.",
     liveUrl: "https://heymarkham.vercel.app/",
     screenshots: [
-      { src: "/projects/hey-markham-1440.webp", srcSet: "/projects/hey-markham-800.webp 800w, /projects/hey-markham-1440.webp 1440w", alt: "Hey Markham home page with the assistant chat window" },
+      { src: "/projects/hey-markham-1440.webp", srcSet: "/projects/hey-markham-800.webp 800w, /projects/hey-markham-1440.webp 1440w", alt: "Hey Markham home page with the assistant chat window", caption: "Home page with the assistant" },
       {
         src: "/projects/hey-markham-phone-1080.webp",
         srcSet: "/projects/hey-markham-phone-576.webp 576w, /projects/hey-markham-phone-1080.webp 1080w",
@@ -209,7 +216,7 @@ export const projects: Project[] = [
     desc: "Built for research and decision support. It combines market data, news and sentiment, and keeps the analysis behind each signal visible. It does not execute trades.",
     highlights: ["News-analysis AI agent", "Multimodal market-sentiment analyzer", "Real-time sentiment quantification for strategy analysis"],
     screenshots: [
-      { src: "/projects/mock/alphopt.svg", alt: "Illustrative mock-up of AlphOpt (sample data, not a real screen): an iron-condor payoff chart, position risk, a market-sentiment gauge and news headlines scored by the news agent, under a research-only banner", illustration: true },
+      { src: "/projects/mock/alphopt.svg", alt: "Illustrative mock-up of AlphOpt (sample data, not a real screen): an iron-condor payoff chart, position risk, a market-sentiment gauge and news headlines scored by the news agent, under a research-only banner", caption: "Payoff, position risk and news sentiment", illustration: true },
     ],
     productPage: {
       slug: "alphopt",
@@ -224,6 +231,19 @@ export const projects: Project[] = [
       ],
       humanReview: "AlphOpt is for research and decision support; it does not execute trades. Every trading decision stays with the person using it.",
       checkpoint: { computes: "Analyzes news, sentiment and market data. It does not execute trades.", decides: "Every trading decision stays with the person using it." },
+    },
+  },
+  {
+    // TODO(materials): replace with the approved description, highlights, screenshots and product-page sections.
+    // Until then it says only what the product is, and its page shows empty screen slots.
+    title: "TA Onboarding & Training",
+    shortTitle: "TA Training",
+    sector: "Higher education",
+    summary: "Onboarding and training for teaching assistants, in one system.",
+    desc: "Brings a department's onboarding and training for new teaching assistants together in one place.",
+    highlights: [],
+    productPage: {
+      slug: "ta-onboarding",
     },
   },
 ];

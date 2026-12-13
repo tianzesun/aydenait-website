@@ -10,7 +10,7 @@
   function apply(theme) {
     root.setAttribute("data-theme", theme);
     var metas = document.querySelectorAll('meta[name="theme-color"]');
-    for (var i = 0; i < metas.length; i++) metas[i].setAttribute("content", theme === "dark" ? "#070B10" : "#F0F2F4");
+    for (var i = 0; i < metas.length; i++) metas[i].setAttribute("content", theme === "dark" ? "#06080D" : "#F6F7FA");
   }
   apply(saved === "light" || saved === "dark" ? saved : media.matches ? "dark" : "light");
   function follow(e) {

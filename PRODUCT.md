@@ -37,7 +37,7 @@ Success is a booked 30-minute consultation (Calendly, `src/data/booking.ts`) or 
 
 ## Capabilities and Constraints
 
-- **Products** (`src/data/projects.ts`): Faculty Workload Management System, CodeProvenance, DeepRubric (in use, higher ed); ExamFlow (Pilot, higher ed, works alongside Crowdmark); Hey Markham (Beta, civic; independent, not affiliated with or endorsed by the City of Markham); AlphOpt (financial research and decision support; does not execute trades; **status undecided**: no public stage, so no badge and no deployment claim).
+- **Products** (`src/data/projects.ts`), a numbered collection, all for sale: 01 Faculty Workload Management System, 02 CodeProvenance, 03 DeepRubric (all three in daily use in higher ed); 04 ExamFlow (higher ed, works alongside Crowdmark); 05 Hey Markham (civic; independent, not affiliated with or endorsed by the City of Markham); 06 AlphOpt (financial research and decision support; does not execute trades); 07 TA Onboarding & Training (higher ed; description and screens to come). One more number (08) is held for a product not yet published. The site shows no release status ("In use", "Pilot", "Beta") on any product.
 - **Services** (`src/data/solutions.ts`): AI assistants and chatbots; AI-assisted review and scoring; detection and risk analysis; planning and workflow automation; analytics and decision support; AI integration with existing systems. Each links to a product as proof.
 - Content lives in `src/data/*.ts`; pages read from it. Product facts are never hard-coded in page files.
 - Only publish what has been approved for public use. Deployments, quotes and results appear only with the institution's or person's approval. Screenshots use demo data only.

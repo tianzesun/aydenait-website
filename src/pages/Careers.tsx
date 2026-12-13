@@ -1,5 +1,7 @@
 import { useState } from "react";
 import SEO from "../components/SEO";
+import Icon from "../components/Icon";
+import Backdrop from "../components/Backdrop";
 
 const CAREERS_EMAIL = "contact@aydenait.com";
 
@@ -246,7 +248,7 @@ const JobList = ({ title, items }: { title: string; items: string[] }) => (
     <ul className="space-y-2">
       {items.map((item) => (
         <li key={item} className="flex gap-3 text-body leading-relaxed">
-          <span className="text-muted" aria-hidden="true">–</span>
+          <Icon name="check" className="w-5 h-5 shrink-0 mt-0.5 text-accent" />
           <span>{item}</span>
         </li>
       ))}
@@ -292,13 +294,15 @@ const Careers = () => {
         canonical="https://aydenait.com/careers"
       />
 
-      <article className="bg-paper text-body">
+      <article className="text-body">
         {/* Hero */}
         <header className="relative overflow-hidden">
+          <Backdrop />
           <div className="relative max-w-6xl mx-auto px-4 pt-12 md:pt-20 pb-16">
             <div className="grid lg:grid-cols-12 gap-10 items-start">
               <div className="lg:col-span-7">
-                <h1 className="text-4xl sm:text-5xl font-display font-bold tracking-tight leading-[1.08] text-ink mb-6">Build AI people can trust</h1>
+                <p className="eyebrow mb-5">Careers</p>
+                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold tracking-tight leading-[1.05] text-ink mb-6">Build AI people can trust</h1>
                 <p className="text-xl md:text-2xl leading-snug text-body">
                   Work on AI systems used in higher education, public services and business.
                 </p>
@@ -325,10 +329,10 @@ const Careers = () => {
           <div className="max-w-6xl mx-auto px-4">
             {/* Why join us */}
             <section className="grid lg:grid-cols-12 gap-6 py-20">
-              <h2 className="lg:col-span-4 text-2xl font-display font-bold tracking-tight text-ink">Why join AydenAIT</h2>
-              <dl className="lg:col-span-8 grid sm:grid-cols-2 gap-x-10 gap-y-10">
+              <h2 className="lg:col-span-4 text-2xl md:text-3xl font-display font-bold tracking-tight text-ink">Why join AydenAIT</h2>
+              <dl className="lg:col-span-8 grid sm:grid-cols-2 gap-4">
                 {reasons.map(({ title, points }) => (
-                  <div key={title} className="border-t border-rule pt-5">
+                  <div key={title} className="card p-6">
                     <dt className="font-display font-bold text-lg text-ink mb-3">{title}</dt>
                     {points.map((point) => (
                       <dd key={point} className="text-body leading-relaxed mb-2">{point}</dd>
@@ -341,7 +345,7 @@ const Careers = () => {
             {/* Open positions */}
             <section id="positions" className="scroll-mt-20 grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
               <div className="lg:col-span-4">
-                <h2 className="text-2xl font-display font-bold tracking-tight text-ink mb-2">Open positions</h2>
+                <h2 className="text-2xl md:text-3xl font-display font-bold tracking-tight text-ink mb-2">Open positions</h2>
                 <p className="text-body">
                   We're looking for talented individuals who are passionate about AI and technology. Select any position to see full details.
                 </p>
@@ -349,26 +353,23 @@ const Careers = () => {
               <div className="lg:col-span-8">
                 {/* Search */}
                 <div className="relative mb-2">
-                  <svg className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                  </svg>
+                  <Icon name="search" className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted pointer-events-none" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search by title, skill or location"
                     aria-label="Search positions"
-                    className="w-full pl-12 pr-12 py-3 bg-glass text-ink placeholder-muted border border-field hover:border-muted rounded-sm focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/30 transition"
+                    className="w-full pl-12 pr-12 py-3 bg-glass text-ink placeholder-muted border border-field hover:border-muted rounded-full focus:outline-none focus:border-accent focus:ring-4 focus:ring-accent/20 transition"
                   />
                   {searchQuery && (
                     <button
+                      type="button"
                       onClick={() => setSearchQuery("")}
-                      className="absolute inset-y-0 right-0 pr-4 flex items-center text-muted hover:text-accent-strong"
+                      className="absolute inset-y-0 right-0 pr-4 flex items-center text-muted hover:text-ink"
                       aria-label="Clear search"
                     >
-                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                      </svg>
+                      <Icon name="xMark" className="w-5 h-5" />
                     </button>
                   )}
                 </div>
@@ -379,28 +380,31 @@ const Careers = () => {
                 </p>
 
                 {filteredJobs.length > 0 ? (
-                  <ul className="divide-y divide-rule border-t border-rule">
+                  <ul className="space-y-3">
                     {filteredJobs.map((job) => {
                       const expanded = expandedJob === job.title;
                       const panelId = `job-${job.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
                       return (
-                        <li key={job.title}>
+                        <li key={job.title} className="card px-5 sm:px-6">
                           <button
+                            type="button"
                             onClick={() => setExpandedJob(expanded ? null : job.title)}
                             aria-expanded={expanded}
                             aria-controls={expanded ? panelId : undefined}
-                            className="group w-full text-left grid grid-cols-[1fr_auto] gap-4 py-7"
+                            className="group w-full text-left grid grid-cols-[1fr_auto] gap-4 py-6"
                           >
                             <span>
                               <span className="block annun mb-2">{job.type} · {job.location}</span>
                               <span className="block font-display font-bold text-lg text-ink group-hover:text-accent transition-colors mb-2">{job.title}</span>
                               <span className="block text-body leading-relaxed">{job.summary}</span>
                             </span>
-                            <span className="text-2xl leading-none text-accent" aria-hidden="true">{expanded ? "−" : "+"}</span>
+                            <span className="inline-flex w-8 h-8 items-center justify-center rounded-full border border-rule text-muted group-hover:text-accent group-hover:border-field transition-colors">
+                              <Icon name={expanded ? "minus" : "plus"} className="w-4 h-4" />
+                            </span>
                           </button>
 
                           {expanded && (
-                            <div id={panelId} className="pb-8">
+                            <div id={panelId} className="pb-8 pt-6 border-t border-rule">
                               <div className="grid md:grid-cols-2 gap-x-10 gap-y-8">
                                 <JobList title="Responsibilities" items={job.responsibilities} />
                                 <JobList title="Requirements" items={job.requirements} />
@@ -409,7 +413,7 @@ const Careers = () => {
                               </div>
                               <a
                                 href={applyHref(job.title)}
-                                className="inline-block mt-8 key"
+                                className="mt-8 key"
                               >
                                 Apply for this position <span aria-hidden="true">→</span>
                               </a>
@@ -420,10 +424,10 @@ const Careers = () => {
                     })}
                   </ul>
                 ) : (
-                  <div className="py-12 border-y border-rule">
+                  <div className="card p-8">
                     <h3 className="font-display font-bold text-lg text-ink mb-2">No positions found</h3>
                     <p className="text-body mb-4">We couldn't find any positions matching "{searchQuery}"</p>
-                    <button onClick={() => setSearchQuery("")} className="font-display font-bold text-xs uppercase tracking-widest text-accent hover:text-accent-strong transition-colors">
+                    <button type="button" onClick={() => setSearchQuery("")} className="text-sm font-semibold text-accent hover:text-accent-strong transition-colors">
                       Clear search and view all positions
                     </button>
                   </div>
@@ -433,7 +437,7 @@ const Careers = () => {
 
             {/* How to apply */}
             <section id="apply" className="scroll-mt-20 grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
-              <h2 className="lg:col-span-4 text-2xl font-display font-bold tracking-tight text-ink">How to apply</h2>
+              <h2 className="lg:col-span-4 text-2xl md:text-3xl font-display font-bold tracking-tight text-ink">How to apply</h2>
               <div className="lg:col-span-8">
                 <p className="text-xl md:text-2xl leading-relaxed text-ink mb-8">
                   Email your resume and a short note about yourself.
@@ -441,7 +445,7 @@ const Careers = () => {
                 <ol className="divide-y divide-rule mb-10">
                   {applySteps.map((step, idx) => (
                     <li key={step} className="grid grid-cols-[4rem_1fr] gap-2 py-4 first:pt-0">
-                      <span className="font-mono text-sm text-muted">{String(idx + 1).padStart(2, "0")}</span>
+                      <span className="font-mono text-xs text-muted pt-1.5">{String(idx + 1).padStart(2, "0")}</span>
                       <span className="text-lg text-body">{step}</span>
                     </li>
                   ))}

@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { solutions } from "../data/solutions";
 
-const linkClass = "inline-block py-1 text-body hover:text-accent transition-colors";
+const linkClass = "inline-block py-1 text-body hover:text-ink transition-colors";
 
 const columns = [
   {
@@ -29,15 +29,14 @@ const columns = [
   },
 ];
 
-// The lower panel: the bezel ground, a tick scale on top, and the same annunciator labels as the rest of the site
+// The close of every page: brand and contact, three link columns, and the wordmark set large along the bottom edge
 const Footer = () => (
-  <footer className="print:hidden bg-bezel border-t border-rule">
-    <div className="ticks opacity-70" aria-hidden="true" />
-    <div className="max-w-7xl mx-auto px-4 pt-12 pb-10 grid gap-10 md:grid-cols-2 lg:grid-cols-12">
+  <footer className="print:hidden bg-surface border-t border-rule overflow-hidden">
+    <div className="max-w-7xl mx-auto px-4 pt-16 pb-10 grid gap-10 md:grid-cols-2 lg:grid-cols-12">
       <div className="lg:col-span-4">
-        <div className="flex items-center gap-3 mb-4">
+        <div className="flex items-center gap-2.5 mb-4">
           <img src="/logo.svg" width={32} height={32} className="h-8 w-8" alt="" />
-          <span className="font-display font-bold text-base tracking-wide text-ink">AydenAIT Solution</span>
+          <span className="font-display font-bold text-lg tracking-tight text-ink">AydenAIT Solution</span>
         </div>
         <p className="text-sm text-body leading-relaxed max-w-xs mb-6">AI products and custom AI solutions, built in Toronto.</p>
         <address className="not-italic text-sm space-y-1">
@@ -75,6 +74,14 @@ const Footer = () => (
         <p className="font-mono text-xs text-muted">Toronto · Canada</p>
       </div>
     </div>
+
+    {/* Decorative wordmark: hidden from screen readers, the name is already given above */}
+    <p
+      aria-hidden="true"
+      className="select-none text-center font-display font-bold tracking-tighter leading-none text-bezel text-[19vw] lg:text-[12rem] xl:text-[15rem] -mb-[0.18em] pt-2"
+    >
+      AydenAIT
+    </p>
   </footer>
 );
 
