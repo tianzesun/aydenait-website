@@ -36,7 +36,10 @@ const Footer = () => (
       <div className="lg:col-span-4">
         <div className="flex items-center gap-2.5 mb-4">
           <img src="/logo.svg" width={32} height={32} className="h-8 w-8" alt="" />
-          <span className="font-display font-bold text-lg tracking-tight text-ink">AydenAIT Solution</span>
+          <span className="grid gap-1 leading-none">
+            <span className="font-display font-bold text-lg tracking-tight text-ink">AydenAIT</span>
+            <span className="font-mono text-[10px] uppercase tracking-[0.26em] text-muted">Solution</span>
+          </span>
         </div>
         <p className="text-sm text-body leading-relaxed max-w-xs mb-6">AI products and custom AI solutions, built in Toronto.</p>
         <address className="not-italic text-sm space-y-1">

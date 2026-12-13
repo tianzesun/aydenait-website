@@ -19,7 +19,7 @@ import ServiceCard from "../components/ServiceCard";
 
 // What a client can count on, each with the commitment it makes
 const principles: { icon: IconName; title: string; response: string; desc: string }[] = [
-  { icon: "serverStack", title: "Proven in production", response: "Every day", desc: "Our own platforms are used every day in higher education. We know what it takes to keep AI working after launch." },
+  { icon: "serverStack", title: "Built to run", response: "After launch", desc: "We build and support our own platforms, so we design for what it takes to keep AI working long after launch." },
   { icon: "clipboardCheck", title: "People stay in control", response: "Every system", desc: "AI suggests, people decide. Every system we build has a clear point where a person reviews the result." },
   { icon: "document", title: "Evidence, not black boxes", response: "Every result", desc: "Scores come with reasons and answers come with sources, so results can be checked and defended." },
   { icon: "shieldCheck", title: "Privacy and policy first", response: "From day one", desc: "We design around your organization's privacy, security and policy requirements from day one." },
@@ -44,7 +44,7 @@ const Home = () => (
   <>
     <SEO
       title="AydenAIT - AI products and custom AI solutions, Toronto"
-      description="AydenAIT is a Toronto AI product engineering company. We design, build and support AI products and custom AI solutions, and our platforms are in daily use in higher education. Book a free consultation."
+      description="AydenAIT is a Toronto AI product engineering company. We design, build and support AI products and custom AI solutions, and we have built our own platforms for higher education, civic services and finance. Book a free consultation."
       keywords="AI product engineering, custom AI development, AI development company Toronto, AI solutions for education, AI assistants, workflow automation, AI integration"
       ogUrl="https://aydenait.com"
       canonical="https://aydenait.com"
@@ -61,9 +61,9 @@ const Home = () => (
             AI that <span className="text-gradient">people can check</span>, built to run every day
           </h1>
           <p className="mt-6 md:mt-8 max-w-2xl mx-auto text-lg md:text-xl text-body leading-relaxed">
-            AydenAIT designs, builds and supports AI systems for education, civic services and finance. Our grading,
-            academic-integrity and workload platforms are used by faculty and staff in higher education, and we build
-            the same kind of system for your organization.
+            AydenAIT designs, builds and supports AI systems for education, civic services and finance. We have built
+            our own grading, academic-integrity and workload platforms for higher education, and we build the same kind
+            of system for your organization.
           </p>
           <div className="mt-8 md:mt-10 flex flex-wrap justify-center gap-3">
             <BookingLink arrow className="key">Book a free consultation</BookingLink>

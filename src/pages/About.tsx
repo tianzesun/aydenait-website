@@ -24,7 +24,7 @@ const About = () => (
   <>
     <SEO
       title="About AydenAIT - AI product engineering, Toronto"
-      description="Toronto AI company with grading, academic-integrity and workload platforms in use in higher education, plus AI for civic services, finance and business."
+      description="Toronto AI company that builds grading, academic-integrity and workload platforms for higher education, plus AI for civic services, finance and business."
       keywords="about AydenAIT, AI company Toronto, custom AI solutions, AI in education, AI consulting"
       ogUrl="https://aydenait.com/about"
       canonical="https://aydenait.com/about"
@@ -45,8 +45,8 @@ const About = () => (
             </div>
             <div className="lg:col-span-5">
               <p className="text-body leading-relaxed mb-8">
-                Our grading, academic-integrity and workload platforms are in use in higher education, and we bring
-                the same standards to civic services, finance and business.
+                We build grading, academic-integrity and workload platforms for higher education, and we bring the same
+                standards to civic services, finance and business.
               </p>
               <div className="flex flex-wrap items-center gap-3">
                 <BookingLink arrow className="key">
@@ -69,12 +69,12 @@ const About = () => (
             <div className="lg:col-span-8 space-y-5">
               <p className="text-xl md:text-2xl leading-relaxed text-ink">
                 Our work began inside the university, with challenges faculty and staff face every term:
-                grading large programming courses fairly, investigating suspected copying and AI-written code, and planning
+                grading large courses fairly, investigating suspected copying and AI-written code, and planning
                 teaching workloads across whole departments.
               </p>
               <p className="text-lg leading-relaxed text-body">
-                Rather than producing reports on what AI might do, we built the tools. Faculty Workload Management, CodeProvenance
-                and DeepRubric are now in use, shaped by the faculty and staff who use them.
+                Rather than producing reports on what AI might do, we built the tools: Faculty Workload Management, CodeProvenance,
+                DeepRubric and the rest of our products, each shaped around the people who do that work.
               </p>
               <p className="text-lg leading-relaxed text-body">
                 That work taught us what makes AI succeed in practice: answers grounded in real sources, a person reviewing

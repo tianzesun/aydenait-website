@@ -32,7 +32,7 @@ const engagements = [
 ];
 
 const reasons = [
-  ["Proven in production", "We build and operate our own products, so we understand what it takes to keep AI reliable after launch."],
+  ["Built to run", "We build and support our own products, so we design for what it takes to keep AI reliable after launch."],
   ["Privacy & responsible AI", "Human review, audit trails and data handling designed around your privacy and policy requirements."],
   ["Flexible engagements", "Begin with an assessment or pilot, then scale. NDAs are standard, and you retain control of your roadmap."],
 ];
@@ -100,8 +100,8 @@ const Services = () => (
             </div>
             <div className="lg:col-span-8">
               <p className="text-xl md:text-2xl leading-relaxed text-ink mb-10">
-                Our grading, academic-integrity and workload platforms are already in use in higher education. We can adapt
-                them to your institution or develop new solutions with your faculty and staff.
+                We have built our own grading, academic-integrity, exam and workload platforms for higher education. We can
+                adapt them to your institution or develop new solutions with your faculty and staff.
               </p>
               <dl className="grid sm:grid-cols-2 gap-4">
                 {educationSolutions.map(([title, desc]) => (

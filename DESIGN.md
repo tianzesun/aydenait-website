@@ -163,7 +163,7 @@ All colours are CSS variables (RGB triplets in `src/index.css`) read by Tailwind
 - **Violet** (`glow`): the far end of the brand gradient (`.text-gradient`) and the hero and offer glows. Never used for text on its own, never for a state.
 
 ### Collection hues
-Each product has its own colour, like the spine of a volume in a set: `--c-hue-1` to `--c-hue-8` in `src/index.css`, one per position in the collection (indigo, teal, violet, orange, sky, emerald, rose, slate). `hueStyle(index)` (`src/lib/systems.ts`) sets `--hue` on a wrapper, and inside it the `hue` Tailwind colour and `.hue-glow` follow that product. Mid-tones that read on both grounds. Decoration only: the glow behind a slide, card or product hero, the current carousel dot, highlight dots and hover edges. Never the colour of a word a visitor has to read.
+Each product has its own colour, like the spine of a volume in a set: `--c-hue-1` to `--c-hue-10` in `src/index.css`, one per position in the collection (indigo, teal, violet, orange, sky, emerald, rose, slate, lime, fuchsia). `hueStyle(index)` (`src/lib/systems.ts`) sets `--hue` on a wrapper, and inside it the `hue` Tailwind colour and `.hue-glow` follow that product. Mid-tones that read on both grounds. Decoration only: the glow behind a slide, card or product hero, the current carousel dot, highlight dots and hover edges. Never the colour of a word a visitor has to read.
 
 ### Roles
 - **Computed Magenta** (`computed`): what the AI computed. Used only for the "AI computes" label and its tinted cell.

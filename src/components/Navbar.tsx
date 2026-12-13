@@ -95,7 +95,10 @@ const Navbar = () => {
         <Link to="/" className="flex items-center gap-2.5 shrink-0">
           <img src="/logo.svg" width={32} height={32} className="h-8 w-8" alt="" />
           {/* Phones show the logo alone to make room for the booking key; the name stays for screen readers */}
-          <span className="sr-only sm:not-sr-only font-display font-bold text-lg tracking-tight text-ink">AydenAIT</span>
+          <span className="sr-only sm:not-sr-only sm:grid gap-1 leading-none">
+            <span className="font-display font-bold text-lg tracking-tight text-ink">AydenAIT</span>
+            <span className="font-mono text-[10px] uppercase tracking-[0.26em] text-muted">Solution</span>
+          </span>
         </Link>
 
         <div ref={listRef} className="hidden lg:block relative" onMouseLeave={() => setHovered(null)}>

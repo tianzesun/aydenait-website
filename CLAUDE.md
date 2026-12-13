@@ -11,7 +11,7 @@ Vite + React 19 + React Router 7 + Tailwind 3, prerendered to static HTML (`scri
 Read this before any UI change. The visual system is **Showcase** (full rationale and tokens: `DESIGN.md`): a modern AI-studio look whose job is to show the products we've built as proof and earn a cautious client's trust. The products are presented as a **collection**: each has its own collection hue (from its position in `src/data/projects.ts`) and its own page. Products are **not numbered**: no "No. 05", no big numerals, no "05 / 07" counts. Match existing screens; reuse the primitives below before inventing new ones.
 
 ### Products are for sale, not on a status board
-Never label a product with a release status ("In use", "Pilot", "Beta", "In use at …"). The data has no stage field; don't add one back. Company-level claims in prose are separate and must stay approved.
+Never label a product with a release status ("In use", "Pilot", "Beta", "In use at …"). The data has no stage field; don't add one back. Company-level claims in prose are separate and must stay approved. Never say a product is "in use", "in daily use" or used by any institution: none has approved real-world use to cite.
 
 ### Look
 Night is the signature: near-black ground, slate cards, a soft cyan-to-violet glow and a faint grid behind heroes. Day is the same system on cool white paper. Both are first-class: every change must work in both. Rounded cards (16px), pill buttons and tags, one-pixel borders, generous whitespace. Glow and grid appear only behind heroes and the closing offer (`Backdrop.tsx`, `.cta-glow`), never behind reading text. No drop shadows.
@@ -36,7 +36,7 @@ Colours are CSS variables in `src/index.css` (light on `:root`, dark on `[data-t
 | `caution` (amber) | illustration, demo data, a screen "coming soon" |
 | `warning` (red) | errors and required marks |
 | `on-accent` | text on an `accent` fill |
-| `hue` | the current product's collection hue (`--c-hue-1`…`8`, set with `hueStyle(index)` from `src/lib/systems.ts`): glows, the current carousel dot, highlight dots, hover edges. **Never text.** |
+| `hue` | the current product's collection hue (`--c-hue-1`…`10`, set with `hueStyle(index)` from `src/lib/systems.ts`): glows, the current carousel dot, highlight dots, hover edges. **Never text.** |
 
 Role colours (`computed`, `live`, `caution`, `warning`) each have one job and always sit on a word ("Illustration", "Sent", "AI computes"); colour is never the only signal.
 

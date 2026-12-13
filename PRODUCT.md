@@ -25,7 +25,7 @@ Success is a booked 30-minute consultation (Calendly, `src/data/booking.ts`) or 
 
 ## Positioning
 
-**AI people can check, already in use.** Every system cites its sources, shows the reasoning behind a score, and has a clear point where a person approves the result before it takes effect. That claim is backed by platforms already in daily use in higher education (Faculty Workload Management, CodeProvenance, DeepRubric), built in-house and shaped by the faculty and staff who use them. The products are both offerings and proof for custom work.
+**AI people can check.** Every system cites its sources, shows the reasoning behind a score, and has a clear point where a person approves the result before it takes effect. That claim is backed by the platforms we have built in-house (Faculty Workload Management, CodeProvenance, DeepRubric and the rest of the collection). The products are both offerings and proof for custom work. **Never claim a product is "in use", "in daily use" or used by any institution**: the repos show none has approved, real-world use to cite yet.
 
 ## Operating Context
 
@@ -37,7 +37,7 @@ Success is a booked 30-minute consultation (Calendly, `src/data/booking.ts`) or 
 
 ## Capabilities and Constraints
 
-- **Products** (`src/data/projects.ts`), a numbered collection, all for sale: 01 Faculty Workload Management System, 02 CodeProvenance, 03 DeepRubric (all three in daily use in higher ed); 04 ExamFlow (higher ed, works alongside Crowdmark); 05 Hey Markham (civic; independent, not affiliated with or endorsed by the City of Markham); 06 AlphOpt (financial research and decision support; does not execute trades); 07 TA Onboarding & Training (higher ed; description and screens to come). One more number (08) is held for a product not yet published. The site shows no release status ("In use", "Pilot", "Beta") on any product.
+- **Products** (`src/data/projects.ts`), a collection, all for sale and not numbered: Faculty Workload Management System, CodeProvenance, DeepRubric, ExamFlow (higher ed, works alongside Crowdmark), Hey Markham (civic; independent, not affiliated with or endorsed by the City of Markham), AlphOpt (options analysis for education; does not execute trades; not investment advice), TA Onboarding & Training, Faculty Welcome Portal, ExamSlot. Each entry is written from its own repo (README, PRODUCT.md, code). PayYoyo is held back until a real build exists. The site shows no release status ("In use", "Pilot", "Beta") on any product.
 - **Services** (`src/data/solutions.ts`): AI assistants and chatbots; AI-assisted review and scoring; detection and risk analysis; planning and workflow automation; analytics and decision support; AI integration with existing systems. Each links to a product as proof.
 - Content lives in `src/data/*.ts`; pages read from it. Product facts are never hard-coded in page files.
 - Only publish what has been approved for public use. Deployments, quotes and results appear only with the institution's or person's approval. Screenshots use demo data only.
@@ -67,7 +67,7 @@ Hey Markham is a lasting priority: give it prominent placement (currently the he
 ## Product Principles
 
 1. **Checkable over impressive.** Show sources, reasoning and the human approval step; never imply the AI decides on its own.
-2. **Proof before promise.** Lead with what is built and in use; every service points to a real product.
+2. **Proof before promise.** Lead with what is built; every service points to a real product.
 3. **Claim only what is approved and true.** Missing evidence stays missing rather than being filled with placeholders.
 4. **Serve the cautious evaluator.** Make security, privacy, accessibility, NDA and engagement steps easy to find for procurement.
 5. **Low-commitment next step.** A free consultation or enquiry is always one action away.

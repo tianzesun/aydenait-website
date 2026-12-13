@@ -45,7 +45,7 @@ export type Project = {
 
 // Products in the collection. The Products page shows this many slots; the ones not yet in the list below
 // appear as "Next in the collection" until their entries (and approval to publish) are added.
-export const TOTAL_SYSTEMS = 8;
+export const TOTAL_SYSTEMS = 9;
 
 export const projects: Project[] = [
   {
@@ -306,6 +306,56 @@ export const projects: Project[] = [
         { title: "Run by staff, no developer needed", text: "Department staff manage every page, task, module and contact from an administration console, see where each TA stands, and every change is recorded in an audit log." },
       ],
       humanReview: "The portal keeps track; people decide. Staff choose what TAs see and which training is required, a module is complete only when the TA confirms it, and each TA's hours log is visible to that TA alone.",
+    },
+  },
+  {
+    // From the cms-starthere repo (README, PRODUCT.md, routes). The TA portal was adapted from it. No AI, so no
+    // computes/decides checkpoint; no usage figures exist. Screenshots still to come (its page shows slots).
+    title: "Faculty Welcome Portal",
+    sector: "Higher education",
+    summary: "A guided welcome and onboarding checklist for new faculty, from before their first day to their first term.",
+    desc: "Built for academic departments welcoming new faculty, postdocs and instructors. Each newcomer gets a staged checklist that explains why each task matters and who can help, with progress saved so they can pick up where they left off, and a version they can print. Department staff keep every task, contact and date current themselves.",
+    highlights: ["Staged onboarding checklist with saved progress", "\"Who do I ask?\" contacts and question routing", "Printable checklist, run by department staff"],
+    productPage: {
+      slug: "faculty-onboarding",
+      challenge: [
+        "A new faculty member has a long list to work through before and after they arrive: employment paperwork, a university account, IT and email, an office and keys, course assignments, research funding and ethics, and key academic dates.",
+        "When that information is scattered across web pages, emails and the people who happen to know, newcomers spend their first weeks asking around for who handles what, and the department has no clear view of who is set up and who is stuck.",
+      ],
+      approach: [
+        { title: "A staged checklist", text: "Stages run from before the first day to the first 30–90 days. Each task is marked required or recommended and shows why it matters, the steps, who can help and roughly how long it takes." },
+        { title: "Progress that keeps", text: "Task ticks, step ticks and private notes are saved for each person, so newcomers can come back over days or weeks and carry on. The dashboard always shows the next required tasks and upcoming dates." },
+        { title: "Who to ask", text: "A searchable contacts directory, and an \"I have a question about…\" list that routes each kind of question to the right staff member." },
+        { title: "Everything in one place", text: "IT and systems, teaching and research, department information, important dates and an FAQ, each entry with access notes and links." },
+        { title: "A checklist on paper", text: "A print-ready A4 checklist, either the full list or only what is left, with tick boxes and lines for notes. It saves to PDF from the browser." },
+        { title: "Run by staff", text: "Department staff edit, reorder, draft and publish all content from an administration console, see how far each newcomer has got, and can turn access off without losing anyone's progress." },
+      ],
+      humanReview: "The portal keeps track; people decide. Staff choose what newcomers see and review new topics as drafts before publishing them, and each person's notes stay private to them.",
+    },
+  },
+  {
+    // From the ExamSlot repo (README, docs/ARCHITECTURE.md, the scheduling engine). Ranking is deterministic rules by
+    // design, with no AI, so no computes/decides checkpoint. No measured figures; the design doc has targets only.
+    title: "ExamSlot",
+    sector: "Higher education",
+    summary: "Finds and ranks clash-free times for a makeup or resit exam, and explains each one.",
+    desc: "Staff import the class list and timetable exports, set the date range, exam length and allowed hours, and get a ranked shortlist of slots. Each slot shows how many students are free, who has a conflict and with what, and who has no schedule on file. Choices are recorded with a reason, and the shortlist, matrix, final schedule and audit trail export to CSV.",
+    highlights: ["Ranked slots with a reason for each", "Missing schedules never count as free", "Audit trail and CSV exports"],
+    productPage: {
+      slug: "examslot",
+      challenge: [
+        "When students miss an exam, someone has to find a time for the makeup. It is usually done by hand: export the timetable, read it against a calendar, email the students who are busy, then check again.",
+        "Big timetabling systems are built to fill a whole exam period with rooms and invigilators. A single resit turns on a different question, whether each student is actually free, and the answer has to hold up if a student disputes it.",
+      ],
+      approach: [
+        { title: "Import the schedules", text: "Upload the class list and timetable as CSV or Excel. Common column names are recognised, and problems are reported row by row instead of failing the whole file." },
+        { title: "Describe the exam", text: "Set the dates, length, allowed days and hours, a buffer around other commitments, how to treat tentative entries, and the minimum number of students who must be able to attend." },
+        { title: "Check every student", text: "Each possible slot is tested against each student's classes, labs and exams. A student is marked available, in conflict, or unknown when no schedule was found. Unknown is never treated as free." },
+        { title: "Rank by fixed rules", text: "Slots are ordered by hard requirements, then fewest conflicts, then fewest unknowns, then preferences such as time of day. The same inputs always give the same order." },
+        { title: "Explain and compare", text: "Every slot has a plain-language explanation, and an availability matrix lays out every student against every slot." },
+        { title: "Record and export", text: "Staff mark slots recommended, selected, approved or confirmed with a reason, and export the shortlist, matrix, final schedule and audit trail as CSV." },
+      ],
+      humanReview: "ExamSlot never books an exam. It ranks options and shows its reasoning; staff choose the slot and record why. Students with missing schedules are flagged rather than assumed free, roles separate who schedules, approves and views, and every action is kept in the audit trail. Student numbers are stored only as a one-way code.",
     },
   },
 ];

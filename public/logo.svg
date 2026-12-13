@@ -1,6 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <!-- Solid tile in the site's accent blue (accent in tailwind.config.js) -->
-  <rect width="64" height="64" rx="14" fill="#1D4ED8"/>
-  <path d="M18 48 L32 16 L46 48" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="32" cy="37" r="4.5" fill="#ffffff"/>
+  <!-- AydenAIT mark "Apex": the A on a tile in the brand gradient (cyan to violet, the Night accent and glow);
+       the crossbar is a single dot, the point where a person checks the work. Same colours on Day and Night. -->
+  <defs>
+    <linearGradient id="aydenait-tile" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="64" y2="64">
+      <stop offset="0" stop-color="#4CD3EA"/>
+      <stop offset="1" stop-color="#9682FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#aydenait-tile)"/>
+  <path d="M19.5 47 L32 17.5 L44.5 47" stroke="#06080D" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="38" r="4.6" fill="#06080D"/>
 </svg>

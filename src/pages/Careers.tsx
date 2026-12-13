@@ -11,7 +11,7 @@ const openJobs = [
     title: "Senior DevOps engineer",
     location: "Remote / Toronto, ON",
     type: "Full-time",
-    summary: "Own the infrastructure behind our AI platforms, from deployment pipelines to monitoring, for products used every day in higher education.",
+    summary: "Own the infrastructure behind our AI platforms, from deployment pipelines to monitoring, for products built for higher education, civic services and finance.",
     responsibilities: [
       "Design and run CI/CD pipelines for our products and client systems",
       "Manage infrastructure as code for cloud and on-premises deployments",
@@ -121,7 +121,7 @@ const openJobs = [
     title: "Full-stack software development intern",
     location: "Remote",
     type: "Internship",
-    summary: "Build the web applications faculty and staff use every day, from grading and review workspaces to planning and reporting tools.",
+    summary: "Build web applications for faculty and staff, from grading and review workspaces to planning and reporting tools.",
     responsibilities: [
       "Build web features with React and TypeScript",
       "Develop APIs and database schemas",
@@ -209,7 +209,7 @@ const reasons = [
   {
     title: "Professional growth",
     points: [
-      "Build AI used by real universities, public services and businesses",
+      "Build AI for universities, public services and businesses",
       "Work across the full project lifecycle, from scoping to production support",
       "Mentorship from the engineers who built our products",
     ],

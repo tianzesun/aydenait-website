@@ -35,6 +35,8 @@
   --c-hue-6: 16 185 129;
   --c-hue-7: 244 63 94;
   --c-hue-8: 100 116 139;
+  --c-hue-9: 132 204 22;
+  --c-hue-10: 192 38 211;
 }
 
 @media (prefers-color-scheme: dark) {

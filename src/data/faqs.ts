@@ -20,7 +20,7 @@ export const faqGroups: { title: string; items: Faq[] }[] = [
       {
         id: "sectors",
         q: "Which sectors do you work in?",
-        a: "Higher education is our primary focus: our grading, academic-integrity and faculty workload platforms are in use in higher education. We also build for civic services (an AI assistant built on the City of Markham's publicly available data) and financial services (an options-strategy analysis platform), and we work with businesses that want AI integrated into their existing systems.",
+        a: "Higher education is our primary focus: we have built grading, academic-integrity, exam and faculty workload platforms for universities and colleges. We also build for civic services (an AI assistant built on the City of Markham's publicly available data) and financial services (an options-strategy analysis platform), and we work with businesses that want AI integrated into their existing systems.",
         more: { to: "/products", label: "See our products" },
       },
       {
