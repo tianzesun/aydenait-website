@@ -7,7 +7,13 @@ import { projects } from "../data/projects";
 import { BOOKING_URL } from "../data/booking";
 import BookingLink from "../components/BookingLink";
 import Readout from "../components/Readout";
-import Backdrop from "../components/Backdrop";
+import PageHero from "../components/PageHero";
+
+const contactDetails: [string, string, string?][] = [
+  ["Email", "contact@aydenait.com", "mailto:contact@aydenait.com"],
+  ["Phone", "(289) 859-9523", "tel:+12898599523"],
+  ["Office", "Toronto, Ontario, Canada"],
+];
 
 // Product and service pages link to /contact?topic=<slug>, so the enquiry says what the visitor was looking at
 const topicLabel = (slug: string | null) => {
@@ -32,73 +38,73 @@ const Contact = () => {
         ogUrl="https://aydenait.com/contact"
         canonical="https://aydenait.com/contact"
       />
-      <article className="relative overflow-hidden text-body">
-        <Backdrop />
-        <div className="relative max-w-6xl mx-auto px-4 pt-12 md:pt-20 pb-24">
-          <div className="grid lg:grid-cols-12 gap-12">
-            <div className="lg:col-span-5">
-              <p className="eyebrow mb-5">Contact</p>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold tracking-tight leading-[1.05] text-ink mb-6">Contact us</h1>
-              <p className="text-xl md:text-2xl leading-snug text-body mb-10">
-                Tell us what you'd like AI to help with. The first consultation is complimentary.
-              </p>
+      <article className="text-body">
+        <PageHero
+          title="Contact us"
+          lead="Tell us what you'd like AI to help with. The first consultation is complimentary."
+          aside={
+            <dl className="border-t border-rule">
+              {contactDetails.map(([label, value, href]) => (
+                <div key={label} className="grid grid-cols-[5.5rem_1fr] gap-4 items-baseline py-4 border-b border-rule">
+                  <dt className="text-sm text-muted">{label}</dt>
+                  <dd className="min-w-0">
+                    {href ? (
+                      <a className="text-ink hover:text-accent transition-colors" href={href}>{value}</a>
+                    ) : (
+                      <span className="text-ink">{value}</span>
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          }
+        >
+          {BOOKING_URL && (
+            <>
+              <BookingLink className="key">Book a 30-minute call</BookingLink>
+              <p className="mt-4 text-sm text-muted">Pick a time that suits you, or send us a message.</p>
+            </>
+          )}
+        </PageHero>
 
-              {BOOKING_URL && (
-                <div className="mb-10">
-                  <BookingLink className="key">
-                    Book a 30-minute call
-                  </BookingLink>
-                  <p className="mt-3 text-sm text-muted">Pick a time that suits you, or send us a message.</p>
+        <section className="section-tight">
+          <div className="container-x grid lg:grid-cols-12 gap-x-12 gap-y-12">
+            {/* Contact form: first on phones, on the right from 1024px */}
+            <div className="lg:col-span-8 lg:order-2 min-w-0">
+              <div className="card p-6 md:p-10">
+                <h2 id="message-title" className="h-sub text-ink">Send us a message</h2>
+                {topic && (
+                  <p className="mt-3 text-sm text-body">
+                    Enquiry about: <span className="font-semibold text-ink">{topic}</span>
+                  </p>
+                )}
+                <div className="mt-8">
+                  <ContactForm
+                    source="contact"
+                    topic={topic}
+                    messagePlaceholder={topic ? "Tell us a little about your organization and what you'd like to see." : undefined}
+                  />
                 </div>
-              )}
+              </div>
+            </div>
 
-              <dl className="card divide-y divide-rule px-5 mb-10">
-                <div className="grid grid-cols-[6rem_1fr] gap-4 py-4">
-                  <dt className="annun pt-1">Email</dt>
-                  <dd><a className="text-ink hover:text-accent transition-colors" href="mailto:contact@aydenait.com">contact@aydenait.com</a></dd>
-                </div>
-                <div className="grid grid-cols-[6rem_1fr] gap-4 py-4">
-                  <dt className="annun pt-1">Phone</dt>
-                  <dd><a className="text-ink hover:text-accent transition-colors" href="tel:+12898599523">(289) 859-9523</a></dd>
-                </div>
-                <div className="grid grid-cols-[6rem_1fr] gap-4 py-4">
-                  <dt className="annun pt-1">Office</dt>
-                  <dd className="text-ink">Toronto, Ontario, Canada</dd>
-                </div>
-              </dl>
-
-              <h2 className="text-xl font-display font-bold tracking-tight text-ink mb-4">What happens next</h2>
-              <ol className="space-y-3">
+            <div className="lg:col-span-4 lg:order-1">
+              <h2 id="next-steps" className="h-sub text-ink">What happens next</h2>
+              <ol className="mt-8 border-t border-rule">
                 {engagementSteps.slice(0, 2).map((step, idx) => (
-                  <li key={step.title} className="grid grid-cols-[2.5rem_1fr] gap-2">
-                    <span className="font-mono text-xs text-muted pt-1">{String(idx + 1).padStart(2, "0")}</span>
+                  <li key={step.title} className="grid grid-cols-[2rem_1fr] gap-2 py-5 border-b border-rule">
+                    <span className="font-mono text-sm text-muted pt-0.5">{idx + 1}</span>
                     <span>
-                      <span className="block font-display font-bold text-ink">{step.title}</span>
-                      <span className="block text-body">{step.desc}</span>
+                      <span className="block font-display font-semibold tracking-tight text-ink">{step.title}</span>
+                      <span className="block mt-1 text-body leading-relaxed">{step.desc}</span>
                     </span>
                   </li>
                 ))}
               </ol>
-              <Readout items={["Confidential consultation", "NDA available"]} className="mt-8" />
-            </div>
-
-            {/* Contact form */}
-            <div className="lg:col-span-7">
-              <div className="card p-6 md:p-10">
-                {topic && (
-                  <p className="mb-6 text-sm text-body">
-                    Enquiry about: <span className="font-display font-bold text-ink">{topic}</span>
-                  </p>
-                )}
-                <ContactForm
-                  source="contact"
-                  topic={topic}
-                  messagePlaceholder={topic ? "Tell us a little about your organization and what you'd like to see." : undefined}
-                />
-              </div>
+              <Readout items={["Confidential consultation", "NDA available"]} className="mt-6" />
             </div>
           </div>
-        </div>
+        </section>
       </article>
     </>
   );

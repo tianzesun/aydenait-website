@@ -1,669 +1,783 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-12T01:02:10+00:00",
-  "title": "Design System: AydenAIT Solution",
+  "generatedAt": "2026-12-14T05:00:35+00:00",
+  "title": "Design System: AydenAIT Solutions",
   "extensions": {
     "colorMeta": {
       "paper": {
         "role": "neutral",
-        "displayName": "Chart Paper",
-        "canonical": "rgb(240 242 244)",
-        "cssVariable": "--c-paper",
-        "theme": "day",
+        "displayName": "Paper White",
+        "canonical": "rgb(var(--c-paper)) in Day lighting",
         "tonalRamp": [
-          "#0B0B0B",
-          "#232425",
-          "#3F4041",
-          "#5C5E5F",
-          "#7C7D7F",
-          "#9D9EA0",
-          "#C3C4C5",
-          "#EEEEEF"
+          "#4B4B4B",
+          "#7D7D7D",
+          "#BEBEBE",
+          "#FAFAFA",
+          "#FBFBFB",
+          "#FCFCFC",
+          "#FEFEFE",
+          "#FEFEFE"
         ]
       },
       "surface": {
         "role": "neutral",
-        "displayName": "Panel White",
-        "canonical": "rgb(255 255 255)",
-        "cssVariable": "--c-surface",
-        "theme": "day",
+        "displayName": "Panel",
+        "canonical": "rgb(var(--c-surface)) in Day lighting",
         "tonalRamp": [
-          "#0B0B0B",
-          "#242424",
-          "#404040",
-          "#5D5D5D",
-          "#7D7D7D",
-          "#9E9E9E",
-          "#C4C4C4",
-          "#EEEEEE"
+          "#4C4C4C",
+          "#808080",
+          "#C2C2C2",
+          "#FFFFFF",
+          "#FFFFFF",
+          "#FFFFFF",
+          "#FFFFFF",
+          "#FFFFFF"
         ]
       },
       "bezel": {
         "role": "neutral",
-        "displayName": "Bezel Grey",
-        "canonical": "rgb(226 230 234)",
-        "cssVariable": "--c-bezel",
-        "theme": "day",
+        "displayName": "Raised Step",
+        "canonical": "rgb(var(--c-bezel)) in Day lighting",
         "tonalRamp": [
-          "#0B0B0C",
-          "#232426",
-          "#3E4042",
-          "#5B5E61",
-          "#7A7E81",
-          "#9C9FA1",
-          "#C2C4C6",
-          "#EDEEF0"
+          "#484949",
+          "#78797A",
+          "#B7B8B9",
+          "#F1F2F4",
+          "#F4F5F7",
+          "#F8F8F9",
+          "#FBFBFC",
+          "#FEFEFE"
         ]
       },
       "glass": {
         "role": "neutral",
-        "displayName": "Display Glass (Day)",
-        "canonical": "rgb(250 251 252)",
-        "cssVariable": "--c-glass",
-        "theme": "day",
+        "displayName": "Inset",
+        "canonical": "rgb(var(--c-glass)) in Day lighting",
         "tonalRamp": [
-          "#0B0B0B",
-          "#242424",
-          "#3F4040",
-          "#5D5E5E",
-          "#7C7D7E",
-          "#9E9E9F",
-          "#C3C4C4",
-          "#EEEEEF"
+          "#494A4A",
+          "#7A7A7C",
+          "#B9BABC",
+          "#F4F5F7",
+          "#F7F7F9",
+          "#F9FAFB",
+          "#FCFCFD",
+          "#FEFEFE"
         ]
       },
       "ink": {
         "role": "neutral",
         "displayName": "Ink",
-        "canonical": "rgb(10 16 23)",
-        "cssVariable": "--c-ink",
-        "theme": "day",
+        "canonical": "rgb(var(--c-ink)) in Day lighting",
         "tonalRamp": [
+          "#030304",
+          "#050606",
+          "#08080A",
           "#0A0B0D",
-          "#212428",
-          "#3B4046",
-          "#585E66",
-          "#777E87",
-          "#999FA6",
-          "#C0C5CA",
-          "#ECEFF2"
+          "#454647",
+          "#808081",
+          "#BABBBB",
+          "#E6E7E7"
         ]
       },
       "body": {
         "role": "neutral",
         "displayName": "Body",
-        "canonical": "rgb(51 64 77)",
-        "cssVariable": "--c-body",
-        "theme": "day",
+        "canonical": "rgb(var(--c-body)) in Day lighting",
         "tonalRamp": [
-          "#090B0E",
-          "#1F252A",
-          "#38414A",
-          "#535F6B",
-          "#727F8D",
-          "#95A0AB",
-          "#BDC5CD",
-          "#EBEFF3"
+          "#131416",
+          "#202225",
+          "#303338",
+          "#3F434A",
+          "#6D7075",
+          "#9B9DA1",
+          "#C9CACC",
+          "#ECECED"
         ]
       },
       "muted": {
         "role": "neutral",
         "displayName": "Muted",
-        "canonical": "rgb(86 98 111)",
-        "cssVariable": "--c-muted",
-        "theme": "day",
+        "canonical": "rgb(var(--c-muted)) in Day lighting",
         "tonalRamp": [
-          "#090B0E",
-          "#20252A",
-          "#394149",
-          "#545F6A",
-          "#737F8B",
-          "#96A0AA",
-          "#BEC5CC",
-          "#EBEFF3"
+          "#1D1F21",
+          "#303338",
+          "#494E54",
+          "#60666F",
+          "#868B92",
+          "#ACAFB4",
+          "#D2D4D7",
+          "#EFF0F1"
         ]
       },
       "rule": {
         "role": "neutral",
-        "displayName": "Rule",
-        "canonical": "rgb(201 208 215)",
-        "cssVariable": "--c-rule",
-        "theme": "day",
+        "displayName": "Hairline",
+        "canonical": "rgb(var(--c-rule)) in Day lighting",
         "tonalRamp": [
-          "#0A0B0D",
-          "#222427",
-          "#3C4044",
-          "#595E64",
-          "#787E84",
-          "#9A9FA4",
-          "#C1C4C8",
-          "#EDEFF1"
+          "#444446",
+          "#717274",
+          "#ACADB0",
+          "#E2E4E8",
+          "#E9EAEE",
+          "#F0F1F3",
+          "#F7F7F9",
+          "#FCFCFD"
         ]
       },
       "field": {
         "role": "neutral",
         "displayName": "Field Edge",
-        "canonical": "rgb(122 133 145)",
-        "cssVariable": "--c-field",
-        "theme": "day",
+        "canonical": "rgb(var(--c-field)) in Day lighting",
         "tonalRamp": [
-          "#090B0E",
-          "#202429",
-          "#3A4048",
-          "#565F69",
-          "#747E89",
-          "#979FA8",
-          "#BFC5CB",
-          "#EBEFF2"
+          "#282A2D",
+          "#43464A",
+          "#666A71",
+          "#868C95",
+          "#A3A8AE",
+          "#C0C3C8",
+          "#DDDFE1",
+          "#F3F4F4"
         ]
       },
       "accent": {
         "role": "primary",
-        "displayName": "Control Cyan (Day)",
-        "canonical": "rgb(8 104 127)",
-        "cssVariable": "--c-accent",
-        "theme": "day",
+        "displayName": "Signal Cyan",
+        "canonical": "rgb(var(--c-accent)) in Day lighting",
         "tonalRamp": [
-          "#020D12",
-          "#082832",
-          "#144755",
-          "#21677B",
-          "#40889E",
-          "#72A8BA",
-          "#A6CBD8",
-          "#DEF3FA"
+          "#021F26",
+          "#043440",
+          "#064F61",
+          "#08687F",
+          "#438C9E",
+          "#7FB0BC",
+          "#BAD5DB",
+          "#E6F0F2"
         ]
       },
       "accent-strong": {
         "role": "primary",
-        "displayName": "Pressed Cyan (Day)",
-        "canonical": "rgb(5 75 92)",
-        "cssVariable": "--c-accent-strong",
-        "theme": "day",
+        "displayName": "Deep Signal",
+        "canonical": "rgb(var(--c-accent-strong)) in Day lighting",
         "tonalRamp": [
-          "#030D11",
-          "#10282F",
-          "#214550",
-          "#346575",
-          "#508697",
-          "#7CA6B4",
-          "#ADCAD4",
-          "#E2F2F7"
+          "#02161C",
+          "#02262E",
+          "#043946",
+          "#054B5C",
+          "#417683",
+          "#7DA1AA",
+          "#B9CDD1",
+          "#E6EDEF"
+        ]
+      },
+      "glow": {
+        "role": "secondary",
+        "displayName": "Logo Violet",
+        "canonical": "rgb(var(--c-glow)) in Day lighting",
+        "tonalRamp": [
+          "#1E1945",
+          "#322973",
+          "#4B3EAF",
+          "#6352E6",
+          "#887CEC",
+          "#AEA5F2",
+          "#D3CFF8",
+          "#EFEEFC"
         ]
       },
       "computed": {
-        "role": "secondary",
-        "displayName": "Computed Magenta (Day)",
-        "canonical": "rgb(161 25 127)",
-        "cssVariable": "--c-computed",
-        "theme": "day",
+        "role": "tertiary",
+        "displayName": "Computation Magenta",
+        "canonical": "rgb(var(--c-computed)) in Day lighting",
         "tonalRamp": [
-          "#190212",
-          "#3F0B31",
-          "#6A1954",
-          "#982979",
-          "#C0489C",
-          "#D879B8",
-          "#F1ABD7",
-          "#FFE1F9"
+          "#300826",
+          "#500C40",
+          "#7A1361",
+          "#A1197F",
+          "#B8509E",
+          "#CE87BC",
+          "#E5BFDB",
+          "#F6E8F2"
         ]
       },
       "live": {
         "role": "tertiary",
-        "displayName": "Live Green (Day)",
-        "canonical": "rgb(17 112 63)",
-        "cssVariable": "--c-live",
-        "theme": "day",
+        "displayName": "Sent Green",
+        "canonical": "rgb(var(--c-live)) in Day lighting",
         "tonalRamp": [
-          "#020F06",
-          "#092B18",
-          "#164B2D",
-          "#256E43",
-          "#439060",
-          "#74AE87",
-          "#A7D0B3",
-          "#DFF5E5"
+          "#052213",
+          "#083820",
+          "#0D5530",
+          "#11703F",
+          "#4A926D",
+          "#83B59B",
+          "#BCD7C9",
+          "#E7F1EC"
         ]
       },
       "caution": {
         "role": "tertiary",
-        "displayName": "Advisory Amber (Day)",
-        "canonical": "rgb(134 85 0)",
-        "cssVariable": "--c-caution",
-        "theme": "day",
+        "displayName": "Illustration Amber",
+        "canonical": "rgb(var(--c-caution)) in Day lighting",
         "tonalRamp": [
-          "#130901",
-          "#331F04",
-          "#57380C",
-          "#7E5417",
-          "#A27335",
-          "#BD9769",
-          "#DBBF9F",
-          "#FBECDA"
+          "#281A00",
+          "#432A00",
+          "#664100",
+          "#865500",
+          "#A37E3D",
+          "#C0A77A",
+          "#DDCFB8",
+          "#F3EEE5"
         ]
       },
       "warning": {
         "role": "tertiary",
-        "displayName": "Warning Red (Day)",
-        "canonical": "rgb(179 38 30)",
-        "cssVariable": "--c-warning",
-        "theme": "day",
+        "displayName": "Error Red",
+        "canonical": "rgb(var(--c-warning)) in Day lighting",
         "tonalRamp": [
-          "#1B0302",
-          "#440E09",
-          "#721D16",
-          "#A32D24",
-          "#CD4D40",
-          "#E47D6F",
-          "#FAAEA3",
-          "#FFE3DC"
+          "#360B09",
+          "#5A130F",
+          "#881D17",
+          "#B3261E",
+          "#C55A54",
+          "#D78E8A",
+          "#EAC2C0",
+          "#F7E9E8"
         ]
       },
       "on-accent": {
-        "role": "primary",
-        "displayName": "On-Cyan (Day)",
-        "canonical": "rgb(255 255 255)",
-        "cssVariable": "--c-on-accent",
-        "theme": "day",
+        "role": "neutral",
+        "displayName": "On Accent",
+        "canonical": "rgb(var(--c-on-accent)) in Day lighting",
         "tonalRamp": [
-          "#0B0B0B",
-          "#242424",
-          "#404040",
-          "#5D5D5D",
-          "#7D7D7D",
-          "#9E9E9E",
-          "#C4C4C4",
-          "#EEEEEE"
+          "#4C4C4C",
+          "#808080",
+          "#C2C2C2",
+          "#FFFFFF",
+          "#FFFFFF",
+          "#FFFFFF",
+          "#FFFFFF",
+          "#FFFFFF"
         ]
       },
       "night-paper": {
         "role": "neutral",
-        "displayName": "Night Ground",
-        "canonical": "rgb(7 11 16)",
-        "cssVariable": "--c-paper",
-        "theme": "night",
+        "displayName": "Stage Black",
+        "canonical": "rgb(var(--c-paper)) in Night lighting",
         "tonalRamp": [
-          "#0A0B0D",
-          "#222427",
-          "#3C4044",
-          "#595E64",
-          "#787E84",
-          "#9A9FA4",
-          "#C1C4C8",
-          "#EDEFF1"
+          "#020303",
+          "#040406",
+          "#060708",
+          "#08090B",
+          "#434446",
+          "#7F7F80",
+          "#BABABB",
+          "#E6E6E7"
         ]
       },
       "night-surface": {
         "role": "neutral",
-        "displayName": "Panel Slate",
-        "canonical": "rgb(14 20 28)",
-        "cssVariable": "--c-surface",
-        "theme": "night",
+        "displayName": "Night Panel",
+        "canonical": "rgb(var(--c-surface)) in Night lighting",
         "tonalRamp": [
-          "#0A0B0D",
-          "#212428",
-          "#3B4047",
-          "#585E67",
-          "#777E88",
-          "#999FA7",
-          "#C0C4CA",
-          "#ECEFF2"
+          "#040506",
+          "#08080A",
+          "#0B0C0E",
+          "#0F1013",
+          "#49494C",
+          "#828384",
+          "#BCBCBD",
+          "#E7E7E7"
         ]
       },
       "night-bezel": {
         "role": "neutral",
-        "displayName": "Night Bezel",
-        "canonical": "rgb(21 29 39)",
-        "cssVariable": "--c-bezel",
-        "theme": "night",
+        "displayName": "Night Raised Step",
+        "canonical": "rgb(var(--c-bezel)) in Night lighting",
         "tonalRamp": [
-          "#090B0E",
-          "#202429",
-          "#3A4048",
-          "#565E69",
-          "#757E8A",
-          "#989FA9",
-          "#BFC5CC",
-          "#ECEFF3"
+          "#070809",
+          "#0C0D0F",
+          "#121417",
+          "#181A1E",
+          "#4F5154",
+          "#87888A",
+          "#BEBFC0",
+          "#E8E8E8"
         ]
       },
       "night-glass": {
         "role": "neutral",
-        "displayName": "Display Glass",
-        "canonical": "rgb(3 6 10)",
-        "cssVariable": "--c-glass",
-        "theme": "night",
+        "displayName": "Night Inset",
+        "canonical": "rgb(var(--c-glass)) in Night lighting",
         "tonalRamp": [
-          "#0A0B0D",
-          "#222427",
-          "#3C4044",
-          "#595E64",
-          "#787E84",
-          "#9A9FA4",
-          "#C1C5C8",
-          "#EDEFF1"
+          "#030404",
+          "#060608",
+          "#08090B",
+          "#0B0C0F",
+          "#464649",
+          "#808182",
+          "#BBBBBC",
+          "#E7E7E7"
         ]
       },
       "night-ink": {
         "role": "neutral",
         "displayName": "Night Ink",
-        "canonical": "rgb(233 238 243)",
-        "cssVariable": "--c-ink",
-        "theme": "night",
+        "canonical": "rgb(var(--c-ink)) in Night lighting",
         "tonalRamp": [
-          "#0A0B0C",
-          "#222426",
-          "#3D4043",
-          "#5A5E62",
-          "#7A7E82",
-          "#9B9FA2",
-          "#C2C4C7",
-          "#EDEFF0"
+          "#49494A",
+          "#7A7A7B",
+          "#B9B9BB",
+          "#F3F4F6",
+          "#F6F7F8",
+          "#F9F9FA",
+          "#FCFCFC",
+          "#FEFEFE"
         ]
       },
       "night-body": {
         "role": "neutral",
         "displayName": "Night Body",
-        "canonical": "rgb(179 191 203)",
-        "cssVariable": "--c-body",
-        "theme": "night",
+        "canonical": "rgb(var(--c-body)) in Night lighting",
         "tonalRamp": [
-          "#090B0E",
-          "#202529",
-          "#3A4147",
-          "#565F68",
-          "#747F89",
-          "#979FA8",
-          "#BFC5CB",
-          "#EBEFF2"
+          "#333437",
+          "#55585C",
+          "#81858B",
+          "#AAAFB7",
+          "#BEC2C8",
+          "#D3D5DA",
+          "#E7E9EB",
+          "#F6F7F8"
         ]
       },
       "night-muted": {
         "role": "neutral",
         "displayName": "Night Muted",
-        "canonical": "rgb(135 148 162)",
-        "cssVariable": "--c-muted",
-        "theme": "night",
+        "canonical": "rgb(var(--c-muted)) in Night lighting",
         "tonalRamp": [
-          "#090B0E",
-          "#20252A",
-          "#394149",
-          "#545F6A",
-          "#737F8B",
-          "#96A0AA",
-          "#BEC5CC",
-          "#EBEFF3"
+          "#27292C",
+          "#424449",
+          "#64686F",
+          "#838992",
+          "#A1A5AC",
+          "#BFC2C6",
+          "#DCDEE0",
+          "#F3F3F4"
         ]
       },
       "night-rule": {
         "role": "neutral",
-        "displayName": "Night Rule",
-        "canonical": "rgb(34 45 58)",
-        "cssVariable": "--c-rule",
-        "theme": "night",
+        "displayName": "Night Hairline",
+        "canonical": "rgb(var(--c-rule)) in Night lighting",
         "tonalRamp": [
-          "#090B0E",
-          "#20252A",
-          "#39414A",
-          "#545F6C",
-          "#737F8D",
-          "#969FAB",
-          "#BEC5CD",
-          "#EBEFF4"
+          "#0A0B0C",
+          "#111214",
+          "#1A1B1F",
+          "#222429",
+          "#57595C",
+          "#8C8D90",
+          "#C1C2C3",
+          "#E9E9EA"
         ]
       },
       "night-field": {
         "role": "neutral",
         "displayName": "Night Field Edge",
-        "canonical": "rgb(90 104 120)",
-        "cssVariable": "--c-field",
-        "theme": "night",
+        "canonical": "rgb(var(--c-field)) in Night lighting",
         "tonalRamp": [
-          "#090B0F",
-          "#1F252B",
-          "#38414B",
-          "#535F6D",
-          "#717F8E",
-          "#95A0AC",
-          "#BDC5CE",
-          "#EBEFF4"
+          "#1A1C1E",
+          "#2B2E32",
+          "#41464D",
+          "#565C65",
+          "#7F838A",
+          "#A7AAAF",
+          "#D0D1D4",
+          "#EEEFF0"
         ]
       },
       "night-accent": {
         "role": "primary",
-        "displayName": "Control Cyan (Night)",
-        "canonical": "rgb(76 211 234)",
-        "cssVariable": "--c-accent",
-        "theme": "night",
+        "displayName": "Night Signal Cyan",
+        "canonical": "rgb(var(--c-accent)) in Night lighting",
         "tonalRamp": [
-          "#000E13",
-          "#002B33",
-          "#004A57",
-          "#006C7F",
-          "#008EA2",
-          "#56ADBD",
-          "#96CFDA",
-          "#D7F5FB"
+          "#173F46",
+          "#266A75",
+          "#3AA0B2",
+          "#4CD3EA",
+          "#77DEEF",
+          "#A2E8F4",
+          "#CDF3F9",
+          "#EDFBFD"
         ]
       },
       "night-accent-strong": {
         "role": "primary",
-        "displayName": "Pressed Cyan (Night)",
-        "canonical": "rgb(155 233 246)",
-        "cssVariable": "--c-accent-strong",
-        "theme": "night",
+        "displayName": "Night Deep Signal",
+        "canonical": "rgb(var(--c-accent-strong)) in Night lighting",
         "tonalRamp": [
-          "#020E10",
-          "#09292E",
-          "#16474F",
-          "#246872",
-          "#438995",
-          "#74A9B2",
-          "#A7CCD2",
-          "#DFF3F6"
+          "#2E464A",
+          "#4E747B",
+          "#76B1BB",
+          "#9BE9F6",
+          "#B3EEF8",
+          "#CBF4FA",
+          "#E3F9FC",
+          "#F5FDFE"
+        ]
+      },
+      "night-glow": {
+        "role": "secondary",
+        "displayName": "Night Logo Violet",
+        "canonical": "rgb(var(--c-glow)) in Night lighting",
+        "tonalRamp": [
+          "#2D274C",
+          "#4B4180",
+          "#7263C2",
+          "#9682FF",
+          "#AFA0FF",
+          "#C8BEFF",
+          "#E2DCFF",
+          "#F4F2FF"
         ]
       },
       "night-computed": {
-        "role": "secondary",
-        "displayName": "Computed Magenta (Night)",
-        "canonical": "rgb(232 106 214)",
-        "cssVariable": "--c-computed",
-        "theme": "night",
+        "role": "tertiary",
+        "displayName": "Night Computation Magenta",
+        "canonical": "rgb(var(--c-computed)) in Night lighting",
         "tonalRamp": [
-          "#180215",
-          "#3D0C37",
-          "#661A5D",
-          "#932A86",
-          "#BA49AB",
-          "#D37AC4",
-          "#ECACE0",
-          "#FFE2FE"
+          "#462040",
+          "#74356B",
+          "#B051A3",
+          "#E86AD6",
+          "#EE8EE0",
+          "#F3B2EA",
+          "#F9D5F4",
+          "#FDF0FB"
         ]
       },
       "night-live": {
         "role": "tertiary",
-        "displayName": "Live Green (Night)",
-        "canonical": "rgb(82 217 144)",
-        "cssVariable": "--c-live",
-        "theme": "night",
+        "displayName": "Night Sent Green",
+        "canonical": "rgb(var(--c-live)) in Night lighting",
         "tonalRamp": [
-          "#001004",
-          "#002E14",
-          "#004F26",
-          "#00733A",
-          "#009657",
-          "#5CB480",
-          "#99D4AF",
-          "#D8F8E3"
+          "#19412B",
+          "#296C48",
+          "#3EA56D",
+          "#52D990",
+          "#7CE2AB",
+          "#A5EBC5",
+          "#CFF4E0",
+          "#EEFBF4"
         ]
       },
       "night-caution": {
         "role": "tertiary",
-        "displayName": "Advisory Amber (Night)",
-        "canonical": "rgb(240 180 64)",
-        "cssVariable": "--c-caution",
-        "theme": "night",
+        "displayName": "Night Illustration Amber",
+        "canonical": "rgb(var(--c-caution)) in Night lighting",
         "tonalRamp": [
-          "#140900",
-          "#351F00",
-          "#5A3800",
-          "#825300",
-          "#A67200",
-          "#C1974C",
-          "#DDBF8E",
-          "#FDECD1"
+          "#483613",
+          "#785A20",
+          "#B68931",
+          "#F0B440",
+          "#F4C66E",
+          "#F7D89C",
+          "#FBEACA",
+          "#FEF8EC"
         ]
       },
       "night-warning": {
         "role": "tertiary",
-        "displayName": "Warning Red (Night)",
-        "canonical": "rgb(255 107 94)",
-        "cssVariable": "--c-warning",
-        "theme": "night",
+        "displayName": "Night Error Red",
+        "canonical": "rgb(var(--c-warning)) in Night lighting",
         "tonalRamp": [
-          "#1C0202",
-          "#450C0A",
-          "#731B17",
-          "#A52A25",
-          "#CF4A40",
-          "#E57B6F",
-          "#FBADA3",
-          "#FFE3DC"
+          "#4C201C",
+          "#80362F",
+          "#C25147",
+          "#FF6B5E",
+          "#FF8F85",
+          "#FFB2AB",
+          "#FFD6D2",
+          "#FFF0EF"
         ]
       },
       "night-on-accent": {
-        "role": "primary",
-        "displayName": "On-Cyan (Night)",
-        "canonical": "rgb(4 20 26)",
-        "cssVariable": "--c-on-accent",
-        "theme": "night",
+        "role": "neutral",
+        "displayName": "Night On Accent",
+        "canonical": "rgb(var(--c-on-accent)) in Night lighting",
         "tonalRamp": [
-          "#080C0D",
-          "#1E2528",
-          "#364247",
-          "#506167",
-          "#6E8188",
-          "#92A1A7",
-          "#BBC6CA",
-          "#EAF0F2"
+          "#010608",
+          "#020A0D",
+          "#030F14",
+          "#04141A",
+          "#404C51",
+          "#7C8588",
+          "#B9BDBF",
+          "#E6E7E8"
+        ]
+      },
+      "hue-1": {
+        "role": "collection",
+        "displayName": "Collection Hue 1",
+        "canonical": "rgb(var(--c-hue-1))",
+        "tonalRamp": [
+          "#1E1F48",
+          "#323378",
+          "#4B4EB7",
+          "#6366F1",
+          "#888BF4",
+          "#AEAFF8",
+          "#D3D4FB",
+          "#EFF0FE"
+        ]
+      },
+      "hue-2": {
+        "role": "collection",
+        "displayName": "Collection Hue 2",
+        "canonical": "rgb(var(--c-hue-2))",
+        "tonalRamp": [
+          "#063732",
+          "#0A5C53",
+          "#0F8C7E",
+          "#14B8A6",
+          "#4CC9BB",
+          "#85DAD1",
+          "#BDEBE6",
+          "#E7F8F6"
+        ]
+      },
+      "hue-3": {
+        "role": "collection",
+        "displayName": "Collection Hue 3",
+        "canonical": "rgb(var(--c-hue-3))",
+        "tonalRamp": [
+          "#2A1C4A",
+          "#462E7B",
+          "#6A46BB",
+          "#8B5CF6",
+          "#A783F8",
+          "#C3AAFA",
+          "#DFD1FC",
+          "#F3EFFE"
+        ]
+      },
+      "hue-4": {
+        "role": "collection",
+        "displayName": "Collection Hue 4",
+        "canonical": "rgb(var(--c-hue-4))",
+        "tonalRamp": [
+          "#4B2207",
+          "#7C3A0B",
+          "#BD5711",
+          "#F97316",
+          "#FA954E",
+          "#FCB686",
+          "#FDD8BE",
+          "#FEF1E8"
+        ]
+      },
+      "hue-5": {
+        "role": "collection",
+        "displayName": "Collection Hue 5",
+        "canonical": "rgb(var(--c-hue-5))",
+        "tonalRamp": [
+          "#043246",
+          "#075274",
+          "#0B7DB1",
+          "#0EA5E9",
+          "#48BBEE",
+          "#82D0F4",
+          "#BCE6F9",
+          "#E7F6FD"
+        ]
+      },
+      "hue-6": {
+        "role": "collection",
+        "displayName": "Collection Hue 6",
+        "canonical": "rgb(var(--c-hue-6))",
+        "tonalRamp": [
+          "#053827",
+          "#085C40",
+          "#0C8D62",
+          "#10B981",
+          "#49CA9F",
+          "#83DBBD",
+          "#BCEBDC",
+          "#E7F8F2"
+        ]
+      },
+      "hue-7": {
+        "role": "collection",
+        "displayName": "Collection Hue 7",
+        "canonical": "rgb(var(--c-hue-7))",
+        "tonalRamp": [
+          "#49131C",
+          "#7A202F",
+          "#B93047",
+          "#F43F5E",
+          "#F76D85",
+          "#F99BAB",
+          "#FCC9D2",
+          "#FEECEF"
+        ]
+      },
+      "hue-8": {
+        "role": "collection",
+        "displayName": "Collection Hue 8",
+        "canonical": "rgb(var(--c-hue-8))",
+        "tonalRamp": [
+          "#1E232A",
+          "#323A46",
+          "#4C586A",
+          "#64748B",
+          "#8995A7",
+          "#AEB7C3",
+          "#D4D8DF",
+          "#F0F1F3"
+        ]
+      },
+      "hue-9": {
+        "role": "collection",
+        "displayName": "Collection Hue 9",
+        "canonical": "rgb(var(--c-hue-9))",
+        "tonalRamp": [
+          "#283D07",
+          "#42660B",
+          "#649B11",
+          "#84CC16",
+          "#A2D84E",
+          "#BFE486",
+          "#DDF1BE",
+          "#F3FAE8"
+        ]
+      },
+      "hue-10": {
+        "role": "collection",
+        "displayName": "Collection Hue 10",
+        "canonical": "rgb(var(--c-hue-10))",
+        "tonalRamp": [
+          "#3A0B3F",
+          "#60136A",
+          "#921DA0",
+          "#C026D3",
+          "#CF5ADE",
+          "#DE8EE8",
+          "#EDC2F3",
+          "#F9E9FB"
         ]
       }
     },
-    "themes": {
-      "mechanism": "Colour tokens are RGB-triplet CSS variables (--c-<name>) in src/index.css: Day on :root, Night on :root[data-theme=\"dark\"] and on @media (prefers-color-scheme: dark) :root:not([data-theme=\"light\"]). public/theme-init.js sets data-theme before first paint from localStorage \"theme\", else the OS setting, and follows OS changes until a choice is saved. Tailwind darkMode is the [data-theme=\"dark\"] selector. Print forces Day ink on white.",
-      "day": {
-        "paper": "#F0F2F4",
-        "surface": "#FFFFFF",
-        "bezel": "#E2E6EA",
-        "glass": "#FAFBFC",
-        "ink": "#0A1017",
-        "body": "#33404D",
-        "muted": "#56626F",
-        "rule": "#C9D0D7",
-        "field": "#7A8591",
-        "accent": "#08687F",
-        "accent-strong": "#054B5C",
-        "computed": "#A1197F",
-        "live": "#11703F",
-        "caution": "#865500",
-        "warning": "#B3261E",
-        "on-accent": "#FFFFFF"
-      },
-      "night": {
-        "paper": "#070B10",
-        "surface": "#0E141C",
-        "bezel": "#151D27",
-        "glass": "#03060A",
-        "ink": "#E9EEF3",
-        "body": "#B3BFCB",
-        "muted": "#8794A2",
-        "rule": "#222D3A",
-        "field": "#5A6878",
-        "accent": "#4CD3EA",
-        "accent-strong": "#9BE9F6",
-        "computed": "#E86AD6",
-        "live": "#52D990",
-        "caution": "#F0B440",
-        "warning": "#FF6B5E",
-        "on-accent": "#04141A"
-      },
-      "themeColorMeta": {
-        "day": "#F0F2F4",
-        "night": "#070B10"
-      }
-    },
     "typographyMeta": {
+      "hero": {
+        "displayName": "Hero",
+        "purpose": "Home h1 only, centred; .h-hero, 2.6rem / 3.75rem / 5.25rem."
+      },
       "display": {
-        "displayName": "Display",
-        "purpose": "The one page h1. 2.25rem below 640px, 3rem above."
+        "displayName": "Page Title",
+        "purpose": "Interior h1 via PageHero (.h-page); product pages step to 4.5rem at lg."
       },
       "headline": {
-        "displayName": "Headline",
-        "purpose": "Section h2 in the left four columns; 1.875rem below 768px, 2.25rem above."
+        "displayName": "Section",
+        "purpose": "Section h2 (.h-section), SectionHead and the closing offer."
       },
       "title": {
-        "displayName": "Title",
-        "purpose": "Card and list-row titles, capture-slot titles."
-      },
-      "control": {
-        "displayName": "Control",
-        "purpose": "Key labels, display title strip; uppercase. Nav items use 0.75rem at 0.1em."
+        "displayName": "Sub",
+        "purpose": "h2 in the left columns of a split section, and h3 (.h-sub)."
       },
       "lead": {
         "displayName": "Lead",
-        "purpose": "Interior page hero paragraph; 1.25rem below 768px, 1.5rem above."
+        "purpose": "The paragraph under a heading (.lead), in body colour."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Reading text, max 42rem; long-form up to 68ch."
+        "purpose": "Reading text, about 65ch, text-wrap pretty."
       },
       "label": {
-        "displayName": "Annunciator",
-        "purpose": "Uppercase labels, codes, edge codes, status tags, form labels. Codes wrap only at spaces."
+        "displayName": "Data Label",
+        "purpose": "Geist Mono caps (.annun, .tag): labels on data, codes, captions. Never headings or prose."
       }
     },
-    "fontSources": {
-      "B612": "@fontsource/b612 (400, 700)",
-      "B612 Mono": "@fontsource/b612-mono (400)",
-      "Atkinson Hyperlegible Next Variable": "@fontsource-variable/atkinson-hyperlegible-next"
-    },
     "shadows": [],
-    "focus": {
-      "outline": "2px solid rgb(var(--c-accent))",
-      "outlineOffset": "2px",
-      "fieldFocus": "border rgb(var(--c-accent)) + 2px ring rgb(var(--c-accent) / 0.3)",
-      "selection": "rgb(var(--c-accent) / 0.28)"
-    },
-    "patterns": {
-      "ticks": "height 7px; 1px rule bottom border; major ticks rgb(var(--c-field)) every 40px (7px tall), minor ticks rgb(var(--c-rule)) every 8px (3px tall)",
-      "captureAspect": "16 / 10",
-      "cropMarks": "12px corner marks, 1px field edges, inset 12px"
-    },
+    "lighting": [
+      {
+        "name": "light-wash",
+        "value": "radial-gradient(60% 55% at 50% -8%, rgb(var(--c-ink) / calc(var(--light-a) * 0.9)), transparent 70%), radial-gradient(38% 40% at 70% 0%, rgb(var(--c-accent) / calc(var(--light-a) * 0.8)), transparent 70%)",
+        "purpose": "Overhead light on the night stage; --light-a 0.1 Day, 0.16 Night."
+      },
+      {
+        "name": "dot-grid",
+        "value": "radial-gradient(rgb(var(--c-ink) / 0.13) 1px, transparent 1.2px) 24px grid, masked to fade from the top centre",
+        "purpose": "Faint matrix behind interior heroes, the closing offer and covers."
+      },
+      {
+        "name": "hue-glow",
+        "value": "radial-gradient(closest-side at 70% 35%, rgb(var(--hue) / 0.22), transparent), radial-gradient(closest-side at 25% 80%, rgb(var(--hue) / 0.08), transparent)",
+        "purpose": "A product's own light in its collection hue."
+      },
+      {
+        "name": "edge-light",
+        "value": "linear-gradient(90deg, transparent, rgb(var(--c-ink) / 0.35), transparent)",
+        "purpose": "Fading hairline on the top or bottom edge of a lit panel."
+      },
+      {
+        "name": "spotlight",
+        "value": "radial-gradient(420px circle at var(--mx) var(--my), rgb(var(--hue, var(--c-ink)) / 0.09), transparent 60%)",
+        "purpose": "Pointer-following tint on a few panels; off for touch and reduced motion."
+      },
+      {
+        "name": "lightbox-backdrop",
+        "value": "rgb(3 4 6 / 0.9) with blur(8px)",
+        "purpose": "Dark gallery wall behind the screen lightbox in both themes."
+      }
+    ],
     "motion": [
       {
-        "name": "scan",
-        "value": "clip-path inset(0 100% 0 0) to inset(0 0 0 0), 360ms cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Single-axis wipe when a softkey changes the display; not on first render."
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The one easing for reveals, entrances and slides."
+      },
+      {
+        "name": "reveal",
+        "value": "opacity 0, translateY(18px), blur(6px) -> visible over 900ms; --reveal-delay staggers",
+        "purpose": "Blocks below the fold (data-reveal, PageMotion)."
+      },
+      {
+        "name": "trace",
+        "value": "scaleX/scaleY 0 -> 1 over 1100ms",
+        "purpose": "Step connector lines drawn in with their revealed parent."
+      },
+      {
+        "name": "stage-tilt",
+        "value": "perspective(1800px) rotateX(16deg) scale(0.94) -> flat, scroll-driven (view timeline, entry 10% to cover 40%)",
+        "purpose": "The hero product stage flattening as it scrolls in."
+      },
+      {
+        "name": "stage-in",
+        "value": "translateY(40px) -> none, 1200ms",
+        "purpose": "The hero stage rising on first load (transform only)."
+      },
+      {
+        "name": "pop-in",
+        "value": "opacity 0, translateY(-6px) scale(0.98) -> none, 220ms",
+        "purpose": "Menus and previews arriving."
       },
       {
         "name": "page-in",
-        "value": "opacity 0 to 1, 200ms ease-out",
-        "purpose": "Route change fade; skipped on the first page."
+        "value": "opacity 0, translateY(8px) -> none, 420ms",
+        "purpose": "Route entrance."
       },
       {
-        "name": "state-transition",
-        "value": "150ms cubic-bezier(0.4, 0, 0.2, 1) on colour and border",
-        "purpose": "Hover and selection changes on keys, links, cards, softkeys."
+        "name": "fade-in",
+        "value": "opacity 0 -> 1, 360ms",
+        "purpose": "Explorer preview swaps."
       },
       {
-        "name": "nav-scroll",
-        "value": "300ms colour transition",
-        "purpose": "Navbar gains its bottom rule once scrolled past 8px."
+        "name": "card-lift",
+        "value": "translateY(-2px) over 300ms",
+        "purpose": "Linked panel hover; removed under reduced motion."
       },
       {
         "name": "reduced-motion",
-        "value": "all animation and transition durations 0.01ms, smooth scroll off",
-        "purpose": "prefers-reduced-motion: reduce makes every change instant."
+        "value": "all animation and transition durations 0.01ms; reveals visible; no lift, tilt or signal field",
+        "purpose": "Respects prefers-reduced-motion everywhere."
       }
     ],
     "breakpoints": [
@@ -680,149 +794,221 @@
         "value": "1024px"
       },
       {
-        "name": "xl",
-        "value": "1280px"
+        "name": "schematic-narrow",
+        "value": "container < 560px"
+      },
+      {
+        "name": "schematic-wide",
+        "value": "container >= 900px"
+      }
+    ],
+    "schemes": [
+      {
+        "name": "theme",
+        "value": "Day on :root; Night on :root[data-theme=dark] and prefers-color-scheme: dark",
+        "purpose": "public/theme-init.js sets data-theme before paint; ThemeSwitch saves it."
+      },
+      {
+        "name": ".scheme-night",
+        "value": "Night tokens pinned regardless of theme",
+        "purpose": "Heroes, featured product, closing offer, footer, navbar at top, products menu."
+      },
+      {
+        "name": ".scheme-day",
+        "value": "Day tokens pinned regardless of theme",
+        "purpose": "A light band set into a night page (Home's principle)."
+      },
+      {
+        "name": "print",
+        "value": "Day palette on white; decorative layers hidden; reveals forced visible",
+        "purpose": "Readable print in any theme."
       }
     ]
   },
   "components": [
     {
-      "name": "Key (primary softkey)",
+      "name": "Primary Key",
       "kind": "button",
-      "refersTo": "key",
-      "description": "The lit softkey: the one primary action in a region, usually \"Book a free consultation\".",
-      "html": "<a class=\"ds-key\" href=\"#\">Book a free consultation <span aria-hidden=\"true\">→</span></a>",
-      "css": ".ds-key{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:2px;background:rgb(var(--c-accent));color:rgb(var(--c-on-accent));font-family:'B612',ui-sans-serif,system-ui,sans-serif;font-weight:700;font-size:0.875rem;line-height:1.25rem;text-transform:uppercase;letter-spacing:0.05em;text-decoration:none;transition:background-color 150ms cubic-bezier(0.4,0,0.2,1);} .ds-key:hover{background:rgb(var(--c-accent-strong));} .ds-key:focus-visible{outline:2px solid rgb(var(--c-accent));outline-offset:2px;}"
+      "refersTo": "button-primary",
+      "description": "The one primary action in a group: an ink pill (black by Day, white by Night).",
+      "html": "<a class=\"ds-key\" href=\"#\">Book a free consultation <svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3\"/></svg></a>",
+      "css": ".ds-key { font-family: 'Mona Sans Variable', ui-sans-serif, system-ui, sans-serif; display:inline-flex; align-items:center; gap:8px; padding:12px 20px; border-radius:9999px; background:rgb(var(--c-ink)); color:rgb(var(--c-paper)); font-weight:600; font-size:14px; text-decoration:none; transition:background-color .2s, transform .2s; } .ds-key:hover { background:rgb(var(--c-ink) / 0.85); } .ds-key:active { transform:scale(.98); } .ds-key:focus-visible { outline:2px solid rgb(var(--c-accent)); outline-offset:3px; }"
     },
     {
-      "name": "Ghost Key (secondary softkey)",
+      "name": "Ghost Key",
       "kind": "button",
-      "refersTo": "key-ghost",
-      "description": "The unlit softkey for secondary actions.",
+      "refersTo": "button-ghost",
+      "description": "Secondary action: an outlined pill beside the primary key.",
       "html": "<a class=\"ds-key-ghost\" href=\"#\">Send us a message</a>",
-      "css": ".ds-key-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:2px;border:1px solid rgb(var(--c-field));background:transparent;color:rgb(var(--c-ink));font-family:'B612',ui-sans-serif,system-ui,sans-serif;font-weight:700;font-size:0.875rem;line-height:1.25rem;text-transform:uppercase;letter-spacing:0.05em;text-decoration:none;transition:color 150ms,border-color 150ms;} .ds-key-ghost:hover{border-color:rgb(var(--c-accent));color:rgb(var(--c-accent));} .ds-key-ghost:focus-visible{outline:2px solid rgb(var(--c-accent));outline-offset:2px;}"
+      "css": ".ds-key-ghost { font-family: 'Mona Sans Variable', ui-sans-serif, system-ui, sans-serif; display:inline-flex; align-items:center; gap:8px; padding:12px 20px; border-radius:9999px; border:1px solid rgb(var(--c-rule)); background:rgb(var(--c-paper) / 0.4); color:rgb(var(--c-ink)); font-weight:600; font-size:14px; text-decoration:none; transition:background-color .2s, border-color .2s, transform .2s; } .ds-key-ghost:hover { border-color:rgb(var(--c-field)); background:rgb(var(--c-bezel) / 0.6); } .ds-key-ghost:active { transform:scale(.98); } .ds-key-ghost:focus-visible { outline:2px solid rgb(var(--c-accent)); outline-offset:3px; }"
     },
     {
-      "name": "Status Tag",
+      "name": "Action Link",
+      "kind": "button",
+      "refersTo": "action-link",
+      "description": "In-content action: accent semibold link ending in an arrow icon.",
+      "html": "<a class=\"ds-action\" href=\"#\">Explore all products <svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3\"/></svg></a>",
+      "css": ".ds-action { font-family: 'Mona Sans Variable', ui-sans-serif, system-ui, sans-serif; display:inline-flex; align-items:center; gap:6px; font-size:14px; font-weight:600; color:rgb(var(--c-accent)); text-decoration:none; transition:color .15s; } .ds-action:hover { color:rgb(var(--c-accent-strong)); } .ds-action:focus-visible { outline:2px solid rgb(var(--c-accent)); outline-offset:3px; border-radius:4px; }"
+    },
+    {
+      "name": "Tag",
       "kind": "chip",
       "refersTo": "tag",
-      "description": "A boxed status word in its role colour; the word is the state.",
-      "html": "<span class=\"ds-tag ds-live\">In use</span> <span class=\"ds-tag ds-caution\">Pilot</span> <span class=\"ds-tag ds-warning\">Not sent</span>",
-      "css": ".ds-tag{display:inline-flex;align-items:center;padding:2px 6px;border-radius:2px;border:1px solid currentColor;font-family:'B612 Mono',ui-monospace,SFMono-Regular,monospace;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;line-height:1;} .ds-live{color:rgb(var(--c-live));} .ds-caution{color:rgb(var(--c-caution));} .ds-warning{color:rgb(var(--c-warning));}"
+      "description": "Mono pill with a dot in a role colour, always on a word; never a product status.",
+      "html": "<span class=\"ds-tag\">Illustration</span> <span class=\"ds-tag ds-tag-live\">Sent</span>",
+      "css": ".ds-tag { font-family: 'Geist Mono Variable', ui-monospace, SFMono-Regular, monospace; display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:9999px; font-size:11px; text-transform:uppercase; letter-spacing:.12em; line-height:1; color:rgb(var(--c-caution)); border:1px solid color-mix(in srgb, currentColor 35%, transparent); background:color-mix(in srgb, currentColor 8%, transparent); } .ds-tag::before { content:''; width:6px; height:6px; border-radius:9999px; background:currentColor; } .ds-tag-live { color:rgb(var(--c-live)); }"
+    },
+    {
+      "name": "Sector Filter",
+      "kind": "chip",
+      "refersTo": "filter-chip",
+      "description": "Pill filter with a mono count; selected fills with ink.",
+      "html": "<button class=\"ds-filter\" aria-pressed=\"true\">All products <span>9</span></button> <button class=\"ds-filter\" aria-pressed=\"false\">Higher education <span>6</span></button>",
+      "css": ".ds-filter { font-family: 'Mona Sans Variable', ui-sans-serif, system-ui, sans-serif; display:inline-flex; align-items:center; gap:8px; padding:8px 16px; border-radius:9999px; border:1px solid rgb(var(--c-rule)); background:transparent; color:rgb(var(--c-body)); font-size:14px; font-weight:600; cursor:pointer; transition:border-color .15s, color .15s; } .ds-filter span { font-family: 'Geist Mono Variable', ui-monospace, SFMono-Regular, monospace; font-size:12px; color:rgb(var(--c-muted)); } .ds-filter:hover { border-color:rgb(var(--c-field)); color:rgb(var(--c-ink)); } .ds-filter[aria-pressed=true] { background:rgb(var(--c-ink)); border-color:rgb(var(--c-ink)); color:rgb(var(--c-paper)); } .ds-filter[aria-pressed=true] span { color:rgb(var(--c-paper) / 0.7); } .ds-filter:focus-visible { outline:2px solid rgb(var(--c-accent)); outline-offset:3px; }"
+    },
+    {
+      "name": "Panel",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "A linked panel: surface, hairline edge, 16px corners; the edge brightens and it lifts 2px on hover. No shadow.",
+      "html": "<a class=\"ds-card\" href=\"#\"><h3>AI strategy &amp; consulting</h3><p>Advice before you build: where AI fits, what it will take and how to measure it.</p><span class=\"ds-card-go\">Learn more <svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3\"/></svg></span></a>",
+      "css": ".ds-card { font-family: 'Mona Sans Variable', ui-sans-serif, system-ui, sans-serif; display:block; max-width:360px; padding:28px; border-radius:16px; border:1px solid rgb(var(--c-rule)); background:rgb(var(--c-surface)); text-decoration:none; transition:border-color .3s, transform .3s; } .ds-card h3 { margin:0; font-size:20px; font-weight:600; letter-spacing:-.025em; color:rgb(var(--c-ink)); } .ds-card p { margin:10px 0 18px; font-size:15px; line-height:1.55; color:rgb(var(--c-body)); } .ds-card-go { display:inline-flex; align-items:center; gap:6px; font-size:14px; font-weight:600; color:rgb(var(--c-accent)); } .ds-card:hover { border-color:rgb(var(--c-field)); transform:translateY(-2px); } .ds-card:focus-visible { outline:2px solid rgb(var(--c-accent)); outline-offset:3px; }"
     },
     {
       "name": "Text Field",
       "kind": "input",
       "refersTo": "input",
-      "description": "Glass-ground input with a mono capital label; cyan edge and ring on focus.",
-      "html": "<label class=\"ds-label\" for=\"ds-name\">Name<span class=\"ds-req\" aria-hidden=\"true\"> *</span></label><input id=\"ds-name\" class=\"ds-input\" placeholder=\"Your name\">",
-      "css": ".ds-label{display:block;margin-bottom:6px;font-family:'B612 Mono',ui-monospace,SFMono-Regular,monospace;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;color:rgb(var(--c-body));} .ds-req{color:rgb(var(--c-warning));} .ds-input{width:100%;padding:10px 12px;border:1px solid rgb(var(--c-field));border-radius:2px;background:rgb(var(--c-glass));color:rgb(var(--c-ink));caret-color:rgb(var(--c-accent));font:inherit;transition:border-color 150ms,box-shadow 150ms;} .ds-input::placeholder{color:rgb(var(--c-muted));} .ds-input:hover{border-color:rgb(var(--c-muted));} .ds-input:focus{outline:none;border-color:rgb(var(--c-accent));box-shadow:0 0 0 2px rgb(var(--c-accent) / 0.3);}"
+      "description": "Inset field with a 3:1 edge; focus turns the edge cyan with a soft ring.",
+      "html": "<label class=\"ds-label\" for=\"ds-email\">Email <span>*</span></label><input id=\"ds-email\" class=\"ds-input\" placeholder=\"you@organization.ca\">",
+      "css": ".ds-label { font-family: 'Mona Sans Variable', ui-sans-serif, system-ui, sans-serif; display:block; margin-bottom:8px; font-size:14px; font-weight:600; color:rgb(var(--c-ink)); } .ds-label span { color:rgb(var(--c-warning)); } .ds-input { font-family: 'Mona Sans Variable', ui-sans-serif, system-ui, sans-serif; width:100%; max-width:360px; padding:12px 16px; border-radius:12px; border:1px solid rgb(var(--c-field)); background:rgb(var(--c-glass)); color:rgb(var(--c-ink)); font-size:16px; caret-color:rgb(var(--c-accent)); transition:border-color .15s, box-shadow .15s; } .ds-input::placeholder { color:rgb(var(--c-muted)); } .ds-input:hover { border-color:rgb(var(--c-muted)); } .ds-input:focus { outline:none; border-color:rgb(var(--c-accent)); box-shadow:0 0 0 4px rgb(var(--c-accent) / 0.2); }"
+    },
+    {
+      "name": "Product Mark",
+      "kind": "custom",
+      "refersTo": "product-mark",
+      "description": "A product's monogram on a tile tinted in its collection hue; decorative, the name is always beside it.",
+      "html": "<div class=\"ds-mark-row\"><span class=\"ds-mark\" style=\"--hue: var(--c-hue-1, 99 102 241)\"><i></i><b>HM</b></span><span class=\"ds-mark\" style=\"--hue: var(--c-hue-4, 249 115 22)\"><i></i><b>CP</b></span><span class=\"ds-mark-name\">Hey Markham</span></div>",
+      "css": ".ds-mark-row { font-family: 'Mona Sans Variable', ui-sans-serif, system-ui, sans-serif; display:flex; align-items:center; gap:12px; } .ds-mark { position:relative; display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:12px; overflow:hidden; border:1px solid rgb(var(--hue) / .4); background:rgb(var(--hue) / .15); color:rgb(var(--c-ink)); font-weight:600; font-size:14px; letter-spacing:-.025em; } .ds-mark i { position:absolute; top:-50%; right:-50%; width:100%; height:100%; border-radius:9999px; background:rgb(var(--hue) / .3); filter:blur(24px); } .ds-mark b { position:relative; font-weight:600; } .ds-mark-name { font-weight:600; color:rgb(var(--c-ink)); }"
+    },
+    {
+      "name": "AI Computes / People Decide",
+      "kind": "custom",
+      "refersTo": "annun",
+      "description": "The checkpoint callouts: mono labels in their one-job colours over plain body text.",
+      "html": "<dl class=\"ds-callouts\"><div><dt class=\"ds-computed\">AI computes</dt><dd>Answers from official city pages, citing every source.</dd></div><div><dt class=\"ds-decides\">People decide</dt><dd>The resident reviews the sources and chooses what to do.</dd></div></dl>",
+      "css": ".ds-callouts { font-family: 'Mona Sans Variable', ui-sans-serif, system-ui, sans-serif; display:grid; gap:12px; max-width:280px; margin:0; } .ds-callouts div { padding:14px 16px; border-radius:12px; border:1px solid rgb(var(--c-rule)); background:rgb(var(--c-surface)); } .ds-callouts dt { font-family: 'Geist Mono Variable', ui-monospace, SFMono-Regular, monospace; font-size:11px; text-transform:uppercase; letter-spacing:.14em; } .ds-computed { color:rgb(var(--c-computed)); } .ds-decides { color:rgb(var(--c-accent)); } .ds-callouts dd { margin:6px 0 0; font-size:14px; line-height:1.4; color:rgb(var(--c-body)); }"
     },
     {
       "name": "Navigation",
       "kind": "nav",
-      "refersTo": "nav-link",
-      "description": "Sticky bar; the active page is lit cyan with a 2px bar on the bottom edge.",
-      "html": "<nav class=\"ds-nav\"><span class=\"ds-brand\">AydenAIT</span><a class=\"ds-nav-link\" href=\"#\">Home</a><a class=\"ds-nav-link ds-active\" href=\"#\" aria-current=\"page\">Products</a><a class=\"ds-nav-link\" href=\"#\">Services</a><a class=\"ds-nav-link\" href=\"#\">Contact</a></nav>",
-      "css": ".ds-nav{display:flex;align-items:stretch;gap:32px;height:64px;padding:0 16px;background:rgb(var(--c-paper));border-bottom:1px solid rgb(var(--c-rule));} .ds-brand{align-self:center;font-family:'B612',sans-serif;font-weight:700;letter-spacing:0.025em;color:rgb(var(--c-ink));margin-right:auto;} .ds-nav-link{position:relative;display:flex;align-items:center;font-family:'B612',sans-serif;font-weight:700;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;color:rgb(var(--c-body));text-decoration:none;transition:color 150ms;} .ds-nav-link:hover,.ds-active{color:rgb(var(--c-accent));} .ds-active::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:rgb(var(--c-accent));} .ds-nav-link:focus-visible{outline:2px solid rgb(var(--c-accent));outline-offset:2px;}"
-    },
-    {
-      "name": "System Card",
-      "kind": "card",
-      "refersTo": "card",
-      "description": "Card link with a glass screen area, SYS code and status; edge turns cyan on hover.",
-      "html": "<a class=\"ds-card\" href=\"#\"><div class=\"ds-card-screen\"><span class=\"ds-annun\">SYS 01</span></div><div class=\"ds-card-body\"><div class=\"ds-card-meta\"><span class=\"ds-annun\">SYS 01</span><span class=\"ds-tag-live\">In use</span></div><p class=\"ds-card-title\">Grading platform</p><span class=\"ds-card-more\">System page <span aria-hidden=\"true\">→</span></span></div></a>",
-      "css": ".ds-card{display:flex;flex-direction:column;max-width:280px;border:1px solid rgb(var(--c-rule));border-radius:2px;background:rgb(var(--c-surface));overflow:hidden;text-decoration:none;transition:border-color 150ms;} .ds-card:hover{border-color:rgb(var(--c-accent));} .ds-card:focus-visible{outline:2px solid rgb(var(--c-accent));outline-offset:2px;} .ds-card-screen{aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;background:rgb(var(--c-glass));border-bottom:1px solid rgb(var(--c-rule));} .ds-card-body{padding:16px;display:flex;flex-direction:column;gap:12px;} .ds-card-meta{display:flex;justify-content:space-between;align-items:center;} .ds-annun{font-family:'B612 Mono',ui-monospace,SFMono-Regular,monospace;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;color:rgb(var(--c-muted));} .ds-tag-live{padding:2px 6px;border:1px solid currentColor;border-radius:2px;font-family:'B612 Mono',ui-monospace,SFMono-Regular,monospace;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;line-height:1;color:rgb(var(--c-live));} .ds-card-title{margin:0;font-family:'B612',sans-serif;font-weight:700;font-size:1.125rem;color:rgb(var(--c-ink));} .ds-card-more{font-family:'B612',sans-serif;font-weight:700;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;color:rgb(var(--c-accent));}"
-    },
-    {
-      "name": "Multi-function Display",
-      "kind": "custom",
-      "refersTo": "display-frame",
-      "description": "Bezel frame, glass screen with title strip, computed/decides trace, softkeys with the selected one lit.",
-      "html": "<div class=\"ds-mfd\"><div class=\"ds-screen\"><div class=\"ds-strip\"><span class=\"ds-code\">SYS 01/08</span><span class=\"ds-title\">Hey Markham</span><span class=\"ds-tagc\">Pilot</span></div><div class=\"ds-glass\"><span class=\"ds-code\">Screen capture</span><span class=\"ds-await\">Awaiting capture</span></div><dl class=\"ds-trace\"><div><dt class=\"ds-comp\">AI computes</dt><dd>Drafts an answer from city sources.</dd></div><div><dt class=\"ds-dec\">People decide</dt><dd>Staff review what is published.</dd></div></dl></div><div class=\"ds-keys\" role=\"tablist\"><button class=\"ds-soft ds-sel\" role=\"tab\" aria-selected=\"true\"><span>01</span>Hey Markham</button><button class=\"ds-soft\" role=\"tab\" aria-selected=\"false\"><span>02</span>Grading</button><div class=\"ds-soft ds-res\"><span>07</span>To be published</div></div><p class=\"ds-code ds-edge\">SYS 01 · SCR 01 · <span class=\"ds-amber\">Demo data</span></p></div>",
-      "css": ".ds-mfd{max-width:560px;padding:12px;border:1px solid rgb(var(--c-rule));border-radius:2px;background:rgb(var(--c-bezel));} .ds-screen{border:1px solid rgb(var(--c-rule));border-radius:2px;background:rgb(var(--c-glass));overflow:hidden;} .ds-strip{display:flex;align-items:baseline;gap:12px;padding:8px 12px;border-bottom:1px solid rgb(var(--c-rule));} .ds-code{font-family:'B612 Mono',ui-monospace,SFMono-Regular,monospace;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;color:rgb(var(--c-muted));margin:0;} .ds-title{flex:1;font-family:'B612',sans-serif;font-weight:700;font-size:0.875rem;text-transform:uppercase;letter-spacing:0.05em;color:rgb(var(--c-ink));} .ds-tagc{padding:2px 6px;border:1px solid currentColor;border-radius:2px;font-family:'B612 Mono',ui-monospace,SFMono-Regular,monospace;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;line-height:1;color:rgb(var(--c-caution));} .ds-glass{aspect-ratio:16/10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;} .ds-await{font-family:'B612 Mono',ui-monospace,SFMono-Regular,monospace;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;color:rgb(var(--c-caution));} .ds-trace{display:grid;grid-template-columns:1fr 1fr;margin:0;border-top:1px solid rgb(var(--c-rule));} .ds-trace>div{padding:12px;} .ds-trace>div+div{border-left:1px solid rgb(var(--c-rule));} .ds-trace dd{margin:4px 0 0;font-size:0.875rem;color:rgb(var(--c-body));} .ds-comp{font-family:'B612 Mono',ui-monospace,SFMono-Regular,monospace;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;color:rgb(var(--c-computed));} .ds-dec{font-family:'B612 Mono',ui-monospace,SFMono-Regular,monospace;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;color:rgb(var(--c-accent));} .ds-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px;} .ds-soft{min-height:56px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:4px;padding:8px 10px;border:1px solid rgb(var(--c-rule));border-radius:2px;background:rgb(var(--c-surface));color:rgb(var(--c-ink));font-family:'B612',sans-serif;font-weight:700;font-size:0.75rem;text-transform:uppercase;text-align:left;cursor:pointer;transition:border-color 150ms,background-color 150ms;} .ds-soft span{font-family:'B612 Mono',monospace;font-weight:400;color:rgb(var(--c-muted));} .ds-soft:hover{border-color:rgb(var(--c-field));} .ds-soft:focus-visible{outline:2px solid rgb(var(--c-accent));outline-offset:2px;} .ds-sel{background:rgb(var(--c-accent));border-color:rgb(var(--c-accent));color:rgb(var(--c-on-accent));} .ds-sel span{color:rgb(var(--c-on-accent));} .ds-res{border-style:dashed;background:transparent;color:rgb(var(--c-muted));font-family:'B612 Mono',monospace;font-weight:400;cursor:default;} .ds-edge{margin-top:12px;} .ds-amber{color:rgb(var(--c-caution));}"
-    },
-    {
-      "name": "Day/Night Selector",
-      "kind": "custom",
-      "refersTo": "softkey-selected",
-      "description": "Two-half display-mode switch; the chosen half is filled cyan.",
-      "html": "<div class=\"ds-theme\" role=\"group\" aria-label=\"Colour theme\"><button class=\"ds-half ds-on\" aria-pressed=\"true\">Day</button><button class=\"ds-half\" aria-pressed=\"false\">Night</button></div>",
-      "css": ".ds-theme{display:inline-flex;padding:2px;border:1px solid rgb(var(--c-rule));border-radius:2px;background:rgb(var(--c-surface));} .ds-half{padding:6px 10px;border:0;border-radius:2px;background:transparent;font-family:'B612 Mono',ui-monospace,SFMono-Regular,monospace;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;color:rgb(var(--c-muted));cursor:pointer;transition:color 150ms;} .ds-half:hover{color:rgb(var(--c-ink));} .ds-on{background:rgb(var(--c-accent));color:rgb(var(--c-on-accent));} .ds-on:hover{color:rgb(var(--c-on-accent));} .ds-half:focus-visible{outline:2px solid rgb(var(--c-accent));outline-offset:2px;}"
+      "refersTo": "navbar",
+      "description": "64px sticky bar; transparent and night-pinned over the stage, frosted theme ground once scrolled.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-nav-brand\">AydenAIT</span><ul><li><a href=\"#\">Products</a></li><li><a href=\"#\" aria-current=\"page\">Services</a></li><li><a href=\"#\">About</a></li><li><a href=\"#\">Contact</a></li></ul><a class=\"ds-nav-key\" href=\"#\">Book a free consultation</a></nav>",
+      "css": ".ds-nav { font-family: 'Mona Sans Variable', ui-sans-serif, system-ui, sans-serif; display:flex; align-items:center; justify-content:space-between; gap:24px; height:64px; padding:0 24px; background:rgb(var(--c-paper) / 0.8); backdrop-filter:blur(24px); border-bottom:1px solid rgb(var(--c-rule)); } .ds-nav-brand { font-weight:600; font-size:20px; letter-spacing:-.03em; color:rgb(var(--c-ink)); } .ds-nav ul { display:flex; gap:4px; list-style:none; margin:0; padding:0; } .ds-nav ul a { display:block; padding:8px 12px; font-size:14px; color:rgb(var(--c-body)); text-decoration:none; border-radius:8px; transition:color .15s; } .ds-nav ul a:hover, .ds-nav ul a[aria-current] { color:rgb(var(--c-ink)); } .ds-nav-key { padding:10px 16px; border-radius:9999px; background:rgb(var(--c-ink)); color:rgb(var(--c-paper)); font-size:14px; font-weight:600; text-decoration:none; } .ds-nav-key:hover { background:rgb(var(--c-ink) / 0.85); }"
     }
   ],
   "narrative": {
-    "northStar": "Flight Deck",
-    "overview": "The site is an instrument panel for AI systems. Each colour is an instrument with exactly one job: cyan for controls and for what people decide, magenta for what the AI computed, green for what is live or in use, amber for what is advisory (pilot, beta, demonstration data, awaiting capture), red for errors and required marks. Everything else is neutral: ink, paper, bezel grey and one-pixel rules. Colour on this site always means something, so it is scarce.\n\nBoth themes are first-class and share one vocabulary. Day is an approach chart: cool paper, black ink, the four role colours deepened to print strength. Night is display glass: near-black screens set into bezel-grey panels, the same roles lit at screen strength, with no glow or bloom. The theme is set before first paint from the visitor's saved choice, else the OS setting, and a Day/Night selector in the navbar switches it.\n\nStructure comes from frames, rules and tick scales, never from shadow. Type is the cockpit's own: B612 (designed with Airbus for flight displays) for headings, controls and figures; Atkinson Hyperlegible Next for reading; B612 Mono capitals for annunciator labels and codes. Corners are square at 2px throughout. States are always printed as words, so no meaning rests on colour alone.",
+    "northStar": "Stage",
+    "overview": "The category standard for a premium AI product company, played straight at the craft of Linear, Vercel and Anthropic. Every page opens on the night stage: a near-neutral black ground, a faint dot matrix, a soft overhead light, and on Home a live canvas signal field behind a centred headline. The products stand on that stage as a collection, each with its own hue and monogram mark. Below the stage the reading follows the visitor's theme and turns calm and editorial: large tight Mona Sans headings, hairline rules, rows instead of card walls, and generous air.\n\nThe system scales from one product to many. A product enters from `src/data/projects.ts` alone and arrives with a hue (its collection position), a monogram mark, a cover, a place in the explorer, the navbar menu and the footer, and its own page. Nothing on a page is redesigned when the collection grows.\n\nNight is the signature and Day is the same system on white paper; both are first-class. A section may pin its own lighting regardless of theme, so the stage is always night while a light band can be set into a night page. The world refuses the glowing purple-blue AI template, gradient text, the wall of equal cards, eyebrow kickers and drop shadows.",
     "keyCharacteristics": [
-      "One job per colour; neutrals carry everything else.",
-      "Day (chart paper) and Night (display glass) are equal, token-for-token mirrors.",
-      "Bezel-framed displays with a title strip, a screen and an edge code.",
-      "Softkey buttons in B612 capitals; the lit key is filled cyan.",
-      "Annunciator labels and status tags in B612 Mono capitals.",
-      "Flat: one-pixel rules and tick scales, 2px corners, no shadows, gradients or glow."
+      "Night stage at the top and bottom of every page (hero, featured product, closing offer, footer), theme-following reading between.",
+      "One cyan accent for links, focus, check marks and \"People decide\"; the primary key is an ink pill, not a cyan one.",
+      "Each product carries a collection hue and two-letter monogram; hue never colours text.",
+      "Mona Sans semibold and tight for display, the same face for text; Geist Mono only for data.",
+      "Hairline rules and rows carry content; panels are used sparingly.",
+      "Flat: depth comes from lighting (pinned schemes, light wash, hue glow), never shadows."
     ],
     "rules": [
       {
         "name": "The One Job Rule",
-        "body": "Each role colour has exactly one meaning. Cyan never marks AI output; magenta never marks a control; amber never decorates. If a colour has no job on a surface, it does not appear.",
+        "body": "Magenta means what the AI computed; green, amber and red each have one job. Role colours never decorate.",
         "section": "colors"
       },
       {
         "name": "The Printed State Rule",
-        "body": "No state is carried by colour alone. Every role colour sits on a word: \"In use\", \"Pilot\", \"Demo data\", \"Sent\", \"Not sent\", \"AI computes\", \"People decide\".",
+        "body": "A role colour always sits on a word (\"AI computes\", \"Illustration\", \"Sent\"); colour is never the only signal.",
+        "section": "colors"
+      },
+      {
+        "name": "The Logo Violet Rule",
+        "body": "The `glow` token appears only inside the Wordmark's gradient. No purple-blue glows, no gradient text. Collection hues are product identity, not brand violet, and are exempt.",
+        "section": "colors"
+      },
+      {
+        "name": "The Hue Is Not Text Rule",
+        "body": "A collection hue tints marks, glows, dots and edges; a word a visitor must read is never set in it.",
         "section": "colors"
       },
       {
         "name": "The Two Lightings Rule",
-        "body": "Every token has a Day and a Night value, and every surface is checked in both. Never style one theme with a raw colour or a `dark:` override that the other lacks; change the variable instead.",
+        "body": "Every colour token has a Day and a Night value, and every change must work in both themes. Never hard-code a colour or use raw palette colours in page files.",
         "section": "colors"
       },
       {
-        "name": "The Heading Carries Itself Rule",
-        "body": "No kicker or eyebrow label above a heading. An annunciator label names a field, a readout or a block of data; it never introduces a heading.",
+        "name": "The Pinned Lighting Rule",
+        "body": "A section that must look the same in both themes pins it: `.scheme-night` (heroes via `PageHero`, the featured product, the closing offer, the footer, the navbar at the top of a page and its products menu) or `.scheme-day` (a light band set into a night page). Everything inside reads the pinned tokens and inherits its text colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono Is Data Rule",
+        "body": "Geist Mono appears only on codes, captions, figures and labels on data (screen codes, readouts, \"AI computes\", counts). Never on headings, navigation or prose.",
         "section": "typography"
       },
       {
-        "name": "The Readout Figures Rule",
-        "body": "B612 figures are tabular everywhere (`tnum` on every display-face element), so numbers line up like instrument readouts.",
+        "name": "The No Kicker Rule",
+        "body": "No eyebrows or kickers above headings, and no section numbers unless the sequence is information (process stages, approach steps, screen codes).",
         "section": "typography"
       },
       {
-        "name": "The Codes Don't Break Rule",
-        "body": "Labels and codes (\"SYS 05/08\") wrap only at spaces, never inside a code.",
+        "name": "The Two-Tone Heading",
+        "body": "A long heading may carry a quieter second clause in `body` or `muted`, never in a colour or a gradient.",
         "section": "typography"
       },
       {
-        "name": "The Frame Not Float Rule",
-        "body": "Things are set into the panel, never lifted off it. To separate a region, frame it (bezel around glass) or rule it; never shadow it.",
+        "name": "The No Shadow Rule",
+        "body": "No drop shadows. A panel earns depth from its edge and its tone; a hover brightens the edge (`field` or the product's hue) and may lift the panel 2px.",
         "section": "elevation"
       },
       {
-        "name": "The No Bloom Rule",
-        "body": "Night is lit glass without glow. Bright role colours are text and fills, never light sources: no text-shadow, box-shadow halos or blurred colour fields.",
+        "name": "The Stage Only Rule",
+        "body": "Atmospheric light (light wash, dot matrix, signal field, hue glow) appears only on the night stage and on product covers and marks, never behind reading text. Every decorative layer is `aria-hidden` and `pointer-events: none`, and none of them print.",
         "section": "elevation"
+      },
+      {
+        "name": "The Real Proof Rule",
+        "body": "Every product fact, figure, capture and claim comes from `src/data/*` and is approved. A screen without a real capture shows a labelled illustration or \"Screens coming soon\", never an invented one; a logo wall becomes the sectors.",
+        "section": "components"
+      },
+      {
+        "name": "The Data Alone Rule",
+        "body": "A new product is one entry at the end of `projects`. Its hue, mark, cover, explorer row, menu and footer links and page all derive from that entry; optional page sections stay hidden when absent.",
+        "section": "components"
+      },
+      {
+        "name": "The Collection Not Countdown Rule",
+        "body": "Products are never numbered and never carry a release status.",
+        "section": "components"
       }
     ],
     "dos": [
-      "**Do** give every role colour exactly one job: cyan for controls and people, magenta for AI-computed, green for live, amber for advisory, red for errors and required marks.",
-      "**Do** print every state as a word, with the colour confirming it.",
-      "**Do** use only the token names (`paper`, `surface`, `bezel`, `glass`, `ink`, `body`, `muted`, `rule`, `field`, `accent`, `computed`, `live`, `caution`, `warning`, `on-accent`) so one class works in Day and Night.",
-      "**Do** check every surface in both themes, at 375px and desktop.",
-      "**Do** put a labelled illustration or a capture slot where a system has no screen capture yet, and an edge code under every image.",
-      "**Do** use the `key` and `key-ghost` softkeys for actions, `tag` for status, `annun` for labels, `link` for inline links and `ticks` for scales, without adding variants.",
-      "**Do** keep every corner at 2px and every border at one pixel.",
-      "**Do** keep `muted` as the lightest text colour."
+      "Do open every page on the night stage and close it there (`PageHero` or a `.scheme-night` header; `PageCTA`; the footer).",
+      "Do take every product fact from `src/data/*`; a new product is one entry at the end of `projects`, which gives it a hue, a mark, a cover, an explorer row, menu and footer links, and a page.",
+      "Do use `.key` (ink pill) for the one primary action and `.key-ghost` for the second; use `.action` with an arrow icon for in-content actions.",
+      "Do carry lists as hairline rows and save `.card` for the few panels that need a frame.",
+      "Do put role colours on a word, and keep `muted` on `paper` as the lightest text.",
+      "Do check every change at 375px and desktop, in Day and Night."
     ],
     "donts": [
-      "**Don't** put a kicker or eyebrow label above a heading.",
-      "**Don't** use colour as the only signal of a state.",
-      "**Don't** add shadows, gradients, glows, bloom or blurred colour fields, in either theme.",
-      "**Don't** use raw Tailwind palette colours or hex values in page files.",
-      "**Don't** use magenta for anything but what the AI computed, or cyan for AI output.",
-      "**Don't** round corners beyond 2px or make pill or circular controls.",
-      "**Don't** show a mock product screen without its \"Illustration\" labels; never present one as a capture.",
-      "**Don't** set headings, controls or figures in anything but B612, or labels in anything but B612 Mono."
+      "Don't add eyebrows or kickers above headings, or decorative section numbers.",
+      "Don't use gradient text, purple-blue glows or the `glow` token outside the logo.",
+      "Don't add drop shadows.",
+      "Don't set Geist Mono on headings, navigation or prose.",
+      "Don't number products (\"No. 05\", big numerals, \"05 / 07\") or give them a release status (\"In use\", \"Pilot\", \"Beta\").",
+      "Don't colour readable text with a collection hue.",
+      "Don't hard-code colours or use raw palette colours (`gray-*`, `blue-*`, `white`, `black`) in page files.",
+      "Don't show client logos, testimonials, figures or screens that are not approved and in the data; show the sectors instead of a logo wall.",
+      "Don't build a wall of equal cards or stack identical-looking sections.",
+      "Don't create new button styles or use unicode arrows as icons."
     ]
   }
 }

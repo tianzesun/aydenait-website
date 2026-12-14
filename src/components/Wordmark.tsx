@@ -1,7 +1,7 @@
 import { useId } from "react";
 
 // The AydenAIT Solutions lock-up. The first letter is the logo's own A (the two strokes and the checkpoint dot from
-// public/logo.svg, without the tile), drawn in the brand gradient at exactly the capital height (0.67em in this face)
+// public/logo.svg, without the tile), drawn in the brand gradient at exactly the capital height (0.72em in Mona Sans)
 // with its feet on the baseline, so it reads as part of the word: "AydenAIT", with "Solutions" in small mono beneath.
 // The tile itself is the icon: phones show it alone in the navbar. Screen readers hear "AydenAIT Solutions".
 // The gradient runs accent to glow, so it deepens on Day and brightens on Night with the theme tokens.
@@ -10,7 +10,7 @@ const LogoA = () => {
   return (
     <svg
       viewBox="16 14 32 36.5"
-      className="block h-[0.67em] w-auto shrink-0 mr-[0.03em] overflow-visible"
+      className="block h-[0.72em] w-auto shrink-0 mr-[0.02em] overflow-visible"
       aria-hidden="true"
       focusable="false"
     >
@@ -31,7 +31,7 @@ const Wordmark = ({ className = "", compactOnPhone = false }: { className?: stri
     {compactOnPhone && <img src="/logo.svg" width={32} height={32} alt="" className="block w-8 h-8 sm:hidden" />}
     <span
       aria-hidden="true"
-      className={`items-baseline font-display font-bold tracking-tight leading-none text-ink ${compactOnPhone ? "hidden sm:inline-flex" : "inline-flex"}`}
+      className={`items-baseline font-display font-semibold tracking-[-0.035em] leading-none text-ink ${compactOnPhone ? "hidden sm:inline-flex" : "inline-flex"}`}
     >
       <LogoA />
       <span>ydenAIT</span>

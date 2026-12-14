@@ -1,11 +1,16 @@
+import type { CSSProperties, ReactNode } from "react";
 import { Link } from "react-router-dom";
 import SEO from "../components/SEO";
-import Icon, { type IconName } from "../components/Icon";
+import Icon from "../components/Icon";
 import { projects } from "../data/projects";
 import { team } from "../data/team";
 import PageCTA from "../components/PageCTA";
+import PageHero from "../components/PageHero";
+import ProductMark from "../components/ProductMark";
 import BookingLink from "../components/BookingLink";
-import Backdrop from "../components/Backdrop";
+import { productHref } from "../lib/systems";
+
+const delay = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as CSSProperties;
 
 const workingPrinciples = [
   ["Senior people, start to finish", "The people who scope your project are the people who build it. There are no hand-offs to an unfamiliar team."],
@@ -14,11 +19,37 @@ const workingPrinciples = [
   ["You own what we build", "Clear documentation and knowledge transfer, so your team can run and extend the system without depending on us."],
 ];
 
-const values: { icon: IconName; title: string; desc: string }[] = [
-  { icon: "flag", title: "Results-driven", desc: "We measure success by whether people actually use what we build, and whether it makes their work easier." },
-  { icon: "eye", title: "Transparency first", desc: "Clear pricing and plain language. We explain what we are doing, why it matters and what you can expect." },
-  { icon: "lightBulb", title: "Pragmatic innovation", desc: "We follow AI research closely and adopt new techniques once they are proven, with a clear view of what belongs in production." },
+const values = [
+  ["Results-driven", "We measure success by whether people actually use what we build, and whether it makes their work easier."],
+  ["Transparency first", "Clear pricing and plain language. We explain what we are doing, why it matters and what you can expect."],
+  ["Pragmatic innovation", "We follow AI research closely and adopt new techniques once they are proven, with a clear view of what belongs in production."],
 ];
+
+// The two ways we work, side by side with a hairline between them
+const ways = [
+  {
+    title: "We build products",
+    desc: "Our own platforms for grading, academic integrity, workload planning, civic information and financial analysis. Each is designed, built and supported by our team.",
+    to: "/products",
+    action: "See our products",
+  },
+  {
+    title: "We consult and build for clients",
+    desc: "AI readiness assessments, strategy, custom development and integration for institutions and businesses that want AI working inside their own systems.",
+    to: "/services",
+    action: "Explore our services",
+  },
+];
+
+// A split section: the heading in the left four columns, the content in the right eight
+const Split = ({ id, title, children }: { id: string; title: string; children: ReactNode }) => (
+  <section aria-labelledby={id} className="section-tight border-t border-rule">
+    <div className="container-x grid lg:grid-cols-12 gap-x-12 gap-y-8">
+      <h2 id={id} className="lg:col-span-4 h-sub text-ink" data-reveal>{title}</h2>
+      <div className="lg:col-span-8 min-w-0">{children}</div>
+    </div>
+  </section>
+);
 
 const About = () => (
   <>
@@ -31,165 +62,143 @@ const About = () => (
     />
 
     <article className="text-body">
-      {/* Hero */}
-      <header className="relative overflow-hidden">
-        <Backdrop />
-        <div className="relative max-w-6xl mx-auto px-4 pt-12 md:pt-20 pb-16">
-          <div className="grid lg:grid-cols-12 gap-10 items-start">
-            <div className="lg:col-span-7">
-              <p className="eyebrow mb-5">About</p>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold tracking-tight leading-[1.05] text-ink mb-6">About AydenAIT</h1>
-              <p className="text-xl md:text-2xl leading-snug text-body">
-                A Toronto-based AI consulting and product engineering company. We advise on AI, and build products and custom solutions that people can check.
-              </p>
-            </div>
-            <div className="lg:col-span-5">
-              <p className="text-body leading-relaxed mb-8">
-                We build grading, academic-integrity and workload platforms for higher education, and we bring the same
-                standards to civic services, finance and business.
-              </p>
-              <div className="flex flex-wrap items-center gap-3">
-                <BookingLink arrow className="key">
-                  Book a free consultation
-                </BookingLink>
-                <Link to="/products" className="key-ghost">
-                  See our products <span aria-hidden="true">→</span>
-                </Link>
-              </div>
-            </div>
-          </div>
+      <PageHero
+        title="About AydenAIT"
+        lead="A Toronto-based AI consulting and product engineering company. We advise on AI, and build products and custom solutions that people can check."
+        aside={
+          <p className="text-lg text-body leading-relaxed lg:border-l lg:border-rule lg:pl-8">
+            We build grading, academic-integrity and workload platforms for higher education, and we bring the same
+            standards to civic services, finance and business.
+          </p>
+        }
+      >
+        <div className="flex flex-wrap items-center gap-3">
+          <BookingLink arrow className="key">Book a free consultation</BookingLink>
+          <Link to="/products" className="key-ghost">
+            See our products <Icon name="arrowRight" className="w-4 h-4" />
+          </Link>
         </div>
-      </header>
+      </PageHero>
 
-      <div className="border-t border-rule">
-        <div className="max-w-6xl mx-auto px-4">
-          {/* Our story */}
-          <section className="grid lg:grid-cols-12 gap-6 py-20">
-            <h2 className="lg:col-span-4 text-2xl md:text-3xl font-display font-bold tracking-tight text-ink">Our story</h2>
-            <div className="lg:col-span-8 space-y-5">
-              <p className="text-xl md:text-2xl leading-relaxed text-ink">
-                Our work began inside the university, with challenges faculty and staff face every term:
-                grading large courses fairly, investigating suspected copying and AI-written code, and planning
-                teaching workloads across whole departments.
-              </p>
-              <p className="text-lg leading-relaxed text-body">
+      {/* Our story: an editorial opening paragraph, then the rest at reading size */}
+      <section aria-labelledby="story" className="section">
+        <div className="container-x grid lg:grid-cols-12 gap-x-12 gap-y-8">
+          <h2 id="story" className="lg:col-span-4 h-sub text-ink" data-reveal>Our story</h2>
+          <div className="lg:col-span-8 max-w-3xl" data-reveal>
+            <p className="text-2xl md:text-[2rem] leading-snug md:leading-[1.3] tracking-[-0.015em] text-ink">
+              Our work began inside the university, with challenges faculty and staff face every term:
+              grading large courses fairly, investigating suspected copying and AI-written code, and planning
+              teaching workloads across whole departments.
+            </p>
+            <div className="mt-10 space-y-5 text-lg leading-relaxed text-body">
+              <p>
                 Rather than producing reports on what AI might do, we built the tools: Faculty Workload Management, CodeProvenance,
                 DeepRubric and the rest of our products, each shaped around the people who do that work.
               </p>
-              <p className="text-lg leading-relaxed text-body">
+              <p>
                 That work taught us what makes AI succeed in practice: answers grounded in real sources, a person reviewing
                 every decision that matters, and results that can be explained. We now apply those lessons beyond education,
                 with an AI city-services assistant built on the City of Markham's publicly available data and options-analysis
                 tools that show how a strategy could behave, and we advise organizations that are deciding where AI fits.
               </p>
             </div>
-          </section>
-
-          {/* Our team (hidden until src/data/team.ts has entries) */}
-          {team.length > 0 && (
-            <section className="grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
-              <h2 className="lg:col-span-4 text-2xl md:text-3xl font-display font-bold tracking-tight text-ink">Our team</h2>
-              <ul className="lg:col-span-8 grid sm:grid-cols-2 gap-10">
-                {team.map((person) => (
-                  <li key={person.name} className="flex gap-5">
-                    {person.photo && (
-                      <img src={person.photo} alt="" loading="lazy" className="w-20 h-20 shrink-0 rounded-2xl object-cover border border-rule" />
-                    )}
-                    <div>
-                      <h3 className="font-display font-bold text-lg text-ink">{person.name}</h3>
-                      <p className="font-mono text-xs uppercase tracking-widest text-muted mb-3">{person.role}</p>
-                      <p className="text-body text-sm leading-relaxed">{person.bio}</p>
-                      {person.linkedin && (
-                        <a href={person.linkedin} target="_blank" rel="noopener noreferrer" className="inline-block mt-3 text-sm link">
-                          {person.name} on LinkedIn <span aria-hidden="true">↗</span>
-                        </a>
-                      )}
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-
-          {/* What we do */}
-          <section className="grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
-            <h2 className="lg:col-span-4 text-2xl md:text-3xl font-display font-bold tracking-tight text-ink">What we do</h2>
-            <div className="lg:col-span-8">
-              <p className="text-xl md:text-2xl leading-relaxed text-ink mb-10">We work in two complementary ways.</p>
-              <div className="grid md:grid-cols-2 gap-4">
-                <div className="card p-6 md:p-8">
-                  <h3 className="font-display font-bold text-lg text-ink mb-3">We build products</h3>
-                  <p className="text-body leading-relaxed mb-4">
-                    Our own platforms for grading, academic integrity, workload planning, civic information and financial
-                    analysis. Each is designed, built and supported by our team.
-                  </p>
-                  <Link to="/products" className="inline-flex items-center gap-1.5 py-1 text-sm font-semibold text-accent hover:text-accent-strong transition-colors">See our products <Icon name="arrowRight" className="w-4 h-4" /></Link>
-                </div>
-                <div className="card p-6 md:p-8">
-                  <h3 className="font-display font-bold text-lg text-ink mb-3">We consult and build for clients</h3>
-                  <p className="text-body leading-relaxed mb-4">
-                    AI readiness assessments, strategy, custom development and integration for institutions and businesses
-                    that want AI working inside their own systems.
-                  </p>
-                  <Link to="/services" className="inline-flex items-center gap-1.5 py-1 text-sm font-semibold text-accent hover:text-accent-strong transition-colors">Explore our services <Icon name="arrowRight" className="w-4 h-4" /></Link>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* What we've built */}
-          <section className="grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
-            <h2 className="lg:col-span-4 text-2xl md:text-3xl font-display font-bold tracking-tight text-ink">What we've built</h2>
-            <ul className="lg:col-span-8 divide-y divide-rule border-y border-rule">
-              {projects.filter((p) => p.productPage).map((project) => (
-                <li key={project.title}>
-                  <Link to={`/products/${project.productPage!.slug}`} className="group grid sm:grid-cols-12 gap-2 items-baseline py-5">
-                    <span className="sm:col-span-5 font-display font-bold text-base md:text-lg text-ink group-hover:text-accent transition-colors">{project.title}</span>
-                    <span className="sm:col-span-6 text-body">{project.summary}</span>
-                    <span className="hidden sm:block sm:col-span-1 justify-self-end text-muted group-hover:text-accent group-hover:translate-x-1 transition">
-                      <Icon name="arrowRight" className="w-5 h-5" />
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          {/* How we work */}
-          <section className="grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
-            <h2 className="lg:col-span-4 text-2xl md:text-3xl font-display font-bold tracking-tight text-ink">How we work</h2>
-            {/* Principles, not steps, so they carry no numbers */}
-            <ul className="lg:col-span-8 grid sm:grid-cols-2 gap-x-10 gap-y-8">
-              {workingPrinciples.map(([title, desc]) => (
-                <li key={title} className="border-t border-rule pt-6">
-                  <h3 className="font-display font-bold text-lg text-ink mb-2">{title}</h3>
-                  <p className="text-body leading-relaxed">{desc}</p>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          {/* Values */}
-          <section className="grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
-            <h2 className="lg:col-span-4 text-2xl md:text-3xl font-display font-bold tracking-tight text-ink">Our core values</h2>
-            <ul className="lg:col-span-8 grid md:grid-cols-3 gap-4">
-              {values.map((value) => (
-                <li key={value.title} className="card p-6">
-                  <span className="inline-flex w-11 h-11 mb-5 items-center justify-center rounded-xl border border-rule bg-glass">
-                    <Icon name={value.icon} className="w-5 h-5 text-ink" />
-                  </span>
-                  <h3 className="font-display font-bold text-lg text-ink mb-2">{value.title}</h3>
-                  <p className="text-body leading-relaxed">{value.desc}</p>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          {/* Call to action */}
-          <PageCTA heading="Let's talk about your project">
-            Tell us what you would like AI to help with. We will tell you honestly whether it is the right fit.
-          </PageCTA>
+          </div>
         </div>
+      </section>
+
+      {/* Our team (hidden until src/data/team.ts has entries) */}
+      {team.length > 0 && (
+        <Split id="team" title="Our team">
+          <ul className="border-t border-rule">
+            {team.map((person) => (
+              <li key={person.name} className="flex gap-5 border-b border-rule py-6">
+                {person.photo && (
+                  <img src={person.photo} alt="" width={80} height={80} loading="lazy" className="w-20 h-20 shrink-0 rounded-xl object-cover border border-rule" />
+                )}
+                <div>
+                  <h3 className="text-lg font-display font-semibold tracking-tight text-ink">{person.name}</h3>
+                  <p className="mt-1 text-sm text-muted">{person.role}</p>
+                  <p className="mt-3 text-body leading-relaxed">{person.bio}</p>
+                  {person.linkedin && (
+                    <a href={person.linkedin} target="_blank" rel="noopener noreferrer" className="mt-3 action">
+                      {person.name} on LinkedIn <Icon name="arrowUpRight" className="w-4 h-4" />
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </Split>
+      )}
+
+      {/* What we do: two ways, divided by a hairline */}
+      <Split id="what-we-do" title="What we do">
+        <p className="text-xl md:text-2xl leading-snug text-ink" data-reveal>We work in two complementary ways.</p>
+        <div className="mt-10 grid md:grid-cols-2 border-t border-rule md:divide-x md:divide-rule">
+          {ways.map((way, i) => (
+            <div
+              key={way.title}
+              className={`pt-8 pb-2 ${i === 0 ? "md:pr-10" : "mt-8 md:mt-0 border-t border-rule md:border-t-0 md:pl-10"}`}
+              data-reveal
+              style={delay(i * 120)}
+            >
+              <h3 className="text-xl font-display font-semibold tracking-tight text-ink">{way.title}</h3>
+              <p className="mt-3 text-body leading-relaxed">{way.desc}</p>
+              <Link to={way.to} className="mt-5 action">
+                {way.action} <Icon name="arrowRight" className="w-4 h-4" />
+              </Link>
+            </div>
+          ))}
+        </div>
+      </Split>
+
+      {/* What we've built: the collection by name */}
+      <Split id="built" title="What we've built">
+        <ul className="border-t border-rule" data-reveal>
+          {projects.filter((p) => p.productPage).map((project) => (
+            <li key={project.title} className="border-b border-rule">
+              <Link to={productHref(project)} className="group grid grid-cols-[auto_1fr_auto] items-start gap-x-4 md:gap-x-5 py-5">
+                <ProductMark project={project} size="sm" />
+                <span className="min-w-0 grid md:grid-cols-12 gap-x-6 gap-y-1 md:items-baseline pt-1">
+                  <span className="md:col-span-5 text-lg font-display font-semibold tracking-tight text-ink">{project.title}</span>
+                  <span className="md:col-span-7 text-body leading-relaxed">{project.summary}</span>
+                </span>
+                <Icon name="arrowRight" className="w-5 h-5 mt-1.5 text-muted transition-transform group-hover:translate-x-1 group-hover:text-ink" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Split>
+
+      {/* How we work: principles, not steps, so they carry no numbers */}
+      <Split id="how-we-work" title="How we work">
+        <ul className="border-t border-rule">
+          {workingPrinciples.map(([title, desc]) => (
+            <li key={title} className="grid md:grid-cols-12 gap-x-8 gap-y-2 border-b border-rule py-6" data-reveal>
+              <h3 className="md:col-span-5 text-lg font-display font-semibold tracking-tight text-ink">{title}</h3>
+              <p className="md:col-span-7 text-body leading-relaxed">{desc}</p>
+            </li>
+          ))}
+        </ul>
+      </Split>
+
+      {/* Values */}
+      <Split id="values" title="Our core values">
+        <ul className="border-t border-rule">
+          {values.map(([title, desc]) => (
+            <li key={title} className="grid md:grid-cols-12 gap-x-8 gap-y-2 border-b border-rule py-6" data-reveal>
+              <h3 className="md:col-span-5 text-lg font-display font-semibold tracking-tight text-ink">{title}</h3>
+              <p className="md:col-span-7 text-body leading-relaxed">{desc}</p>
+            </li>
+          ))}
+        </ul>
+      </Split>
+
+      <div className="container-x">
+        <PageCTA heading="Let's talk about your project">
+          Tell us what you would like AI to help with. We will tell you honestly whether it is the right fit.
+        </PageCTA>
       </div>
     </article>
   </>

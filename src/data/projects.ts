@@ -4,6 +4,9 @@
 // (no "In use", "Pilot" or "Beta" labels): they are all products for sale.
 export type Project = {
   title: string;
+  // The product's monogram (ProductMark): two letters, derived from the title unless set here, e.g. when two
+  // titles would give the same letters
+  mark?: string;
   sector: "Higher education" | "Civic services" | "Financial services";
   summary: string;
   desc: string;
@@ -13,6 +16,8 @@ export type Project = {
   disclaimer?: string;
   // Public live site or demo, linked from the card and product page
   liveUrl?: string;
+  // The collection's featured product: Home and Products give it a showcase of its own. One product at a time.
+  featured?: boolean;
   // Images live in public/projects/. Use demo data only: no real student, staff or client details.
   // srcSet: the same image at other widths (WebP in public/projects/), so phones download a smaller file
   // The first desktop capture is the product's cover: the carousel slide, its card and the product page hero.
@@ -179,6 +184,7 @@ export const projects: Project[] = [
     ],
     disclaimer: "Independent project, not affiliated with or endorsed by the City of Markham.",
     liveUrl: "https://heymarkham.vercel.app/",
+    featured: true,
     screenshots: [
       { src: "/projects/hey-markham-1440.webp", srcSet: "/projects/hey-markham-800.webp 800w, /projects/hey-markham-1440.webp 1440w", alt: "Hey Markham home page with the assistant chat window", caption: "Home page with the assistant" },
       {
@@ -315,6 +321,7 @@ export const projects: Project[] = [
     // From the cms-starthere repo (README, PRODUCT.md, routes). The TA portal was adapted from it. No AI, so no
     // computes/decides checkpoint; no usage figures exist. Screenshots still to come (its page shows slots).
     title: "Faculty Welcome Portal",
+    mark: "WP",
     sector: "Higher education",
     summary: "A guided welcome and onboarding checklist for new faculty, from before their first day to their first term.",
     desc: "Built for academic departments welcoming new faculty, postdocs and instructors. Each newcomer gets a staged checklist that explains why each task matters and who can help, with progress saved so they can pick up where they left off, and a version they can print. Department staff keep every task, contact and date current themselves.",

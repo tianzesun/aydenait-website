@@ -1,6 +1,14 @@
 import { Link } from "react-router-dom";
 import SEO from "../components/SEO";
-import Backdrop from "../components/Backdrop";
+import Icon from "../components/Icon";
+import PageHero from "../components/PageHero";
+
+const elsewhere = [
+  ["/products", "Products", "The AI platforms we've built"],
+  ["/services", "Services", "What we can build for you"],
+  ["/faq", "FAQ", "Answers to common questions"],
+  ["/contact", "Contact", "Send us a message"],
+];
 
 const NotFound = () => (
   <>
@@ -9,37 +17,39 @@ const NotFound = () => (
       description="The page you're looking for doesn't exist or has been moved."
       noindex={true}
     />
-    <article className="relative overflow-hidden text-body">
-      <Backdrop />
-      <div className="relative max-w-6xl mx-auto px-4 pt-16 md:pt-24 pb-24">
-        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold tracking-tight leading-[1.05] text-ink mb-4">Page not found</h1>
-        <p className="mb-6"><span className="tag text-warning">Error 404</span></p>
-        <p className="text-xl md:text-2xl leading-snug text-body max-w-2xl mb-10">
-          The page you requested does not exist or has been moved.
-        </p>
-        <div className="flex flex-wrap items-center gap-3 mb-16">
+    <article className="text-body">
+      <PageHero
+        title="Page not found"
+        lead="Error 404: the page you requested does not exist or has been moved."
+      >
+        <div className="flex flex-wrap items-center gap-3">
           <Link to="/" className="key">
-            Return to Home <span aria-hidden="true">→</span>
+            Return to Home <Icon name="arrowRight" className="w-4 h-4" />
           </Link>
-          <Link to="/contact" className="key-ghost">
-            Contact us <span aria-hidden="true">→</span>
+          <Link to="/products" className="key-ghost">
+            See our products <Icon name="arrowRight" className="w-4 h-4" />
           </Link>
         </div>
-        <ul className="grid sm:grid-cols-3 gap-4 max-w-3xl">
-          {[
-            ["/products", "Products", "The AI platforms we've built"],
-            ["/services", "Services", "What we can build for you"],
-            ["/faq", "FAQ", "Answers to common questions"],
-          ].map(([to, label, desc]) => (
-            <li key={to}>
-              <Link to={to} className="group card card-link block h-full p-5">
-                <span className="block font-display font-bold text-ink group-hover:text-accent transition-colors">{label} <span aria-hidden="true">→</span></span>
-                <span className="block text-sm text-body">{desc}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
+      </PageHero>
+
+      <nav aria-labelledby="elsewhere" className="section-tight">
+        <div className="container-x grid lg:grid-cols-12 gap-x-12 gap-y-8">
+          <h2 id="elsewhere" className="lg:col-span-4 h-sub text-ink">Where to next</h2>
+          <ul className="lg:col-span-8 min-w-0 border-t border-rule">
+            {elsewhere.map(([to, label, desc]) => (
+              <li key={to} className="border-b border-rule">
+                <Link to={to} className="group grid grid-cols-[1fr_auto] items-baseline gap-x-5 py-5">
+                  <span className="min-w-0 grid sm:grid-cols-12 gap-x-6 gap-y-1 sm:items-baseline">
+                    <span className="sm:col-span-4 text-lg font-display font-semibold tracking-tight text-ink">{label}</span>
+                    <span className="sm:col-span-8 text-body">{desc}</span>
+                  </span>
+                  <Icon name="arrowRight" className="w-5 h-5 self-center text-muted transition-transform group-hover:translate-x-1 group-hover:text-ink" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </nav>
     </article>
   </>
 );
