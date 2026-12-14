@@ -143,13 +143,13 @@
   .key-ghost {
     @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-rule bg-paper/40 text-ink font-semibold text-sm transition-[background-color,border-color,transform] duration-200 hover:border-field hover:bg-bezel/60 active:scale-[0.98];
   }
-  /* Mono caps label: what a field, a readout or a block of data is */
+  /* Small label: what a field, a readout or a block of data is ("AI computes", a sector). Sentence case. */
   .annun {
-    @apply font-mono text-[11px] uppercase tracking-[0.14em] text-muted;
+    @apply text-xs font-semibold text-muted;
   }
   /* Small pill: a chip with a dot. Role colours (text-live, text-caution, text-warning) or plain text-muted */
   .tag {
-    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-mono text-[11px] uppercase tracking-[0.12em] leading-none whitespace-nowrap;
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold leading-none whitespace-nowrap;
     border: 1px solid currentColor;
     border-color: color-mix(in srgb, currentColor 35%, transparent);
     background-color: color-mix(in srgb, currentColor 8%, transparent);

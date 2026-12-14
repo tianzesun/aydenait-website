@@ -43,7 +43,7 @@ class ErrorBoundary extends Component<{ children: ReactNode }, State> {
               Go to Home
             </a>
           </div>
-          <p className="mt-8 font-mono text-xs uppercase tracking-widest text-muted">Reference: {this.state.refId}</p>
+          <p className="mt-8 font-mono text-xs text-muted">Reference: {this.state.refId}</p>
         </div>
       </section>
     );

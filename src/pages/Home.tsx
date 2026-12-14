@@ -4,8 +4,8 @@ import SEO from "../components/SEO";
 import StructuredData from "../components/StructuredData";
 import { organizationSchema, websiteSchema } from "../data/schemas";
 import ContactForm from "../components/ContactForm";
-import Icon, { type IconName } from "../components/Icon";
-import { projects, type Project } from "../data/projects";
+import Icon from "../components/Icon";
+import { projects } from "../data/projects";
 import { buildServices, consultingService, engagementSteps } from "../data/solutions";
 import { BOOKING_URL } from "../data/booking";
 import BookingLink from "../components/BookingLink";
@@ -35,12 +35,6 @@ const commitments = [
   { title: "You own what we build", desc: "Clear documentation and knowledge transfer, so your team can run and extend the system without depending on us." },
 ];
 
-// The sectors the products serve, shown where a client-logo wall would usually go (no client names without approval)
-const sectorIcons: Record<Project["sector"], IconName> = {
-  "Higher education": "library",
-  "Civic services": "office",
-  "Financial services": "chartBar",
-};
 
 // Every measured result from src/data/projects.ts, so the page stays in step with the product list. A trailing
 // "(how it was measured)" in a label is set apart as the method note.
@@ -94,8 +88,7 @@ const Home = () => (
           <p className="text-sm text-muted shrink-0">Products built for</p>
           <ul aria-label="Sectors" className="flex flex-wrap gap-x-10 gap-y-4">
             {sectors.map((sector) => (
-              <li key={sector} className="flex items-center gap-2.5 text-lg font-display font-semibold tracking-tight text-body">
-                <Icon name={sectorIcons[sector]} className="w-5 h-5 text-muted" />
+              <li key={sector} className="text-lg font-display font-semibold tracking-tight text-body">
                 {sector}
               </li>
             ))}
@@ -294,7 +287,6 @@ const Home = () => (
 
     {/* Lead capture: the free consultation, by booking a time or sending a message, on the night stage */}
     <section id="lead-capture" aria-labelledby="consult" className="scheme-night relative overflow-hidden bg-paper scroll-mt-16 section">
-      <div aria-hidden="true" className="absolute inset-0 dot-grid pointer-events-none" />
       <div aria-hidden="true" className="absolute inset-0 light-wash pointer-events-none" />
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px edge-light opacity-50" />
       <div className="relative container-x grid lg:grid-cols-12 gap-12">

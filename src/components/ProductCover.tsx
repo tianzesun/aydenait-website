@@ -36,7 +36,6 @@ const Schematic = ({ project }: { project: Project }) => {
       className="schematic absolute inset-0 flex flex-col justify-between gap-3 p-3 sm:p-6"
     >
       <span aria-hidden="true" className="absolute inset-0 hue-glow opacity-70" />
-      <span aria-hidden="true" className="absolute inset-0 dot-grid opacity-50" />
       <div aria-hidden="true" className="relative flex justify-end">
         <span className="tag text-caution bg-surface">Illustration</span>
       </div>
@@ -44,13 +43,13 @@ const Schematic = ({ project }: { project: Project }) => {
         {nodes.map((node, i) => (
           <li key={node.label + node.text} className={`schematic-node ${i < nodes.length - 2 ? "schematic-extra" : ""}`}>
             <span className={`schematic-box block h-full rounded-xl border bg-surface ${nodeTone[node.kind].edge}`}>
-              <span className={`block font-mono text-[10px] uppercase tracking-[0.12em] ${nodeTone[node.kind].label}`}>{node.label}</span>
+              <span className={`block text-[11px] font-semibold ${nodeTone[node.kind].label}`}>{node.label}</span>
               <span className="schematic-text mt-1 block text-ink leading-snug">{node.text}</span>
             </span>
           </li>
         ))}
       </ol>
-      <p aria-hidden="true" className="schematic-foot relative text-right font-mono text-[10px] uppercase tracking-[0.12em] text-muted">Screens coming soon</p>
+      <p aria-hidden="true" className="schematic-foot relative text-right text-xs text-muted">Screens coming soon</p>
     </div>
   );
 };

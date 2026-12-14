@@ -83,11 +83,10 @@ typography:
     lineHeight: 1.5
     fontFeature: "'ss01', 'ss02'"
   label:
-    fontFamily: "Geist Mono Variable, ui-monospace, SFMono-Regular, monospace"
-    fontSize: "11px"
-    fontWeight: 400
-    lineHeight: 1
-    letterSpacing: "0.14em"
+    fontFamily: "Mona Sans Variable, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "12px"
+    fontWeight: 600
+    lineHeight: 1.3
 rounded:
   lg: "8px"
   xl: "12px"
@@ -170,16 +169,16 @@ components:
 
 **Creative North Star: "Stage"**
 
-The category standard for a premium AI product company, played straight at the craft of Linear, Vercel and Anthropic. Every page opens on the night stage: a near-neutral black ground, a faint dot matrix, a soft overhead light, and on Home a live canvas signal field behind a centred headline. The products stand on that stage as a collection, each with its own hue and monogram mark. Below the stage the reading follows the visitor's theme and turns calm and editorial: large tight Mona Sans headings, hairline rules, rows instead of card walls, and generous air.
+The category standard for a premium AI product company, played straight at the craft of Linear, Vercel and Anthropic. Every page opens on the night stage: a near-neutral black ground and a soft overhead light, and on Home a live canvas signal field behind a centred headline. The products stand on that stage as a collection, each with its own hue and mark (its app icon, or a drawn symbol of what it does). Below the stage the reading follows the visitor's theme and turns calm and editorial: large tight Mona Sans headings, hairline rules, rows instead of card walls, and generous air.
 
-The system scales from one product to many. A product enters from `src/data/projects.ts` alone and arrives with a hue (its collection position), a monogram mark, a cover, a place in the explorer, the navbar menu and the footer, and its own page. Nothing on a page is redesigned when the collection grows.
+The system scales from one product to many. A product enters from `src/data/projects.ts` alone and arrives with a hue (its collection position), a mark, a cover, a place in the explorer, the navbar menu and the footer, and its own page. Nothing on a page is redesigned when the collection grows.
 
 Night is the signature and Day is the same system on white paper; both are first-class. A section may pin its own lighting regardless of theme, so the stage is always night while a light band can be set into a night page. The world refuses the glowing purple-blue AI template, gradient text, the wall of equal cards, eyebrow kickers and drop shadows.
 
 **Key Characteristics:**
 - Night stage at the top and bottom of every page (hero, featured product, closing offer, footer), theme-following reading between.
 - One cyan accent for links, focus, check marks and "People decide"; the primary key is an ink pill, not a cyan one.
-- Each product carries a collection hue and two-letter monogram; hue never colours text.
+- Each product carries a collection hue and a mark (app icon, drawn symbol, or monogram until it has one); hue never colours text.
 - Mona Sans semibold and tight for display, the same face for text; Geist Mono only for data.
 - Hairline rules and rows carry content; panels are used sparingly.
 - Flat: depth comes from lighting (pinned schemes, light wash, hue glow), never shadows.
@@ -243,7 +242,7 @@ A near-neutral greyscale with one cool accent, four single-job role colours, and
 - **Title** (600, 1.5rem to 1.875rem, 1.15, -0.025em): h2 in the left four columns of a split section, and h3.
 - **Lead** (400, 1.125rem to 1.25rem, 1.625, `body`): the paragraph under a heading; `PageHero` sets its lead larger (1.25rem to 1.5rem, snug).
 - **Body** (400, 1rem, 1.5): reading text, about 65ch; `text-wrap: pretty` on paragraphs, `balance` on headings.
-- **Label** (Geist Mono 11px, uppercase, 0.14em, `muted`): `.annun` labels on data; `.tag` uses 0.12em. Figures in display and mono are tabular.
+- **Label** (Mona Sans 12px semibold, sentence case, `muted`): `.annun` labels ("AI computes", a sector) and `.tag` pills. No uppercase tracked labels. Geist Mono stays for codes and edge codes (`Screen 03 · Phone · Demo data`), sentence case. Figures in display and mono are tabular.
 
 ### Named Rules
 **The Mono Is Data Rule.** Geist Mono appears only on codes, captions, figures and labels on data (screen codes, readouts, "AI computes", counts). Never on headings, navigation or prose.
@@ -262,12 +261,12 @@ Responsive: the explorer becomes a sideways snap-scrolling row of cards below 10
 
 ## Elevation & Depth
 
-Flat. There are no box shadows anywhere. Depth is lighting: the pinned night stage against the theme's reading ground, a soft overhead `.light-wash` (ink and a trace of accent, strength `--light-a`: 0.1 Day, 0.16 Night), a `.dot-grid` that fades out from the top centre, a product's `.hue-glow`, a fading `.edge-light` hairline along the top or bottom of a lit panel, and a pointer-following `.spotlight` tint on a few panels. Panels separate from the ground by a one-pixel `rule` edge and a tonal step (`paper` to `surface` to `bezel`). The lightbox backdrop is a 90% near-black with an 8px blur, in both themes.
+Flat. There are no box shadows anywhere. Depth is lighting: the pinned night stage against the theme's reading ground, a soft overhead `.light-wash` (ink and a trace of accent, strength `--light-a`: 0.1 Day, 0.16 Night), a product's `.hue-glow`, a fading `.edge-light` hairline along the top or bottom of a lit panel, and a pointer-following `.spotlight` tint on a few panels. Panels separate from the ground by a one-pixel `rule` edge and a tonal step (`paper` to `surface` to `bezel`). The lightbox backdrop is a 90% near-black with an 8px blur, in both themes.
 
 ### Named Rules
 **The No Shadow Rule.** No drop shadows. A panel earns depth from its edge and its tone; a hover brightens the edge (`field` or the product's hue) and may lift the panel 2px.
 
-**The Stage Only Rule.** Atmospheric light (light wash, dot matrix, signal field, hue glow) appears only on the night stage and on product covers and marks, never behind reading text. Every decorative layer is `aria-hidden` and `pointer-events: none`, and none of them print.
+**The Stage Only Rule.** Atmospheric light (light wash, signal field, hue glow) appears only on the night stage and on product covers and marks, never behind reading text. Every decorative layer is `aria-hidden` and `pointer-events: none`, and none of them print.
 
 ## Shapes
 
@@ -291,7 +290,7 @@ Pills for anything you press or that labels a state (keys, tags, filters, the th
 - No other button styles exist.
 
 ### Chips
-- **Tag:** mono 11px caps pill, 1px border at 35% of its own colour over an 8% tint, with a 6px dot. Role colour only, always on a word ("Illustration", "Sent"); never a product status.
+- **Tag:** 12px semibold sentence-case pill, 1px border at 35% of its own colour over an 8% tint, with a 6px dot. Role colour only, always on a word ("Illustration", "Sent"); never a product status.
 - **Sector filter:** pill with a hairline edge and a mono count; selected fills with ink and paper text (`aria-pressed`).
 - **Readout:** a row of mono facts under a call to action ("30 min", "No commitment", "NDA available").
 
@@ -314,10 +313,10 @@ Pills for anything you press or that labels a state (keys, tags, filters, the th
 - Right side: theme switch (sun/moon pill) and a compact primary key. On phones the logo tile stands in for the wordmark.
 
 ### Product Mark (signature)
-A two-letter monogram on a tile tinted in the product's hue (15% fill, 40% edge, a blurred hue light in the top corner), ink letters, sizes 32/44/64/96px. Derived from the product's title unless `mark` overrides it. Decorative: the product name is always beside it.
+In order of preference: the product's own app icon (`logo`, e.g. Hey Markham's); a drawn symbol of what it does (`glyph`, `ProductGlyph.tsx`: 24px grid, 1.6px rounded ink strokes, one detail in the product's hue) on a tile tinted in its hue (10% fill, 35% edge); or, for a new product with neither yet, a two-letter monogram on that tile (derived from the title unless `mark` overrides it). Sizes 32/44/64/96px. Decorative: the product name is always beside it.
 
 ### Product Cover (signature)
-The product's 16:10 face: the real capture, a labelled illustration, or a schematic "Screens coming soon" panel built from the product's own steps, with the amber "Illustration" tag, a hue glow and a dot matrix. Captures carry an edge code (`SCREEN 01 · DEMO DATA`) and a short caption. Never an unlabelled or invented screen.
+The product's 16:10 face: the real capture, a labelled illustration, or a labelled diagram built from the product's own steps (its first approach steps, then AI computes and People decide), with the amber "Illustration" tag, "Screens coming soon" and a hue glow. Captures carry an edge code (`Screen 01 · Demo data`) and a short caption. Never an unlabelled or invented screen.
 
 ### Product Explorer (signature interaction)
 The collection explored. From 1024px, products listed by sector as tabs on the left (hover, click or arrow keys select) with a large live preview in the selected product's hue on the right; below 1024px, snap-scrolling cards. `filterable` adds sector filter chips. Works from the data alone.

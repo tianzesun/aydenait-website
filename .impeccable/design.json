@@ -691,8 +691,8 @@
         "purpose": "Reading text, about 65ch, text-wrap pretty."
       },
       "label": {
-        "displayName": "Data Label",
-        "purpose": "Geist Mono caps (.annun, .tag): labels on data, codes, captions. Never headings or prose."
+        "displayName": "Label",
+        "purpose": "Mona Sans 12px semibold, sentence case (.annun, .tag): small labels such as AI computes or a sector. No uppercase tracked labels; Geist Mono only for codes and figures."
       }
     },
     "shadows": [],
@@ -705,7 +705,7 @@
       {
         "name": "dot-grid",
         "value": "radial-gradient(rgb(var(--c-ink) / 0.13) 1px, transparent 1.2px) 24px grid, masked to fade from the top centre",
-        "purpose": "Faint matrix behind interior heroes, the closing offer and covers."
+        "purpose": "Retired from pages (a template tell); kept in src/index.css but unused. Home's live SignalField is the only point field."
       },
       {
         "name": "hue-glow",
@@ -856,7 +856,7 @@
       "refersTo": "tag",
       "description": "Mono pill with a dot in a role colour, always on a word; never a product status.",
       "html": "<span class=\"ds-tag\">Illustration</span> <span class=\"ds-tag ds-tag-live\">Sent</span>",
-      "css": ".ds-tag { font-family: 'Geist Mono Variable', ui-monospace, SFMono-Regular, monospace; display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:9999px; font-size:11px; text-transform:uppercase; letter-spacing:.12em; line-height:1; color:rgb(var(--c-caution)); border:1px solid color-mix(in srgb, currentColor 35%, transparent); background:color-mix(in srgb, currentColor 8%, transparent); } .ds-tag::before { content:''; width:6px; height:6px; border-radius:9999px; background:currentColor; } .ds-tag-live { color:rgb(var(--c-live)); }"
+      "css": ".ds-tag { font-family: 'Mona Sans Variable', ui-sans-serif, system-ui, sans-serif; font-weight:600; display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:9999px; font-size:12px; line-height:1; color:rgb(var(--c-caution)); border:1px solid color-mix(in srgb, currentColor 35%, transparent); background:color-mix(in srgb, currentColor 8%, transparent); } .ds-tag::before { content:''; width:6px; height:6px; border-radius:9999px; background:currentColor; } .ds-tag-live { color:rgb(var(--c-live)); }"
     },
     {
       "name": "Sector Filter",
@@ -886,7 +886,7 @@
       "name": "Product Mark",
       "kind": "custom",
       "refersTo": "product-mark",
-      "description": "A product's monogram on a tile tinted in its collection hue; decorative, the name is always beside it.",
+      "description": "A product's mark: its own app icon (logo), else a drawn symbol (glyph, ProductGlyph.tsx) on a tile tinted in its collection hue, else a two-letter monogram; decorative, the name is always beside it.",
       "html": "<div class=\"ds-mark-row\"><span class=\"ds-mark\" style=\"--hue: var(--c-hue-1, 99 102 241)\"><i></i><b>HM</b></span><span class=\"ds-mark\" style=\"--hue: var(--c-hue-4, 249 115 22)\"><i></i><b>CP</b></span><span class=\"ds-mark-name\">Hey Markham</span></div>",
       "css": ".ds-mark-row { font-family: 'Mona Sans Variable', ui-sans-serif, system-ui, sans-serif; display:flex; align-items:center; gap:12px; } .ds-mark { position:relative; display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:12px; overflow:hidden; border:1px solid rgb(var(--hue) / .4); background:rgb(var(--hue) / .15); color:rgb(var(--c-ink)); font-weight:600; font-size:14px; letter-spacing:-.025em; } .ds-mark i { position:absolute; top:-50%; right:-50%; width:100%; height:100%; border-radius:9999px; background:rgb(var(--hue) / .3); filter:blur(24px); } .ds-mark b { position:relative; font-weight:600; } .ds-mark-name { font-weight:600; color:rgb(var(--c-ink)); }"
     },
@@ -896,7 +896,7 @@
       "refersTo": "annun",
       "description": "The checkpoint callouts: mono labels in their one-job colours over plain body text.",
       "html": "<dl class=\"ds-callouts\"><div><dt class=\"ds-computed\">AI computes</dt><dd>Answers from official city pages, citing every source.</dd></div><div><dt class=\"ds-decides\">People decide</dt><dd>The resident reviews the sources and chooses what to do.</dd></div></dl>",
-      "css": ".ds-callouts { font-family: 'Mona Sans Variable', ui-sans-serif, system-ui, sans-serif; display:grid; gap:12px; max-width:280px; margin:0; } .ds-callouts div { padding:14px 16px; border-radius:12px; border:1px solid rgb(var(--c-rule)); background:rgb(var(--c-surface)); } .ds-callouts dt { font-family: 'Geist Mono Variable', ui-monospace, SFMono-Regular, monospace; font-size:11px; text-transform:uppercase; letter-spacing:.14em; } .ds-computed { color:rgb(var(--c-computed)); } .ds-decides { color:rgb(var(--c-accent)); } .ds-callouts dd { margin:6px 0 0; font-size:14px; line-height:1.4; color:rgb(var(--c-body)); }"
+      "css": ".ds-callouts { font-family: 'Mona Sans Variable', ui-sans-serif, system-ui, sans-serif; display:grid; gap:12px; max-width:280px; margin:0; } .ds-callouts div { padding:14px 16px; border-radius:12px; border:1px solid rgb(var(--c-rule)); background:rgb(var(--c-surface)); } .ds-callouts dt { font-size:12px; font-weight:600; } .ds-computed { color:rgb(var(--c-computed)); } .ds-decides { color:rgb(var(--c-accent)); } .ds-callouts dd { margin:6px 0 0; font-size:14px; line-height:1.4; color:rgb(var(--c-body)); }"
     },
     {
       "name": "Navigation",
@@ -909,11 +909,11 @@
   ],
   "narrative": {
     "northStar": "Stage",
-    "overview": "The category standard for a premium AI product company, played straight at the craft of Linear, Vercel and Anthropic. Every page opens on the night stage: a near-neutral black ground, a faint dot matrix, a soft overhead light, and on Home a live canvas signal field behind a centred headline. The products stand on that stage as a collection, each with its own hue and monogram mark. Below the stage the reading follows the visitor's theme and turns calm and editorial: large tight Mona Sans headings, hairline rules, rows instead of card walls, and generous air.\n\nThe system scales from one product to many. A product enters from `src/data/projects.ts` alone and arrives with a hue (its collection position), a monogram mark, a cover, a place in the explorer, the navbar menu and the footer, and its own page. Nothing on a page is redesigned when the collection grows.\n\nNight is the signature and Day is the same system on white paper; both are first-class. A section may pin its own lighting regardless of theme, so the stage is always night while a light band can be set into a night page. The world refuses the glowing purple-blue AI template, gradient text, the wall of equal cards, eyebrow kickers and drop shadows.",
+    "overview": "The category standard for a premium AI product company, played straight at the craft of Linear, Vercel and Anthropic. Every page opens on the night stage: a near-neutral black ground and a soft overhead light, and on Home a live canvas signal field behind a centred headline. The products stand on that stage as a collection, each with its own hue and mark (its app icon, or a drawn symbol of what it does). Below the stage the reading follows the visitor's theme and turns calm and editorial: large tight Mona Sans headings, hairline rules, rows instead of card walls, and generous air.\n\nThe system scales from one product to many. A product enters from `src/data/projects.ts` alone and arrives with a hue (its collection position), a mark, a cover, a place in the explorer, the navbar menu and the footer, and its own page. Nothing on a page is redesigned when the collection grows.\n\nNight is the signature and Day is the same system on white paper; both are first-class. A section may pin its own lighting regardless of theme, so the stage is always night while a light band can be set into a night page. The world refuses the glowing purple-blue AI template, gradient text, the wall of equal cards, eyebrow kickers and drop shadows.",
     "keyCharacteristics": [
       "Night stage at the top and bottom of every page (hero, featured product, closing offer, footer), theme-following reading between.",
       "One cyan accent for links, focus, check marks and \"People decide\"; the primary key is an ink pill, not a cyan one.",
-      "Each product carries a collection hue and two-letter monogram; hue never colours text.",
+      "Each product carries a collection hue and a mark (app icon, drawn symbol, or monogram until it has one); hue never colours text.",
       "Mona Sans semibold and tight for display, the same face for text; Geist Mono only for data.",
       "Hairline rules and rows carry content; panels are used sparingly.",
       "Flat: depth comes from lighting (pinned schemes, light wash, hue glow), never shadows."

@@ -1,11 +1,16 @@
+import type { GlyphName } from "../components/ProductGlyph";
+
 // The product collection: every product AydenAIT sells, in collection order (the array position also picks the
 // product's collection hue). Shared by the Home and Products pages and each product page.
 // Keep claims here to what has been approved for public use. Products carry no release status on the site
 // (no "In use", "Pilot" or "Beta" labels): they are all products for sale.
 export type Project = {
   title: string;
-  // The product's monogram (ProductMark): two letters, derived from the title unless set here, e.g. when two
-  // titles would give the same letters
+  // The product's mark (ProductMark), in order of preference: its own app icon (`logo`, WebP in public/projects/,
+  // supplied by the product team), a drawn symbol of what it does (`glyph`, src/components/ProductGlyph.tsx), or a
+  // two-letter monogram, derived from the title unless set in `mark`
+  logo?: { src: string; srcSet?: string };
+  glyph?: GlyphName;
   mark?: string;
   sector: "Higher education" | "Civic services" | "Financial services";
   summary: string;
@@ -59,6 +64,7 @@ export const projects: Project[] = [
     // From the cms-workload repo (README, docs/PRD.md, routes and services). Workload maths is deterministic rules;
     // the AI features (policy reading, assistant) are optional and off until an admin sets a provider. No measured figures.
     title: "Faculty Workload Management System",
+    glyph: "workload",
     sector: "Higher education",
     summary: "Course assignments, workload calculation and year-end sign-off for academic departments.",
     desc: "Built for a department covering Computer Science, Mathematics and Statistics, it replaces the workload spreadsheet with one system. Course data comes in from the registrar's system, workload is calculated from the department's published policy, and each year closes with a statement that faculty acknowledge and the chair signs off.",
@@ -88,6 +94,7 @@ export const projects: Project[] = [
     // From the CodeProvenance repo (README, docs/BENCHMARK_WORK.md, docs/HUMAN_FP_BASELINE.md, the fusion model file).
     // AI-authorship screening is off by default and modest outside its training data, so it is presented as optional.
     title: "CodeProvenance",
+    glyph: "provenance",
     sector: "Higher education",
     summary: "Code similarity and AI-authorship screening for programming courses that produces evidence, not just a score.",
     desc: "Built for programming courses at colleges and universities. It compares every pair of submissions in a class, ranks the pairs worth a closer look and shows faculty why each one scored as it did. A flagged case becomes a per-student evidence file with follow-up questions, ready for the institution's integrity process.",
@@ -120,6 +127,7 @@ export const projects: Project[] = [
     // From the DeepRubric repo (PRODUCT.md, routes and services). Grades homework and paper exams; the programming
     // autograder is planned, not built. AI is opt-in and only suggests. No measured figures exist.
     title: "DeepRubric",
+    glyph: "rubric",
     sector: "Higher education",
     summary: "Rubric-based grading for homework and paper exams, where AI suggests marks and the teaching team decides.",
     desc: "Professors build the rubric, students hand in work as a PDF or phone photos, and scanned exam pages are sorted to the right student and question on their own. Graders mark one question at a time while AI suggests marks, answer groups and feedback for them to accept or override. It is built to run on the university's own servers, storage and AI model, so student work stays in-house.",
@@ -146,6 +154,7 @@ export const projects: Project[] = [
     // From the ExamFlow repo (README, PRODUCT.md, CHANGELOG, docs/crowdmark-integration.md). Seating and stamping are
     // rule-based automation, not AI, so there is no computes/decides checkpoint. No measured client figures exist.
     title: "ExamFlow",
+    glyph: "seating",
     sector: "Higher education",
     summary: "Exam administration: class lists, seating and a paper for every student stamped with their room and seat.",
     desc: "ExamFlow turns a class list, the exam rooms and the exam PDF into a paper for every student, printed with their room and seat, plus everything the rooms need on exam day. When a student moves or the paper changes late, it remakes only the papers affected. It works alongside Crowdmark rather than replacing it.",
@@ -174,6 +183,7 @@ export const projects: Project[] = [
     // From the HeyMarkham-website repo (README, PRODUCT.md, release notes). Keep claims to what a release note or
     // the app supports, and keep the independence disclaimer wherever the product appears.
     title: "Hey Markham",
+    logo: { src: "/projects/hey-markham-icon-96.webp", srcSet: "/projects/hey-markham-icon-96.webp 96w, /projects/hey-markham-icon-192.webp 192w" },
     sector: "Civic services",
     summary: "A city life assistant: residents ask by voice or text, and it answers from official city information, with its sources.",
     desc: "Residents say what they need, by voice or text, in English, French, Mandarin or Cantonese. Hey Markham finds the answer in official City of Markham information and lists every page it used, points residents to whoever handles it, including agencies that aren't the City, and helps them get it done. When it doesn't know, it says so instead of guessing.",
@@ -269,6 +279,7 @@ export const projects: Project[] = [
     // options analysis for scenarios the member enters, on delayed data, with an optional AI explainer. No results:
     // no figure is measured product performance, and AlphOpt's own rules forbid return claims.
     title: "AlphOpt",
+    glyph: "payoff",
     sector: "Financial services",
     summary: "Options analysis and risk tools for the scenarios you enter, with a plain-language AI explainer.",
     desc: "AlphOpt shows how an option or a multi-leg strategy could behave as the stock, time and volatility move, with the risks first. An AI explainer puts the figures in plain language. It never tells anyone what or when to trade, and it does not execute trades.",
@@ -296,6 +307,7 @@ export const projects: Project[] = [
     // From the product's own README and PRODUCT.md. It has no AI component, so no computes/decides checkpoint, and
     // no usage figures or pilot results exist yet, so no results. Screenshots still to come (its page shows slots).
     title: "TA Onboarding & Training",
+    glyph: "path",
     sector: "Higher education",
     summary: "Onboarding, training and day-to-day support for teaching assistants, in one place.",
     desc: "Built for academic departments that welcome new teaching assistants every term. Each TA gets a guided path from accepting the offer to the end of term, their assigned training, and answers to \"who do I ask?\" and \"can I decide this?\" without chasing anyone by email. Department staff run all of the content themselves.",
@@ -321,6 +333,7 @@ export const projects: Project[] = [
     // From the cms-starthere repo (README, PRODUCT.md, routes). The TA portal was adapted from it. No AI, so no
     // computes/decides checkpoint; no usage figures exist. Screenshots still to come (its page shows slots).
     title: "Faculty Welcome Portal",
+    glyph: "welcome",
     mark: "WP",
     sector: "Higher education",
     summary: "A guided welcome and onboarding checklist for new faculty, from before their first day to their first term.",
@@ -347,6 +360,7 @@ export const projects: Project[] = [
     // From the ExamSlot repo (README, docs/ARCHITECTURE.md, the scheduling engine). Ranking is deterministic rules by
     // design, with no AI, so no computes/decides checkpoint. No measured figures; the design doc has targets only.
     title: "ExamSlot",
+    glyph: "slot",
     sector: "Higher education",
     summary: "Finds and ranks clash-free times for a makeup or resit exam, and explains each one.",
     desc: "Staff import the class list and timetable exports, set the date range, exam length and allowed hours, and get a ranked shortlist of slots. Each slot shows how many students are free, who has a conflict and with what, and who has no schedule on file. Choices are recorded with a reason, and the shortlist, matrix, final schedule and audit trail export to CSV.",

@@ -20,7 +20,6 @@ const PageHero = ({
   size?: "page" | "compact";
 }) => (
   <header className="scheme-night relative overflow-hidden bg-paper -mt-16 pt-16">
-    <div aria-hidden="true" className="absolute inset-0 dot-grid pointer-events-none" />
     <div aria-hidden="true" className="absolute inset-0 light-wash pointer-events-none" />
     <div className={`relative container-x ${size === "compact" ? "pt-12 md:pt-16 pb-12 md:pb-16" : "pt-16 md:pt-24 pb-16 md:pb-24"}`}>
       {crumbs && (

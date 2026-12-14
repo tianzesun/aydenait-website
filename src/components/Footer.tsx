@@ -36,8 +36,7 @@ const columns = [
   },
 ];
 
-// The close of every page, on the night stage in both themes: the brand and contact, four link columns, and the
-// wordmark set large along the bottom edge
+// The close of every page, on the night stage in both themes: the brand and contact, and four link columns
 const Footer = () => (
   <footer className="scheme-night print:hidden relative bg-paper border-t border-rule overflow-hidden">
     <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-20 pb-12 grid gap-12 md:grid-cols-2 lg:grid-cols-12">
@@ -83,12 +82,6 @@ const Footer = () => (
       </div>
     </div>
 
-    {/* Decorative wordmark, drawn by CSS (::before) so it is not text at all: screen readers skip it (the name is
-        given above) and contrast checks don't count a deliberately faint ornament as unreadable copy */}
-    <div
-      aria-hidden="true"
-      className="select-none text-center font-display font-semibold tracking-[-0.05em] leading-none text-bezel text-[21vw] lg:text-[13rem] xl:text-[16rem] -mb-[0.2em] pt-4 before:content-['AydenAIT']"
-    />
   </footer>
 );
 

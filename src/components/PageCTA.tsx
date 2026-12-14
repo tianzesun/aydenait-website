@@ -20,7 +20,6 @@ const PageCTA = ({
 }) => (
   <section className="py-16 md:py-24" data-reveal>
     <div className="scheme-night relative overflow-hidden rounded-3xl border border-rule bg-paper">
-      <div aria-hidden="true" className="absolute inset-0 dot-grid pointer-events-none" />
       <div aria-hidden="true" className="absolute inset-0 light-wash pointer-events-none" />
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px edge-light" />
       <div className="relative px-6 py-14 md:px-12 md:py-20 text-center">

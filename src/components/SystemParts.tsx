@@ -12,7 +12,7 @@ export const EdgeCode = ({ screen, device, illustration = false, className = "" 
   className?: string;
 }) => (
   // Each part stays whole and keeps its separator, so narrow captions break between parts, never before a dot
-  <p className={`font-mono text-xs uppercase tracking-widest text-muted ${className}`}>
+  <p className={`font-mono text-xs text-muted ${className}`}>
     <span className="whitespace-nowrap">Screen {String(screen).padStart(2, "0")} ·</span>{" "}
     {device && <><span className="whitespace-nowrap">{device} ·</span>{" "}</>}
     <span className="whitespace-nowrap text-caution">{illustration ? "Illustration" : "Demo data"}</span>
@@ -43,7 +43,7 @@ export const CaptureSlot = ({ title, compact = false, className = "" }: { title:
     <span aria-hidden="true" className="absolute right-3 bottom-3 w-3 h-3 border-r border-b border-field" />
     <span className="annun">Screen capture</span>
     {!compact && <span className="font-display font-bold text-lg md:text-xl text-ink px-4">{title}</span>}
-    <span className="font-mono text-xs uppercase tracking-widest text-caution">Coming soon</span>
+    <span className="text-xs font-semibold text-caution">Coming soon</span>
   </div>
 );
 
