@@ -12,6 +12,7 @@ import BookingLink from "../components/BookingLink";
 import ProcurementLinks from "../components/ProcurementLinks";
 import ResultValue from "../components/ResultValue";
 import SectionHead from "../components/SectionHead";
+import ServiceRow from "../components/ServiceCard";
 import Readout from "../components/Readout";
 import SignalField from "../components/SignalField";
 import ProductExplorer from "../components/ProductExplorer";
@@ -97,12 +98,20 @@ const Home = () => (
       </div>
     </section>
 
-    {/* The company in one statement and three parts */}
+    {/* Who we are, in plain words */}
     <section aria-labelledby="company" className="section">
-      <div className="container-x">
-        <h2 id="company" className="max-w-4xl h-section text-ink" data-reveal>
-          An AI product engineering company. <span className="text-muted">We build AI that does real work, and we design every system so a person stays in charge of it.</span>
-        </h2>
+      <div className="container-x grid lg:grid-cols-12 gap-x-10 gap-y-6">
+        <h2 id="company" className="lg:col-span-5 h-section text-ink" data-reveal>Who we are</h2>
+        <div className="lg:col-span-7 space-y-5 text-xl md:text-2xl leading-snug tracking-tight text-ink" data-reveal>
+          <p>
+            AydenAIT is an AI product engineering company in Toronto. We give advice on AI, and we design, build and
+            support AI software: our own products, and custom systems for organizations that need their own.
+          </p>
+          <p className="text-body">
+            Most of our products are built for universities. The others answer residents' questions about their city and
+            show how an options strategy could behave. In each of them, the software does the calculating and a person makes the call.
+          </p>
+        </div>
       </div>
     </section>
 
@@ -117,9 +126,8 @@ const Home = () => (
     {/* The whole collection, explored */}
     <section id="products" aria-labelledby="products-title" className="scroll-mt-20 section">
       <div className="container-x">
-        <SectionHead id="products-title" title="The product collection">
-          AI products designed, built and supported by AydenAIT. Each keeps a person in charge of the decisions that
-          matter. Choose one to see it.
+        <SectionHead id="products-title" title="Our products">
+          Pick one to see what it does and where a person stays in charge.
         </SectionHead>
         <div data-reveal>
           <ProductExplorer idPrefix="home-products" />
@@ -162,8 +170,8 @@ const Home = () => (
     {inNumbers.length > 0 && (
       <section aria-labelledby="in-numbers" className="section">
         <div className="container-x">
-          <SectionHead id="in-numbers" title="Measured, not promised">
-            Figures from our own internal benchmarks and the public demo, each with how it was measured.
+          <SectionHead id="in-numbers" title="What we've measured so far">
+            Numbers from our own internal benchmarks and the public demo, each with how it was measured.
           </SectionHead>
           <ul className="border-t border-rule">
             {inNumbers.map((r, i) => (
@@ -220,17 +228,7 @@ const Home = () => (
           </Link>
           <ul className="mt-6 border-t border-rule">
             {buildServices.map((item) => (
-              <li key={item.slug} className="border-b border-rule" data-reveal>
-                <Link to={`/services/${item.slug}`} className="group grid grid-cols-[auto_1fr_auto] gap-x-5 py-6 md:py-7">
-                  <Icon name={item.icon} className="w-5 h-5 mt-1 text-muted group-hover:text-ink transition-colors" />
-                  <span className="min-w-0">
-                    <span className="block text-lg font-display font-semibold tracking-tight text-ink">{item.title}</span>
-                    <span className="block mt-1.5 text-body leading-relaxed">{item.desc}</span>
-                    <span className="block mt-2 text-sm text-muted">{item.proof}</span>
-                  </span>
-                  <Icon name="arrowRight" className="w-5 h-5 mt-1 text-muted transition-transform group-hover:translate-x-1 group-hover:text-ink" />
-                </Link>
-              </li>
+              <ServiceRow key={item.slug} service={item} />
             ))}
           </ul>
           <p className="mt-8 text-body">

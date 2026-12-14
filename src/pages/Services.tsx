@@ -117,7 +117,7 @@ const Services = () => (
       </Split>
 
       {/* Education */}
-      <Split id="education" title="Core expertise" note={<span className="font-semibold text-ink">Education solutions</span>}>
+      <Split id="education" title="Where we have the most experience" note={<span className="font-semibold text-ink">Education solutions</span>}>
         <p className="max-w-3xl text-xl md:text-2xl leading-snug tracking-[-0.01em] text-ink" data-reveal>
           We have built our own grading, academic-integrity, exam and workload platforms for higher education. We can
           adapt them to your institution or develop new solutions with your faculty and staff.

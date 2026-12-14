@@ -14,9 +14,9 @@ const reserved = Math.max(0, TOTAL_SYSTEMS - projects.length);
 
 // What every product in the collection shares, whatever its sector
 const standard = [
-  { title: "Checkable results", desc: "Answers show their sources and scores show their reasons, so every result can be checked and defended." },
-  { title: "A person decides", desc: "Each product has a clear point where a person reviews the result before it counts, or keeps every decision with the people using it." },
-  { title: "Built to run", desc: "Designed, built and supported in-house, with documentation and knowledge transfer, in the cloud or on premises." },
+  { title: "You can check the results", desc: "Answers show their sources and scores show their reasons, so every result can be checked and defended." },
+  { title: "A person makes the call", desc: "Each product has a clear point where a person reviews the result before it counts, or keeps every decision with the people using it." },
+  { title: "We support what we build", desc: "Designed, built and supported in-house, with documentation and knowledge transfer, in the cloud or on premises." },
 ];
 
 // The collection: the featured product first, then every product in the explorer (filter by sector, select one to
@@ -34,7 +34,7 @@ const Products = () => (
     <article className="text-body">
       <PageHero
         title="Products"
-        lead="A growing collection of AI products, designed, built and supported by AydenAIT."
+        lead="AI products we design, build and support ourselves."
         aside={
           <dl className="border-t border-rule">
             {sectors.map((sector) => (
@@ -68,8 +68,8 @@ const Products = () => (
       {/* Every product, by sector */}
       <section id="collection" aria-labelledby="collection-title" className="scroll-mt-20 section">
         <div className="container-x">
-          <SectionHead id="collection-title" title="The collection">
-            Filter by sector and choose a product to preview it, or open its page to see how it works and where people
+          <SectionHead id="collection-title" title="All products">
+            Filter by sector and pick a product to preview it, or open its page to see how it works and where people
             decide.
           </SectionHead>
           <div data-reveal>
@@ -87,8 +87,8 @@ const Products = () => (
       {/* What every product shares */}
       <section aria-labelledby="standard-title" className="section border-t border-rule">
         <div className="container-x">
-          <SectionHead id="standard-title" title="One standard across the collection">
-            Different sectors, the same way of working: the system does the calculations; people make the decisions.
+          <SectionHead id="standard-title" title="What every product has in common">
+            The software does the calculating, and a person makes the decision.
           </SectionHead>
           <ul className="grid md:grid-cols-3 gap-x-10 gap-y-10">
             {standard.map((item) => (
@@ -106,9 +106,9 @@ const Products = () => (
       </section>
 
       <div className="container-x">
-        <PageCTA heading="Want to see it in action?" procurement>
-          We would be pleased to demonstrate these products, explain how they were built, and discuss what a similar
-          project could look like for your organization.
+        <PageCTA heading="Want a demo?" procurement>
+          We can walk you through any of these products, explain how it was built, and talk about what a similar
+          project would look like for your organization.
         </PageCTA>
       </div>
     </article>

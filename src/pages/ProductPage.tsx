@@ -233,7 +233,7 @@ const ProductPage = () => {
 
           {/* Results: the measured proof */}
           {page.results && page.results.length > 0 && (
-            <Split title="Measured, not promised" id="results-title">
+            <Split title="Results" id="results-title">
               <dl className="border-t border-rule">
                 {page.results.map((result) => (
                   <div key={result.label} className="flex flex-col-reverse gap-3 py-8 border-b border-rule">
@@ -308,7 +308,7 @@ const ProductPage = () => {
           {neighbours.length > 0 && (
             <nav aria-labelledby="collection-title" className="section-tight border-t border-rule">
               <div className="flex flex-wrap items-end justify-between gap-4 mb-10" data-reveal>
-                <h2 id="collection-title" className="h-sub text-ink">More from the collection</h2>
+                <h2 id="collection-title" className="h-sub text-ink">Other products</h2>
                 <Link to="/products" className="key-ghost">
                   All products <Icon name="arrowRight" className="w-4 h-4" />
                 </Link>
@@ -341,7 +341,7 @@ const ProductPage = () => {
           )}
 
           {/* Call to action: the page's close */}
-          <PageCTA heading={`See ${project.title} in action`} topic={page.slug} procurement>
+          <PageCTA heading={`Want a demo of ${project.title}?`} topic={page.slug} procurement>
             We'd be glad to walk you through it and talk about how it could work for your organization.
           </PageCTA>
         </div>

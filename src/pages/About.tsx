@@ -20,9 +20,9 @@ const workingPrinciples = [
 ];
 
 const values = [
-  ["Results-driven", "We measure success by whether people actually use what we build, and whether it makes their work easier."],
-  ["Transparency first", "Clear pricing and plain language. We explain what we are doing, why it matters and what you can expect."],
-  ["Pragmatic innovation", "We follow AI research closely and adopt new techniques once they are proven, with a clear view of what belongs in production."],
+  ["We measure success by use", "We measure success by whether people actually use what we build, and whether it makes their work easier."],
+  ["Plain language", "Clear pricing and plain language. We explain what we are doing, why it matters and what you can expect."],
+  ["Proven before production", "We follow AI research closely and adopt new techniques once they are proven, with a clear view of what belongs in production."],
 ];
 
 // The two ways we work, side by side with a hairline between them
@@ -184,7 +184,7 @@ const About = () => (
       </Split>
 
       {/* Values */}
-      <Split id="values" title="Our core values">
+      <Split id="values" title="What we value">
         <ul className="border-t border-rule">
           {values.map(([title, desc]) => (
             <li key={title} className="grid md:grid-cols-12 gap-x-8 gap-y-2 border-b border-rule py-6" data-reveal>

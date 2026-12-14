@@ -76,7 +76,7 @@ const Careers = () => {
 
       <article className="text-body">
         <PageHero
-          title="Build AI people can trust"
+          title="Work with us"
           lead="Help every resident get answers from their city. We're hiring for Hey Markham, our assistant for Markham residents."
           aside={
             <div className="lg:border-l lg:border-rule lg:pl-8">
