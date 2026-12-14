@@ -2,21 +2,24 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Theme tokens (RGB triplets, read by tailwind.config.js).
-   Night is the signature look: near-black ground, slate panels, a cyan-to-violet glow. Day is the same system on
-   cool white paper. Both are first-class. public/theme-init.js sets data-theme before first paint: the visitor's
-   saved choice, else the OS setting. Without JavaScript the media query below still follows the OS. */
-:root {
+/* Theme tokens (RGB triplets, read by tailwind.config.js). See DESIGN.md.
+   Night is the signature: a near-neutral black stage for the products. Day is the same system on white paper. Both
+   are first-class. public/theme-init.js sets data-theme before first paint (the saved choice, else the OS setting);
+   without JavaScript the media query below still follows the OS.
+   A section can pin its own lighting whatever the theme: .scheme-night (the hero, the product stage, the closing
+   offer) or .scheme-day (a light band set into the night). Everything inside it reads the pinned tokens. */
+:root,
+.scheme-day {
   color-scheme: light;
-  --c-paper: 246 247 250;
+  --c-paper: 250 250 250;
   --c-surface: 255 255 255;
-  --c-bezel: 238 241 245;
-  --c-glass: 250 251 253;
-  --c-ink: 10 15 24;
-  --c-body: 55 65 81;
-  --c-muted: 87 96 110;
-  --c-rule: 222 227 234;
-  --c-field: 122 133 145;
+  --c-bezel: 241 242 244;
+  --c-glass: 244 245 247;
+  --c-ink: 10 11 13;
+  --c-body: 63 67 74;
+  --c-muted: 96 102 111;
+  --c-rule: 226 228 232;
+  --c-field: 134 140 149;
   --c-accent: 8 104 127;
   --c-accent-strong: 5 75 92;
   --c-glow: 99 82 230;
@@ -25,12 +28,10 @@
   --c-caution: 134 85 0;
   --c-warning: 179 38 30;
   --c-on-accent: 255 255 255;
-  /* Hero light: stronger on Day paper, where the same glow would wash out */
-  --glow-a: 0.32;
-  --glow-b: 0.26;
-  --grid-a: 0.9;
+  /* Strength of the atmospheric light behind heroes and product stages */
+  --light-a: 0.1;
   /* Collection hues: one per product, in collection order (src/lib/systems.ts hueStyle). Mid-tones that read on
-     both grounds; used only for glows, dots and thin edges, never for text a visitor has to read. */
+     both grounds; used only for marks, glows, dots and thin edges, never for text a visitor has to read. */
   --c-hue-1: 99 102 241;
   --c-hue-2: 20 184 166;
   --c-hue-3: 139 92 246;
@@ -46,15 +47,15 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --c-paper: 6 8 13;
-    --c-surface: 13 17 25;
-    --c-bezel: 18 23 33;
-    --c-glass: 3 5 9;
-    --c-ink: 238 242 247;
-    --c-body: 176 187 201;
-    --c-muted: 136 148 163;
-    --c-rule: 30 38 51;
-    --c-field: 90 104 120;
+    --c-paper: 8 9 11;
+    --c-surface: 15 16 19;
+    --c-bezel: 24 26 30;
+    --c-glass: 11 12 15;
+    --c-ink: 243 244 246;
+    --c-body: 170 175 183;
+    --c-muted: 131 137 146;
+    --c-rule: 34 36 41;
+    --c-field: 86 92 101;
     --c-accent: 76 211 234;
     --c-accent-strong: 155 233 246;
     --c-glow: 150 130 255;
@@ -63,23 +64,22 @@
     --c-caution: 240 180 64;
     --c-warning: 255 107 94;
     --c-on-accent: 4 20 26;
-    --glow-a: 0.22;
-    --glow-b: 0.2;
-    --grid-a: 0.55;
+    --light-a: 0.16;
   }
 }
 
-:root[data-theme="dark"] {
+:root[data-theme="dark"],
+.scheme-night {
   color-scheme: dark;
-  --c-paper: 6 8 13;
-  --c-surface: 13 17 25;
-  --c-bezel: 18 23 33;
-  --c-glass: 3 5 9;
-  --c-ink: 238 242 247;
-  --c-body: 176 187 201;
-  --c-muted: 136 148 163;
-  --c-rule: 30 38 51;
-  --c-field: 90 104 120;
+  --c-paper: 8 9 11;
+  --c-surface: 15 16 19;
+  --c-bezel: 24 26 30;
+  --c-glass: 11 12 15;
+  --c-ink: 243 244 246;
+  --c-body: 170 175 183;
+  --c-muted: 131 137 146;
+  --c-rule: 34 36 41;
+  --c-field: 86 92 101;
   --c-accent: 76 211 234;
   --c-accent-strong: 155 233 246;
   --c-glow: 150 130 255;
@@ -88,16 +88,20 @@
   --c-caution: 240 180 64;
   --c-warning: 255 107 94;
   --c-on-accent: 4 20 26;
-  --glow-a: 0.22;
-  --glow-b: 0.2;
-  --grid-a: 0.55;
+  --light-a: 0.16;
+}
+
+/* A pinned section sets its own text colour, so inherited text follows its lighting, not the page's */
+.scheme-night,
+.scheme-day {
+  color: rgb(var(--c-ink));
 }
 
 @layer base {
-  /* Visible keyboard focus everywhere, in the control colour */
+  /* Visible keyboard focus everywhere, in the brand colour */
   :focus-visible {
     outline: 2px solid rgb(var(--c-accent));
-    outline-offset: 2px;
+    outline-offset: 3px;
   }
 
   /* A long unbroken string (a URL, an email, a product name) wraps inside its box instead of
@@ -118,47 +122,36 @@
     text-wrap: balance;
   }
 
-  /* Codes and labels ("01", "SYS 05/08") break only at spaces, never inside a code */
-  .font-mono, .annun, .eyebrow, .tag {
+  /* Codes and labels break only at spaces, never inside a code */
+  .font-mono, .annun, .tag {
     overflow-wrap: normal;
   }
 
-  /* Figures line up in results and step numbers */
-  .font-display {
+  /* Figures line up in results and tables */
+  .font-display, .font-mono {
     font-variant-numeric: tabular-nums;
   }
 }
 
 /* The system's primitives. Pages compose these with plain Tailwind. */
 @layer components {
-  /* Primary action: a filled pill */
+  /* Primary action: a solid pill in the ink colour (white by night, black by day) */
   .key {
-    @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-accent text-on-accent font-semibold text-sm transition-colors hover:bg-accent-strong;
+    @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-ink text-paper font-semibold text-sm transition-[background-color,transform] duration-200 hover:bg-ink/85 active:scale-[0.98];
   }
   /* Secondary action: an outlined pill */
   .key-ghost {
-    @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-rule bg-surface/70 text-ink font-semibold text-sm transition-colors hover:border-field;
+    @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-rule bg-paper/40 text-ink font-semibold text-sm transition-[background-color,border-color,transform] duration-200 hover:border-field hover:bg-bezel/60 active:scale-[0.98];
   }
   /* Mono caps label: what a field, a readout or a block of data is */
   .annun {
-    @apply font-mono text-xs uppercase tracking-widest text-muted;
+    @apply font-mono text-[11px] uppercase tracking-[0.14em] text-muted;
   }
-  /* Section label above a heading: a lit dot and a mono caps word ("Our work") */
-  .eyebrow {
-    @apply inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-muted;
-  }
-  .eyebrow::before {
-    content: "";
-    width: 6px;
-    height: 6px;
-    border-radius: 9999px;
-    background: rgb(var(--c-accent));
-  }
-  /* Status pill: a dot and a word in its role colour (text-live, text-caution, text-warning) */
+  /* Small pill: a chip with a dot. Role colours (text-live, text-caution, text-warning) or plain text-muted */
   .tag {
-    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-mono text-xs uppercase tracking-wider leading-none whitespace-nowrap;
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-mono text-[11px] uppercase tracking-[0.12em] leading-none whitespace-nowrap;
     border: 1px solid currentColor;
-    border-color: color-mix(in srgb, currentColor 40%, transparent);
+    border-color: color-mix(in srgb, currentColor 35%, transparent);
     background-color: color-mix(in srgb, currentColor 8%, transparent);
   }
   .tag::before {
@@ -172,62 +165,254 @@
   .link {
     @apply text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:text-accent-strong hover:decoration-current;
   }
-  /* A panel: cards, forms, frames */
+  /* In-content action: a bold accent link ending in an arrow */
+  .action {
+    @apply inline-flex items-center gap-1.5 text-sm font-semibold text-accent transition-colors hover:text-accent-strong;
+  }
+  /* A panel. Use sparingly: rows and rules carry most content */
   .card {
     @apply rounded-2xl border border-rule bg-surface;
   }
-  /* A card that is a link: the edge brightens and the card lifts slightly */
+  /* A panel that is a link: the edge brightens and the panel lifts slightly */
   .card-link {
     @apply transition duration-300 hover:border-field hover:-translate-y-0.5;
   }
-  /* A row that scrolls sideways without showing a scrollbar (the project tabs on phones) */
+  /* A row that scrolls sideways without showing a scrollbar */
   .no-scrollbar {
     scrollbar-width: none;
   }
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
-  /* Headline highlight: cyan into violet */
-  .text-gradient {
-    background-image: linear-gradient(100deg, rgb(var(--c-accent)), rgb(var(--c-glow)));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+
+  /* Section rhythm */
+  .section {
+    @apply py-24 md:py-32;
   }
-  /* Decorative layers behind the hero and the closing offer (aria-hidden, pointer-events-none) */
-  .bg-grid {
-    background-image:
-      linear-gradient(to right, rgb(var(--c-rule) / var(--grid-a)) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(var(--c-rule) / var(--grid-a)) 1px, transparent 1px);
-    background-size: 56px 56px;
-    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
-    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
+  .section-tight {
+    @apply py-16 md:py-24;
   }
-  .hero-glow {
+  .container-x {
+    @apply max-w-6xl mx-auto px-4 sm:px-6;
+  }
+
+  /* Display type scale (Mona Sans, set tight) */
+  .h-hero {
+    @apply font-display font-semibold text-[2.6rem] leading-[1.04] sm:text-6xl lg:text-[5.25rem] lg:leading-[1.01] tracking-[-0.035em];
+  }
+  .h-page {
+    @apply font-display font-semibold text-4xl leading-[1.06] sm:text-5xl lg:text-6xl tracking-[-0.03em];
+  }
+  .h-section {
+    @apply font-display font-semibold text-3xl leading-[1.1] md:text-5xl md:leading-[1.05] tracking-[-0.03em];
+  }
+  .h-sub {
+    @apply font-display font-semibold text-2xl leading-[1.15] md:text-3xl tracking-[-0.025em];
+  }
+  .lead {
+    @apply text-lg md:text-xl leading-relaxed text-body;
+  }
+
+  /* Atmospheric light: a soft overhead wash behind heroes, product stages and the closing offer. Neutral white with
+     a trace of the brand cyan; decorative layers are aria-hidden and pointer-events-none. */
+  .light-wash {
     background:
-      radial-gradient(45% 40% at 30% 8%, rgb(var(--c-glow) / var(--glow-a)), transparent 70%),
-      radial-gradient(45% 45% at 72% 18%, rgb(var(--c-accent) / var(--glow-b)), transparent 70%);
+      radial-gradient(60% 55% at 50% -8%, rgb(var(--c-ink) / calc(var(--light-a) * 0.9)), transparent 70%),
+      radial-gradient(38% 40% at 70% 0%, rgb(var(--c-accent) / calc(var(--light-a) * 0.8)), transparent 70%);
   }
-  .cta-glow {
-    background:
-      radial-gradient(50% 70% at 0% 0%, rgb(var(--c-glow) / 0.16), transparent 70%),
-      radial-gradient(50% 70% at 100% 100%, rgb(var(--c-accent) / 0.14), transparent 70%);
+  /* A faint dot matrix that fades out from the top centre (behind heroes without a live field) */
+  .dot-grid {
+    background-image: radial-gradient(rgb(var(--c-ink) / 0.13) 1px, transparent 1.2px);
+    background-size: 24px 24px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 0%, #000 20%, transparent 75%);
+    mask-image: radial-gradient(ellipse 70% 70% at 50% 0%, #000 20%, transparent 75%);
   }
-  /* A product's own light, in its collection hue (set --hue with hueStyle). Behind slides, cards and heroes. */
+  /* A product's own light, in its collection hue (set --hue with hueStyle) */
   .hue-glow {
     background:
-      radial-gradient(55% 60% at 85% 20%, rgb(var(--hue, var(--c-accent)) / 0.22), transparent 70%),
-      radial-gradient(40% 50% at 0% 100%, rgb(var(--hue, var(--c-accent)) / 0.1), transparent 70%);
+      radial-gradient(closest-side at 70% 35%, rgb(var(--hue, var(--c-accent)) / 0.22), transparent),
+      radial-gradient(closest-side at 25% 80%, rgb(var(--hue, var(--c-accent)) / 0.08), transparent);
   }
+  /* A hairline that fades out at both ends: the top edge of a lit panel */
+  .edge-light {
+    background: linear-gradient(90deg, transparent, rgb(var(--c-ink) / 0.35), transparent);
+  }
+
+  /* Pointer spotlight: panels marked data-spotlight get a soft light that follows the pointer (set by
+     src/components/PageMotion.tsx). Decorative and off for touch and reduced motion. */
+  .spotlight {
+    position: relative;
+    isolation: isolate;
+  }
+  .spotlight::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 300ms ease;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--hue, var(--c-ink)) / 0.09), transparent 60%);
+    z-index: -1;
+  }
+  .spotlight:hover::after {
+    opacity: 1;
+  }
+
   /* The screen lightbox (<dialog>): a dark gallery wall in both themes, so the screen is what you see */
   .lightbox::backdrop {
-    background: rgb(3 5 9 / 0.88);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
+    background: rgb(3 4 6 / 0.9);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
   }
 }
 
-/* The page behind an open lightbox stays still */
+/* Scroll reveal: content is visible by default (and in the prerendered page). src/components/Reveal.tsx marks only
+   the elements still below the fold as pending once the page is running, then releases each as it scrolls in.
+   A --reveal-delay on an element staggers it. */
+[data-reveal].reveal-pending {
+  opacity: 0;
+  transform: translateY(18px);
+  filter: blur(6px);
+}
+[data-reveal] {
+  transition:
+    opacity 900ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 900ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 900ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* A product's diagram (ProductCover's Schematic): steps in a row joined by lines, laid out for the width it gets.
+   Narrow (cards, phones): the last two steps only, stacked text clamped. Wide: up to four across. */
+.schematic {
+  container-type: inline-size;
+}
+.schematic-flow {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 1.75rem;
+  counter-reset: none;
+}
+.schematic-node {
+  position: relative;
+  min-width: 0;
+}
+/* The joining line and its arrowhead, to the right of every node but the last */
+.schematic-node:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -1.75rem;
+  width: 1.75rem;
+  height: 1px;
+  background: rgb(var(--c-field));
+}
+.schematic-node:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 3px);
+  right: -2px;
+  width: 6px;
+  height: 6px;
+  border-top: 1px solid rgb(var(--c-field));
+  border-right: 1px solid rgb(var(--c-field));
+  transform: translateX(-0.25rem) rotate(45deg);
+  margin-right: -1.75rem;
+  z-index: 1;
+}
+.schematic-box {
+  padding: 0.625rem 0.75rem;
+}
+.schematic-text {
+  font-size: 0.8125rem;
+}
+/* Narrow (cards, phones): the last two steps, AI computes and People decide, in full */
+@container (max-width: 559px) {
+  .schematic-extra {
+    display: none;
+  }
+  .schematic-flow {
+    gap: 1.25rem;
+  }
+  .schematic-node:not(:last-child)::after {
+    right: -1.25rem;
+    width: 1.25rem;
+  }
+  .schematic-node:not(:last-child)::before {
+    margin-right: -1.25rem;
+  }
+  .schematic-box {
+    padding: 0.5rem 0.625rem;
+  }
+  .schematic-text {
+    font-size: 0.6875rem;
+    line-height: 1.3;
+  }
+  .schematic-foot {
+    display: none;
+  }
+}
+/* Wide (a product page's hero): larger steps that fill the frame */
+@container (min-width: 900px) {
+  .schematic-flow {
+    gap: 2.5rem;
+  }
+  .schematic-node:not(:last-child)::after {
+    right: -2.5rem;
+    width: 2.5rem;
+  }
+  .schematic-node:not(:last-child)::before {
+    margin-right: -2.5rem;
+  }
+  .schematic-box {
+    min-height: 9rem;
+    padding: 1.25rem 1.25rem;
+  }
+  .schematic-text {
+    margin-top: 0.5rem;
+    font-size: 1.125rem;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* A trace line between steps, drawn in when its revealed parent arrives (left to right, or top down on phones) */
+.trace {
+  transform-origin: 0 0;
+  transition: transform 1100ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal-pending .trace {
+  transform: scaleY(0);
+}
+@media (min-width: 768px) {
+  .reveal-pending .trace {
+    transform: scaleX(0);
+  }
+}
+
+/* The hero's product stage: tilted back as it enters, flat by the time it is in full view. Scroll-driven where the
+   browser supports it; elsewhere (and with reduced motion) it simply sits flat. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .stage-tilt {
+      animation: stage-tilt linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 40%;
+      transform-origin: 50% 0%;
+    }
+  }
+}
+@keyframes stage-tilt {
+  from {
+    transform: perspective(1800px) rotateX(16deg) scale(0.94);
+  }
+  to {
+    transform: perspective(1800px) rotateX(0deg) scale(1);
+  }
+}
+
 html:has(dialog[open]) {
   overflow: hidden;
 }
@@ -237,21 +422,22 @@ html {
 }
 
 body {
-  font-family: 'Atkinson Hyperlegible Next Variable', ui-sans-serif, system-ui, sans-serif;
+  font-family: "Mona Sans Variable", ui-sans-serif, system-ui, sans-serif;
   background: rgb(var(--c-paper));
   color: rgb(var(--c-ink));
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "ss01", "ss02";
 }
 
 ::selection {
-  background-color: rgb(var(--c-accent) / 0.28);
+  background-color: rgb(var(--c-accent) / 0.3);
   color: rgb(var(--c-ink));
 }
 
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
 }
 
 ::-webkit-scrollbar-track {
@@ -259,15 +445,16 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgb(var(--c-ink) / 0.2);
+  background: rgb(var(--c-ink) / 0.18);
+  border: 2px solid rgb(var(--c-paper));
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgb(var(--c-ink) / 0.35);
+  background: rgb(var(--c-ink) / 0.32);
 }
 
-/* Respect the OS "reduce motion" setting: stop entrance animations, the screen wipe, card lifts and smooth scrolling */
+/* Respect the OS "reduce motion" setting: no entrance animations, reveals, lifts, tilts or smooth scrolling */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -280,11 +467,16 @@ body {
   .card-link:hover {
     transform: none;
   }
+  [data-reveal].reveal-pending {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
 }
 
 /* Print on white in the Day palette whatever theme is on screen, so links and labels stay readable */
 @media print {
-  :root, :root[data-theme="dark"], :root:not([data-theme="light"]) {
+  :root, :root[data-theme="dark"], :root:not([data-theme="light"]), .scheme-night, .scheme-day {
     color-scheme: light;
     --c-paper: 255 255 255;
     --c-surface: 255 255 255;
@@ -304,13 +496,13 @@ body {
     --c-warning: 179 38 30;
     --c-on-accent: 255 255 255;
   }
-  /* Background images often don't print, which would leave clipped-gradient text invisible */
-  .text-gradient {
-    background: none;
-    color: inherit;
-  }
-  .bg-grid, .hero-glow, .cta-glow, .hue-glow {
+  .light-wash, .dot-grid, .hue-glow, .edge-light, canvas {
     display: none;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
   }
 }
 

@@ -1,6 +1,6 @@
-import { useState, type ReactNode } from "react";
-import Icon from "../components/Icon";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
+import Icon from "../components/Icon";
 import SEO from "../components/SEO";
 import StructuredData from "../components/StructuredData";
 import { projects } from "../data/projects";
@@ -8,19 +8,28 @@ import NotFound from "./NotFound";
 import BookingLink from "../components/BookingLink";
 import ResultValue from "../components/ResultValue";
 import PageCTA from "../components/PageCTA";
-import Backdrop from "../components/Backdrop";
-import { CaptureSlot, EdgeCode, WindowDots } from "../components/SystemParts";
+import ProductCover from "../components/ProductCover";
+import ProductMark from "../components/ProductMark";
+import { EdgeCode } from "../components/SystemParts";
 import { Lightbox, ScreenGallery } from "../components/ScreenGallery";
-import { hueStyle, sysCode } from "../lib/systems";
+import { HeroStage } from "../components/ProductStage";
+import { hasStage, hueStyle, productHref, sysCode } from "../lib/systems";
 
-// One row of facts from md up: as many columns as there are facts (class names spelled out for Tailwind)
-const factColumns: Record<number, string> = { 2: "md:grid-cols-2", 3: "md:grid-cols-3", 4: "md:grid-cols-4" };
 const withPages = projects.filter((p) => p.productPage);
+const delay = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as CSSProperties;
 
-// The page for each product in the collection (any project with a productPage entry in src/data/projects.ts),
-// set in the product's own hue: its name, the cover screen, a label of facts like the card beside a
-// piece in a gallery, what it is, every screen (with a lightbox), then results, why we built it and how it works
-// when they have been supplied, and the products either side of it in the collection.
+// A split section: the heading in the left four columns, the content in the right eight
+const Split = ({ title, id, children }: { title: string; id: string; children: ReactNode }) => (
+  <section aria-labelledby={id} className="grid lg:grid-cols-12 gap-x-10 gap-y-8 section-tight border-t border-rule">
+    <h2 id={id} className="lg:col-span-4 h-sub text-ink" data-reveal>{title}</h2>
+    <div className="lg:col-span-8 min-w-0" data-reveal style={delay(80)}>{children}</div>
+  </section>
+);
+
+// The page for each product in the collection (any project with a productPage entry in src/data/projects.ts), set in
+// the product's own hue: on the night stage its mark, name, summary and facts, then its cover screen; then what it
+// is, every screen (with a lightbox), results, why we built it and how it works when they have been supplied, where
+// people decide, and the products either side of it in the collection. Sections without data are left out.
 const ProductPage = () => {
   const { slug } = useParams();
   // The screen open in the lightbox (its position in project.screenshots), or null
@@ -56,8 +65,7 @@ const ProductPage = () => {
   const coverIndex = shots.findIndex((s) => s.device !== "phone");
   const cover = coverIndex >= 0 ? shots[coverIndex] : undefined;
   const hasIllustration = shots.some((s) => s.illustration);
-  // The gallery only earns its place with screens beyond the cover, which the hero already shows large; until then it
-  // would repeat the cover or show empty slots
+  // The gallery only earns its place with screens beyond the cover, which the hero already shows large
   const showScreens = shots.length > 1;
 
   // Neighbours in the collection, wrapping round at the ends
@@ -65,12 +73,12 @@ const ProductPage = () => {
   const neighbours =
     withPages.length > 1
       ? [
-          { label: "Previous", icon: "arrowLeft" as const, product: withPages[(position - 1 + withPages.length) % withPages.length] },
-          { label: "Next", icon: "arrowRight" as const, product: withPages[(position + 1) % withPages.length] },
+          { label: "Previous", product: withPages[(position - 1 + withPages.length) % withPages.length] },
+          { label: "Next", product: withPages[(position + 1) % withPages.length] },
         ]
       : [];
 
-  // The label beside the piece: the facts a reviewer looks for first
+  // The facts a reviewer looks for first
   const facts: { label: string; value: ReactNode }[] = [
     { label: "Sector", value: project.sector },
     ...(page.humanReview ? [{ label: "Human checkpoint", value: "Built in" }] : []),
@@ -103,60 +111,69 @@ const ProductPage = () => {
       <StructuredData data={breadcrumbSchema} />
 
       <article className="text-body" style={hueStyle(index)}>
-        <header className="relative overflow-hidden">
-          <Backdrop />
-          <div aria-hidden="true" className="absolute inset-0 hue-glow pointer-events-none" />
-          <div className="relative max-w-6xl mx-auto px-4 pt-8 md:pt-12 pb-12 md:pb-16">
-            <nav className="font-mono text-xs uppercase tracking-widest text-muted mb-10" aria-label="Breadcrumb">
-              <Link to="/" className="inline-block py-1 hover:text-ink transition-colors">Home</Link>
-              <span className="mx-2" aria-hidden="true">/</span>
-              <Link to="/products" className="inline-block py-1 hover:text-ink transition-colors">Products</Link>
-              <span className="mx-2" aria-hidden="true">/</span>
-              <span className="text-body">{project.title}</span>
+        <header className="scheme-night relative overflow-hidden bg-paper -mt-16 pt-16">
+          <div aria-hidden="true" className="absolute inset-0 dot-grid pointer-events-none" />
+          <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[44rem] hue-glow pointer-events-none" />
+          <div aria-hidden="true" className="absolute inset-0 light-wash pointer-events-none" />
+          <div className="relative container-x pt-12 md:pt-16">
+            <nav aria-label="Breadcrumb" className="mb-10 md:mb-14">
+              <ol className="flex flex-wrap items-center gap-x-2 text-sm text-muted">
+                <li><Link to="/" className="inline-block py-1 hover:text-ink transition-colors">Home</Link></li>
+                <li aria-hidden="true" className="text-field">/</li>
+                <li><Link to="/products" className="inline-block py-1 hover:text-ink transition-colors">Products</Link></li>
+                <li aria-hidden="true" className="text-field">/</li>
+                <li aria-current="page" className="text-body">{project.title}</li>
+              </ol>
             </nav>
 
-            <div className="max-w-4xl min-w-0">
-                <p className="eyebrow mb-5">Product</p>
+            <div className="grid lg:grid-cols-12 gap-x-10 gap-y-12 lg:items-end">
+              <div className="lg:col-span-8 min-w-0">
+                <ProductMark project={project} size="lg" />
                 {/* overflow-wrap: anywhere so a one-word name like CodeProvenance fits a 320px screen */}
-                <h1 className="text-4xl sm:text-5xl lg:text-7xl font-display font-bold tracking-tight leading-[1.02] text-ink mb-6 [overflow-wrap:anywhere]">{project.title}</h1>
-                <p className="max-w-2xl text-xl md:text-2xl leading-snug text-body">{project.summary}</p>
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <BookingLink arrow className="key">Book a free consultation</BookingLink>
+                <h1 className="mt-8 h-page lg:text-7xl text-ink [overflow-wrap:anywhere]">{project.title}</h1>
+                <p className="mt-6 max-w-2xl text-xl md:text-2xl leading-snug text-body">{project.summary}</p>
+                <div className="mt-9 flex flex-wrap gap-3">
                   {project.liveUrl ? (
-                    <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="key-ghost">
+                    <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="key">
                       Try it live <Icon name="arrowUpRight" className="w-4 h-4" />
                       <span className="sr-only"> (opens {liveHost} in a new tab)</span>
                     </a>
                   ) : (
-                    <Link to={`/contact?topic=${page.slug}`} className="key-ghost">
-                      Ask for a demo
+                    <Link to={`/contact?topic=${page.slug}`} className="key">
+                      Ask for a demo <Icon name="arrowRight" className="w-4 h-4" />
                     </Link>
                   )}
+                  <BookingLink arrow className="key-ghost">Book a free consultation</BookingLink>
                 </div>
-                {project.disclaimer && <p className="mt-5 text-xs text-muted">{project.disclaimer}</p>}
+                {project.disclaimer && <p className="mt-5 text-sm text-muted">{project.disclaimer}</p>}
+              </div>
+
+              <dl className="lg:col-span-4 border-t border-rule">
+                {facts.map((fact) => (
+                  <div key={fact.label} className="flex items-baseline justify-between gap-6 py-3.5 border-b border-rule">
+                    <dt className="text-sm text-muted">{fact.label}</dt>
+                    <dd className="text-sm font-semibold text-ink text-right min-w-0">{fact.value}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
 
-            {/* The cover: the product's main screen, large; opens the lightbox */}
-            <figure className="mt-12 md:mt-16">
-              <div className="card p-2 sm:p-3">
-                <div className="rounded-xl border border-rule bg-glass overflow-hidden">
-                  <div className="flex items-center gap-3 px-4 py-2.5 border-b border-rule">
-                    <WindowDots />
-                    <p className="flex-1 min-w-0 truncate text-center text-xs font-semibold text-ink">{project.title}</p>
-                    <span aria-hidden="true" className="w-12 shrink-0" />
-                  </div>
+            {/* A product with a proof capture (a result with its evidence) opens on it, staged as on Home; any other
+                product shows its cover: the main screen, large, which opens the lightbox */}
+            {hasStage(project) ? (
+              <div className="mt-16 md:mt-20">
+                <HeroStage project={project} caption={false} />
+              </div>
+            ) : (
+              <figure className="mt-16 md:mt-20 animate-stage-in">
+                <div className="stage-tilt rounded-2xl border border-rule bg-surface p-2 sm:p-3">
                   {cover ? (
-                    <button type="button" onClick={() => setCurrent(coverIndex)} className="group relative block w-full aspect-[16/10] overflow-hidden focus-visible:outline-offset-[-4px]">
-                      <img
-                        src={cover.src}
-                        srcSet={cover.srcSet}
-                        sizes="(min-width: 1152px) 1100px, calc(100vw - 3rem)"
-                        width={1440}
-                        height={900}
-                        alt={cover.alt}
-                        fetchPriority="high"
-                        className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.01]"
-                      />
+                    <button
+                      type="button"
+                      onClick={() => setCurrent(coverIndex)}
+                      className="group relative block w-full text-left rounded-xl focus-visible:outline-offset-[-4px]"
+                    >
+                      <ProductCover project={project} priority sizes="(min-width: 1152px) 1100px, calc(100vw - 3rem)" />
                       <span className="sr-only">Enlarge screen</span>
                       <span
                         aria-hidden="true"
@@ -166,197 +183,168 @@ const ProductPage = () => {
                       </span>
                     </button>
                   ) : (
-                    <div className="relative aspect-[16/10]">
-                      <CaptureSlot title={project.title} className="absolute inset-0" />
-                    </div>
+                    <ProductCover project={project} wide priority sizes="(min-width: 1152px) 1100px, calc(100vw - 3rem)" />
                   )}
                 </div>
-              </div>
-              {cover && (
-                <figcaption className="mt-3 px-1 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                  <EdgeCode screen={coverIndex + 1} illustration={cover.illustration} />
-                  {cover.caption && <span className="text-sm text-body">{cover.caption}</span>}
-                </figcaption>
-              )}
-            </figure>
-
-            {/* The label beside the piece */}
-            <dl className={`mt-8 card grid divide-y md:divide-y-0 md:divide-x divide-rule ${factColumns[facts.length] ?? "md:grid-cols-4"}`}>
-              {facts.map((fact) => (
-                <div key={fact.label} className="min-w-0 px-5 py-4">
-                  <dt className="annun mb-1.5">{fact.label}</dt>
-                  <dd className="text-sm font-semibold text-ink">{fact.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </header>
-
-        <div className="border-t border-rule">
-          <div className="max-w-6xl mx-auto px-4">
-            {/* What it is */}
-            <section aria-labelledby="overview-title" className="grid lg:grid-cols-12 gap-6 py-16 md:py-20">
-              <div className="lg:col-span-4">
-                <p className="eyebrow mb-4">Overview</p>
-                <h2 id="overview-title" className="text-3xl md:text-4xl font-display font-bold tracking-tight text-ink">What it is</h2>
-              </div>
-              <div className="lg:col-span-8">
-                <p className="text-xl md:text-2xl leading-snug text-ink">{project.desc}</p>
-                {project.highlights.length > 0 && (
-                  <ul className={`mt-10 grid gap-4 ${project.highlights.length % 3 === 0 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
-                    {project.highlights.map((h) => (
-                      <li key={h} className="card p-5 sm:p-6">
-                        <span aria-hidden="true" className="block h-0.5 w-8 rounded-full bg-hue" />
-                        <p className="mt-4 font-display font-bold text-lg tracking-tight leading-snug text-ink">{h}</p>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            </section>
-
-            {/* Every screen: the proof that it exists */}
-            {showScreens && (
-              <section aria-labelledby="screens-title" className="py-16 md:py-20 border-t border-rule">
-                <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4 mb-10">
-                  <div>
-                    <p className="eyebrow mb-4">Screens</p>
-                    <h2 id="screens-title" className="text-3xl md:text-4xl font-display font-bold tracking-tight text-ink">Inside {project.title}</h2>
-                  </div>
-                  <p className="max-w-sm text-sm text-muted leading-relaxed">
-                    {shots.length === 0
-                      ? "Screen captures will be published here. They use demo data only."
-                      : hasIllustration
-                        ? "Drawn illustrations stand in until screen captures are published. Captures use demo data only."
-                        : "Captures use demo data only. Select a screen to see it full size."}
-                  </p>
-                </div>
-                <ScreenGallery project={project} onOpen={setCurrent} />
-              </section>
-            )}
-
-            {/* Results: the measured proof */}
-            {page.results && page.results.length > 0 && (
-              <section className="grid lg:grid-cols-12 gap-6 py-16 md:py-20 border-t border-rule">
-                <div className="lg:col-span-4">
-                  <p className="eyebrow mb-4">Results</p>
-                  <h2 className="text-3xl md:text-4xl font-display font-bold tracking-tight text-ink">Measured, not promised</h2>
-                </div>
-                <dl className={`lg:col-span-8 grid gap-4 ${page.results.length > 1 ? "sm:grid-cols-2" : ""}`}>
-                  {page.results.map((result) => (
-                    // Long values such as "21.3% → 2.3%" take the full width so they stay on one line
-                    <div key={result.label} className={`card p-6 md:p-8 flex flex-col-reverse ${result.value.length > 6 ? "sm:col-span-2" : ""}`}>
-                      <dt className="text-body mt-3 max-w-md">{result.label}</dt>
-                      <dd className="whitespace-nowrap text-4xl sm:text-6xl font-display font-bold tracking-tight text-ink"><ResultValue value={result.value} /></dd>
-                    </div>
-                  ))}
-                </dl>
-              </section>
-            )}
-
-            {/* Why we built it */}
-            {page.challenge && page.challenge.length > 0 && (
-              <section className="grid lg:grid-cols-12 gap-6 py-16 md:py-20 border-t border-rule">
-                <div className="lg:col-span-4">
-                  <p className="eyebrow mb-4">The problem</p>
-                  <h2 className="text-3xl md:text-4xl font-display font-bold tracking-tight text-ink">Why we built it</h2>
-                </div>
-                <div className="lg:col-span-8 space-y-5">
-                  {page.challenge.map((paragraph, idx) => (
-                    <p key={paragraph} className={idx === 0 ? "text-xl md:text-2xl leading-snug text-ink" : "text-lg leading-relaxed text-body"}>
-                      {paragraph}
-                    </p>
-                  ))}
-                </div>
-              </section>
-            )}
-
-            {/* How it works, step by step, ending where people check and decide */}
-            {((page.approach && page.approach.length > 0) || page.humanReview) && (
-              <section className="grid lg:grid-cols-12 gap-6 py-16 md:py-20 border-t border-rule">
-                <div className="lg:col-span-4">
-                  <p className="eyebrow mb-4">How it works</p>
-                  <h2 className="text-3xl md:text-4xl font-display font-bold tracking-tight text-ink">What it does</h2>
-                </div>
-                <div className="lg:col-span-8">
-                  {page.approach && page.approach.length > 0 && (
-                    <ol className="grid sm:grid-cols-2 gap-4">
-                      {page.approach.map((step, idx) => (
-                        <li key={step.title} className="card p-6">
-                          <span className="inline-flex w-9 h-9 items-center justify-center rounded-lg border border-rule bg-glass font-mono text-xs text-muted">
-                            {sysCode(idx)}
-                          </span>
-                          <h3 className="mt-4 font-display font-bold text-lg tracking-tight text-ink">{step.title}</h3>
-                          <p className="mt-2 text-sm text-body leading-relaxed">{step.text}</p>
-                        </li>
-                      ))}
-                    </ol>
-                  )}
-                  {page.humanReview && (
-                    <div className="mt-4 rounded-2xl border border-accent/40 bg-accent/5 p-6 md:p-8">
-                      <h3 className="annun text-accent mb-3">People decide</h3>
-                      <p className="text-lg md:text-xl leading-snug text-ink">{page.humanReview}</p>
-                    </div>
-                  )}
-                </div>
-              </section>
-            )}
-
-            {page.quote && (
-              <figure className="py-16 md:py-20 border-t border-rule">
-                <div className="card p-8 md:p-12 max-w-4xl">
-                  <blockquote className="text-2xl md:text-3xl leading-snug text-ink">“{page.quote.text}”</blockquote>
-                  <figcaption className="mt-6 annun">
-                    {page.quote.name}, {page.quote.role}
+                {cover && (
+                  <figcaption className="mt-4 px-1 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                    <EdgeCode screen={coverIndex + 1} illustration={cover.illustration} />
+                    {cover.caption && <span className="text-sm text-body">{cover.caption}</span>}
                   </figcaption>
-                </div>
+                )}
               </figure>
             )}
-
-            {/* The products either side of this one in the collection */}
-            {neighbours.length > 0 && (
-              <nav aria-labelledby="collection-title" className="py-16 md:py-20 border-t border-rule">
-                <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
-                  <h2 id="collection-title" className="text-3xl md:text-4xl font-display font-bold tracking-tight text-ink">More from the collection</h2>
-                  <Link to="/products" className="key-ghost">
-                    All products <Icon name="arrowRight" className="w-4 h-4" />
-                  </Link>
-                </div>
-                <ul className="grid sm:grid-cols-2 gap-4">
-                  {neighbours.map(({ label, icon, product }) => {
-                    const i = projects.indexOf(product);
-                    return (
-                      <li key={label}>
-                        <Link
-                          to={`/products/${product.productPage!.slug}`}
-                          style={hueStyle(i)}
-                          className="group card card-link relative h-full overflow-hidden p-6 sm:p-8 flex items-center hover:border-hue/50"
-                        >
-                          <span aria-hidden="true" className="absolute inset-0 hue-glow pointer-events-none" />
-                          <span className="relative min-w-0">
-                            <span className="annun inline-flex items-center gap-2">
-                              {icon === "arrowLeft" && <Icon name={icon} className="w-4 h-4" />}
-                              {label}
-                              {icon === "arrowRight" && <Icon name={icon} className="w-4 h-4" />}
-                            </span>
-                            <span className="block mt-2 text-2xl font-display font-bold tracking-tight text-ink group-hover:text-accent transition-colors [overflow-wrap:anywhere]">
-                              {product.title}
-                            </span>
-                            <span className="block mt-1.5 text-sm text-body leading-relaxed">{product.summary}</span>
-                          </span>
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </nav>
-            )}
-
-            {/* Call to action: the page's close */}
-            <PageCTA heading={`See ${project.title} in action`} topic={page.slug} procurement>
-              We'd be glad to walk you through it and talk about how it could work for your organization.
-            </PageCTA>
           </div>
+          <div className="h-16 md:h-24" />
+        </header>
+
+        <div className="container-x">
+          {/* What it is */}
+          <section aria-labelledby="overview-title" className="grid lg:grid-cols-12 gap-x-10 gap-y-8 section-tight">
+            <h2 id="overview-title" className="lg:col-span-4 h-sub text-ink" data-reveal>What it is</h2>
+            <div className="lg:col-span-8 min-w-0" data-reveal style={delay(80)}>
+              <p className="text-xl md:text-2xl leading-snug tracking-tight text-ink">{project.desc}</p>
+              {project.highlights.length > 0 && (
+                <ul className="mt-10 border-t border-rule">
+                  {project.highlights.map((h) => (
+                    <li key={h} className="flex items-center gap-4 py-4 border-b border-rule text-ink font-medium">
+                      <span aria-hidden="true" className="w-2 h-2 shrink-0 rounded-full bg-hue" />
+                      {h}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </section>
+
+          {/* Every screen: the proof that it exists */}
+          {showScreens && (
+            <section aria-labelledby="screens-title" className="section-tight border-t border-rule">
+              <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4 mb-12" data-reveal>
+                <h2 id="screens-title" className="h-sub text-ink">Inside {project.title}</h2>
+                <p className="max-w-sm text-sm text-muted leading-relaxed">
+                  {hasIllustration
+                    ? "Drawn illustrations stand in until screen captures are published. Captures use demo data only."
+                    : "Captures use demo data only. Select a screen to see it full size."}
+                </p>
+              </div>
+              <ScreenGallery project={project} onOpen={setCurrent} />
+            </section>
+          )}
+
+          {/* Results: the measured proof */}
+          {page.results && page.results.length > 0 && (
+            <Split title="Measured, not promised" id="results-title">
+              <dl className="border-t border-rule">
+                {page.results.map((result) => (
+                  <div key={result.label} className="flex flex-col-reverse gap-3 py-8 border-b border-rule">
+                    <dt className="text-lg text-body max-w-xl">{result.label}</dt>
+                    <dd className="whitespace-nowrap text-5xl sm:text-7xl font-display font-semibold tracking-[-0.04em] text-ink">
+                      <ResultValue value={result.value} />
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </Split>
+          )}
+
+          {/* Why we built it */}
+          {page.challenge && page.challenge.length > 0 && (
+            <Split title="Why we built it" id="challenge-title">
+              <div className="space-y-5 max-w-3xl">
+                {page.challenge.map((paragraph, idx) => (
+                  <p key={paragraph} className={idx === 0 ? "text-xl md:text-2xl leading-snug tracking-tight text-ink" : "text-lg leading-relaxed text-body"}>
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+            </Split>
+          )}
+
+          {/* How it works, step by step, ending where people check and decide */}
+          {((page.approach && page.approach.length > 0) || page.humanReview) && (
+            <Split title="How it works" id="approach-title">
+              {page.approach && page.approach.length > 0 && (
+                <ol className="grid sm:grid-cols-2 gap-x-10 border-t border-rule sm:border-t-0">
+                  {page.approach.map((step, idx) => (
+                    <li key={step.title} className="py-7 border-b border-rule sm:[&:nth-child(-n+2)]:border-t">
+                      <span className="font-mono text-xs text-muted">{sysCode(idx)}</span>
+                      <h3 className="mt-3 text-lg font-display font-semibold tracking-tight text-ink">{step.title}</h3>
+                      <p className="mt-2 text-body leading-relaxed">{step.text}</p>
+                    </li>
+                  ))}
+                </ol>
+              )}
+              {page.humanReview && (
+                <div className="mt-10 rounded-2xl border border-accent/40 bg-accent/5 p-6 md:p-8">
+                  <h3 className="annun text-accent">People decide</h3>
+                  <p className="mt-3 text-lg md:text-xl leading-snug text-ink">{page.humanReview}</p>
+                  {page.checkpoint && (
+                    <dl className="mt-6 grid sm:grid-cols-2 gap-x-8 gap-y-4 border-t border-accent/20 pt-6">
+                      <div>
+                        <dt className="annun text-computed">AI computes</dt>
+                        <dd className="mt-1.5 text-sm text-body leading-snug">{page.checkpoint.computes}</dd>
+                      </div>
+                      <div>
+                        <dt className="annun text-accent">People decide</dt>
+                        <dd className="mt-1.5 text-sm text-body leading-snug">{page.checkpoint.decides}</dd>
+                      </div>
+                    </dl>
+                  )}
+                </div>
+              )}
+            </Split>
+          )}
+
+          {page.quote && (
+            <figure className="section-tight border-t border-rule">
+              <blockquote className="max-w-4xl text-2xl md:text-4xl leading-snug tracking-tight text-ink">“{page.quote.text}”</blockquote>
+              <figcaption className="mt-6 text-sm text-muted">
+                {page.quote.name}, {page.quote.role}
+              </figcaption>
+            </figure>
+          )}
+
+          {/* The products either side of this one in the collection */}
+          {neighbours.length > 0 && (
+            <nav aria-labelledby="collection-title" className="section-tight border-t border-rule">
+              <div className="flex flex-wrap items-end justify-between gap-4 mb-10" data-reveal>
+                <h2 id="collection-title" className="h-sub text-ink">More from the collection</h2>
+                <Link to="/products" className="key-ghost">
+                  All products <Icon name="arrowRight" className="w-4 h-4" />
+                </Link>
+              </div>
+              <ul className="grid sm:grid-cols-2 gap-4">
+                {neighbours.map(({ label, product }) => (
+                  <li key={label} data-reveal>
+                    <Link
+                      to={productHref(product)}
+                      style={hueStyle(projects.indexOf(product))}
+                      className="group spotlight card card-link relative h-full overflow-hidden p-6 sm:p-8 flex items-start gap-5 hover:border-hue/50"
+                    >
+                      <ProductMark project={product} size="md" />
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-2xl font-display font-semibold tracking-tight text-ink [overflow-wrap:anywhere]">
+                          {product.title}
+                        </span>
+                        <span className="block mt-1.5 text-sm text-body leading-relaxed">{product.summary}</span>
+                      </span>
+                      <span className="shrink-0 self-center inline-flex items-center gap-1.5 text-sm text-muted group-hover:text-ink transition-colors">
+                        {label === "Previous" && <Icon name="arrowLeft" className="w-4 h-4 transition-transform group-hover:-translate-x-0.5" />}
+                        {label}
+                        {label === "Next" && <Icon name="arrowRight" className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
+
+          {/* Call to action: the page's close */}
+          <PageCTA heading={`See ${project.title} in action`} topic={page.slug} procurement>
+            We'd be glad to walk you through it and talk about how it could work for your organization.
+          </PageCTA>
         </div>
       </article>
 

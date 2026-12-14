@@ -1,3 +1,4 @@
+import type { CSSProperties, ReactNode } from "react";
 import { Link } from "react-router-dom";
 import Icon from "../components/Icon";
 import SEO from "../components/SEO";
@@ -6,8 +7,11 @@ import { serviceSchema } from "../data/schemas";
 import { buildServices, consultingService } from "../data/solutions";
 import BookingLink from "../components/BookingLink";
 import PageCTA from "../components/PageCTA";
-import Backdrop from "../components/Backdrop";
-import ServiceCard, { ConsultingCard } from "../components/ServiceCard";
+import PageHero from "../components/PageHero";
+import SectionHead from "../components/SectionHead";
+import ServiceRow, { ConsultingCard } from "../components/ServiceCard";
+
+const delay = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as CSSProperties;
 
 const educationSolutions = [
   ["AI-assisted grading", "Rubric-based marking for homework and paper exams, with AI suggestions that graders accept or override before any mark is released."],
@@ -37,6 +41,30 @@ const reasons = [
   ["Flexible engagements", "Begin with an assessment or pilot, then scale. NDAs are standard, and you retain control of your roadmap."],
 ];
 
+// A split section: the heading (and an optional note) in the left four columns, the content in the right eight
+const Split = ({ id, title, note, children, first = false }: { id: string; title: string; note?: ReactNode; children: ReactNode; first?: boolean }) => (
+  <section aria-labelledby={id} className={`${first ? "section" : "section-tight border-t border-rule"}`}>
+    <div className="container-x grid lg:grid-cols-12 gap-x-12 gap-y-8">
+      <div className="lg:col-span-4" data-reveal>
+        <h2 id={id} className="h-sub text-ink">{title}</h2>
+        {note && <p className="mt-4 text-body leading-relaxed">{note}</p>}
+      </div>
+      <div className="lg:col-span-8 min-w-0">{children}</div>
+    </div>
+  </section>
+);
+
+const Rows = ({ items }: { items: string[][] }) => (
+  <ul className="border-t border-rule">
+    {items.map(([title, desc]) => (
+      <li key={title} className="grid md:grid-cols-12 gap-x-8 gap-y-2 border-b border-rule py-6" data-reveal>
+        <h3 className="md:col-span-5 text-lg font-display font-semibold tracking-tight text-ink">{title}</h3>
+        <p className="md:col-span-7 text-body leading-relaxed">{desc}</p>
+      </li>
+    ))}
+  </ul>
+);
+
 const Services = () => (
   <>
     <SEO
@@ -48,134 +76,106 @@ const Services = () => (
     />
     <StructuredData data={serviceSchema} />
     <article className="text-body">
-      {/* Hero */}
-      <header className="relative overflow-hidden">
-        <Backdrop />
-        <div className="relative max-w-6xl mx-auto px-4 pt-12 md:pt-20 pb-16">
-          <div className="grid lg:grid-cols-12 gap-10 items-start">
-            <div className="lg:col-span-7">
-              <p className="eyebrow mb-5">Services</p>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold tracking-tight leading-[1.05] text-ink mb-6">Consulting & solutions</h1>
-              <p className="text-xl md:text-2xl leading-snug text-body">
-                We advise organizations on AI, then scope, build, launch and operate the solutions that make sense.
-              </p>
-            </div>
-            <div className="lg:col-span-5">
-              <p className="text-body leading-relaxed mb-8">
-                Our core expertise is in higher education, and we apply the same approach to civic services, finance and business.
-                Engagements can stop at advice, or carry on through development, integration with your systems and ongoing
-                support.
-              </p>
-              <div className="flex flex-wrap items-center gap-3">
-                <BookingLink arrow className="key">
-                  Book a free consultation
-                </BookingLink>
-                <Link to="/contact" className="key-ghost">
-                  Send us a message <span aria-hidden="true">→</span>
-                </Link>
-              </div>
-            </div>
-          </div>
+      <PageHero
+        title="Consulting & solutions"
+        lead="We advise organizations on AI, then scope, build, launch and operate the solutions that make sense."
+        aside={
+          <p className="text-lg text-body leading-relaxed lg:border-l lg:border-rule lg:pl-8">
+            Our core expertise is in higher education, and we apply the same approach to civic services, finance and business.
+            Engagements can stop at advice, or carry on through development, integration with your systems and ongoing
+            support.
+          </p>
+        }
+      >
+        <div className="flex flex-wrap items-center gap-3">
+          <BookingLink arrow className="key">Book a free consultation</BookingLink>
+          <Link to="/contact" className="key-ghost">
+            Send us a message <Icon name="arrowRight" className="w-4 h-4" />
+          </Link>
         </div>
-      </header>
+      </PageHero>
 
-      <div className="border-t border-rule">
-        <div className="max-w-6xl mx-auto px-4">
-          {/* Advice, then what we build */}
-          <section className="grid lg:grid-cols-12 gap-6 py-20">
-            <h2 className="lg:col-span-4 text-2xl md:text-3xl font-display font-bold tracking-tight text-ink">How we can help</h2>
-            <div className="lg:col-span-8 min-w-0">
-              <ConsultingCard service={consultingService} />
-            </div>
-            <h2 className="lg:col-span-4 mt-10 text-2xl md:text-3xl font-display font-bold tracking-tight text-ink">What we build</h2>
-            <ul className="lg:col-span-8 lg:mt-10 grid sm:grid-cols-2 gap-4">
-              {buildServices.map((item) => (
-                <li key={item.slug}>
-                  <ServiceCard service={item} />
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          {/* Education */}
-          <section className="grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
-            <div className="lg:col-span-4">
-              <h2 className="text-2xl md:text-3xl font-display font-bold tracking-tight text-ink mb-2">Core expertise</h2>
-              <p className="font-display font-bold text-base md:text-lg text-ink">Education solutions</p>
-            </div>
-            <div className="lg:col-span-8">
-              <p className="text-xl md:text-2xl leading-relaxed text-ink mb-10">
-                We have built our own grading, academic-integrity, exam and workload platforms for higher education. We can
-                adapt them to your institution or develop new solutions with your faculty and staff.
-              </p>
-              <dl className="grid sm:grid-cols-2 gap-4">
-                {educationSolutions.map(([title, desc]) => (
-                  <div key={title} className="card p-5">
-                    <dt className="font-display font-bold text-ink mb-1.5">{title}</dt>
-                    <dd className="text-sm text-body leading-relaxed">{desc}</dd>
-                  </div>
-                ))}
-              </dl>
-              <Link to="/products" className="key-ghost mt-8">
-                See our education products <Icon name="arrowRight" className="w-4 h-4" />
-              </Link>
-            </div>
-          </section>
-
-          {/* Other sectors */}
-          <section className="grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
-            <h2 className="lg:col-span-4 text-2xl md:text-3xl font-display font-bold tracking-tight text-ink">Other sectors we serve</h2>
-            <ul className="lg:col-span-8 grid md:grid-cols-3 gap-4">
-              {otherSectors.map(([title, desc]) => (
-                <li key={title} className="card p-6">
-                  <h3 className="font-display font-bold text-lg text-ink mb-2">{title}</h3>
-                  <p className="text-sm text-body leading-relaxed">{desc}</p>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          {/* Ways to work with us */}
-          <section className="grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
-            <div className="lg:col-span-4">
-              <h2 className="text-2xl md:text-3xl font-display font-bold tracking-tight text-ink mb-2">Ways to work with us</h2>
-              <p className="text-body">Begin with a focused engagement, evaluate the results, then decide on next steps.</p>
-            </div>
-            <ol className="lg:col-span-8 divide-y divide-rule">
-              {engagements.map(([title, tag, desc], idx) => (
-                <li key={title} className="grid sm:grid-cols-[4rem_1fr] gap-2 py-7 first:pt-0">
-                  <span className="font-mono text-xs text-muted sm:pt-1.5">{String(idx + 1).padStart(2, "0")}</span>
-                  <div>
-                    <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between gap-x-4 gap-y-1 mb-2">
-                      <h3 className="font-display font-bold text-lg text-ink">{title}</h3>
-                      <span className="annun">{tag}</span>
-                    </div>
-                    <p className="text-body leading-relaxed">{desc}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </section>
-
-          {/* Why work with us */}
-          <section className="grid lg:grid-cols-12 gap-6 py-20 border-t border-rule">
-            <h2 className="lg:col-span-4 text-2xl md:text-3xl font-display font-bold tracking-tight text-ink">Why work with us</h2>
-            <ul className="lg:col-span-8 grid md:grid-cols-3 gap-4">
-              {reasons.map(([title, desc]) => (
-                <li key={title} className="card p-6">
-                  <h3 className="font-display font-bold text-lg text-ink mb-2">{title}</h3>
-                  <p className="text-sm text-body leading-relaxed">{desc}</p>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          {/* Call to action */}
-          <PageCTA heading="Start with a free consultation" procurement>
-            We review your current processes and data, then identify where AI can deliver practical value and what it
-            would take.
-          </PageCTA>
+      {/* Advice first */}
+      <Split
+        id="help"
+        title="How we can help"
+        note="Advice when you are deciding what to do with AI, and engineering when you are ready to build."
+        first
+      >
+        <div data-reveal>
+          <ConsultingCard service={consultingService} />
         </div>
+      </Split>
+
+      {/* Then what we build, each based on a product we have already built */}
+      <Split id="build" title="What we build" note="Each build service is based on a product we have already built.">
+        <ul className="border-t border-rule" data-reveal>
+          {buildServices.map((item) => (
+            <ServiceRow key={item.slug} service={item} />
+          ))}
+        </ul>
+      </Split>
+
+      {/* Education */}
+      <Split id="education" title="Core expertise" note={<span className="font-semibold text-ink">Education solutions</span>}>
+        <p className="max-w-3xl text-xl md:text-2xl leading-snug tracking-[-0.01em] text-ink" data-reveal>
+          We have built our own grading, academic-integrity, exam and workload platforms for higher education. We can
+          adapt them to your institution or develop new solutions with your faculty and staff.
+        </p>
+        <dl className="mt-12 grid sm:grid-cols-2 gap-x-10 gap-y-8">
+          {educationSolutions.map(([title, desc], i) => (
+            <div key={title} className="border-t border-rule pt-6" data-reveal style={delay((i % 2) * 100)}>
+              <dt className="text-lg font-display font-semibold tracking-tight text-ink">{title}</dt>
+              <dd className="mt-2 text-body leading-relaxed">{desc}</dd>
+            </div>
+          ))}
+        </dl>
+        <Link to="/products" className="key-ghost mt-10">
+          See our education products <Icon name="arrowRight" className="w-4 h-4" />
+        </Link>
+      </Split>
+
+      {/* Other sectors */}
+      <Split id="sectors" title="Other sectors we serve">
+        <Rows items={otherSectors} />
+      </Split>
+
+      {/* Ways to work with us: a timeline, and the client decides at each stage */}
+      <section aria-labelledby="engagements" className="section border-t border-rule">
+        <div className="container-x">
+          <SectionHead id="engagements" title="Ways to work with us">
+            Begin with a focused engagement, evaluate the results, then decide on next steps.
+          </SectionHead>
+          <ol className="grid gap-y-10 md:grid-cols-4 md:gap-x-8" data-reveal>
+            {engagements.map(([title, tag, desc], i) => (
+              <li key={title} className="relative pl-10 md:pl-0 md:pt-12">
+                <span aria-hidden="true" className={`absolute left-0.5 top-1.5 md:left-0 md:top-0 w-3 h-3 rounded-full ring-4 ring-paper ${i === 0 ? "bg-accent" : "bg-field"}`} />
+                {i < engagements.length - 1 && (
+                  <span
+                    aria-hidden="true"
+                    className="trace absolute bg-rule left-[7px] top-7 -bottom-9 w-px md:left-6 md:right-[-2rem] md:top-[5px] md:bottom-auto md:w-auto md:h-px"
+                    style={delay(200 + i * 250)}
+                  />
+                )}
+                <p className="font-mono text-xs text-muted">{tag}</p>
+                <h3 className="mt-2 text-lg font-display font-semibold tracking-tight text-ink">{title}</h3>
+                <p className="mt-2 text-sm text-body leading-relaxed">{desc}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Why work with us */}
+      <Split id="why" title="Why work with us">
+        <Rows items={reasons} />
+      </Split>
+
+      <div className="container-x">
+        <PageCTA heading="Start with a free consultation" procurement>
+          We review your current processes and data, then identify where AI can deliver practical value and what it
+          would take.
+        </PageCTA>
       </div>
     </article>
   </>

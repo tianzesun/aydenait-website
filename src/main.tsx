@@ -3,11 +3,11 @@ import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import { Analytics } from "@vercel/analytics/react";
 import App from "./App";
-// Atkinson Hyperlegible Next (Braille Institute, designed for legibility) sets text and, heavy and tight, headings;
-// self-hosted, font-sans and font-display in tailwind.config.js
-import "@fontsource-variable/atkinson-hyperlegible-next";
-// B612 Mono (labels, codes, status): font-mono in tailwind.config.js
-import "@fontsource/b612-mono/latin-400.css";
+// Mona Sans (variable weight) sets text and, semibold and tight, headings; self-hosted, font-sans and font-display in
+// tailwind.config.js
+import "@fontsource-variable/mona-sans/wght.css";
+// Geist Mono (data, codes, captions): font-mono in tailwind.config.js
+import "@fontsource-variable/geist-mono/wght.css";
 import "./index.css";
 
 const app = (

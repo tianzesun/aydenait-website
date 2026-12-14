@@ -23,7 +23,7 @@ const ThemeSwitch = ({ className = "" }: { className?: string }) => {
     const next: Theme = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", next);
     // Keep the browser UI colour in step (values match --c-paper in src/index.css)
-    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", next === "dark" ? "#06080D" : "#F6F7FA"));
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", next === "dark" ? "#08090B" : "#FAFAFA"));
     try {
       localStorage.setItem("theme", next);
     } catch {

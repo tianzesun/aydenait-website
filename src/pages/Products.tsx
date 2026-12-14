@@ -2,16 +2,25 @@ import { Link } from "react-router-dom";
 import SEO from "../components/SEO";
 import { projects, TOTAL_SYSTEMS } from "../data/projects";
 import PageCTA from "../components/PageCTA";
+import PageHero from "../components/PageHero";
 import BookingLink from "../components/BookingLink";
-import Backdrop from "../components/Backdrop";
-import ProductCarousel from "../components/ProductCarousel";
-import ProductCard from "../components/ProductCard";
-import { hueStyle } from "../lib/systems";
+import Icon from "../components/Icon";
+import ProductExplorer from "../components/ProductExplorer";
+import { FeaturedProduct } from "../components/ProductStage";
+import SectionHead from "../components/SectionHead";
+import { sectors } from "../lib/systems";
 
 const reserved = Math.max(0, TOTAL_SYSTEMS - projects.length);
 
-// The collection: the carousel first (one product at a time, arrows to browse, the cover opens the product
-// page), then the catalogue of every product at a glance, with places held for products still to be published.
+// What every product in the collection shares, whatever its sector
+const standard = [
+  { title: "Checkable results", desc: "Answers show their sources and scores show their reasons, so every result can be checked and defended." },
+  { title: "A person decides", desc: "Each product has a clear point where a person reviews the result before it counts, or keeps every decision with the people using it." },
+  { title: "Built to run", desc: "Designed, built and supported in-house, with documentation and knowledge transfer, in the cloud or on premises." },
+];
+
+// The collection: the featured product first, then every product in the explorer (filter by sector, select one to
+// preview it), then what every product shares. Built entirely from src/data/projects.ts.
 const Products = () => (
   <>
     <SEO
@@ -23,74 +32,84 @@ const Products = () => (
     />
 
     <article className="text-body">
-      <header className="relative overflow-hidden">
-        <Backdrop />
-        <div className="relative max-w-6xl mx-auto px-4 pt-12 md:pt-20 pb-10 md:pb-14">
-          <div className="grid lg:grid-cols-12 gap-10 items-end">
-            <div className="lg:col-span-7 min-w-0">
-              <p className="eyebrow mb-5">The collection</p>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold tracking-tight leading-[1.05] text-ink mb-6">Our products</h1>
-              <p className="text-xl md:text-2xl leading-snug text-body">AI products designed, built and supported by AydenAIT.</p>
-            </div>
-            <div className="lg:col-span-5 min-w-0">
-              <p className="text-body leading-relaxed mb-8">
-                {projects.length} products for higher education, civic services and financial services, each keeping a person
-                in charge of the decisions that matter. Browse with the arrows, or open a product to see how it works.
-              </p>
-              <div className="flex flex-wrap gap-3">
-                <BookingLink arrow className="key">Book a free consultation</BookingLink>
-                <Link to="/services" className="key-ghost">
-                  Explore services <span aria-hidden="true">→</span>
-                </Link>
+      <PageHero
+        title="Products"
+        lead="A growing collection of AI products, designed, built and supported by AydenAIT."
+        aside={
+          <dl className="border-t border-rule">
+            {sectors.map((sector) => (
+              <div key={sector} className="flex items-baseline justify-between gap-6 py-3.5 border-b border-rule">
+                <dt className="text-body">{sector}</dt>
+                <dd className="font-mono text-sm text-ink">{projects.filter((p) => p.sector === sector).length}</dd>
               </div>
+            ))}
+            <div className="flex items-baseline justify-between gap-6 py-3.5">
+              <dt className="font-semibold text-ink">Products in the collection</dt>
+              <dd className="font-mono text-sm text-ink">{projects.length}</dd>
             </div>
+          </dl>
+        }
+      >
+        <div className="flex flex-wrap gap-3">
+          <a href="#collection" className="key">
+            Explore the collection <Icon name="arrowRight" className="w-4 h-4 rotate-90" />
+          </a>
+          <BookingLink arrow className="key-ghost">Book a free consultation</BookingLink>
+        </div>
+      </PageHero>
+
+      {/* The featured product, continuing the night stage */}
+      <section aria-label="Featured product" className="scheme-night relative overflow-hidden bg-paper section-tight pb-24 md:pb-32">
+        <div className="relative container-x">
+          <FeaturedProduct />
+        </div>
+      </section>
+
+      {/* Every product, by sector */}
+      <section id="collection" aria-labelledby="collection-title" className="scroll-mt-20 section">
+        <div className="container-x">
+          <SectionHead id="collection-title" title="The collection">
+            Filter by sector and choose a product to preview it, or open its page to see how it works and where people
+            decide.
+          </SectionHead>
+          <div data-reveal>
+            <ProductExplorer filterable idPrefix="catalogue" />
           </div>
+          {reserved > 0 && (
+            <p className="mt-12 border-t border-rule pt-8 text-body">
+              <span className="font-semibold text-ink">More to come.</span> {reserved === 1 ? "One more product we have built" : `${reserved} more products we have built`} will
+              be shown here once {reserved === 1 ? "it is" : "they are"} ready to publish.
+            </p>
+          )}
         </div>
-        <div className="relative max-w-6xl mx-auto px-4 pb-16 md:pb-20">
-          <ProductCarousel label="Our products" />
-        </div>
-      </header>
+      </section>
 
-      <div className="border-t border-rule">
-        <div className="max-w-6xl mx-auto px-4">
-          {/* Every product at a glance */}
-          <section aria-labelledby="catalogue-title" className="py-16 md:py-20">
-            <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
-              <div>
-                <p className="eyebrow mb-4">Catalogue</p>
-                <h2 id="catalogue-title" className="text-3xl md:text-4xl font-display font-bold tracking-tight text-ink">Every product at a glance</h2>
-              </div>
-              <p className="annun">
-                <span className="text-ink">{String(projects.length).padStart(2, "0")}</span> products
-              </p>
-            </div>
-            <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {projects.map((project) => (
-                <li key={project.title}>
-                  <ProductCard project={project} />
-                </li>
-              ))}
-              {/* Places held for products still to be published */}
-              {Array.from({ length: reserved }, (_, k) => (
-                <li
-                  key={`reserved-${k}`}
-                  style={hueStyle(projects.length + k)}
-                  className="rounded-2xl border border-dashed border-rule p-5 sm:p-6 flex flex-col min-h-72"
-                >
-                  <p className="mt-auto text-xl font-display font-bold tracking-tight text-ink">
-                    Next in the collection
-                  </p>
-                  <p className="mt-2 text-sm text-body leading-relaxed">A product we have built, shown here once it is ready to publish.</p>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <PageCTA heading="Want to see it in action?" procurement>
-            We would be pleased to demonstrate these products, explain how they were built, and discuss what a similar
-            project could look like for your organization.
-          </PageCTA>
+      {/* What every product shares */}
+      <section aria-labelledby="standard-title" className="section border-t border-rule">
+        <div className="container-x">
+          <SectionHead id="standard-title" title="One standard across the collection">
+            Different sectors, the same way of working: the system does the calculations; people make the decisions.
+          </SectionHead>
+          <ul className="grid md:grid-cols-3 gap-x-10 gap-y-10">
+            {standard.map((item) => (
+              <li key={item.title} className="border-t border-rule pt-7" data-reveal>
+                <h3 className="text-xl font-display font-semibold tracking-tight text-ink">{item.title}</h3>
+                <p className="mt-3 text-body leading-relaxed">{item.desc}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-14 text-body">
+            Need something the collection doesn't cover?{" "}
+            <Link to="/services" className="link">See how we build custom AI solutions</Link>.
+          </p>
         </div>
+      </section>
+
+      <div className="container-x">
+        <PageCTA heading="Want to see it in action?" procurement>
+          We would be pleased to demonstrate these products, explain how they were built, and discuss what a similar
+          project could look like for your organization.
+        </PageCTA>
       </div>
     </article>
   </>

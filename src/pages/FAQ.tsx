@@ -5,6 +5,7 @@ import StructuredData from "../components/StructuredData";
 import { faqGroups, faqs } from "../data/faqs";
 import PageCTA from "../components/PageCTA";
 import Icon from "../components/Icon";
+import PageHero from "../components/PageHero";
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -45,84 +46,83 @@ const FAQ = () => {
       />
       <StructuredData data={faqSchema} />
       <article className="text-body">
-        <header className="max-w-6xl mx-auto px-4 pt-12 md:pt-20 pb-12">
-          <p className="eyebrow mb-5">FAQ</p>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold tracking-tight leading-[1.05] text-ink mb-6">Frequently asked questions</h1>
-          <p className="text-xl md:text-2xl leading-snug text-body max-w-3xl">
-            How we work, what projects cost and take, and how we handle your data.
-          </p>
-        </header>
+        <PageHero
+          title="Frequently asked questions"
+          lead="How we work, what projects cost and take, and how we handle your data."
+        />
 
-        <div className="border-t border-rule">
-          <div className="max-w-6xl mx-auto px-4">
-            <div className="grid lg:grid-cols-12 gap-x-6 py-14">
-              {/* Topics: sticky beside the questions on large screens */}
-              <nav aria-label="FAQ topics" className="lg:col-span-3 mb-10 lg:mb-0">
-                <div className="lg:sticky lg:top-28">
-                  <p className="annun mb-3">Topics</p>
-                  <ul className="flex flex-wrap gap-x-5 gap-y-1 lg:block lg:space-y-1 text-sm">
-                    {faqGroups.map((g) => (
-                      <li key={g.title}>
-                        <a href={`#${slug(g.title)}`} className="block py-1 text-body hover:text-ink transition-colors">{g.title}</a>
-                      </li>
-                    ))}
-                  </ul>
-                  <button
-                    type="button"
-                    onClick={() => setOpen(allOpen ? new Set() : new Set(faqs.map((f) => f.id)))}
-                    className="mt-4 py-1 text-sm font-semibold text-accent hover:text-accent-strong transition-colors"
-                  >
-                    {allOpen ? "Collapse all" : "Expand all"}
-                  </button>
-                </div>
-              </nav>
-
-              <div className="lg:col-span-8 lg:col-start-5 space-y-14">
-                {faqGroups.map((group) => (
-                  <section key={group.title} id={slug(group.title)} aria-labelledby={`${slug(group.title)}-heading`} className="scroll-mt-28">
-                    <h2 id={`${slug(group.title)}-heading`} className="text-2xl md:text-3xl font-display font-bold tracking-tight text-ink mb-4">{group.title}</h2>
-                    <ul className="space-y-2">
-                      {group.items.map((f) => {
-                        const isOpen = open.has(f.id);
-                        return (
-                          <li key={f.id} id={f.id} className="scroll-mt-28 card px-5">
-                            <h3>
-                              <button
-                                type="button"
-                                className="group w-full grid grid-cols-[1fr_auto] gap-4 py-5 text-left font-display font-bold text-base md:text-lg text-ink hover:text-accent transition-colors"
-                                aria-expanded={isOpen}
-                                aria-controls={`${f.id}-answer`}
-                                onClick={() => toggle(f.id)}
-                              >
-                                <span>{f.q}</span>
-                                <span className="inline-flex w-7 h-7 items-center justify-center rounded-full border border-rule text-muted group-hover:text-accent group-hover:border-field transition-colors">
-                                  <Icon name={isOpen ? "minus" : "plus"} className="w-4 h-4" />
-                                </span>
-                              </button>
-                            </h3>
-                            {/* Always rendered (hidden when closed) so answers are in the prerendered HTML for search and find-in-page */}
-                            <div id={`${f.id}-answer`} hidden={!isOpen} className="pb-6 pr-10 text-body leading-relaxed max-w-[68ch]">
-                              <p>{f.a}</p>
-                              {f.more && (
-                                <Link to={f.more.to} className="inline-flex items-center gap-1.5 mt-3 text-sm font-semibold text-accent hover:text-accent-strong transition-colors">
-                                  {f.more.label} <Icon name="arrowRight" className="w-4 h-4" />
-                                </Link>
-                              )}
-                            </div>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </section>
+        <div className="container-x grid lg:grid-cols-12 gap-x-12 section-tight">
+          {/* Topics: sticky beside the questions on large screens, a row of pills above them on small ones */}
+          <nav aria-label="FAQ topics" className="lg:col-span-3 mb-12 lg:mb-0">
+            <div className="lg:sticky lg:top-28">
+              <p className="hidden lg:block text-sm text-muted mb-3">Topics</p>
+              <ul className="flex flex-wrap gap-2 lg:block lg:space-y-0.5 lg:border-l lg:border-rule">
+                {faqGroups.map((g) => (
+                  <li key={g.title}>
+                    <a
+                      href={`#${slug(g.title)}`}
+                      className="block px-3.5 py-1.5 rounded-full border border-rule text-sm text-body hover:text-ink hover:border-field transition-colors lg:rounded-none lg:border-0 lg:-ml-px lg:border-l lg:border-transparent lg:pl-4 lg:hover:border-ink"
+                    >
+                      {g.title}
+                    </a>
+                  </li>
                 ))}
-              </div>
+              </ul>
+              <button
+                type="button"
+                onClick={() => setOpen(allOpen ? new Set() : new Set(faqs.map((f) => f.id)))}
+                className="mt-5 lg:ml-4 action"
+              >
+                {allOpen ? "Collapse all" : "Expand all"}
+              </button>
             </div>
+          </nav>
 
-            {/* Call to action */}
-            <PageCTA heading="Still have questions?">
-              Book a complimentary consultation or send us a message. We reply within one business day.
-            </PageCTA>
+          <div className="lg:col-span-8 lg:col-start-5 min-w-0 space-y-16 md:space-y-20">
+            {faqGroups.map((group) => (
+              <section key={group.title} id={slug(group.title)} aria-labelledby={`${slug(group.title)}-heading`} className="scroll-mt-28">
+                <h2 id={`${slug(group.title)}-heading`} className="h-sub text-ink">{group.title}</h2>
+                <ul className="mt-6 border-t border-rule">
+                  {group.items.map((f) => {
+                    const isOpen = open.has(f.id);
+                    return (
+                      <li key={f.id} id={f.id} className="scroll-mt-28 border-b border-rule">
+                        <h3>
+                          <button
+                            type="button"
+                            className="group w-full grid grid-cols-[1fr_auto] items-start gap-6 py-6 text-left text-lg font-display font-semibold tracking-tight text-ink"
+                            aria-expanded={isOpen}
+                            aria-controls={`${f.id}-answer`}
+                            onClick={() => toggle(f.id)}
+                          >
+                            <span>{f.q}</span>
+                            <span className="inline-flex w-7 h-7 items-center justify-center rounded-full border border-rule text-muted group-hover:text-ink group-hover:border-field transition-colors">
+                              <Icon name={isOpen ? "minus" : "plus"} className="w-4 h-4" />
+                            </span>
+                          </button>
+                        </h3>
+                        {/* Always rendered (hidden when closed) so answers are in the prerendered HTML for search and find-in-page */}
+                        <div id={`${f.id}-answer`} hidden={!isOpen} className="-mt-1 pb-7 sm:pr-12 text-body leading-relaxed max-w-[68ch]">
+                          <p>{f.a}</p>
+                          {f.more && (
+                            <Link to={f.more.to} className="mt-4 action">
+                              {f.more.label} <Icon name="arrowRight" className="w-4 h-4" />
+                            </Link>
+                          )}
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            ))}
           </div>
+        </div>
+
+        <div className="container-x">
+          <PageCTA heading="Still have questions?">
+            Book a complimentary consultation or send us a message. We reply within one business day.
+          </PageCTA>
         </div>
       </article>
     </>
