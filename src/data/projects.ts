@@ -138,12 +138,20 @@ export const projects: Project[] = [
   {
     // From the DeepRubric repo (PRODUCT.md, routes and services). Grades homework and paper exams; the programming
     // autograder is planned, not built. AI is opt-in and only suggests. No measured figures exist.
+    // Captures are from the app with its demo accounts (Alice Student, Dr. Jane Professor); no real names or photos.
     title: "DeepRubric",
     glyph: "rubric",
     sector: "Higher education",
     summary: "Rubric-based grading for homework and paper exams, where AI suggests marks and the teaching team decides.",
     desc: "Professors build the rubric, students hand in work as a PDF or phone photos, and scanned exam pages are sorted to the right student and question on their own. Graders mark one question at a time while AI suggests marks, answer groups and feedback for them to accept or override. It is built to run on the university's own servers, storage and AI model, so student work stays in-house.",
     highlights: ["AI suggests, people decide", "Homework and paper exams in one course", "Built to keep student work in-house"],
+    screenshots: [
+      { src: "/projects/deeprubric-overview-1440.webp", srcSet: "/projects/deeprubric-overview-800.webp 800w, /projects/deeprubric-overview-1440.webp 1440w", alt: "DeepRubric course overview for a professor: one student who may need support and why, based on missing work, late submissions and low grades, with buttons to open students or draft outreach emails, plus open submissions, regrade requests, grade distribution and what is due in the next two weeks", label: "Course overview", caption: "The course at a glance: who may need support, and what to look at next" },
+      { src: "/projects/deeprubric-insights-1440.webp", srcSet: "/projects/deeprubric-insights-800.webp 800w, /projects/deeprubric-insights-1440.webp 1440w", alt: "Course insights: course average, submissions received, share graded and at-risk students, notes on what stands out, the grade distribution, each assignment's submissions and average, and the students flagged for follow-up", label: "Insights", caption: "How the course is going, and what stands out" },
+      { src: "/projects/deeprubric-gradebook-1440.webp", srcSet: "/projects/deeprubric-gradebook-800.webp 800w, /projects/deeprubric-gradebook-1440.webp 1440w", alt: "Gradebook: each student's average and mark on every assignment, with filters for at-risk students, a button to message them, CSV export and open regrade requests", label: "Gradebook", caption: "Gradebook, with regrade requests underneath" },
+      { src: "/projects/deeprubric-settings-1440.webp", srcSet: "/projects/deeprubric-settings-800.webp 800w, /projects/deeprubric-settings-1440.webp 1440w", alt: "Course settings: course details managed by administrators, copying from another course, archiving, enrolment and what students see, with tabs for grading, submissions, AI and integrity, accessibility and notifications", label: "Course settings", caption: "Course settings, including what AI may do" },
+      { src: "/projects/deeprubric-compliance-1440.webp", srcSet: "/projects/deeprubric-compliance-800.webp 800w, /projects/deeprubric-compliance-1440.webp 1440w", alt: "Administrator compliance page: privacy settings and five retention policies, each saying how long a kind of record is kept while active and after completion, and what a retention run does with it", label: "Compliance", caption: "Retention policies for every kind of record" },
+    ],
     productPage: {
       slug: "deeprubric",
       challenge: [
