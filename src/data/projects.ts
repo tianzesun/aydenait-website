@@ -61,30 +61,37 @@ export const TOTAL_SYSTEMS = 9;
 
 export const projects: Project[] = [
   {
-    // From the cms-workload repo (README, docs/PRD.md, routes and services). Workload maths is deterministic rules;
-    // the AI features (policy reading, assistant) are optional and off until an admin sets a provider. No measured figures.
+    // From the cms-workload repo (README, docs/PRD.md, routes and services) and the AWMS product site. Workload maths
+    // is deterministic rules; the AI features (policy reading, assistant) are optional and off until an admin sets a
+    // provider. No measured figures. Captures are from the app with faculty names and the photo replaced by fictional ones.
     title: "Faculty Workload Management System",
     glyph: "workload",
     sector: "Higher education",
-    summary: "Course assignments, workload calculation and year-end sign-off for academic departments.",
-    desc: "Built for a department covering Computer Science, Mathematics and Statistics, it replaces the workload spreadsheet with one system. Course data comes in from the registrar's system, workload is calculated from the department's published policy, and each year closes with a statement that faculty acknowledge and the chair signs off.",
-    highlights: ["Course assignments and term planning", "Policy-based workload calculations", "Year-end statements and sign-off"],
+    summary: "Workload policy applied the same way to every faculty member, from course assignments to year-end sign-off.",
+    desc: "It replaces the department's workload spreadsheet with one system. The workload policy and collective agreement become versioned, readable rules; course data comes in from the registrar's system; and Fall, Winter and Summer roll up into one annual figure for each faculty member, with every line explained. Each year closes with a statement that faculty acknowledge and the chair signs off.",
+    highlights: ["Policy as readable, versioned rules", "Every total explained line by line", "Year-end statements and sign-off"],
     screenshots: [
-      { src: "/projects/mock/faculty-workload.svg", alt: "Illustrative mock-up of Faculty Workload Management System (sample data, not a real screen): term planning: a faculty workload table with load bars against the department norm, and a policy-check panel of three flags waiting for the chair", caption: "Term planning: workload against the department norm", illustration: true },
+      { src: "/projects/faculty-workload-faculty-1440.webp", srcSet: "/projects/faculty-workload-faculty-800.webp 800w, /projects/faculty-workload-faculty-1440.webp 1440w", alt: "Faculty Workload Management System: one faculty member's annual workload (fictional name), with totals for teaching, service, supervision, releases, research and adjustments, a load bar against the expected load, the enrolment bonuses applied by policy and a two-year rolling window", caption: "One faculty member's year, with the policy effects behind it" },
+      { src: "/projects/faculty-workload-calculation-1440.webp", srcSet: "/projects/faculty-workload-calculation-800.webp 800w, /projects/faculty-workload-calculation-1440.webp 1440w", alt: "Workload calculation window: the term total written as teaching plus policy, each course section and each large-enrolment bonus listed as its own line, and the annual capacity used so far", caption: "Every total broken down line by line" },
+      { src: "/projects/faculty-workload-dashboard-1440.webp", srcSet: "/projects/faculty-workload-dashboard-800.webp 800w, /projects/faculty-workload-dashboard-1440.webp 1440w", alt: "Workload summary dashboard: the term's progress from registrar data to term lock in eight steps, an overload alert, counts of items needing attention, section assignment progress and a list of faculty eligible for leave (fictional names)", caption: "The term at a glance, from data sync to term lock" },
+      { src: "/projects/faculty-workload-reports-1440.webp", srcSet: "/projects/faculty-workload-reports-800.webp 800w, /projects/faculty-workload-reports-1440.webp 1440w", alt: "Reports and analytics: department totals for faculty, sections and average workload, a workload trend chart, the split of faculty who are underloaded, balanced or overloaded, faculty by discipline and a list of overloaded faculty (fictional names)", caption: "Department reports by term and discipline" },
+      { src: "/projects/faculty-workload-history-1440.webp", srcSet: "/projects/faculty-workload-history-800.webp 800w, /projects/faculty-workload-history-1440.webp 1440w", alt: "Academic history window for one faculty member (fictional name): appointment details and a bar chart of annual workload for two academic years", caption: "Workload history across academic years" },
+      { src: "/projects/faculty-workload-settings-1440.webp", srcSet: "/projects/faculty-workload-settings-800.webp 800w, /projects/faculty-workload-settings-1440.webp 1440w", alt: "Settings: recalculate workload for an academic year, and the department's overload, underload and default workload thresholds in FCE per year", caption: "Department thresholds, and recalculation that leaves locked terms alone" },
     ],
     productPage: {
       slug: "faculty-workload",
       challenge: [
         "Every term, academic departments have to assign courses, record service roles, releases and supervision, and keep each faculty member's load in line with workload policy.",
-        "When that work lives in a spreadsheet copied from term to term, formulas are hard to check, policy is applied a little differently by each person, and there is no record of who changed what. Disagreements are settled by email, and the official numbers don't always change.",
+        "When that work lives in a spreadsheet copied from term to term, formulas are hard to check, enrolment bonuses and course releases are applied a little differently by each person, and there is no record of who changed what. Judged one term at a time, someone with a release or a heavy Winter term looks over- or underloaded. Disagreements are settled by email, and the official numbers don't always change.",
       ],
       approach: [
-        { title: "Course data stays in step", text: "Courses, sections and enrolment sync from the registrar's system as read-only data, so nothing is retyped and nothing is written back." },
-        { title: "Assign and plan", text: "Staff assign instructors to sections, split co-taught courses and try staffing options in what-if scenarios. Every save is checked against term locks, splits, leave and overload rules." },
-        { title: "Policy as readable rules", text: "The department's workload policy is written as rules, versioned for each term and tried in a simulator before it is published. Every total shows the line-by-line breakdown behind it." },
+        { title: "Course data stays in step", text: "Courses, sections and enrolment sync from the registrar's system as read-only data, or come in from a spreadsheet, so nothing is retyped and nothing is written back." },
+        { title: "Policy as readable rules", text: "The workload policy and collective agreement are written as rules that say when they apply and what they add or remove, using enrolment, rank, FTE, role and release history. Rules are versioned for each term, so past years keep their own, and a simulator shows who a change affects before it is published." },
+        { title: "Assign and plan", text: "Staff assign instructors to sections, split co-taught courses and try staffing options in what-if scenarios. Every save is checked against the person's annual load, term locks, leave and overload rules." },
+        { title: "One annual figure, explained", text: "Teaching, service, supervision, releases, leave and credits combine into one annual figure for each person. Releases and leave lower the target rather than counting as work, and every total opens to the line-by-line breakdown behind it." },
         { title: "Approvals and term lock", text: "Assignments move from draft to submitted to approved, and only approved work counts. When a term is final, the chair locks it and its figures are kept as a snapshot." },
-        { title: "Year-end sign-off", text: "Faculty see their own statement line by line and acknowledge it or flag the item they disagree with. The year can't be signed off while a problem is open." },
-        { title: "Reports and letters", text: "Staff produce the dean's office report, teaching letters in PDF or Word, and data exports, and every change is recorded in an audit log." },
+        { title: "Year-end sign-off", text: "Each faculty member gets a statement of their year and acknowledges it or flags the exact line they disagree with. Staff correct it and say what changed. The chair can't sign off while a problem is open, and later changes become a new revision with the earlier ones kept." },
+        { title: "Reports and letters", text: "Staff produce the dean's office report, teaching letters in PDF or Word, and data exports, and every publication, sign-off and change is recorded in an audit log." },
       ],
       humanReview: "The system calculates; people decide. Workload totals come from the department's own published rules, assignments need the chair's approval, and each faculty member reviews their own statement before the year is signed off. When AI is switched on, staff check every rule it reads from a policy document before saving it.",
       checkpoint: { computes: "When switched on, reads a policy document into draft workload rules and answers staff questions about the department's data.", decides: "Staff review and save every rule; assignments, approvals and sign-off stay with the department." },
