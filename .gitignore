@@ -30,3 +30,6 @@ dist-ssr
 
 # Impeccable per-developer settings
 .impeccable/config.local.json
+
+# Original screenshots with real names (edited copies are in public/projects/)
+/cms-workload/
