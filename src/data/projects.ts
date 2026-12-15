@@ -100,6 +100,7 @@ export const projects: Project[] = [
   {
     // From the CodeProvenance repo (README, docs/BENCHMARK_WORK.md, docs/HUMAN_FP_BASELINE.md, the fusion model file).
     // AI-authorship screening is off by default and modest outside its training data, so it is presented as optional.
+    // Captures are from the app; its working name in two lines of screen text was changed to CodeProvenance.
     title: "CodeProvenance",
     glyph: "provenance",
     sector: "Higher education",
@@ -107,7 +108,11 @@ export const projects: Project[] = [
     desc: "Built for programming courses at colleges and universities. It compares every pair of submissions in a class, ranks the pairs worth a closer look and shows faculty why each one scored as it did. A flagged case becomes a per-student evidence file with follow-up questions, ready for the institution's integrity process.",
     highlights: ["Eight similarity signals combined by a learned model", "An explanation behind every score", "Evidence file and follow-up questions for each case"],
     screenshots: [
-      { src: "/projects/mock/codeprovenance.svg", alt: "Illustrative mock-up of CodeProvenance (sample data, not a real screen): ranked similarity cases, two submissions side by side with matching structure highlighted, the signal scores, and the instructor decision still pending", caption: "Ranked cases with the evidence side by side", illustration: true },
+      { src: "/projects/codeprovenance-evidence-1440.webp", srcSet: "/projects/codeprovenance-evidence-800.webp 800w, /projects/codeprovenance-evidence-1440.webp 1440w", alt: "CodeProvenance pair review: two files compared, with the verdict, similarity score and cohort rank, a review status and a button to open a case, and matching code blocks shown side by side with an explanation of why each block matched", caption: "Matching blocks side by side, with why each one scored" },
+      { src: "/projects/codeprovenance-results-1440.webp", srcSet: "/projects/codeprovenance-results-800.webp 800w, /projects/codeprovenance-results-1440.webp 1440w", alt: "Assignment results: totals of submissions and of high, medium and low similarity checks, and a table of checks ranked by highest similarity, with risk level, high-risk pairs and review status", caption: "Checks ranked by highest similarity, with what still needs review" },
+      { src: "/projects/codeprovenance-dashboard-1440.webp", srcSet: "/projects/codeprovenance-dashboard-800.webp 800w, /projects/codeprovenance-dashboard-1440.webp 1440w", alt: "Professor workspace: start a new check or open the latest result, counts of checks and flagged pairs to review, the most recent finished check and recent checks", caption: "The professor's workspace: start a check, see what needs review" },
+      { src: "/projects/codeprovenance-upload-1440.webp", srcSet: "/projects/codeprovenance-upload-800.webp 800w, /projects/codeprovenance-upload-1440.webp 1440w", alt: "Upload page: choose the course and assignment, then drop in student submissions and, optionally, starter code to leave out of the comparison", caption: "Upload submissions, and starter code to set aside" },
+      { src: "/projects/codeprovenance-analytics-1440.webp", srcSet: "/projects/codeprovenance-analytics-800.webp 800w, /projects/codeprovenance-analytics-1440.webp 1440w", alt: "Department integrity overview: total cases, repeat patterns and the high-risk trend, notes on where flagged cases cluster, and charts of cases by course and risk over terms", caption: "Department view of where cases cluster" },
     ],
     productPage: {
       slug: "codeprovenance",
@@ -312,13 +317,20 @@ export const projects: Project[] = [
   },
   {
     // From the product's own README and PRODUCT.md. It has no AI component, so no computes/decides checkpoint, and
-    // no usage figures or pilot results exist yet, so no results. Screenshots still to come (its page shows slots).
+    // no usage figures or pilot results exist yet, so no results. Captures are from the portal; the test account's
+    // name on the dashboard was replaced with a fictional one.
     title: "TA Onboarding & Training",
     glyph: "path",
     sector: "Higher education",
     summary: "Onboarding, training and day-to-day support for teaching assistants, in one place.",
     desc: "Built for academic departments that welcome new teaching assistants every term. Each TA gets a guided path from accepting the offer to the end of term, their assigned training, and answers to \"who do I ask?\" and \"can I decide this?\" without chasing anyone by email. Department staff run all of the content themselves.",
     highlights: ["Five-stage onboarding checklist with saved progress", "Assigned training and a printable training record", "Contacts, question routing and step-by-step guidance"],
+    screenshots: [
+      { src: "/projects/ta-onboarding-dashboard-1440.webp", srcSet: "/projects/ta-onboarding-dashboard-800.webp 800w, /projects/ta-onboarding-dashboard-1440.webp 1440w", alt: "TA Onboarding & Training dashboard for a fictional TA: a welcome banner with overall progress, counts of tasks completed, required tasks left, the current stage and required training, the five-stage roadmap with progress bars, and the next required tasks", caption: "The TA's dashboard: progress, the roadmap and what to do next" },
+      { src: "/projects/ta-onboarding-roadmap-1440.webp", srcSet: "/projects/ta-onboarding-roadmap-800.webp 800w, /projects/ta-onboarding-roadmap-1440.webp 1440w", alt: "Getting Started roadmap: the TA's path drawn as a road through five stages, with the first two stages complete, the third marked as where the TA is, and its required tasks listed with time estimates", caption: "Five stages, from accepting the position to the end of term" },
+      { src: "/projects/ta-onboarding-training-1440.webp", srcSet: "/projects/ta-onboarding-training-800.webp 800w, /projects/ta-onboarding-training-1440.webp 1440w", alt: "My Training page: the share of required training complete, counts of assigned, required, completed and remaining modules, a link to print the training record, and training modules with their status, format and length", caption: "Assigned training, with progress and a printable record" },
+      { src: "/projects/ta-onboarding-support-1440.webp", srcSet: "/projects/ta-onboarding-support-800.webp 800w, /projects/ta-onboarding-support-1440.webp 1440w", alt: "Support Requests page: a form to send a request by topic, with guidance not to include a Social Insurance Number or banking details, and a panel saying who to ask about the course and about IT accounts", caption: "Support requests, and who to ask about what" },
+    ],
     productPage: {
       slug: "ta-onboarding",
       challenge: [
