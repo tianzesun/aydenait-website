@@ -227,7 +227,7 @@ const ProductPage = () => {
                     : "Captures use demo data only. Select a screen to see it full size."}
                 </p>
               </div>
-              <ScreenGallery project={project} onOpen={setCurrent} />
+              <ScreenGallery project={project} onOpen={setCurrent} coverShown={!hasStage(project) && coverIndex >= 0} />
             </section>
           )}
 
