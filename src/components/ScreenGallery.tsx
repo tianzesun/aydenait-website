@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import type { Project } from "../data/projects";
 import { sysCode } from "../lib/systems";
 import Icon from "./Icon";
@@ -8,9 +8,10 @@ type Shot = NonNullable<Project["screenshots"]>[number];
 
 const deviceLabel = (shot: Shot) => (shot.device === "phone" ? "Phone" : undefined);
 
-// The product page's screen gallery: every capture, desktop screens first (the first one full width when they
-// don't pair up), then phone screens in device frames. Each opens the lightbox. Captions carry the edge code
-// (screen number, Demo data or Illustration) so it is always clear what a visitor is looking at.
+// The product page's screen gallery: every capture, desktop screens first, then phone screens in device frames.
+// Each opens the lightbox. Captions carry the edge code (screen number, Demo data or Illustration) so it is always
+// clear what a visitor is looking at. Three or more desktop screens become a tour (ScreenTour); one or two sit in
+// a grid (the first full width when they don't pair up).
 export const ScreenGallery = ({ project, onOpen }: { project: Project; onOpen: (shot: number) => void }) => {
   const shots = (project.screenshots ?? []).map((shot, i) => ({ shot, i }));
   const phones = shots.filter(({ shot }) => shot.device === "phone");
@@ -25,30 +26,18 @@ export const ScreenGallery = ({ project, onOpen }: { project: Project; onOpen: (
 
   return (
     <div className="space-y-10 md:space-y-14">
-      {desktopCount > 0 && (
+      {desktopCount >= 3 && <ScreenTour shots={desktop} onOpen={onOpen} />}
+
+      {desktopCount > 0 && desktopCount < 3 && (
         <ul className="grid sm:grid-cols-2 gap-4 md:gap-6">
           {desktop.map(({ shot, i }, k) => (
             <li key={shot.src} className={firstWide && k === 0 ? "sm:col-span-2" : ""}>
               <figure>
-                <button
-                  type="button"
-                  onClick={() => onOpen(i)}
-                  className="group relative block w-full rounded-2xl border border-rule bg-surface p-2 sm:p-3 text-left transition-colors hover:border-hue/50"
-                >
-                  <span className="relative block aspect-[16/10] overflow-hidden rounded-xl border border-rule bg-glass">
-                    <img
-                      src={shot.src}
-                      srcSet={shot.srcSet}
-                      sizes={firstWide && k === 0 ? "(min-width: 1152px) 1100px, calc(100vw - 3rem)" : "(min-width: 1152px) 540px, (min-width: 640px) 46vw, calc(100vw - 3rem)"}
-                      width={1440}
-                      height={900}
-                      alt={shot.alt}
-                      loading="lazy"
-                      className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]"
-                    />
-                  </span>
-                  <EnlargeBadge />
-                </button>
+                <DesktopFrame
+                  shot={shot}
+                  onOpen={() => onOpen(i)}
+                  sizes={firstWide && k === 0 ? "(min-width: 1152px) 1100px, calc(100vw - 3rem)" : "(min-width: 1152px) 540px, (min-width: 640px) 46vw, calc(100vw - 3rem)"}
+                />
                 <Caption shot={shot} screen={i + 1} />
               </figure>
             </li>
@@ -85,6 +74,140 @@ export const ScreenGallery = ({ project, onOpen }: { project: Project; onOpen: (
         </ul>
       )}
     </div>
+  );
+};
+
+type Indexed = { shot: Shot; i: number };
+
+// A desktop capture in its frame: a button that opens the lightbox
+const DesktopFrame = ({ shot, onOpen, sizes }: { shot: Shot; onOpen: () => void; sizes: string }) => (
+  <button
+    type="button"
+    onClick={onOpen}
+    className="group relative block w-full rounded-2xl border border-rule bg-surface p-2 sm:p-3 text-left transition-colors hover:border-hue/50"
+  >
+    <span className="relative block aspect-[16/10] overflow-hidden rounded-xl border border-rule bg-glass">
+      <img
+        src={shot.src}
+        srcSet={shot.srcSet}
+        sizes={sizes}
+        width={1440}
+        height={900}
+        alt={shot.alt}
+        loading="lazy"
+        className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]"
+      />
+    </span>
+    <EnlargeBadge />
+  </button>
+);
+
+// Three or more desktop screens, as a tour. From 1024px: the screens listed by caption on the left (tabs: pointer
+// hover, click, or the arrow keys select one) and the selected screen large on the right, which opens the
+// lightbox. Every screen is stacked in the one frame and cross-fades, so switching never waits on a download.
+// Below 1024px: one framed screen per card in a row that scrolls sideways and snaps.
+const ScreenTour = ({ shots, onOpen }: { shots: Indexed[]; onOpen: (shot: number) => void }) => {
+  const [selected, setSelected] = useState(0);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const hoverTimer = useRef<number>(0);
+  const current = shots[selected];
+
+  const choose = (k: number, focus = false) => {
+    setSelected(k);
+    if (focus) tabRefs.current[k]?.focus();
+  };
+  const onKeyDown = (e: KeyboardEvent) => {
+    const keys: Record<string, number> = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+    if (e.key in keys) {
+      e.preventDefault();
+      choose((selected + keys[e.key] + shots.length) % shots.length, true);
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      choose(0, true);
+    } else if (e.key === "End") {
+      e.preventDefault();
+      choose(shots.length - 1, true);
+    }
+  };
+  const onHover = (k: number) => {
+    window.clearTimeout(hoverTimer.current);
+    hoverTimer.current = window.setTimeout(() => setSelected(k), 70);
+  };
+
+  return (
+    <>
+      <div className="hidden lg:grid grid-cols-12 gap-10 xl:gap-14 items-start">
+        <div role="tablist" aria-orientation="vertical" aria-label="Screens" className="col-span-4 min-w-0 border-t border-rule" onKeyDown={onKeyDown}>
+          {shots.map(({ shot, i }, k) => {
+            const on = k === selected;
+            return (
+              <button
+                key={shot.src}
+                ref={(el) => {
+                  tabRefs.current[k] = el;
+                }}
+                type="button"
+                role="tab"
+                id={`screen-tab-${k}`}
+                aria-selected={on}
+                aria-controls="screen-panel"
+                tabIndex={on ? 0 : -1}
+                onClick={() => choose(k)}
+                onPointerEnter={(e) => e.pointerType === "mouse" && onHover(k)}
+                onPointerLeave={() => window.clearTimeout(hoverTimer.current)}
+                className="group w-full flex items-baseline gap-4 py-4 border-b border-rule text-left"
+              >
+                <span className={`font-mono text-xs shrink-0 transition-colors ${on ? "text-ink" : "text-muted"}`}>{String(i + 1).padStart(2, "0")}</span>
+                <span className={`min-w-0 flex-1 text-[15px] leading-snug transition-colors ${on ? "text-ink font-medium" : "text-muted group-hover:text-ink"}`}>
+                  {shot.caption ?? `Screen ${i + 1}`}
+                </span>
+                <span aria-hidden="true" className={`w-1.5 h-1.5 shrink-0 self-center rounded-full transition-colors ${on ? "bg-hue" : "bg-transparent"}`} />
+              </button>
+            );
+          })}
+        </div>
+
+        <figure id="screen-panel" role="tabpanel" aria-labelledby={`screen-tab-${selected}`} className="col-span-8 min-w-0">
+          <button
+            type="button"
+            onClick={() => onOpen(current.i)}
+            className="group relative block w-full rounded-2xl border border-rule bg-surface p-3 text-left transition-colors hover:border-hue/50"
+          >
+            <span className="relative block aspect-[16/10] overflow-hidden rounded-xl border border-rule bg-glass">
+              {shots.map(({ shot }, k) => (
+                <img
+                  key={shot.src}
+                  src={shot.src}
+                  srcSet={shot.srcSet}
+                  sizes="(min-width: 1152px) 740px, 64vw"
+                  width={1440}
+                  height={900}
+                  alt={k === selected ? shot.alt : ""}
+                  aria-hidden={k === selected ? undefined : true}
+                  loading="lazy"
+                  className={`absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-500 ease-out ${k === selected ? "opacity-100" : "opacity-0"}`}
+                />
+              ))}
+            </span>
+            <EnlargeBadge />
+          </button>
+          <figcaption className="mt-3 px-1">
+            <EdgeCode screen={current.i + 1} device={deviceLabel(current.shot)} illustration={current.shot.illustration} />
+          </figcaption>
+        </figure>
+      </div>
+
+      <ul aria-label="Screens" className="lg:hidden flex gap-4 overflow-x-auto snap-x snap-mandatory no-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 pb-2 scroll-px-4 sm:scroll-px-6">
+        {shots.map(({ shot, i }) => (
+          <li key={shot.src} className="snap-start shrink-0 w-[86%] sm:w-[62%]">
+            <figure>
+              <DesktopFrame shot={shot} onOpen={() => onOpen(i)} sizes="(min-width: 640px) 60vw, 84vw" />
+              <Caption shot={shot} screen={i + 1} />
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </>
   );
 };
 
