@@ -10,9 +10,14 @@ const deviceLabel = (shot: Shot) => (shot.device === "phone" ? "Phone" : undefin
 
 // The product page's screen gallery: every capture, desktop screens first, then phone screens in device frames.
 // Each opens the lightbox. Captions carry the edge code (screen number, Demo data or Illustration) so it is always
-// clear what a visitor is looking at. Three or more desktop screens become a tour (ScreenTour); one or two sit in
-// a grid (the first full width when they don't pair up).
-export const ScreenGallery = ({ project, onOpen }: { project: Project; onOpen: (shot: number) => void }) => {
+// clear what a visitor is looking at. Three or more desktop screens become a tour (ScreenTour, without the cover
+// when the hero shows it); one or two sit in a grid (the first full width when they don't pair up).
+export const ScreenGallery = ({ project, onOpen, coverShown = false }: {
+  project: Project;
+  onOpen: (shot: number) => void;
+  // The page's hero already shows the first desktop capture large, so a tour leaves it out
+  coverShown?: boolean;
+}) => {
   const shots = (project.screenshots ?? []).map((shot, i) => ({ shot, i }));
   const phones = shots.filter(({ shot }) => shot.device === "phone");
   // A lone desktop capture is already the page's cover; with a full set of phone screens it isn't shown again
@@ -26,7 +31,7 @@ export const ScreenGallery = ({ project, onOpen }: { project: Project; onOpen: (
 
   return (
     <div className="space-y-10 md:space-y-14">
-      {desktopCount >= 3 && <ScreenTour shots={desktop} onOpen={onOpen} />}
+      {desktopCount >= 3 && <ScreenTour shots={coverShown ? desktop.slice(1) : desktop} onOpen={onOpen} />}
 
       {desktopCount > 0 && desktopCount < 3 && (
         <ul className="grid sm:grid-cols-2 gap-4 md:gap-6">
@@ -102,14 +107,13 @@ const DesktopFrame = ({ shot, onOpen, sizes }: { shot: Shot; onOpen: () => void;
   </button>
 );
 
-// Three or more desktop screens, as a tour. From 1024px: the screens listed by caption on the left (tabs: pointer
-// hover, click, or the arrow keys select one) and the selected screen large on the right, which opens the
-// lightbox. Every screen is stacked in the one frame and cross-fades, so switching never waits on a download.
-// Below 1024px: one framed screen per card in a row that scrolls sideways and snaps.
+// Three or more desktop screens, as a tour: a row of short pill tabs (click or the arrow keys select one) over the
+// selected screen at the full content width, which opens the lightbox, with its edge code and caption beneath.
+// Every screen is stacked in the one frame and cross-fades, so switching never waits on a download. On phones the
+// tab row scrolls sideways.
 const ScreenTour = ({ shots, onOpen }: { shots: Indexed[]; onOpen: (shot: number) => void }) => {
   const [selected, setSelected] = useState(0);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const hoverTimer = useRef<number>(0);
   const current = shots[selected];
 
   const choose = (k: number, focus = false) => {
@@ -117,7 +121,7 @@ const ScreenTour = ({ shots, onOpen }: { shots: Indexed[]; onOpen: (shot: number
     if (focus) tabRefs.current[k]?.focus();
   };
   const onKeyDown = (e: KeyboardEvent) => {
-    const keys: Record<string, number> = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+    const keys: Record<string, number> = { ArrowRight: 1, ArrowLeft: -1 };
     if (e.key in keys) {
       e.preventDefault();
       choose((selected + keys[e.key] + shots.length) % shots.length, true);
@@ -129,85 +133,70 @@ const ScreenTour = ({ shots, onOpen }: { shots: Indexed[]; onOpen: (shot: number
       choose(shots.length - 1, true);
     }
   };
-  const onHover = (k: number) => {
-    window.clearTimeout(hoverTimer.current);
-    hoverTimer.current = window.setTimeout(() => setSelected(k), 70);
-  };
 
   return (
-    <>
-      <div className="hidden lg:grid grid-cols-12 gap-10 xl:gap-14 items-start">
-        <div role="tablist" aria-orientation="vertical" aria-label="Screens" className="col-span-4 min-w-0 border-t border-rule" onKeyDown={onKeyDown}>
-          {shots.map(({ shot, i }, k) => {
-            const on = k === selected;
-            return (
-              <button
-                key={shot.src}
-                ref={(el) => {
-                  tabRefs.current[k] = el;
-                }}
-                type="button"
-                role="tab"
-                id={`screen-tab-${k}`}
-                aria-selected={on}
-                aria-controls="screen-panel"
-                tabIndex={on ? 0 : -1}
-                onClick={() => choose(k)}
-                onPointerEnter={(e) => e.pointerType === "mouse" && onHover(k)}
-                onPointerLeave={() => window.clearTimeout(hoverTimer.current)}
-                className="group w-full flex items-baseline gap-4 py-4 border-b border-rule text-left"
-              >
-                <span className={`font-mono text-xs shrink-0 transition-colors ${on ? "text-ink" : "text-muted"}`}>{String(i + 1).padStart(2, "0")}</span>
-                <span className={`min-w-0 flex-1 text-[15px] leading-snug transition-colors ${on ? "text-ink font-medium" : "text-muted group-hover:text-ink"}`}>
-                  {shot.caption ?? `Screen ${i + 1}`}
-                </span>
-                <span aria-hidden="true" className={`w-1.5 h-1.5 shrink-0 self-center rounded-full transition-colors ${on ? "bg-hue" : "bg-transparent"}`} />
-              </button>
-            );
-          })}
-        </div>
-
-        <figure id="screen-panel" role="tabpanel" aria-labelledby={`screen-tab-${selected}`} className="col-span-8 min-w-0">
-          <button
-            type="button"
-            onClick={() => onOpen(current.i)}
-            className="group relative block w-full rounded-2xl border border-rule bg-surface p-3 text-left transition-colors hover:border-hue/50"
-          >
-            <span className="relative block aspect-[16/10] overflow-hidden rounded-xl border border-rule bg-glass">
-              {shots.map(({ shot }, k) => (
-                <img
-                  key={shot.src}
-                  src={shot.src}
-                  srcSet={shot.srcSet}
-                  sizes="(min-width: 1152px) 740px, 64vw"
-                  width={1440}
-                  height={900}
-                  alt={k === selected ? shot.alt : ""}
-                  aria-hidden={k === selected ? undefined : true}
-                  loading="lazy"
-                  className={`absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-500 ease-out ${k === selected ? "opacity-100" : "opacity-0"}`}
-                />
-              ))}
-            </span>
-            <EnlargeBadge />
-          </button>
-          <figcaption className="mt-3 px-1">
-            <EdgeCode screen={current.i + 1} device={deviceLabel(current.shot)} illustration={current.shot.illustration} />
-          </figcaption>
-        </figure>
+    <div>
+      <div
+        role="tablist"
+        aria-label="Screens"
+        onKeyDown={onKeyDown}
+        className="flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap"
+      >
+        {shots.map(({ shot }, k) => {
+          const on = k === selected;
+          return (
+            <button
+              key={shot.src}
+              ref={(el) => {
+                tabRefs.current[k] = el;
+              }}
+              type="button"
+              role="tab"
+              id={`screen-tab-${k}`}
+              aria-selected={on}
+              aria-controls="screen-panel"
+              tabIndex={on ? 0 : -1}
+              onClick={() => choose(k)}
+              className={`shrink-0 rounded-full border px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors ${
+                on ? "border-ink bg-ink text-paper" : "border-rule text-body hover:border-field hover:text-ink"
+              }`}
+            >
+              {shot.label ?? shot.caption ?? `Screen ${k + 1}`}
+            </button>
+          );
+        })}
       </div>
 
-      <ul aria-label="Screens" className="lg:hidden flex gap-4 overflow-x-auto snap-x snap-mandatory no-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 pb-2 scroll-px-4 sm:scroll-px-6">
-        {shots.map(({ shot, i }) => (
-          <li key={shot.src} className="snap-start shrink-0 w-[86%] sm:w-[62%]">
-            <figure>
-              <DesktopFrame shot={shot} onOpen={() => onOpen(i)} sizes="(min-width: 640px) 60vw, 84vw" />
-              <Caption shot={shot} screen={i + 1} />
-            </figure>
-          </li>
-        ))}
-      </ul>
-    </>
+      <figure id="screen-panel" role="tabpanel" aria-labelledby={`screen-tab-${selected}`} className="mt-6 md:mt-8">
+        <button
+          type="button"
+          onClick={() => onOpen(current.i)}
+          className="group relative block w-full rounded-2xl border border-rule bg-surface p-2 sm:p-3 text-left transition-colors hover:border-hue/50"
+        >
+          <span className="relative block aspect-[16/10] overflow-hidden rounded-xl border border-rule bg-glass">
+            {shots.map(({ shot }, k) => (
+              <img
+                key={shot.src}
+                src={shot.src}
+                srcSet={shot.srcSet}
+                sizes="(min-width: 1152px) 1100px, calc(100vw - 3rem)"
+                width={1440}
+                height={900}
+                alt={k === selected ? shot.alt : ""}
+                aria-hidden={k === selected ? undefined : true}
+                loading="lazy"
+                className={`absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-500 ease-out ${k === selected ? "opacity-100" : "opacity-0"}`}
+              />
+            ))}
+          </span>
+          <EnlargeBadge />
+        </button>
+        <figcaption className="mt-4 px-1 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+          <EdgeCode screen={current.i + 1} device={deviceLabel(current.shot)} illustration={current.shot.illustration} />
+          {current.shot.caption && <span className="text-sm text-body">{current.shot.caption}</span>}
+        </figcaption>
+      </figure>
+    </div>
   );
 };
 
