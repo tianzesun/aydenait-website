@@ -8,7 +8,8 @@ export type Project = {
   title: string;
   // The product's mark (ProductMark), in order of preference: its own app icon (`logo`, WebP in public/projects/,
   // supplied by the product team), a drawn symbol of what it does (`glyph`, src/components/ProductGlyph.tsx), or a
-  // two-letter monogram, derived from the title unless set in `mark`
+  // two-letter monogram, derived from the title unless set in `mark`. The `glyph` also picks the artwork on the
+  // product's cover (src/components/CoverArt.tsx); without one the cover sets the monogram large.
   logo?: { src: string; srcSet?: string };
   glyph?: GlyphName;
   mark?: string;
@@ -206,6 +207,8 @@ export const projects: Project[] = [
     // From the HeyMarkham-website repo (README, PRODUCT.md, release notes). Keep claims to what a release note or
     // the app supports, and keep the independence disclaimer wherever the product appears.
     title: "Hey Markham",
+    // The cover artwork; the app icon (logo) stays its mark
+    glyph: "answer",
     logo: { src: "/projects/hey-markham-icon-96.webp", srcSet: "/projects/hey-markham-icon-96.webp 96w, /projects/hey-markham-icon-192.webp 192w" },
     sector: "Civic services",
     summary: "A city life assistant: residents ask by voice or text, and it answers from official city information, with its sources.",

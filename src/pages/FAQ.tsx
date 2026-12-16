@@ -61,7 +61,7 @@ const FAQ = () => {
                   <li key={g.title}>
                     <a
                       href={`#${slug(g.title)}`}
-                      className="block px-3.5 py-1.5 rounded-full border border-rule text-sm text-body hover:text-ink hover:border-field transition-colors lg:rounded-none lg:border-0 lg:-ml-px lg:border-l lg:border-transparent lg:pl-4 lg:hover:border-ink"
+                      className="block px-3.5 py-1.5 rounded-[2px] border border-rule text-sm text-body hover:text-ink hover:border-field transition-colors lg:rounded-none lg:border-0 lg:-ml-px lg:border-l lg:border-transparent lg:pl-4 lg:hover:border-ink"
                     >
                       {g.title}
                     </a>
@@ -96,7 +96,7 @@ const FAQ = () => {
                             onClick={() => toggle(f.id)}
                           >
                             <span>{f.q}</span>
-                            <span className="inline-flex w-7 h-7 items-center justify-center rounded-full border border-rule text-muted group-hover:text-ink group-hover:border-field transition-colors">
+                            <span className="inline-flex w-7 h-7 items-center justify-center rounded-[2px] border border-rule text-muted group-hover:text-ink group-hover:border-field transition-colors">
                               <Icon name={isOpen ? "minus" : "plus"} className="w-4 h-4" />
                             </span>
                           </button>

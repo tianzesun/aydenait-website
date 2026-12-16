@@ -16,7 +16,7 @@ const ProcurementLinks = ({ className = "" }: { className?: string }) => (
       <Link
         key={l.to}
         to={l.to}
-        className="inline-flex items-center gap-1.5 rounded-full border border-rule px-3.5 py-1.5 text-sm font-medium text-body hover:border-field hover:text-ink transition-colors"
+        className="inline-flex items-center gap-1.5 rounded-[2px] border border-rule px-3.5 py-1.5 text-sm font-medium text-body hover:border-field hover:text-ink transition-colors"
       >
         {l.label} <Icon name="arrowRight" className="w-3.5 h-3.5 text-muted" />
       </Link>

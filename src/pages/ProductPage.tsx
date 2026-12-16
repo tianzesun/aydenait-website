@@ -10,6 +10,7 @@ import ResultValue from "../components/ResultValue";
 import PageCTA from "../components/PageCTA";
 import ProductCover from "../components/ProductCover";
 import ProductMark from "../components/ProductMark";
+import Cover from "../components/Cover";
 import { EdgeCode } from "../components/SystemParts";
 import { Lightbox, ScreenGallery } from "../components/ScreenGallery";
 import { HeroStage } from "../components/ProductStage";
@@ -26,8 +27,8 @@ const Split = ({ title, id, children }: { title: string; id: string; children: R
   </section>
 );
 
-// The page for each product in the collection (any project with a productPage entry in src/data/projects.ts), set in
-// the product's own hue: on the night stage its mark, name, summary and facts, then its cover screen; then what it
+// The page for each product in the collection (any project with a productPage entry in src/data/projects.ts): its
+// jacket (the cover beside the flap: name, description, the way in and the facts), then its main screen as a plate; then what it
 // is, every screen (with a lightbox), results, why we built it and how it works when they have been supplied, where
 // people decide, and the products either side of it in the collection. Sections without data are left out.
 const ProductPage = () => {
@@ -111,103 +112,104 @@ const ProductPage = () => {
       <StructuredData data={breadcrumbSchema} />
 
       <article className="text-body" style={hueStyle(index)}>
-        <header className="scheme-night relative overflow-hidden bg-paper -mt-16 pt-16">
-          <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[44rem] hue-glow pointer-events-none" />
-          <div aria-hidden="true" className="absolute inset-0 light-wash pointer-events-none" />
-          <div className="relative container-x pt-12 md:pt-16">
-            <nav aria-label="Breadcrumb" className="mb-10 md:mb-14">
-              <ol className="flex flex-wrap items-center gap-x-2 text-sm text-muted">
-                <li><Link to="/" className="inline-block py-1 hover:text-ink transition-colors">Home</Link></li>
-                <li aria-hidden="true" className="text-field">/</li>
-                <li><Link to="/products" className="inline-block py-1 hover:text-ink transition-colors">Products</Link></li>
-                <li aria-hidden="true" className="text-field">/</li>
-                <li aria-current="page" className="text-body">{project.title}</li>
-              </ol>
-            </nav>
+        {/* The jacket: the product's cover beside its flap (name, description, the way in and the facts) */}
+        <header className="container-wide pt-8 md:pt-12">
+          <nav aria-label="Breadcrumb" className="mb-8 md:mb-12">
+            <ol className="flex flex-wrap items-center gap-x-2 text-sm text-muted">
+              <li><Link to="/" className="inline-block py-1 hover:text-ink transition-colors">Home</Link></li>
+              <li aria-hidden="true" className="text-field">/</li>
+              <li><Link to="/products" className="inline-block py-1 hover:text-ink transition-colors">Products</Link></li>
+              <li aria-hidden="true" className="text-field">/</li>
+              <li aria-current="page" className="text-body">{project.title}</li>
+            </ol>
+          </nav>
 
-            <div className="grid lg:grid-cols-12 gap-x-10 gap-y-12 lg:items-end">
-              <div className="lg:col-span-8 min-w-0">
-                <ProductMark project={project} size="lg" />
-                {/* overflow-wrap: anywhere so a one-word name like CodeProvenance fits a 320px screen */}
-                <h1 className="mt-8 h-page lg:text-7xl text-ink [overflow-wrap:anywhere]">{project.title}</h1>
-                <p className="mt-6 max-w-2xl text-xl md:text-2xl leading-snug text-body">{project.summary}</p>
-                <div className="mt-9 flex flex-wrap gap-3">
-                  {project.liveUrl ? (
-                    <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="key">
-                      Try it live <Icon name="arrowUpRight" className="w-4 h-4" />
-                      <span className="sr-only"> (opens {liveHost} in a new tab)</span>
-                    </a>
-                  ) : (
-                    <Link to={`/contact?topic=${page.slug}`} className="key">
-                      Ask for a demo <Icon name="arrowRight" className="w-4 h-4" />
-                    </Link>
-                  )}
-                  <BookingLink arrow className="key-ghost">Book a free consultation</BookingLink>
-                </div>
-                {project.disclaimer && <p className="mt-5 text-sm text-muted">{project.disclaimer}</p>}
+          {/* The spread: front cover and flap share their edges, joined at a fold. The flap is printed on the cover's
+              stock (Day lighting pinned), so the jacket reads as one object in both themes. On phones the cover
+              comes first, smaller, with the flap under it. */}
+          <div className="flex flex-col lg:grid lg:grid-cols-[minmax(0,34rem)_minmax(0,1fr)] lg:items-stretch">
+            <div className="min-w-0 lg:order-2 scheme-day bg-stock rounded-[2px] ring-1 ring-inset ring-stock-ink/10 lg:rounded-l-none lg:border-l lg:border-stock-ink/15 px-6 py-8 sm:px-10 sm:py-10 lg:px-12 xl:px-16 lg:py-12 flex flex-col">
+              {/* overflow-wrap: anywhere so a one-word name like CodeProvenance fits a 320px screen */}
+              <h1 className="h-page lg:text-6xl text-ink [overflow-wrap:anywhere]">{project.title}</h1>
+              <p className="mt-6 text-lg md:text-xl leading-relaxed text-body max-w-2xl">{project.desc}</p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                {project.liveUrl ? (
+                  <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="key">
+                    Try it live <Icon name="arrowUpRight" className="w-4 h-4" />
+                    <span className="sr-only"> (opens {liveHost} in a new tab)</span>
+                  </a>
+                ) : (
+                  <Link to={`/contact?topic=${page.slug}`} className="key">
+                    Ask for a demo <Icon name="arrowRight" className="w-4 h-4" />
+                  </Link>
+                )}
+                <BookingLink arrow className="key-ghost">Book a free consultation</BookingLink>
               </div>
+              {project.disclaimer && <p className="mt-5 text-sm text-muted">{project.disclaimer}</p>}
 
-              <dl className="lg:col-span-4 border-t border-rule">
-                {facts.map((fact) => (
-                  <div key={fact.label} className="flex items-baseline justify-between gap-6 py-3.5 border-b border-rule">
-                    <dt className="text-sm text-muted">{fact.label}</dt>
-                    <dd className="text-sm font-semibold text-ink text-right min-w-0">{fact.value}</dd>
-                  </div>
-                ))}
+              <dl className="mt-10 lg:mt-auto lg:pt-10">
+                <div className="border-t-[3px] border-ink">
+                  {facts.map((fact) => (
+                    <div key={fact.label} className="flex items-baseline justify-between gap-6 py-3.5 border-b border-rule">
+                      <dt className="text-sm text-muted">{fact.label}</dt>
+                      <dd className="text-sm font-semibold text-ink text-right min-w-0">{fact.value}</dd>
+                    </div>
+                  ))}
+                </div>
               </dl>
             </div>
 
-            {/* A product with a proof capture (a result with its evidence) opens on it, staged as on Home; any other
-                product shows its cover: the main screen, large, which opens the lightbox */}
-            {hasStage(project) ? (
-              <div className="mt-16 md:mt-20">
-                <HeroStage project={project} caption={false} />
-              </div>
-            ) : (
-              <figure className="mt-16 md:mt-20 animate-stage-in">
-                <div className="stage-tilt rounded-2xl border border-rule bg-surface p-2 sm:p-3">
-                  {cover ? (
-                    <button
-                      type="button"
-                      onClick={() => setCurrent(coverIndex)}
-                      className="group relative block w-full text-left rounded-xl focus-visible:outline-offset-[-4px]"
-                    >
-                      <ProductCover project={project} priority sizes="(min-width: 1152px) 1100px, calc(100vw - 3rem)" />
-                      <span className="sr-only">Enlarge screen</span>
-                      <span
-                        aria-hidden="true"
-                        className="absolute right-4 bottom-4 inline-flex items-center gap-2 rounded-full border border-rule bg-surface px-3.5 py-2 text-xs font-semibold text-ink opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
-                      >
-                        <Icon name="arrowsPointingOut" className="w-4 h-4" /> Enlarge
-                      </span>
-                    </button>
-                  ) : (
-                    <ProductCover project={project} wide priority sizes="(min-width: 1152px) 1100px, calc(100vw - 3rem)" />
-                  )}
-                </div>
-                {cover && (
-                  <figcaption className="mt-4 px-1 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                    <EdgeCode screen={coverIndex + 1} illustration={cover.illustration} />
-                    {cover.caption && <span className="text-sm text-body">{cover.caption}</span>}
-                  </figcaption>
-                )}
-              </figure>
-            )}
+            <div className="min-w-0 lg:order-1 order-first mb-6 lg:mb-0">
+              <Cover project={project} decorative className="shelve w-full max-w-[18rem] sm:max-w-[22rem] lg:max-w-none lg:rounded-r-none" />
+            </div>
           </div>
-          <div className="h-16 md:h-24" />
         </header>
 
+        {/* The plate: the product's main screen, large (a product with a proof capture shows its phone stage) */}
+        <section aria-label={`${project.title} screen`} className="container-wide mt-20 md:mt-28">
+          {hasStage(project) ? (
+            <HeroStage project={project} caption={false} />
+          ) : (
+            <figure>
+              {cover ? (
+                <button
+                  type="button"
+                  onClick={() => setCurrent(coverIndex)}
+                  className="group relative block w-full text-left rounded-[3px] focus-visible:outline-offset-4"
+                >
+                  <ProductCover project={project} sizes="(min-width: 1408px) 1328px, calc(100vw - 2rem)" />
+                  <span className="sr-only">Enlarge screen</span>
+                  <span
+                    aria-hidden="true"
+                    className="absolute right-4 bottom-4 inline-flex items-center gap-2 rounded-[2px] border border-rule bg-surface px-3.5 py-2 text-xs font-semibold text-ink opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+                  >
+                    <Icon name="arrowsPointingOut" className="w-4 h-4" /> Enlarge
+                  </span>
+                </button>
+              ) : (
+                <ProductCover project={project} wide sizes="(min-width: 1408px) 1328px, calc(100vw - 2rem)" />
+              )}
+              {cover && (
+                <figcaption className="mt-4 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                  <EdgeCode screen={coverIndex + 1} illustration={cover.illustration} />
+                  {cover.caption && <span className="text-sm text-body">{cover.caption}</span>}
+                </figcaption>
+              )}
+            </figure>
+          )}
+        </section>
+
         <div className="container-x">
-          {/* What it is */}
+          {/* What it does (the flap carries the description) */}
+          {project.highlights.length > 0 && (
           <section aria-labelledby="overview-title" className="grid lg:grid-cols-12 gap-x-10 gap-y-8 section-tight">
-            <h2 id="overview-title" className="lg:col-span-4 h-sub text-ink" data-reveal>What it is</h2>
+            <h2 id="overview-title" className="lg:col-span-4 h-sub text-ink" data-reveal>What it does</h2>
             <div className="lg:col-span-8 min-w-0" data-reveal style={delay(80)}>
-              <p className="text-xl md:text-2xl leading-snug tracking-tight text-ink">{project.desc}</p>
               {project.highlights.length > 0 && (
-                <ul className="mt-10 border-t border-rule">
+                <ul className="border-t border-rule">
                   {project.highlights.map((h) => (
-                    <li key={h} className="flex items-center gap-4 py-4 border-b border-rule text-ink font-medium">
-                      <span aria-hidden="true" className="w-2 h-2 shrink-0 rounded-full bg-hue" />
+                    <li key={h} className="flex items-center gap-4 py-5 border-b border-rule text-lg md:text-xl tracking-tight text-ink font-medium">
+                      <span aria-hidden="true" className="w-2.5 h-2.5 shrink-0 bg-hue" />
                       {h}
                     </li>
                   ))}
@@ -215,6 +217,7 @@ const ProductPage = () => {
               )}
             </div>
           </section>
+          )}
 
           {/* Every screen: the proof that it exists */}
           {showScreens && (
@@ -319,7 +322,7 @@ const ProductPage = () => {
                     <Link
                       to={productHref(product)}
                       style={hueStyle(projects.indexOf(product))}
-                      className="group spotlight card card-link relative h-full overflow-hidden p-6 sm:p-8 flex items-start gap-5 hover:border-hue/50"
+                      className="group card card-link relative h-full overflow-hidden p-6 sm:p-8 flex items-start gap-5"
                     >
                       <ProductMark project={product} size="md" />
                       <span className="min-w-0 flex-1">

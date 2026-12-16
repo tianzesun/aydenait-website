@@ -11,13 +11,11 @@ import { BOOKING_URL } from "../data/booking";
 import BookingLink from "../components/BookingLink";
 import ProcurementLinks from "../components/ProcurementLinks";
 import ResultValue from "../components/ResultValue";
+import Readout from "../components/Readout";
 import SectionHead from "../components/SectionHead";
 import ServiceRow from "../components/ServiceCard";
-import Readout from "../components/Readout";
-import SignalField from "../components/SignalField";
-import ProductExplorer from "../components/ProductExplorer";
-import { FeaturedProduct, HeroStage } from "../components/ProductStage";
-import { sectors } from "../lib/systems";
+import { FeaturedProduct } from "../components/ProductStage";
+import { Shelf } from "../components/Shelf";
 
 const delay = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as CSSProperties;
 
@@ -58,42 +56,25 @@ const Home = () => (
     <StructuredData data={organizationSchema} />
     <StructuredData data={websiteSchema} />
 
-    {/* Hero: the promise, then a real answer being checked, on the night stage */}
-    <section className="scheme-night relative overflow-hidden bg-paper -mt-16 pt-16">
-      <SignalField />
-      <div aria-hidden="true" className="absolute inset-0 light-wash pointer-events-none" />
-      <div className="relative container-x pt-16 sm:pt-24 lg:pt-28 text-center">
-        <h1 className="h-hero text-ink max-w-5xl mx-auto">
+    {/* The opening: the promise, then the whole collection on one shelf */}
+    <section aria-labelledby="hero-title" className="container-wide pt-10 sm:pt-12 lg:pt-14 pb-16 md:pb-24">
+      {/* Phones: the headline, then the shelf, then the lead and keys, so the products lead the first screen */}
+      <div className="grid lg:grid-cols-12 gap-x-10 gap-y-7 lg:items-end">
+        <h1 id="hero-title" className="lg:col-span-7 h-hero text-ink">
           AI that people can check, <span className="text-body">built to run every day</span>
         </h1>
-        <p className="mt-7 max-w-2xl mx-auto lead">
-          We advise on AI, then design, build and support systems that show their sources and leave the decision to a
-          person, for higher education, civic services, finance and business.
-        </p>
-        <div className="mt-10 flex flex-wrap justify-center gap-3">
-          <BookingLink arrow className="key">Book a free consultation</BookingLink>
-          <a href="#products" className="key-ghost">
-            Explore our products <Icon name="arrowRight" className="w-4 h-4 rotate-90" />
-          </a>
+        <div className="order-3 lg:order-none lg:col-span-5 lg:pb-1.5">
+          <p className="text-base sm:text-lg leading-relaxed text-body max-w-xl">
+            We advise on AI, then design, build and support systems that show their sources and leave the decision to a
+            person, for higher education, civic services, finance and business.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <BookingLink arrow className="key">Book a free consultation</BookingLink>
+            <Link to="/services" className="key-ghost">Our services</Link>
+          </div>
         </div>
-        <Readout items={["Toronto", "30 min", "No commitment", "NDA available"]} className="mt-8 justify-center" />
-      </div>
-
-      <div className="relative container-x mt-16 md:mt-20">
-        <HeroStage />
-      </div>
-
-      {/* Where a logo wall would go: the sectors we build for */}
-      <div className="relative container-x mt-16 md:mt-20 pb-16 md:pb-20">
-        <div className="border-t border-rule pt-10 flex flex-col md:flex-row md:items-center gap-6 md:gap-12">
-          <p className="text-sm text-muted shrink-0">Products built for</p>
-          <ul aria-label="Sectors" className="flex flex-wrap gap-x-10 gap-y-4">
-            {sectors.map((sector) => (
-              <li key={sector} className="text-lg font-display font-semibold tracking-tight text-body">
-                {sector}
-              </li>
-            ))}
-          </ul>
+        <div className="order-2 lg:order-none lg:col-span-12 min-w-0 lg:mt-3">
+          <Shelf />
         </div>
       </div>
     </section>
@@ -115,28 +96,10 @@ const Home = () => (
       </div>
     </section>
 
-    {/* The featured product, on the night stage in its own hue */}
-    <section aria-label="Featured product" className="scheme-night relative overflow-hidden bg-paper section">
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px edge-light opacity-50" />
-      <div className="relative container-x">
-        <FeaturedProduct showResult={false} />
-      </div>
-    </section>
-
-    {/* The whole collection, explored */}
-    <section id="products" aria-labelledby="products-title" className="scroll-mt-20 section">
+    {/* The featured product: its real screens */}
+    <section aria-label="Featured product" className="section border-t border-rule">
       <div className="container-x">
-        <SectionHead id="products-title" title="Our products">
-          Pick one to see what it does and where a person stays in charge.
-        </SectionHead>
-        <div data-reveal>
-          <ProductExplorer idPrefix="home-products" />
-        </div>
-        <div className="mt-14 flex justify-center">
-          <Link to="/products" className="key-ghost">
-            See every product <Icon name="arrowRight" className="w-4 h-4" />
-          </Link>
-        </div>
+        <FeaturedProduct showResult={false} />
       </div>
     </section>
 
@@ -209,7 +172,7 @@ const Home = () => (
           </div>
         </div>
         <div className="lg:col-span-8 min-w-0">
-          <Link to={`/services/${consultingService.slug}`} className="group spotlight block rounded-2xl border border-rule bg-surface p-7 md:p-9 transition-colors hover:border-field" data-reveal>
+          <Link to={`/services/${consultingService.slug}`} className="group block rounded-2xl border border-rule bg-surface p-7 md:p-9 transition-colors hover:border-field" data-reveal>
             <div className="flex items-start justify-between gap-6">
               <div>
                 <h3 className="h-sub text-ink">{consultingService.title}</h3>
@@ -284,10 +247,8 @@ const Home = () => (
     </section>
 
     {/* Lead capture: the free consultation, by booking a time or sending a message, on the night stage */}
-    <section id="lead-capture" aria-labelledby="consult" className="scheme-night relative overflow-hidden bg-paper scroll-mt-16 section">
-      <div aria-hidden="true" className="absolute inset-0 light-wash pointer-events-none" />
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px edge-light opacity-50" />
-      <div className="relative container-x grid lg:grid-cols-12 gap-12">
+    <section id="lead-capture" aria-labelledby="consult" className="scheme-night bg-paper scroll-mt-16 section">
+      <div className="container-x grid lg:grid-cols-12 gap-12">
         <div className="lg:col-span-5" data-reveal>
           <h2 id="consult" className="h-section text-ink">Start with a free consultation</h2>
           <p className="mt-6 text-lg text-body leading-relaxed">

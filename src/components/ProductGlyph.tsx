@@ -73,6 +73,14 @@ const glyphs = {
       <rect x="12.5" y="13" width="4.5" height="4" rx="1" className={accentFill} />
     </>
   ),
+  // A question answered, with its source
+  answer: (
+    <>
+      <path d="M4.5 5.5h11v7.5H9.5l-3 2.5V13h-2z" />
+      <path d="M17.5 10.5h2v8h-6v-2" strokeOpacity="0.45" />
+      <circle cx="15.5" cy="5.5" r="1.9" className={accentFill} />
+    </>
+  ),
 } satisfies Record<string, ReactNode>;
 
 export type GlyphName = keyof typeof glyphs;

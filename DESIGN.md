@@ -1,76 +1,83 @@
 ---
 name: AydenAIT Solutions
-description: Stage. A dark stage for a collection of AI products where people decide, with editorial calm for the reading.
+description: Series. The products as a collected series of printed covers on a paper ground or a charcoal shelf, one strict cover grid and one ink per title.
 colors:
-  paper: "#FAFAFA"
-  surface: "#FFFFFF"
-  bezel: "#F1F2F4"
-  glass: "#F4F5F7"
-  ink: "#0A0B0D"
-  body: "#3F434A"
-  muted: "#60666F"
-  rule: "#E2E4E8"
-  field: "#868C95"
+  paper: "#E9E9E6"
+  surface: "#F6F6F3"
+  bezel: "#DEDEDA"
+  glass: "#F0F0ED"
+  ink: "#111111"
+  body: "#383836"
+  muted: "#585855"
+  rule: "#CCCCC7"
+  field: "#80807B"
   accent: "#08687F"
   accent-strong: "#054B5C"
   glow: "#6352E6"
   computed: "#A1197F"
   live: "#11703F"
-  caution: "#865500"
+  caution: "#805100"
   warning: "#B3261E"
   on-accent: "#FFFFFF"
-  night-paper: "#08090B"
-  night-surface: "#0F1013"
-  night-bezel: "#181A1E"
-  night-glass: "#0B0C0F"
-  night-ink: "#F3F4F6"
-  night-body: "#AAAFB7"
-  night-muted: "#838992"
-  night-rule: "#222429"
-  night-field: "#565C65"
-  night-accent: "#4CD3EA"
-  night-accent-strong: "#9BE9F6"
-  night-glow: "#9682FF"
-  night-computed: "#E86AD6"
-  night-live: "#52D990"
-  night-caution: "#F0B440"
-  night-warning: "#FF6B5E"
-  night-on-accent: "#04141A"
-  hue-1: "#6366F1"
-  hue-2: "#14B8A6"
-  hue-3: "#8B5CF6"
-  hue-4: "#F97316"
-  hue-5: "#0EA5E9"
-  hue-6: "#10B981"
-  hue-7: "#F43F5E"
-  hue-8: "#64748B"
-  hue-9: "#84CC16"
-  hue-10: "#C026D3"
+  paper-night: "#161615"
+  surface-night: "#1F1F1D"
+  bezel-night: "#2C2C29"
+  glass-night: "#121211"
+  ink-night: "#F2F2EF"
+  body-night: "#BCBCB7"
+  muted-night: "#92928C"
+  rule-night: "#343431"
+  field-night: "#62625D"
+  accent-night: "#4CD3EA"
+  accent-strong-night: "#9BE9F6"
+  glow-night: "#9682FF"
+  computed-night: "#EC76DA"
+  live-night: "#52D990"
+  caution-night: "#F0B440"
+  warning-night: "#FF7366"
+  on-accent-night: "#04141A"
+  stock: "#F8F8F5"
+  stock-ink: "#111111"
+  stock-muted: "#545450"
+  ink-1-ultramarine: "#254FD6"
+  ink-2-vermilion: "#DE4A2C"
+  ink-3-bottle-green: "#0F7A5E"
+  ink-4-ochre: "#E09F1A"
+  ink-5-teal: "#0085A0"
+  ink-6-rose-madder: "#C83660"
+  ink-7-olive: "#70801E"
+  ink-8-slate-indigo: "#3E4D8C"
+  ink-9-tangerine: "#EE701E"
+  ink-10-forest: "#245E3A"
 typography:
-  hero:
-    fontFamily: "Mona Sans Variable, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "5.25rem"
-    fontWeight: 600
-    lineHeight: 1.01
-    letterSpacing: "-0.035em"
   display:
     fontFamily: "Mona Sans Variable, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "3.75rem"
-    fontWeight: 600
-    lineHeight: 1.06
-    letterSpacing: "-0.03em"
+    fontSize: "4.75rem"
+    fontWeight: 700
+    lineHeight: 0.98
+    letterSpacing: "-0.035em"
+    fontVariation: "'wdth' 118"
   headline:
     fontFamily: "Mona Sans Variable, ui-sans-serif, system-ui, sans-serif"
     fontSize: "3rem"
-    fontWeight: 600
-    lineHeight: 1.05
+    fontWeight: 700
+    lineHeight: 1.02
     letterSpacing: "-0.03em"
+    fontVariation: "'wdth' 118"
   title:
     fontFamily: "Mona Sans Variable, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.875rem"
-    fontWeight: 600
-    lineHeight: 1.15
-    letterSpacing: "-0.025em"
+    fontSize: "1.75rem"
+    fontWeight: 700
+    lineHeight: 1.12
+    letterSpacing: "-0.02em"
+    fontVariation: "'wdth' 118"
+  cover-title:
+    fontFamily: "Mona Sans Variable, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "8cqi"
+    fontWeight: 800
+    lineHeight: 1
+    letterSpacing: "-0.03em"
+    fontVariation: "'wdth' 118"
   lead:
     fontFamily: "Mona Sans Variable, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1.25rem"
@@ -80,274 +87,248 @@ typography:
     fontFamily: "Mona Sans Variable, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
-    lineHeight: 1.5
+    lineHeight: 1.625
     fontFeature: "'ss01', 'ss02'"
   label:
     fontFamily: "Mona Sans Variable, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "12px"
+    fontSize: "0.75rem"
     fontWeight: 600
-    lineHeight: 1.3
+    lineHeight: 1
+  mono:
+    fontFamily: "Geist Mono Variable, ui-monospace, SFMono-Regular, monospace"
+    fontSize: "0.75rem"
+    fontWeight: 400
+    fontFeature: "'tnum'"
 rounded:
-  lg: "8px"
-  xl: "12px"
-  2xl: "16px"
-  3xl: "24px"
-  full: "9999px"
+  print: "2px"
+  panel: "3px"
+  offer: "4px"
 spacing:
   gutter: "16px"
   gutter-sm: "24px"
-  grid-gap: "16px"
-  section-tight: "64px"
-  section-tight-md: "96px"
-  section: "96px"
-  section-md: "128px"
-  container: "1152px"
+  gutter-wide: "40px"
+  reading-width: "72rem"
+  shelf-width: "88rem"
+  section: "128px"
+  section-sm: "96px"
+  section-tight: "96px"
+  section-tight-sm: "64px"
 components:
-  button-primary:
+  key:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.paper}"
-    rounded: "{rounded.full}"
+    typography: "{typography.label}"
+    rounded: "{rounded.print}"
     padding: "12px 20px"
-  button-primary-compact:
+  key-compact:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.paper}"
-    rounded: "{rounded.full}"
+    rounded: "{rounded.print}"
     padding: "10px 16px"
-  button-ghost:
-    backgroundColor: "{colors.paper}"
+  key-ghost:
+    backgroundColor: "transparent"
     textColor: "{colors.ink}"
-    rounded: "{rounded.full}"
+    rounded: "{rounded.print}"
     padding: "12px 20px"
-  button-ghost-hover:
-    backgroundColor: "{colors.bezel}"
-    textColor: "{colors.ink}"
-  action-link:
-    textColor: "{colors.accent}"
-  action-link-hover:
-    textColor: "{colors.accent-strong}"
-  card:
-    backgroundColor: "{colors.surface}"
-    rounded: "{rounded.2xl}"
-    padding: "28px"
-  closing-offer:
-    backgroundColor: "{colors.night-paper}"
-    textColor: "{colors.night-ink}"
-    rounded: "{rounded.3xl}"
-    padding: "80px 48px"
-  input:
-    backgroundColor: "{colors.glass}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.xl}"
-    padding: "12px 16px"
+  filter:
+    backgroundColor: "transparent"
+    textColor: "{colors.body}"
+    rounded: "{rounded.print}"
+    padding: "8px 16px"
+  filter-on:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper}"
+    rounded: "{rounded.print}"
+    padding: "8px 16px"
   tag:
     textColor: "{colors.caution}"
     typography: "{typography.label}"
-    rounded: "{rounded.full}"
-    padding: "4px 10px"
-  annun:
-    textColor: "{colors.muted}"
-    typography: "{typography.label}"
-  filter-chip:
-    textColor: "{colors.body}"
-    rounded: "{rounded.full}"
-    padding: "8px 16px"
-  filter-chip-selected:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper}"
-  product-mark:
+    rounded: "{rounded.print}"
+    padding: "4px 8px"
+  card:
+    backgroundColor: "{colors.surface}"
+    rounded: "{rounded.panel}"
+  input:
+    backgroundColor: "{colors.glass}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.xl}"
-    size: "44px"
-  navbar:
-    backgroundColor: "{colors.paper}"
-    height: "64px"
+    rounded: "{rounded.panel}"
+    padding: "12px 16px"
+  cover:
+    backgroundColor: "{colors.stock}"
+    textColor: "{colors.stock-ink}"
+    rounded: "{rounded.print}"
+  cover-field:
+    backgroundColor: "{colors.ink-1-ultramarine}"
+    textColor: "{colors.stock}"
+  jacket-flap:
+    backgroundColor: "{colors.stock}"
+    textColor: "{colors.stock-ink}"
+    rounded: "{rounded.print}"
+    padding: "48px 64px"
+  closing-offer:
+    backgroundColor: "{colors.paper-night}"
+    textColor: "{colors.ink-night}"
+    rounded: "{rounded.offer}"
+    padding: "80px 48px"
 ---
 
 # Design System: AydenAIT Solutions
 
 ## Overview
 
-**Creative North Star: "Stage"**
+**Creative North Star: "Series"**
 
-The category standard for a premium AI product company, played straight at the craft of Linear, Vercel and Anthropic. Every page opens on the night stage: a near-neutral black ground and a soft overhead light, and on Home a live canvas signal field behind a centred headline. The products stand on that stage as a collection, each with its own hue and mark (its app icon, or a drawn symbol of what it does). Below the stage the reading follows the visitor's theme and turns calm and editorial: large tight Mona Sans headings, hairline rules, rows instead of card walls, and generous air.
+The products are a collected series, in the manner of a mid-century paperback series: one strict cover grid, one print ink per title, and on each cover an abstract artwork drawn from how that product works. A visitor sees the whole series on a shelf at once, opens one cover into its jacket (front cover beside a printed flap), finds the real screens inside as plates, checks where a person decides, and books a consultation. The system replaces the dark AI stage with glowing screenshots and the wall of feature cards with printed objects on a plain ground.
 
-The system scales from one product to many. A product enters from `src/data/projects.ts` alone and arrives with a hue (its collection position), a mark, a cover, a place in the explorer, the navbar menu and the footer, and its own page. Nothing on a page is redesigned when the collection grows.
+The ground is neutral paper in Day lighting and a charcoal shelf in Night; both are first-class, Day is primary. Covers are printed objects and keep their own light cover stock in both themes, so a cover never inverts. Everything around them is quiet: hairline rules carry lists, a heavy three-pixel ink rule closes a title page, panels are few, corners are nearly square, and there are no shadows, no glows and no pills. Type is one family, Mona Sans, used across its width axis: expanded and heavy for titles (the covers' title voice, repeated in every page heading), normal width for reading. Geist Mono appears only for codes and figures.
 
-Night is the signature and Day is the same system on white paper; both are first-class. A section may pin its own lighting regardless of theme, so the stage is always night while a light band can be set into a night page. The world refuses the glowing purple-blue AI template, gradient text, the wall of equal cards, eyebrow kickers and drop shadows.
+Density is generous for reading and full for the shelf: the shelf and the jacket run wide (88rem), the reading column stays at 72rem. Motion is a single gesture: covers rise onto the shelf in sequence once on load, and a hovered or focused cover lifts off the shelf; reading content reveals once as it scrolls in. Nothing else moves on its own.
 
 **Key Characteristics:**
-- Night stage at the top and bottom of every page (hero, featured product, closing offer, footer), theme-following reading between.
-- One cyan accent for links, focus, check marks and "People decide"; the primary key is an ink pill, not a cyan one.
-- Each product carries a collection hue and a mark (app icon, drawn symbol, or monogram until it has one); hue never colours text.
-- Mona Sans semibold and tight for display, the same face for text; Geist Mono only for data.
-- Hairline rules and rows carry content; panels are used sparingly.
-- Flat: depth comes from lighting (pinned schemes, light wash, hue glow), never shadows.
+- Every product gets a cover from its data alone: series band, ink field with artwork, title band.
+- Cover stock is the same in both themes; the page ground changes, the printed object does not.
+- Mona Sans at 118% width, bold to extra-bold, for every heading and cover title; normal width for text.
+- Near-square corners (2px for printed things, 3px for panels and frames, 4px for the closing offer).
+- Flat: depth comes from stock against ground, hairlines and the lift of a cover, never from shadow.
+- Night is a charcoal shelf, not a black stage; the closing offer and the footer sit on it in both themes.
 
 ## Colors
 
-A near-neutral greyscale with one cool accent, four single-job role colours, and ten product hues that live only in marks, glows and edges. Every token has a Day value and a Night value (`night-*`), defined as RGB triplets in `src/index.css` and exposed as Tailwind colours.
+A near-neutral, very slightly warm grey system for paper and ink, one cyan brand accent, four role colours with one job each, and ten saturated print inks that belong to the covers.
 
 ### Primary
-- **Signal Cyan** (`accent` / `night-accent`): the brand and every inline action: `.link`, `.action`, focus outline, input caret and focus ring, check marks, "People decide", the hero signal field's lit points, text selection. Deepens to **Deep Signal** (`accent-strong`) on hover.
+- **Signal Cyan** (`accent`, Night `accent-night`): the brand. Links, the focus outline, check marks, the "People decide" step, the active stage dot, the readout dots. The deeper `accent-strong` is the link hover.
 
 ### Secondary
-- **Logo Violet** (`glow` / `night-glow`): the far stop of the Wordmark's letter-A gradient and nothing else.
+- **Collection Inks** (`ink-1-ultramarine` through `ink-10-forest`): one per product, assigned by its position in the collection (`--c-hue-1`…`10`, exposed as `hue` through `hueStyle` / `hueFor`). They fill a cover's artwork field and a product mark's swatch, and nothing else. The same in both themes, because they are printed on stock.
 
-### Tertiary (role colours, one job each)
-- **Computation Magenta** (`computed`): what the AI computed ("AI computes") and nothing else.
-- **Sent Green** (`live`): live, sent.
-- **Illustration Amber** (`caution`): illustration, demo data, "Screens coming soon".
-- **Error Red** (`warning`): errors and required marks.
-
-### Collection hues
-- **hue-1 to hue-10**: one per product, assigned by position in `projects` (`hueStyle(index)` / `hueFor(project)` set `--hue`; the `hue` Tailwind colour and `.hue-glow` read it, falling back to accent). Mid-tones chosen to read on both grounds. Used for product marks, the product's glow, highlight dots, the spotlight tint and hover edges (`hover:border-hue/50`).
+### Tertiary
+- **Logo Violet** (`glow`): inside the logo's accent-to-violet gradient only.
+- **Role colours**, each with one job, always on a word: **Computed Magenta** (`computed`) for what the AI computed ("AI computes"); **Sent Green** (`live`) for live and sent; **Proof Amber** (`caution`) for illustration, demo data and "Screens coming soon"; **Error Red** (`warning`) for errors and required marks.
 
 ### Neutral
-- **Stage Black / Paper White** (`paper`): page ground; the pinned night stage is `night-paper`.
-- **Panel** (`surface`): panels, forms, the selected explorer row, the light band.
-- **Raised Step** (`bezel`): theme-toggle thumb, hover fills, phone frames.
-- **Inset** (`glass`): screens, inputs, the menu's side column.
-- **Ink** (`ink`): headings and the primary key's fill.
-- **Body** (`body`): paragraphs; also the quieter second clause of a two-tone heading.
-- **Muted** (`muted`): labels and metadata; the lightest readable text allowed.
-- **Hairline** (`rule`): every divider and panel edge.
-- **Field Edge** (`field`): input edges (3:1) and panel edge on hover; schematic connector lines.
-- **On Accent** (`on-accent`): text on an accent fill.
+- **Paper** (`paper`, Night `paper-night`, the charcoal shelf): the page ground.
+- **Surface** (`surface`): panels, forms, the light band, the selected row.
+- **Bezel** (`bezel`): a raised step: the theme switch's thumb, menu hover fills, phone frames.
+- **Glass** (`glass`): inside a frame: inputs, screens, the menu's side cell.
+- **Ink / Body / Muted** (`ink`, `body`, `muted`): headings and the primary key's fill / paragraphs and the second clause of the headline / labels and metadata. Muted on paper is the lightest text allowed.
+- **Rule** (`rule`): every hairline divider and panel edge. **Field** (`field`): input edges, a panel's edge on hover, breadcrumb slashes, schematic connectors.
+- **Cover Stock** (`stock`, `stock-ink`, `stock-muted`): the cover's paper, its printed ink and its secondary print. Also the jacket flap's paper.
 
 ### Named Rules
-**The One Job Rule.** Magenta means what the AI computed; green, amber and red each have one job. Role colours never decorate.
+**The Printed Object Rule.** A cover and a jacket flap are printed on `stock` in both themes; never swap them to the page's tokens or let them invert in Night.
 
-**The Printed State Rule.** A role colour always sits on a word ("AI computes", "Illustration", "Sent"); colour is never the only signal.
+**The Ink Is Not Text Rule.** A collection ink fills a field or a swatch; it is never the colour of a word a visitor has to read. Artwork on the field is drawn only in stock and stock-ink.
 
-**The Logo Violet Rule.** The `glow` token appears only inside the Wordmark's gradient. No purple-blue glows, no gradient text. Collection hues are product identity, not brand violet, and are exempt.
-
-**The Hue Is Not Text Rule.** A collection hue tints marks, glows, dots and edges; a word a visitor must read is never set in it.
-
-**The Two Lightings Rule.** Every colour token has a Day and a Night value, and every change must work in both themes. Never hard-code a colour or use raw palette colours in page files.
-
-**The Pinned Lighting Rule.** A section that must look the same in both themes pins it: `.scheme-night` (heroes via `PageHero`, the featured product, the closing offer, the footer, the navbar at the top of a page and its products menu) or `.scheme-day` (a light band set into a night page). Everything inside reads the pinned tokens and inherits its text colour.
+**The One Job Rule.** Each role colour has one meaning and always sits on a word ("Illustration", "Sent", "AI computes"); colour is never the only signal. Violet lives only inside the logo.
 
 ## Typography
 
-**Display Font:** Mona Sans Variable (with ui-sans-serif, system-ui)
-**Body Font:** Mona Sans Variable, stylistic sets ss01 and ss02
-**Label/Mono Font:** Geist Mono Variable (with ui-monospace)
+**Display Font:** Mona Sans Variable at `font-stretch: 118%` (with ui-sans-serif, system-ui)
+**Body Font:** Mona Sans Variable at normal width, stylistic sets ss01 and ss02
+**Label/Mono Font:** Geist Mono Variable (with ui-monospace), tabular figures
 
-**Character:** One grotesque, set semibold with tight negative tracking for display and plain for reading, so headings feel engineered and the text stays quiet. Geist Mono is the voice of data, not a costume.
+**Character:** One self-hosted family carries the whole system through its width axis: expanded and heavy it is the series' cover lettering, plain it is calm reading text. The mono is a typesetter's note for codes and figures, never a voice.
 
 ### Hierarchy
-- **Hero** (600, 2.6rem rising to 5.25rem at lg, line-height 1.04 to 1.01, -0.035em): Home h1 only, centred; the second clause drops to `body`.
-- **Display** (600, 2.25rem to 3.75rem, 1.06, -0.03em): interior h1 via `PageHero`; product pages step to 4.5rem at lg.
-- **Headline** (600, 1.875rem to 3rem, 1.1 to 1.05, -0.03em): section h2 (`SectionHead`, the closing offer, big statements).
-- **Title** (600, 1.5rem to 1.875rem, 1.15, -0.025em): h2 in the left four columns of a split section, and h3.
-- **Lead** (400, 1.125rem to 1.25rem, 1.625, `body`): the paragraph under a heading; `PageHero` sets its lead larger (1.25rem to 1.5rem, snug).
-- **Body** (400, 1rem, 1.5): reading text, about 65ch; `text-wrap: pretty` on paragraphs, `balance` on headings.
-- **Label** (Mona Sans 12px semibold, sentence case, `muted`): `.annun` labels ("AI computes", a sector) and `.tag` pills. No uppercase tracked labels. Geist Mono stays for codes and edge codes (`Screen 03 · Phone · Demo data`), sentence case. Figures in display and mono are tabular.
+- **Display** (700, 2.5rem on phones, 3.75rem from 640px, 4.75rem from 1024px; line-height 1 to 0.98; -0.035em): Home's kept headline only, its second clause in body colour.
+- **Page** (700, 2.5rem, 3.75rem, 4.5rem; line-height 1.02; -0.035em): interior h1 in the title page; a product's name on its jacket flap at 3.75rem.
+- **Headline** (700, 1.875rem/1.06, 3rem/1.02 from 768px; -0.03em): section h2.
+- **Title** (700, 1.5rem/1.12, 1.75rem from 768px; -0.02em): h2 in a split section's left columns, h3, a panel's heading.
+- **Cover title** (800, 8% of the cover's width, 9.5% on a small cover; line-height 1; -0.03em): the product name in a cover's title band. Cover type sizes from its own width (container query units), so one cover works on the shelf, in the grid and as the jacket.
+- **Lead** (400, 1.125rem, 1.25rem from 768px; 1.625): the paragraph under a heading; title-page leads run larger (1.25 to 1.5rem, snug).
+- **Body** (400, 1rem, 1.625): paragraphs, max about 42rem.
+- **Label** (600, 0.75rem, sentence case): small labels on data ("AI computes", a sector) and tags.
+- **Mono** (400, 0.75rem, sentence case): screen codes (`Screen 03 · Phone · Demo data`), measurement methods, filter counts.
 
 ### Named Rules
-**The Mono Is Data Rule.** Geist Mono appears only on codes, captions, figures and labels on data (screen codes, readouts, "AI computes", counts). Never on headings, navigation or prose.
+**The Cover Voice Rule.** Every heading on the site speaks in the cover's voice: Mona Sans expanded to 118%, bold or extra-bold, set tight. Reading text never uses the expanded width.
 
-**The No Kicker Rule.** No eyebrows or kickers above headings, and no section numbers unless the sequence is information (process stages, approach steps, screen codes).
-
-**The Two-Tone Heading.** A long heading may carry a quieter second clause in `body` or `muted`, never in a colour or a gradient.
+**The Sentence Case Rule.** No uppercase tracked labels, no eyebrows or kickers above headings, no section numbers unless the sequence is information (project stages, screen codes). The wordmark's mono "SOLUTIONS" is part of the logo lock-up, not a label style.
 
 ## Layout
 
-One container (`.container-x`: 1152px max, 16px gutter, 24px from 640px) shared by the navbar, content and footer. Sections breathe: `.section` is 96px, 128px from 768px; `.section-tight` is 64px, 96px from 768px. Split sections use a 12-column grid with the heading in the left four (or seven, with an intro in the remaining five, bottom-aligned, in `SectionHead`) and content in the right eight; columns holding scrolling rows take `min-w-0`. Card grids use a 16px gap.
+Two widths. The reading column is 72rem with 16px gutters (24px from 640px). The shelf, the product jacket, the navbar and the footer run 88rem with 16 / 24 / 40px gutters. Sections breathe at 96px (128px from 768px); tighter sections at 64 / 96px.
 
-Vary the rhythm down a page: night stage, a reading section, a light band (`.scheme-day` on `surface` with rules top and bottom), rows, one wide panel, then the closing offer and footer back on the night stage. Never stack two sections that look identical.
+Split sections use a 12-column grid: heading in the left four or five columns, content in the remaining columns; columns that hold scrolling rows get `min-w-0`. Home's opening sets the headline across seven columns with the lead and keys in the other five, and the shelf below it filling the rest of the first screen; on phones the shelf follows the headline and the lead and keys come after it.
 
-Responsive: the explorer becomes a sideways snap-scrolling row of cards below 1024px; the hero's three-phone stage collapses to the centre phone below 640px with the callouts stacked beneath; the product schematic shows two steps when narrower than 560px and up to four from 900px (container queries). Long strings wrap (`overflow-wrap: anywhere` on body) so nothing pushes the page sideways at 375px.
+The shelf is one row of covers at full height (each cover 14 to 21rem wide, sized from the viewport height on desktop; 68vw on phones, 38vw on tablets), snap-scrolling sideways with arrow keys and back/on keys, closed by a hairline and a one-line count of the series. The Products page sets the same covers in a strict grid: two columns on phones, three from 768px, with sector filters above. A product page opens on the jacket: cover (34rem) and flap side by side from 1024px, the cover first and smaller on phones.
+
+Lists are rows: a top rule on the list, a bottom rule on each item. Vary the rhythm down a page (shelf, reading section, the light band, rows, one panel, the charcoal close) rather than stacking identical sections.
 
 ## Elevation & Depth
 
-Flat. There are no box shadows anywhere. Depth is lighting: the pinned night stage against the theme's reading ground, a soft overhead `.light-wash` (ink and a trace of accent, strength `--light-a`: 0.1 Day, 0.16 Night), a product's `.hue-glow`, a fading `.edge-light` hairline along the top or bottom of a lit panel, and a pointer-following `.spotlight` tint on a few panels. Panels separate from the ground by a one-pixel `rule` edge and a tonal step (`paper` to `surface` to `bezel`). The lightbox backdrop is a 90% near-black with an 8px blur, in both themes.
+Flat. There are no box shadows and no glows anywhere. Depth comes from three things: light cover stock set against the paper or charcoal ground (with a 10% stock-ink inset hairline so a cover holds its edge on light paper), hairline rules against the ground, and movement: a hovered or focused cover lifts 12px off the shelf and its artwork scales to 104%. A pinned lighting section (`.scheme-night` for the closing offer and the footer, `.scheme-day` for the light band) is the only change of plane.
 
 ### Named Rules
-**The No Shadow Rule.** No drop shadows. A panel earns depth from its edge and its tone; a hover brightens the edge (`field` or the product's hue) and may lift the panel 2px.
+**The No Shadow Rule.** Nothing casts a shadow and nothing glows. If something needs to separate from the ground, give it stock, a rule or a pinned lighting, never a shadow.
 
-**The Stage Only Rule.** Atmospheric light (light wash, signal field, hue glow) appears only on the night stage and on product covers and marks, never behind reading text. Every decorative layer is `aria-hidden` and `pointer-events: none`, and none of them print.
+**The Heavy Rule Rule.** A title page and a facts list are closed or opened by a 3px ink rule; everywhere else rules are 1px hairlines.
 
 ## Shapes
 
-Pills for anything you press or that labels a state (keys, tags, filters, the theme switch: 9999px). Panels are gently rounded (16px); the closing offer panel is softer (24px); frames, inputs, covers, callouts and menu rows inside a panel step down to 12px. Product marks scale their corners with their size (8px, 12px, 16px, 28px). Every edge is a single hairline. Covers are 16:10. The hero's product stage fades out at the bottom through a mask rather than ending on a hard edge.
+Printed objects are nearly square. Keys, filters, tags, covers, the jacket flap, product mark swatches, the theme switch and menu rows take 2px corners. Panels, frames, inputs, the navbar's product menu and image frames take 3px (Tailwind's `lg` and `xl` are remapped to 3px). The closing-offer panel takes 4px (`2xl` and `3xl`). Phone frames inside captures keep their own device radius. Round shapes are kept to small dots: the stage dots on the process and principle timelines, readout separators and window dots. Tag dots are square.
+
+Covers are 3:4 portrait; a cover used as a plate beside a heading is 4:3 with no title band. Product covers (screens) are 16:10 frames.
 
 ## Components
 
-### Named Rules
-**The Real Proof Rule.** Every product fact, figure, capture and claim comes from `src/data/*` and is approved. A screen without a real capture shows a labelled illustration or "Screens coming soon", never an invented one; a logo wall becomes the sectors.
-
-**The Data Alone Rule.** A new product is one entry at the end of `projects`. Its hue, mark, cover, explorer row, menu and footer links and page all derive from that entry; optional page sections stay hidden when absent.
-
-**The Collection Not Countdown Rule.** Products are never numbered and never carry a release status.
-
 ### Buttons
-- **Shape:** full pill (9999px), semibold 14px, icon gap 8px.
-- **Primary key:** ink fill with paper text (black on Day, white on Night), 12px by 20px; hover softens to 85% ink, press scales to 0.98. One per group; the default label is "Book a free consultation".
-- **Ghost key:** hairline `rule` edge on 40% paper, ink text; hover brightens the edge to `field` and fills with 60% bezel.
-- **Compact:** 10px by 16px (navbar).
-- **Action link:** accent semibold 14px ending in a 16px arrow icon; hover to accent-strong. **Inline link:** accent with a 40% accent underline offset 4px.
-- No other button styles exist.
+Printed labels: solid or outlined blocks with square corners, never pills.
+- **Shape:** near-square (2px).
+- **Key (primary):** ink fill, paper text, semibold 0.875rem, 12px 20px; compact 10px 16px in the navbar. Ends in an arrow icon when it leads somewhere.
+- **Hover / Focus:** fill drops to 85% ink over 200ms; presses down 1px; the global 2px cyan focus outline at 3px offset.
+- **Key ghost (secondary):** 1px ink border at 70%, ink text; hover adds a 6% ink wash and a full-ink border. Icon-only ghosts (shelf arrows) use 10px 12px.
+- **Action:** an in-content bold ink link with a 30% underline that darkens on hover, ending in an arrow icon. **Link:** inline cyan text with a 40% underline.
 
 ### Chips
-- **Tag:** 12px semibold sentence-case pill, 1px border at 35% of its own colour over an 8% tint, with a 6px dot. Role colour only, always on a word ("Illustration", "Sent"); never a product status.
-- **Sector filter:** pill with a hairline edge and a mono count; selected fills with ink and paper text (`aria-pressed`).
-- **Readout:** a row of mono facts under a call to action ("30 min", "No commitment", "NDA available").
+- **Filter:** sentence-case semibold text with a mono count, 1px rule border, 2px corners; hover moves to the field edge and ink text. Selected: ink fill, paper text, the count at 70%.
+- **Tag:** 0.75rem semibold label with a 6px square dot, a 1px border at 40% of its colour and an 8% wash; only in role colours or muted. Never a product status.
 
 ### Cards / Containers
-- **Corner Style:** 16px.
-- **Background:** `surface` with a `rule` edge.
+- **Corner Style:** 3px.
+- **Background:** surface.
 - **Shadow Strategy:** none (see Elevation & Depth).
-- **Hover:** a linked panel brightens its edge to `field` (or the product's hue) and lifts 2px; a few carry the pointer spotlight.
-- **Internal Padding:** 24px to 36px.
-- Used sparingly. Lists are rows: a `rule` top edge on the list, a `rule` bottom edge on each item, check-mark icons in accent.
+- **Border:** 1px rule; a linked panel's edge moves to field on hover.
+- **Internal Padding:** 28 to 36px. Used sparingly: one wide panel (the consulting offer) per section at most; rules carry the rest.
 
 ### Inputs / Fields
-- **Style:** `glass` fill, `field` edge (hover `muted`), 12px corners, 12px by 16px, ink text, accent caret.
-- **Focus:** edge turns accent with a 4px accent ring at 20%.
-- **Error / required:** `warning` asterisk on the label, with words. Labels are semibold 14px ink above the field.
+- **Style:** glass fill, 1px field border, 3px corners, 12px 16px; labels are semibold 0.875rem ink above.
+- **Focus:** border turns cyan with a 4px cyan ring at 20%; hover darkens the border to muted.
+- **Error:** warning red, always with words.
 
 ### Navigation
-- 64px sticky bar on the container width. At the top of a page it is transparent and pinned to night lighting over the stage; once scrolled it takes the theme on an 80% paper ground with a backdrop blur and a `rule` bottom edge.
-- Products open a night-pinned mega menu: products grouped by sector under mono labels, each row with its mark, name and summary, and a `glass` side column with "Explore all products".
-- Right side: theme switch (sun/moon pill) and a compact primary key. On phones the logo tile stands in for the wordmark.
+A slim sticky top line, 64px tall, 88rem wide: the wordmark at left, semibold 0.875rem links (body colour, ink on hover, active ink with a 2px underline at 6px offset), the theme switch and a compact key at right. The Products menu is a 3px panel with an 80% ink edge: products by sector with their marks, and a glass side cell. Phones keep the wordmark, a compact key and a menu button.
 
-### Product Mark (signature)
-In order of preference: the product's own app icon (`logo`, e.g. Hey Markham's); a drawn symbol of what it does (`glyph`, `ProductGlyph.tsx`: 24px grid, 1.6px rounded ink strokes, one detail in the product's hue) on a tile tinted in its hue (10% fill, 35% edge); or, for a new product with neither yet, a two-letter monogram on that tile (derived from the title unless `mark` overrides it). Sizes 32/44/64/96px. Decorative: the product name is always beside it.
+### Cover (signature component)
+The unit of the collection, built from a product's data alone. Three bands on cover stock: the **series band** (the expanded "AydenAIT" and the sector in stock-muted), the **ink field** (51% of the height, the product's collection ink, carrying its abstract artwork drawn in stock and stock-ink, or its monogram set large and cropped when it has no artwork yet), and the **title band** (the name in the cover voice and the summary printed at the foot, clamped to three lines). Below 220px wide the sector and summary drop and the field flexes so the title is never cut. On the shelf, hover or focus pulls the cover up 12px and shows "View product" with an arrow beneath it (always shown on touch).
 
-### Product Cover (signature)
-The product's 16:10 face: the real capture, a labelled illustration, or a labelled diagram built from the product's own steps (its first approach steps, then AI computes and People decide), with the amber "Illustration" tag, "Screens coming soon" and a hue glow. Captures carry an edge code (`Screen 01 · Demo data`) and a short caption. Never an unlabelled or invented screen.
+### Jacket (signature component)
+A product page opens with its cover beside its flap, sharing edges at a fold (a 15% stock-ink line). The flap is printed on cover stock with Day lighting pinned, so the spread reads as one object in both themes: the product name, the description, the keys, any disclaimer, and the facts list opened by a 3px ink rule. The main screen follows as a large plate with its screen code and caption.
 
-### Product Explorer (signature interaction)
-The collection explored. From 1024px, products listed by sector as tabs on the left (hover, click or arrow keys select) with a large live preview in the selected product's hue on the right; below 1024px, snap-scrolling cards. `filterable` adds sector filter chips. Works from the data alone.
+### Product Mark
+The product's own app icon when it has one; otherwise its drawn glyph (or two-letter monogram) in stock on a 2px swatch of its collection ink: a cover in miniature. Decorative; its name is always beside it.
 
-### Product Stage
-The hero's three phones (the `proof` capture in the centre, its neighbours tilted 5 degrees either side), rising in on load and flattening from a 16-degree tilt as it scrolls into view, with "AI computes" (magenta) and "People decide" (cyan) callouts joined by hairlines. `FeaturedProduct` sets the product marked `featured` on the night stage with its mark, summary, check rows and one result.
-
-### Page Hero and Closing Offer
-`PageHero` opens every interior page on the night stage under the navbar (optional breadcrumb, display h1, lead, actions, an aside from 1024px, a fading bottom hairline). `PageCTA` closes every interior page in a 24px night panel: headline, lead, primary and ghost keys, readout, optional procurement links.
-
-### Motion
-Content is visible by default and in the prerendered page. Blocks below the fold reveal (18px rise, 6px blur, 900ms expo-out, staggered by `--reveal-delay`); trace lines draw in with their parent; menus pop in (220ms); the hero stage rises (1200ms). Reduced motion removes all of it, the lifts, the tilt and the signal field. No autoplay anywhere.
+### Closing Offer and Footer
+Every interior page ends on the charcoal shelf whatever the theme: a 4px panel with a rule edge, the offer heading centred, the consultation key and a message ghost key, and a readout of short facts. The footer is also pinned to Night.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** open every page on the night stage and close it there (`PageHero` or a `.scheme-night` header; `PageCTA`; the footer).
-- **Do** take every product fact from `src/data/*`; a new product is one entry at the end of `projects`, which gives it a hue, a mark, a cover, an explorer row, menu and footer links, and a page.
-- **Do** use `.key` (ink pill) for the one primary action and `.key-ghost` for the second; use `.action` with an arrow icon for in-content actions.
-- **Do** carry lists as hairline rows and save `.card` for the few panels that need a frame.
-- **Do** put role colours on a word, and keep `muted` on `paper` as the lightest text.
-- **Do** check every change at 375px and desktop, in Day and Night.
+- **Do** give every new product its cover from data alone: series band, its collection ink field with artwork (or its cropped monogram), title band.
+- **Do** keep covers and the jacket flap on cover stock (`stock`) in both themes.
+- **Do** set every heading in Mona Sans at 118% width, bold (700) or extra-bold (800 for cover titles), with negative tracking.
+- **Do** use 2px corners for keys, filters, tags and covers, 3px for panels, inputs and frames, 4px only for the closing offer.
+- **Do** carry lists on hairline rows and close a title page with the 3px ink rule.
+- **Do** check every change in Day and Night, at phone width and desktop.
+- **Do** label every illustration or demo capture with a word in Proof Amber and its screen code in mono.
 
 ### Don't:
-- **Don't** add eyebrows or kickers above headings, or decorative section numbers.
-- **Don't** use gradient text, purple-blue glows or the `glow` token outside the logo.
-- **Don't** add drop shadows.
-- **Don't** set Geist Mono on headings, navigation or prose.
-- **Don't** number products ("No. 05", big numerals, "05 / 07") or give them a release status ("In use", "Pilot", "Beta").
-- **Don't** colour readable text with a collection hue.
-- **Don't** hard-code colours or use raw palette colours (`gray-*`, `blue-*`, `white`, `black`) in page files.
-- **Don't** show client logos, testimonials, figures or screens that are not approved and in the data; show the sectors instead of a logo wall.
-- **Don't** build a wall of equal cards or stack identical-looking sections.
-- **Don't** create new button styles or use unicode arrows as icons.
+- **Don't** use drop shadows, glows, gradient text or atmospheric light; the only gradient is inside the logo.
+- **Don't** use pills or fully rounded keys, tags or filters.
+- **Don't** set a collection ink as the colour of text.
+- **Don't** put uppercase tracked labels, eyebrows or kickers above headings, or number products ("No. 05", "05 / 07").
+- **Don't** label a product with a release status, on its cover or anywhere else.
+- **Don't** use the expanded width for paragraphs, or Geist Mono for anything but codes and figures.
+- **Don't** let anything move on its own beyond the covers' one-time rise onto the shelf; respect reduced motion.
+- **Don't** put the logo tile beside the full word "AydenAIT"; the wordmark's first letter is the logo's own A.

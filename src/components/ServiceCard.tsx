@@ -22,7 +22,7 @@ const ServiceRow = ({ service, proof = true }: { service: Solution; proof?: bool
 export const ConsultingCard = ({ service }: { service: Solution }) => (
   <Link
     to={`/services/${service.slug}`}
-    className="group spotlight block rounded-2xl border border-rule bg-surface p-7 md:p-9 transition-colors hover:border-field"
+    className="group block rounded-2xl border border-rule bg-surface p-7 md:p-9 transition-colors hover:border-field"
   >
     <h3 className="h-sub text-ink">{service.title}</h3>
     <p className="mt-3 max-w-xl text-body leading-relaxed">{service.desc}</p>

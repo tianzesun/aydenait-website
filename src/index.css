@@ -3,92 +3,92 @@
 @tailwind utilities;
 
 /* Theme tokens (RGB triplets, read by tailwind.config.js). See DESIGN.md.
-   Night is the signature: a near-neutral black stage for the products. Day is the same system on white paper. Both
-   are first-class. public/theme-init.js sets data-theme before first paint (the saved choice, else the OS setting);
-   without JavaScript the media query below still follows the OS.
-   A section can pin its own lighting whatever the theme: .scheme-night (the hero, the product stage, the closing
-   offer) or .scheme-day (a light band set into the night). Everything inside it reads the pinned tokens. */
+   The system is a collected series: the products are covers printed on their own light stock, set on the page's
+   paper (Day) or a charcoal shelf (Night). Both themes are first-class. public/theme-init.js sets data-theme before
+   first paint (the saved choice, else the OS setting); without JavaScript the media query follows the OS.
+   A section can pin its lighting whatever the theme: .scheme-night (the closing offer and the footer, the back of
+   the series) or .scheme-day. Everything inside it reads the pinned tokens. */
 :root,
 .scheme-day {
   color-scheme: light;
-  --c-paper: 250 250 250;
-  --c-surface: 255 255 255;
-  --c-bezel: 241 242 244;
-  --c-glass: 244 245 247;
-  --c-ink: 10 11 13;
-  --c-body: 63 67 74;
-  --c-muted: 96 102 111;
-  --c-rule: 226 228 232;
-  --c-field: 134 140 149;
+  --c-paper: 233 233 230;
+  --c-surface: 246 246 243;
+  --c-bezel: 222 222 218;
+  --c-glass: 240 240 237;
+  --c-ink: 17 17 17;
+  --c-body: 56 56 54;
+  --c-muted: 88 88 85;
+  --c-rule: 204 204 199;
+  --c-field: 128 128 123;
   --c-accent: 8 104 127;
   --c-accent-strong: 5 75 92;
   --c-glow: 99 82 230;
   --c-computed: 161 25 127;
   --c-live: 17 112 63;
-  --c-caution: 134 85 0;
+  --c-caution: 128 81 0;
   --c-warning: 179 38 30;
   --c-on-accent: 255 255 255;
-  /* Strength of the atmospheric light behind heroes and product stages */
-  --light-a: 0.1;
-  /* Collection hues: one per product, in collection order (src/lib/systems.ts hueStyle). Mid-tones that read on
-     both grounds; used only for marks, glows, dots and thin edges, never for text a visitor has to read. */
-  --c-hue-1: 99 102 241;
-  --c-hue-2: 20 184 166;
-  --c-hue-3: 139 92 246;
-  --c-hue-4: 249 115 22;
-  --c-hue-5: 14 165 233;
-  --c-hue-6: 16 185 129;
-  --c-hue-7: 244 63 94;
-  --c-hue-8: 100 116 139;
-  --c-hue-9: 132 204 22;
-  --c-hue-10: 192 38 211;
+  /* Cover stock and the ink printed on it: the same in both themes, because a cover is a printed object */
+  --c-stock: 248 248 245;
+  --c-stock-ink: 17 17 17;
+  --c-stock-muted: 84 84 80;
+  /* Collection inks: one per product, in collection order (src/lib/systems.ts hueStyle). Solid fields on covers
+     and marks, with the artwork drawn over them; never the colour of a word a visitor has to read. */
+  --c-hue-1: 37 79 214;
+  --c-hue-2: 222 74 44;
+  --c-hue-3: 15 122 94;
+  --c-hue-4: 224 159 26;
+  --c-hue-5: 0 133 160;
+  --c-hue-6: 200 54 96;
+  --c-hue-7: 112 128 30;
+  --c-hue-8: 62 77 140;
+  --c-hue-9: 238 112 30;
+  --c-hue-10: 36 94 58;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --c-paper: 8 9 11;
-    --c-surface: 15 16 19;
-    --c-bezel: 24 26 30;
-    --c-glass: 11 12 15;
-    --c-ink: 243 244 246;
-    --c-body: 170 175 183;
-    --c-muted: 131 137 146;
-    --c-rule: 34 36 41;
-    --c-field: 86 92 101;
+    --c-paper: 22 22 21;
+    --c-surface: 31 31 29;
+    --c-bezel: 44 44 41;
+    --c-glass: 18 18 17;
+    --c-ink: 242 242 239;
+    --c-body: 188 188 183;
+    --c-muted: 146 146 140;
+    --c-rule: 52 52 49;
+    --c-field: 98 98 93;
     --c-accent: 76 211 234;
     --c-accent-strong: 155 233 246;
     --c-glow: 150 130 255;
-    --c-computed: 232 106 214;
+    --c-computed: 236 118 218;
     --c-live: 82 217 144;
     --c-caution: 240 180 64;
-    --c-warning: 255 107 94;
+    --c-warning: 255 115 102;
     --c-on-accent: 4 20 26;
-    --light-a: 0.16;
   }
 }
 
 :root[data-theme="dark"],
 .scheme-night {
   color-scheme: dark;
-  --c-paper: 8 9 11;
-  --c-surface: 15 16 19;
-  --c-bezel: 24 26 30;
-  --c-glass: 11 12 15;
-  --c-ink: 243 244 246;
-  --c-body: 170 175 183;
-  --c-muted: 131 137 146;
-  --c-rule: 34 36 41;
-  --c-field: 86 92 101;
+  --c-paper: 22 22 21;
+  --c-surface: 31 31 29;
+  --c-bezel: 44 44 41;
+  --c-glass: 18 18 17;
+  --c-ink: 242 242 239;
+  --c-body: 188 188 183;
+  --c-muted: 146 146 140;
+  --c-rule: 52 52 49;
+  --c-field: 98 98 93;
   --c-accent: 76 211 234;
   --c-accent-strong: 155 233 246;
   --c-glow: 150 130 255;
-  --c-computed: 232 106 214;
+  --c-computed: 236 118 218;
   --c-live: 82 217 144;
   --c-caution: 240 180 64;
-  --c-warning: 255 107 94;
+  --c-warning: 255 115 102;
   --c-on-accent: 4 20 26;
-  --light-a: 0.16;
 }
 
 /* A pinned section sets its own text colour, so inherited text follows its lighting, not the page's */
@@ -135,47 +135,46 @@
 
 /* The system's primitives. Pages compose these with plain Tailwind. */
 @layer components {
-  /* Primary action: a solid pill in the ink colour (white by night, black by day) */
+  /* Primary action: a solid ink block with square corners, like a printed label */
   .key {
-    @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-ink text-paper font-semibold text-sm transition-[background-color,transform] duration-200 hover:bg-ink/85 active:scale-[0.98];
+    @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[2px] bg-ink text-paper font-semibold text-sm transition-[background-color,transform] duration-200 hover:bg-ink/85 active:translate-y-px;
   }
-  /* Secondary action: an outlined pill */
+  /* Secondary action: the same block, outlined */
   .key-ghost {
-    @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-rule bg-paper/40 text-ink font-semibold text-sm transition-[background-color,border-color,transform] duration-200 hover:border-field hover:bg-bezel/60 active:scale-[0.98];
+    @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[2px] border border-ink/70 text-ink font-semibold text-sm transition-[background-color,border-color,transform] duration-200 hover:bg-ink/[0.06] hover:border-ink active:translate-y-px;
   }
   /* Small label: what a field, a readout or a block of data is ("AI computes", a sector). Sentence case. */
   .annun {
     @apply text-xs font-semibold text-muted;
   }
-  /* Small pill: a chip with a dot. Role colours (text-live, text-caution, text-warning) or plain text-muted */
+  /* Small label with a square dot. Role colours (text-live, text-caution, text-warning) or plain text-muted */
   .tag {
-    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold leading-none whitespace-nowrap;
+    @apply inline-flex items-center gap-1.5 px-2 py-1 rounded-[2px] text-xs font-semibold leading-none whitespace-nowrap;
     border: 1px solid currentColor;
-    border-color: color-mix(in srgb, currentColor 35%, transparent);
+    border-color: color-mix(in srgb, currentColor 40%, transparent);
     background-color: color-mix(in srgb, currentColor 8%, transparent);
   }
   .tag::before {
     content: "";
     width: 6px;
     height: 6px;
-    border-radius: 9999px;
     background: currentColor;
   }
   /* Inline link inside text */
   .link {
     @apply text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:text-accent-strong hover:decoration-current;
   }
-  /* In-content action: a bold accent link ending in an arrow */
+  /* In-content action: a bold link ending in an arrow */
   .action {
-    @apply inline-flex items-center gap-1.5 text-sm font-semibold text-accent transition-colors hover:text-accent-strong;
+    @apply inline-flex items-center gap-1.5 text-sm font-semibold text-ink underline decoration-ink/30 underline-offset-[5px] transition-colors hover:decoration-ink;
   }
-  /* A panel. Use sparingly: rows and rules carry most content */
+  /* A panel. Use sparingly: rules carry most content */
   .card {
-    @apply rounded-2xl border border-rule bg-surface;
+    @apply rounded-[3px] border border-rule bg-surface;
   }
-  /* A panel that is a link: the edge brightens and the panel lifts slightly */
+  /* A panel that is a link: the edge darkens */
   .card-link {
-    @apply transition duration-300 hover:border-field hover:-translate-y-0.5;
+    @apply transition-colors duration-300 hover:border-field;
   }
   /* A row that scrolls sideways without showing a scrollbar */
   .no-scrollbar {
@@ -195,76 +194,91 @@
   .container-x {
     @apply max-w-6xl mx-auto px-4 sm:px-6;
   }
+  /* The shelf and the jacket run wider than the reading column */
+  .container-wide {
+    @apply max-w-[88rem] mx-auto px-4 sm:px-6 lg:px-10;
+  }
 
-  /* Display type scale (Mona Sans, set tight) */
+  /* Display type scale: Mona Sans at expanded width, heavy, set tight (the covers' title voice) */
   .h-hero {
-    @apply font-display font-semibold text-[2.6rem] leading-[1.04] sm:text-6xl lg:text-[5.25rem] lg:leading-[1.01] tracking-[-0.035em];
+    @apply font-display font-bold text-[2.5rem] leading-[1] sm:text-6xl lg:text-[4.75rem] lg:leading-[0.98] tracking-[-0.035em];
   }
   .h-page {
-    @apply font-display font-semibold text-4xl leading-[1.06] sm:text-5xl lg:text-6xl tracking-[-0.03em];
+    @apply font-display font-bold text-[2.5rem] leading-[1.02] sm:text-6xl lg:text-7xl tracking-[-0.035em];
   }
   .h-section {
-    @apply font-display font-semibold text-3xl leading-[1.1] md:text-5xl md:leading-[1.05] tracking-[-0.03em];
+    @apply font-display font-bold text-3xl leading-[1.06] md:text-5xl md:leading-[1.02] tracking-[-0.03em];
   }
   .h-sub {
-    @apply font-display font-semibold text-2xl leading-[1.15] md:text-3xl tracking-[-0.025em];
+    @apply font-display font-bold text-2xl leading-[1.12] md:text-[1.75rem] tracking-[-0.02em];
   }
   .lead {
     @apply text-lg md:text-xl leading-relaxed text-body;
   }
 
-  /* Atmospheric light: a soft overhead wash behind heroes, product stages and the closing offer. Neutral white with
-     a trace of the brand cyan; decorative layers are aria-hidden and pointer-events-none. */
-  .light-wash {
-    background:
-      radial-gradient(60% 55% at 50% -8%, rgb(var(--c-ink) / calc(var(--light-a) * 0.9)), transparent 70%),
-      radial-gradient(38% 40% at 70% 0%, rgb(var(--c-accent) / calc(var(--light-a) * 0.8)), transparent 70%);
-  }
-  /* A faint dot matrix that fades out from the top centre (behind heroes without a live field) */
-  .dot-grid {
-    background-image: radial-gradient(rgb(var(--c-ink) / 0.13) 1px, transparent 1.2px);
-    background-size: 24px 24px;
-    -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 0%, #000 20%, transparent 75%);
-    mask-image: radial-gradient(ellipse 70% 70% at 50% 0%, #000 20%, transparent 75%);
-  }
-  /* A product's own light, in its collection hue (set --hue with hueStyle) */
-  .hue-glow {
-    background:
-      radial-gradient(closest-side at 70% 35%, rgb(var(--hue, var(--c-accent)) / 0.22), transparent),
-      radial-gradient(closest-side at 25% 80%, rgb(var(--hue, var(--c-accent)) / 0.08), transparent);
-  }
-  /* A hairline that fades out at both ends: the top edge of a lit panel */
-  .edge-light {
-    background: linear-gradient(90deg, transparent, rgb(var(--c-ink) / 0.35), transparent);
-  }
-
-  /* Pointer spotlight: panels marked data-spotlight get a soft light that follows the pointer (set by
-     src/components/PageMotion.tsx). Decorative and off for touch and reduced motion. */
-  .spotlight {
-    position: relative;
-    isolation: isolate;
-  }
-  .spotlight::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 300ms ease;
-    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--hue, var(--c-ink)) / 0.09), transparent 60%);
-    z-index: -1;
-  }
-  .spotlight:hover::after {
-    opacity: 1;
-  }
-
-  /* The screen lightbox (<dialog>): a dark gallery wall in both themes, so the screen is what you see */
+  /* The screen lightbox (<dialog>): a dark wall in both themes, so the screen is what you see */
   .lightbox::backdrop {
-    background: rgb(3 4 6 / 0.9);
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
+    background: rgb(12 12 11 / 0.92);
   }
+}
+
+/* The display voice: Mona Sans at expanded width. Text stays at normal width. */
+.font-display {
+  font-stretch: 118%;
+}
+
+/* A cover: series band, the product's ink field with its artwork, title band. Printed on its own stock in both
+   themes. Sizes its type from its own width (container queries), so one cover works on the shelf, in the grid and
+   as the jacket on a product page. */
+.cover {
+  container-type: inline-size;
+  background: rgb(var(--c-stock));
+  color: rgb(var(--c-stock-ink));
+}
+.cover-series {
+  font-size: max(10px, 3.4cqi);
+}
+.cover-title {
+  font-size: 8cqi;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.cover-summary {
+  font-size: max(11px, 3.9cqi);
+  color: rgb(var(--c-stock-muted));
+}
+.cover-art {
+  height: 51%;
+  background: rgb(var(--hue, var(--c-accent)));
+}
+/* A small cover (two to a row on a phone) keeps the series name and the title; the page names the rest */
+@container (max-width: 220px) {
+  .cover-sector,
+  .cover-summary {
+    display: none;
+  }
+  .cover-title {
+    font-size: 9.5cqi;
+  }
+  /* The artwork takes whatever room the title leaves, so the band stays full and a long title is never cut */
+  .cover-art {
+    height: auto;
+    flex: 1 1 0%;
+    min-height: 0;
+  }
+  .cover-band {
+    flex: none;
+  }
+}
+
+/* Covers rise onto the shelf once, in sequence, on first load (transform only: they are visible from the first paint) */
+@keyframes shelve {
+  from { transform: translateY(32px); }
+  to { transform: none; }
+}
+.shelve {
+  animation: shelve 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--shelve-delay, 0ms);
 }
 
 /* Scroll reveal: content is visible by default (and in the prerendered page). src/components/Reveal.tsx marks only
@@ -392,27 +406,6 @@
   }
 }
 
-/* The hero's product stage: tilted back as it enters, flat by the time it is in full view. Scroll-driven where the
-   browser supports it; elsewhere (and with reduced motion) it simply sits flat. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .stage-tilt {
-      animation: stage-tilt linear both;
-      animation-timeline: view();
-      animation-range: entry 10% cover 40%;
-      transform-origin: 50% 0%;
-    }
-  }
-}
-@keyframes stage-tilt {
-  from {
-    transform: perspective(1800px) rotateX(16deg) scale(0.94);
-  }
-  to {
-    transform: perspective(1800px) rotateX(0deg) scale(1);
-  }
-}
-
 html:has(dialog[open]) {
   overflow: hidden;
 }
@@ -464,9 +457,6 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .card-link:hover {
-    transform: none;
-  }
   [data-reveal].reveal-pending {
     opacity: 1;
     transform: none;
@@ -495,9 +485,6 @@ body {
     --c-caution: 134 85 0;
     --c-warning: 179 38 30;
     --c-on-accent: 255 255 255;
-  }
-  .light-wash, .dot-grid, .hue-glow, .edge-light, canvas {
-    display: none;
   }
   [data-reveal] {
     opacity: 1 !important;
