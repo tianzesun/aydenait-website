@@ -131,7 +131,7 @@ const Careers = () => {
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search by title, skill or team"
                   aria-label="Search roles"
-                  className="w-full pl-12 pr-12 py-3 bg-surface text-ink placeholder-muted border border-field hover:border-muted rounded-full focus:outline-none focus:border-accent focus:ring-4 focus:ring-accent/20 transition [&::-webkit-search-cancel-button]:appearance-none"
+                  className="w-full pl-12 pr-12 py-3 bg-surface text-ink placeholder-muted border border-field hover:border-muted rounded-[2px] focus:outline-none focus:border-accent focus:ring-4 focus:ring-accent/20 transition [&::-webkit-search-cancel-button]:appearance-none"
                 />
                 {searchQuery && (
                   <button
@@ -154,7 +154,7 @@ const Careers = () => {
                         type="button"
                         aria-pressed={selected}
                         onClick={() => setTypeFilter(t)}
-                        className={`px-4 py-2 rounded-full border text-sm font-medium transition-colors ${
+                        className={`px-4 py-2 rounded-[2px] border text-sm font-medium transition-colors ${
                           selected ? "border-ink bg-ink text-paper" : "border-rule text-body hover:border-field hover:text-ink"
                         }`}
                       >
@@ -203,7 +203,7 @@ const Careers = () => {
                               <span className="block mt-2 text-lg font-display font-semibold tracking-tight text-ink">{job.title}</span>
                               <span className="block mt-2 font-normal text-body leading-relaxed">{job.summary}</span>
                             </span>
-                            <span className="inline-flex w-8 h-8 items-center justify-center rounded-full border border-rule text-muted group-hover:text-ink group-hover:border-field transition-colors">
+                            <span className="inline-flex w-8 h-8 items-center justify-center rounded-[2px] border border-rule text-muted group-hover:text-ink group-hover:border-field transition-colors">
                               <Icon name={expanded ? "minus" : "plus"} className="w-4 h-4" />
                             </span>
                           </button>
@@ -215,7 +215,7 @@ const Careers = () => {
                             {job.details.length > 0 && (
                               <ul className="mt-5 flex flex-wrap gap-2">
                                 {job.details.map((detail) => (
-                                  <li key={detail} className="rounded-full border border-rule px-3 py-1 text-sm text-body">{detail}</li>
+                                  <li key={detail} className="rounded-[2px] border border-rule px-3 py-1 text-sm text-body">{detail}</li>
                                 ))}
                               </ul>
                             )}

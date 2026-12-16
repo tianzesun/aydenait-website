@@ -5,10 +5,8 @@ import PageCTA from "../components/PageCTA";
 import PageHero from "../components/PageHero";
 import BookingLink from "../components/BookingLink";
 import Icon from "../components/Icon";
-import ProductExplorer from "../components/ProductExplorer";
-import { FeaturedProduct } from "../components/ProductStage";
+import { SeriesGrid } from "../components/Shelf";
 import SectionHead from "../components/SectionHead";
-import { sectors } from "../lib/systems";
 
 const reserved = Math.max(0, TOTAL_SYSTEMS - projects.length);
 
@@ -19,8 +17,8 @@ const standard = [
   { title: "We support what we build", desc: "Designed, built and supported in-house, with documentation and knowledge transfer, in the cloud or on premises." },
 ];
 
-// The collection: the featured product first, then every product in the explorer (filter by sector, select one to
-// preview it), then what every product shares. Built entirely from src/data/projects.ts.
+// The collection: every product's cover in one grid (the featured product first), with sector filters,
+// then what every product shares. Built entirely from src/data/projects.ts.
 const Products = () => (
   <>
     <SEO
@@ -35,20 +33,6 @@ const Products = () => (
       <PageHero
         title="Products"
         lead="AI products we design, build and support ourselves."
-        aside={
-          <dl className="border-t border-rule">
-            {sectors.map((sector) => (
-              <div key={sector} className="flex items-baseline justify-between gap-6 py-3.5 border-b border-rule">
-                <dt className="text-body">{sector}</dt>
-                <dd className="font-mono text-sm text-ink">{projects.filter((p) => p.sector === sector).length}</dd>
-              </div>
-            ))}
-            <div className="flex items-baseline justify-between gap-6 py-3.5">
-              <dt className="font-semibold text-ink">Products in the collection</dt>
-              <dd className="font-mono text-sm text-ink">{projects.length}</dd>
-            </div>
-          </dl>
-        }
       >
         <div className="flex flex-wrap gap-3">
           <a href="#collection" className="key">
@@ -58,23 +42,11 @@ const Products = () => (
         </div>
       </PageHero>
 
-      {/* The featured product, continuing the night stage */}
-      <section aria-label="Featured product" className="scheme-night relative overflow-hidden bg-paper section-tight pb-24 md:pb-32">
-        <div className="relative container-x">
-          <FeaturedProduct />
-        </div>
-      </section>
-
       {/* Every product, by sector */}
-      <section id="collection" aria-labelledby="collection-title" className="scroll-mt-20 section">
+      <section id="collection" aria-labelledby="collection-title" className="scroll-mt-20 section-tight">
         <div className="container-x">
-          <SectionHead id="collection-title" title="All products">
-            Filter by sector and pick a product to preview it, or open its page to see how it works and where people
-            decide.
-          </SectionHead>
-          <div data-reveal>
-            <ProductExplorer filterable idPrefix="catalogue" />
-          </div>
+          <h2 id="collection-title" className="sr-only">All products</h2>
+          <SeriesGrid />
           {reserved > 0 && (
             <p className="mt-12 border-t border-rule pt-8 text-body">
               <span className="font-semibold text-ink">More to come.</span> {reserved === 1 ? "One more product we have built" : `${reserved} more products we have built`} will

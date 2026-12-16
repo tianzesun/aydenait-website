@@ -5,7 +5,6 @@ import { useLocation } from "react-router-dom";
 // - Scroll reveal: elements marked data-reveal that are still below the fold when the page starts running are held
 //   (.reveal-pending in src/index.css) and released as they scroll in. Anything already on screen, the prerendered
 //   page without JavaScript, reduced motion and automated browsers all show content straight away.
-// - Spotlight: panels with the .spotlight class get a soft light that follows a mouse pointer (--mx, --my).
 const PageMotion = () => {
   const { pathname } = useLocation();
 
@@ -44,19 +43,6 @@ const PageMotion = () => {
       document.querySelectorAll(".reveal-pending").forEach((el) => el.classList.remove("reveal-pending"));
     };
   }, [pathname]);
-
-  useEffect(() => {
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    const onMove = (e: PointerEvent) => {
-      const el = (e.target as Element | null)?.closest?.<HTMLElement>(".spotlight");
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      el.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-      el.style.setProperty("--my", `${e.clientY - rect.top}px`);
-    };
-    document.addEventListener("pointermove", onMove, { passive: true });
-    return () => document.removeEventListener("pointermove", onMove);
-  }, []);
 
   return null;
 };

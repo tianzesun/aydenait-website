@@ -21,7 +21,7 @@ template = template.replace(STYLESHEET, () => `<style>${css}</style>`);
 // Preload the Latin subsets of the faces every page uses (Mona Sans for text and headings, Geist Mono for data); otherwise the browser finds them only after parsing the CSS. The heading face matters most: every page
 // opens with a large h1, and a late swap from the fallback face rewraps it and pushes the page down.
 const assets = await fs.readdir(path.join(dist, "assets"));
-const preloadFonts = [/^mona-sans-latin-wght-normal-.*\.woff2$/, /^geist-mono-latin-wght-normal-.*\.woff2$/].map((pattern) => {
+const preloadFonts = [/^mona-sans-latin-wdth-normal-.*\.woff2$/, /^geist-mono-latin-wght-normal-.*\.woff2$/].map((pattern) => {
   const file = assets.find((f) => pattern.test(f));
   if (!file) throw new Error(`Font matching ${pattern} not found in dist/assets`);
   return `<link rel="preload" href="/assets/${file}" as="font" type="font/woff2" crossorigin>`;

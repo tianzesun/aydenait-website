@@ -32,7 +32,7 @@ const ThemeSwitch = ({ className = "" }: { className?: string }) => {
     setTheme(next);
   };
 
-  const cell = "relative inline-flex w-7 h-7 items-center justify-center rounded-full transition-colors";
+  const cell = "relative inline-flex w-7 h-7 items-center justify-center rounded-[2px] transition-colors";
   return (
     <button
       type="button"
@@ -40,11 +40,11 @@ const ThemeSwitch = ({ className = "" }: { className?: string }) => {
       aria-label="Night theme"
       aria-pressed={theme === null ? undefined : theme === "dark"}
       title={theme === null ? undefined : theme === "dark" ? "Switch to Day" : "Switch to Night"}
-      className={`theme-switch group relative inline-flex items-center rounded-full border border-rule bg-surface/70 p-1 hover:border-field ${className}`}
+      className={`theme-switch group relative inline-flex items-center rounded-[2px] border border-rule bg-surface/70 p-1 hover:border-field ${className}`}
     >
       <span
         aria-hidden="true"
-        className="absolute left-1 top-1 w-7 h-7 rounded-full bg-bezel transition-transform duration-300 ease-out dark:translate-x-7"
+        className="absolute left-1 top-1 w-7 h-7 rounded-[2px] bg-bezel transition-transform duration-300 ease-out dark:translate-x-7"
       />
       <span aria-hidden="true" className={`${cell} text-ink dark:text-muted dark:group-hover:text-ink`}>
         <Icon name="sun" className="w-4 h-4" />

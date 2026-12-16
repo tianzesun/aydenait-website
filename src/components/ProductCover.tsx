@@ -35,7 +35,6 @@ const Schematic = ({ project }: { project: Project }) => {
       aria-label={`Illustration of how ${project.title} works: ${nodes.map((n) => `${n.label}, ${n.text}`).join("; ")}. Screen captures coming soon.`}
       className="schematic absolute inset-0 flex flex-col justify-between gap-3 p-3 sm:p-6"
     >
-      <span aria-hidden="true" className="absolute inset-0 hue-glow opacity-70" />
       <div aria-hidden="true" className="relative flex justify-end">
         <span className="tag text-caution bg-surface">Illustration</span>
       </div>

@@ -3,9 +3,9 @@ import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import { Analytics } from "@vercel/analytics/react";
 import App from "./App";
-// Mona Sans (variable weight) sets text and, semibold and tight, headings; self-hosted, font-sans and font-display in
+// Mona Sans (variable weight and width) sets text and, expanded and heavy, headings; self-hosted, font-sans and font-display in
 // tailwind.config.js
-import "@fontsource-variable/mona-sans/wght.css";
+import "@fontsource-variable/mona-sans/wdth.css";
 // Geist Mono (data, codes, captions): font-mono in tailwind.config.js
 import "@fontsource-variable/geist-mono/wght.css";
 import "./index.css";

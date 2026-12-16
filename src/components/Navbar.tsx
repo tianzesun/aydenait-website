@@ -17,12 +17,11 @@ const navLinks = [
 // FAQ and the policy pages are in the footer
 
 const linkClass = (active: boolean) =>
-  `inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-sm font-medium transition-colors duration-200 ${
-    active ? "text-ink" : "text-body hover:text-ink"
+  `inline-flex items-center gap-1 px-3 py-2 text-sm font-semibold underline-offset-[6px] decoration-2 transition-colors duration-200 ${
+    active ? "text-ink underline" : "text-body hover:text-ink"
   }`;
 
-// Every page opens on the night stage, so at the top of a page the bar is set in Night lighting over it
-// (.scheme-night); once the page scrolls it takes the theme's own lighting on a frosted ground.
+// A solid bar on the page's paper; once the page scrolls a hairline separates it from the content.
 // Products opens a menu of the whole collection, grouped by sector, built from src/data/projects.ts (so a new
 // product appears in it on its own). Disclosure pattern: the button toggles it, Escape and a click elsewhere close it.
 const Navbar = () => {
@@ -86,10 +85,10 @@ const Navbar = () => {
     <nav
       aria-label="Main"
       className={`print:hidden sticky top-0 z-50 border-b transition-[background-color,border-color] duration-500 ease-out ${
-        atTop ? "scheme-night bg-paper/0 border-transparent" : "bg-paper/80 backdrop-blur-xl border-rule"
+        atTop ? "bg-paper border-transparent" : "bg-paper border-rule"
       }`}
     >
-      <div className="max-w-6xl mx-auto h-16 flex items-center justify-between gap-6 px-4 sm:px-6">
+      <div className="max-w-[88rem] mx-auto h-16 flex items-center justify-between gap-6 px-4 sm:px-6 lg:px-10">
         {/* Phones show the logo tile alone; the name stays for screen readers */}
         <Link to="/" className="shrink-0 rounded-lg">
           <Wordmark compactOnPhone className="text-[24px]" />
@@ -126,9 +125,9 @@ const Navbar = () => {
             id="products-menu"
             hidden={!isProductsOpen}
             onPointerEnter={hover(true)}
-            className="absolute left-0 right-0 top-full pt-2 px-4 sm:px-6"
+            className="absolute left-0 right-0 top-full pt-2 px-4 sm:px-6 lg:px-10"
           >
-            <div className="scheme-night max-w-6xl mx-auto rounded-2xl border border-rule bg-surface animate-pop-in overflow-hidden">
+            <div className="max-w-[86rem] mx-auto rounded-[3px] border border-ink/80 bg-surface animate-pop-in overflow-hidden">
               <div className="grid grid-cols-12">
                 <div className="col-span-9 grid grid-cols-3 gap-x-6 p-6">
                   {sectors.map((sector) => (
@@ -139,7 +138,7 @@ const Navbar = () => {
                           .filter((p) => p.sector === sector)
                           .map((p) => (
                             <li key={p.title}>
-                              <Link to={productHref(p)} className="group flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-bezel">
+                              <Link to={productHref(p)} className="group flex items-center gap-3 rounded-[2px] px-3 py-2.5 transition-colors hover:bg-bezel">
                                 <ProductMark project={p} size="sm" />
                                 <span className="min-w-0">
                                   <span className="block text-sm font-semibold text-ink truncate">{p.title}</span>
@@ -180,7 +179,7 @@ const Navbar = () => {
           </BookingLink>
           <button
             ref={menuButtonRef}
-            className="p-2 -mr-2 rounded-full text-ink"
+            className="p-2 -mr-2 rounded-[2px] text-ink"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-label={isMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={isMenuOpen}

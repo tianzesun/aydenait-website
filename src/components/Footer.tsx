@@ -39,7 +39,7 @@ const columns = [
 // The close of every page, on the night stage in both themes: the brand and contact, and four link columns
 const Footer = () => (
   <footer className="scheme-night print:hidden relative bg-paper border-t border-rule overflow-hidden">
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-20 pb-12 grid gap-12 md:grid-cols-2 lg:grid-cols-12">
+    <div className="max-w-[88rem] mx-auto px-4 sm:px-6 lg:px-10 pt-20 pb-12 grid gap-12 md:grid-cols-2 lg:grid-cols-12">
       <div className="lg:col-span-4">
         <Wordmark className="text-[26px] mb-6" />
         <p className="text-body leading-relaxed max-w-xs mb-8">
@@ -73,7 +73,7 @@ const Footer = () => (
     </div>
 
     <div className="border-t border-rule">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div className="max-w-[88rem] mx-auto px-4 sm:px-6 lg:px-10 py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         {/* Year is fixed at build time in the prerendered HTML and updated on hydration */}
         <p className="text-sm text-muted" suppressHydrationWarning>
           © {new Date().getFullYear()} AydenAIT Solutions Inc. All rights reserved.

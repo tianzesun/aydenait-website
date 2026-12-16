@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import type { Project } from "../data/projects";
 import { featuredProject, hueFor, phonesOf, productHref, proofProject, stageShotsOf } from "../lib/systems";
 import Icon from "./Icon";
-import ProductMark from "./ProductMark";
+import Cover from "./Cover";
 import ResultValue from "./ResultValue";
 import { EdgeCode } from "./SystemParts";
 
@@ -44,9 +44,8 @@ export const Phone = ({ shot, sizes, priority = false, className = "", screenCla
   </div>
 );
 
-// Home's hero stage: a real answer with its sources, on the phone in the middle, with what the AI computed and where
-// people decide pinned beside it, and two more screens of the same product either side. It rises in on first load
-// and flattens from a slight tilt as it scrolls into full view (src/index.css .stage-tilt).
+// A product's phone stage: a real answer with its sources, on the phone in the middle, with what the AI computed and
+// where people decide pinned beside it, and two more screens of the same product either side.
 // project: whose stage (Home: the proof product); caption: the product link and edge code under it (Home only, as a
 // product page names the product already and captions the screen itself).
 export const HeroStage = ({ project = proofProject, caption = true }: { project?: Project; caption?: boolean }) => {
@@ -55,8 +54,8 @@ export const HeroStage = ({ project = proofProject, caption = true }: { project?
   if (!project || !shotsHere || !checkpoint) return null;
   const { left, centre, right } = shotsHere;
   return (
-    <figure className="relative mx-auto max-w-5xl animate-stage-in">
-      <div className="stage-tilt relative">
+    <figure className="relative mx-auto max-w-5xl">
+      <div className="relative">
         <div className="relative h-[30rem] sm:h-[36rem] lg:h-[38rem] overflow-hidden [mask-image:linear-gradient(to_bottom,#000_62%,transparent)]">
           {left && (
             <Phone
@@ -80,17 +79,15 @@ export const HeroStage = ({ project = proofProject, caption = true }: { project?
           />
         </div>
 
-        {/* What the AI did and where people decide, pinned to the answer from 1024px; listed under it below that */}
-        <dl className="relative z-20 mt-2 grid gap-3 sm:grid-cols-2 lg:mt-0 lg:block lg:absolute lg:inset-x-0 lg:top-0">
-          <div className="rounded-xl border border-rule bg-surface px-4 py-3.5 lg:absolute lg:w-60 lg:top-[9.5rem] lg:right-[calc(50%+10.5rem)]">
+        {/* What the AI did and where people decide, as the plate's captions under the screens, so the screens read whole */}
+        <dl className="relative z-20 mt-4 mx-auto max-w-3xl grid gap-3 sm:grid-cols-2">
+          <div className="rounded-[3px] border border-rule bg-surface px-4 py-3.5">
             <dt className="annun text-computed">AI computes</dt>
             <dd className="mt-1.5 text-sm text-body leading-snug">{checkpoint.computes}</dd>
-            <span aria-hidden="true" className="hidden lg:block absolute top-1/2 -right-[1.5rem] w-6 h-px bg-computed/60" />
           </div>
-          <div className="rounded-xl border border-rule bg-surface px-4 py-3.5 lg:absolute lg:w-60 lg:top-[19rem] lg:left-[calc(50%+10.5rem)]">
+          <div className="rounded-[3px] border border-rule bg-surface px-4 py-3.5">
             <dt className="annun text-accent">People decide</dt>
             <dd className="mt-1.5 text-sm text-body leading-snug">{checkpoint.decides}</dd>
-            <span aria-hidden="true" className="hidden lg:block absolute top-1/2 -left-[1.5rem] w-6 h-px bg-accent/60" />
           </div>
         </dl>
       </div>
@@ -127,7 +124,7 @@ export const FeaturedProduct = ({ headingLevel = "h2", showResult = true }: { he
   return (
     <div style={hueFor(project)} className="relative grid lg:grid-cols-12 gap-x-12 gap-y-14 items-center">
       <div className="lg:col-span-5 relative">
-        <ProductMark project={project} size="lg" />
+        <Cover project={project} decorative plate className="w-48 sm:w-56" />
         <Heading className="mt-8 h-section text-ink">{project.title}</Heading>
         <p className="mt-5 lead">{project.summary}</p>
         {project.highlights.length > 0 && (
@@ -164,7 +161,6 @@ export const FeaturedProduct = ({ headingLevel = "h2", showResult = true }: { he
       </div>
 
       <div className="lg:col-span-7 relative">
-        <span aria-hidden="true" className="absolute -inset-16 hue-glow pointer-events-none" />
         {phones.length > 0 ? (
           <ul className="relative grid grid-cols-3 gap-3 sm:gap-5 items-start">
             {phones.map((shot, k) => (

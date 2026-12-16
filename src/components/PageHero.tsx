@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 
-// The opening of every interior page: the night stage (pinned Night lighting in both themes, under the navbar),
-// a faint dot matrix and overhead light, then the page's title, lead and actions. `aside` takes the right-hand
+// The opening of every interior page, like a title page: the title at expanded width, the lead and actions, closed
+// by a heavy rule. `aside` takes the right-hand
 // columns from 1024px; `crumbs` adds a breadcrumb trail above the title; `children` sits under the lead.
 const PageHero = ({
   title,
@@ -19,9 +19,8 @@ const PageHero = ({
   children?: ReactNode;
   size?: "page" | "compact";
 }) => (
-  <header className="scheme-night relative overflow-hidden bg-paper -mt-16 pt-16">
-    <div aria-hidden="true" className="absolute inset-0 light-wash pointer-events-none" />
-    <div className={`relative container-x ${size === "compact" ? "pt-12 md:pt-16 pb-12 md:pb-16" : "pt-16 md:pt-24 pb-16 md:pb-24"}`}>
+  <header>
+    <div className={`container-x ${size === "compact" ? "pt-10 md:pt-14 pb-12 md:pb-14" : "pt-12 md:pt-20 pb-14 md:pb-20"}`}>
       {crumbs && (
         <nav aria-label="Breadcrumb" className="mb-8 md:mb-10">
           <ol className="flex flex-wrap items-center gap-x-2 text-sm text-muted">
@@ -47,7 +46,7 @@ const PageHero = ({
         {aside && <div className="lg:col-span-5 min-w-0">{aside}</div>}
       </div>
     </div>
-    <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px edge-light opacity-40" />
+    <div aria-hidden="true" className="container-x"><div className="h-[3px] bg-ink" /></div>
   </header>
 );
 

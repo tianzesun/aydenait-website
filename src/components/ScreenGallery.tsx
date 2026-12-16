@@ -157,7 +157,7 @@ const ScreenTour = ({ shots, onOpen }: { shots: Indexed[]; onOpen: (shot: number
               aria-controls="screen-panel"
               tabIndex={on ? 0 : -1}
               onClick={() => choose(k)}
-              className={`shrink-0 rounded-full border px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors ${
+              className={`shrink-0 rounded-[2px] border px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors ${
                 on ? "border-ink bg-ink text-paper" : "border-rule text-body hover:border-field hover:text-ink"
               }`}
             >
@@ -206,7 +206,7 @@ const EnlargeBadge = () => (
     <span className="sr-only">Enlarge screen</span>
     <span
       aria-hidden="true"
-      className="absolute right-4 top-4 inline-flex w-9 h-9 items-center justify-center rounded-full border border-rule bg-surface text-ink opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+      className="absolute right-4 top-4 inline-flex w-9 h-9 items-center justify-center rounded-[2px] border border-rule bg-surface text-ink opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
     >
       <Icon name="arrowsPointingOut" className="w-4 h-4" />
     </span>
@@ -221,7 +221,7 @@ const Caption = ({ shot, screen }: { shot: Shot; screen: number }) => (
 );
 
 const navClass =
-  "inline-flex w-10 h-10 items-center justify-center rounded-full border border-rule bg-surface text-ink transition-colors hover:border-field hover:bg-bezel";
+  "inline-flex w-10 h-10 items-center justify-center rounded-[2px] border border-rule bg-surface text-ink transition-colors hover:border-field hover:bg-bezel";
 
 // One screen at a time, as large as the window allows, in a modal <dialog>: Escape or the close button closes it
 // (focus returns to the screen that opened it), the arrow keys and buttons step through the screens, and a click
