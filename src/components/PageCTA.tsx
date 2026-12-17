@@ -31,7 +31,7 @@ const PageCTA = ({
             Send us a message
           </Link>
         </div>
-        <Readout items={["30 min", "No commitment", "NDA available"]} className="mt-7 justify-center" />
+        <Readout items={["30 min", "No commitment", "NDA available"]} className="mt-7 text-center" />
         {procurement && <ProcurementLinks className="mt-12 pt-8 border-t border-rule justify-center" />}
       </div>
     </div>

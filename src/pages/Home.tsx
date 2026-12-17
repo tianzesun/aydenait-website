@@ -76,7 +76,7 @@ const Home = () => (
             Explore our products <Icon name="arrowRight" className="w-4 h-4 rotate-90" />
           </a>
         </div>
-        <Readout items={["Toronto", "30 min", "No commitment", "NDA available"]} className="mt-8 justify-center" />
+        <Readout items={["Toronto", "30 min", "No commitment", "NDA available"]} className="mt-8 text-center" />
       </div>
 
       <div className="relative container-x mt-16 md:mt-20">
@@ -211,12 +211,10 @@ const Home = () => (
         <div className="lg:col-span-8 min-w-0">
           <Link to={`/services/${consultingService.slug}`} className="group spotlight block rounded-2xl border border-rule bg-surface p-7 md:p-9 transition-colors hover:border-field" data-reveal>
             <div className="flex items-start justify-between gap-6">
-              <div>
-                <h3 className="h-sub text-ink">{consultingService.title}</h3>
-                <p className="mt-3 max-w-xl text-body leading-relaxed">{consultingService.desc}</p>
-              </div>
-              <Icon name="arrowUpRight" className="w-5 h-5 shrink-0 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink" />
+              <h3 className="h-sub text-ink">{consultingService.title}</h3>
+              <Icon name="arrowRight" className="w-5 h-5 shrink-0 mt-1 text-muted transition-transform group-hover:translate-x-1 group-hover:text-ink" />
             </div>
+            <p className="mt-3 max-w-xl text-body leading-relaxed">{consultingService.desc}</p>
             <ul className="mt-8 grid sm:grid-cols-2 gap-x-8 gap-y-3">
               {consultingService.useCases.map((u) => (
                 <li key={u.title} className="flex gap-3 text-sm text-ink font-medium">

@@ -2,8 +2,16 @@ import type { Project } from "../data/projects";
 import { hueFor } from "../lib/systems";
 import { WindowDots } from "./SystemParts";
 
-// The first sentence of a passage, for the diagram's last step
-const firstSentence = (text: string) => text.match(/^.*?[.;](?=\s|$)/)?.[0] ?? text;
+// The diagram's last step, from a product's human-review passage: its first sentence that says who decides what.
+// A lead-in that only repeats the label ("The portal keeps track; people decide.") is skipped, and a long sentence
+// keeps its first clause, so the step reads as one whole sentence in a small box.
+const decideLine = (text: string) => {
+  const sentences = text.match(/[^.!?]+[.!?](?=\s|$)/g)?.map((s) => s.trim()) ?? [text];
+  let line = sentences.find((s) => !/people decide\.$/i.test(s)) ?? sentences[0];
+  const clause = line.indexOf(", ");
+  if (line.length > 90 && clause > 0) line = `${line.slice(0, clause)}.`;
+  return line;
+};
 
 // The nodes of a product's diagram, from its own data: the first steps of how it works, then what the AI computes
 // (when it has an AI checkpoint) and where people decide. Every product with a page gets one, so a new product
@@ -11,7 +19,7 @@ const firstSentence = (text: string) => text.match(/^.*?[.;](?=\s|$)/)?.[0] ?? t
 const nodesOf = (project: Project) => {
   const page = project.productPage;
   const steps = (page?.approach ?? []).map((a) => ({ kind: "step" as const, label: "Step", text: a.title }));
-  const decide = page?.checkpoint?.decides ?? (page?.humanReview ? firstSentence(page.humanReview) : undefined);
+  const decide = page?.checkpoint?.decides ?? (page?.humanReview ? decideLine(page.humanReview) : undefined);
   const tail = [
     ...(page?.checkpoint ? [{ kind: "computes" as const, label: "AI computes", text: page.checkpoint.computes }] : []),
     ...(decide ? [{ kind: "decides" as const, label: "People decide", text: decide }] : []),
