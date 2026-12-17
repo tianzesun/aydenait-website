@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-14T05:00:35+00:00",
+  "generatedAt": "2026-12-17T04:11:47+00:00",
   "title": "Design System: AydenAIT Solutions",
   "extensions": {
     "colorMeta": {
@@ -816,7 +816,12 @@
       {
         "name": ".scheme-day",
         "value": "Day tokens pinned regardless of theme",
-        "purpose": "A light band set into a night page (Home's principle)."
+        "purpose": "A light section whatever the theme."
+      },
+      {
+        "name": ".scheme-inverse",
+        "value": "Day tokens while the page is Night, Night tokens while it is Day (follows the OS without a saved choice)",
+        "purpose": "The band set against the page: Home's working principle and a product page's \"Where people decide\", on surface with rules top and bottom."
       },
       {
         "name": "print",
@@ -946,7 +951,7 @@
       },
       {
         "name": "The Pinned Lighting Rule",
-        "body": "A section that must look the same in both themes pins it: `.scheme-night` (heroes via `PageHero`, the featured product, the closing offer, the footer, the navbar at the top of a page and its products menu) or `.scheme-day` (a light band set into a night page). Everything inside reads the pinned tokens and inherits its text colour.",
+        "body": "A section that must look the same in both themes pins it: `.scheme-night` (heroes via `PageHero`, the featured product, the closing offer, the footer, the navbar at the top of a page and its products menu) or `.scheme-day` (a light section whatever the theme). `.scheme-inverse` is the band set against the page: a light band in Night, the night stage in Day (Home's working principle, a product page's \"Where people decide\"). Everything inside reads the pinned tokens and inherits its text colour.",
         "section": "colors"
       },
       {
@@ -971,7 +976,7 @@
       },
       {
         "name": "The Stage Only Rule",
-        "body": "Atmospheric light (light wash, dot matrix, signal field, hue glow) appears only on the night stage and on product covers and marks, never behind reading text. Every decorative layer is `aria-hidden` and `pointer-events: none`, and none of them print.",
+        "body": "Atmospheric light (light wash, signal field, hue glow) appears only on the night stage and on product covers and marks, never behind reading text. Every decorative layer is `aria-hidden` and `pointer-events: none`, and none of them print.",
         "section": "elevation"
       },
       {
