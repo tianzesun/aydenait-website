@@ -33,6 +33,20 @@ describe("pages", () => {
     }
   });
 
+  // Copy uses typographic apostrophes and quotes (’ “ ”); a straight one in visible text means one slipped in
+  it.each(routes)("%s has no straight quotes in its visible text or title", (route) => {
+    const { html, headTags } = render(route);
+    const text = html
+      .replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/g, " ")
+      .replace(/<[^>]+>/g, " ");
+    const title = titleOf(headTags);
+    const description = headTags.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "";
+    for (const part of [text, title, description]) {
+      const straight = part.match(/.{0,30}(?:'|&#x27;|&#39;|"|&quot;).{0,30}/);
+      expect(straight?.[0], route).toBeUndefined();
+    }
+  });
+
   it.each(["/nope", "/products/nope", "/services/nope"])("%s shows the 404 page", (route) => {
     expect(titleOf(render(route).headTags)).toMatch(/404/);
   });

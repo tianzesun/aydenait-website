@@ -68,7 +68,7 @@ const Careers = () => {
     <>
       <SEO
         title="Careers at AydenAIT - Build AI people can trust"
-        description="Hybrid roles in Markham and the GTA on Hey Markham, AydenAIT's assistant for residents: AI/RAG and full-stack engineering, data quality and community internships, municipal partnerships, and privacy, security and accessibility."
+        description="Hybrid roles in Markham and the GTA on Hey Markham, AydenAIT’s assistant for residents: AI/RAG and full-stack engineering, data quality and community internships, municipal partnerships, and privacy, security and accessibility."
         keywords="AI jobs Markham, AI jobs Toronto, RAG engineer, full-stack engineer React Native, data quality internship, co-op internship GTA, municipal business development, privacy and accessibility advisor"
         ogUrl="https://aydenait.com/careers"
         canonical="https://aydenait.com/careers"
@@ -77,7 +77,7 @@ const Careers = () => {
       <article className="text-body">
         <PageHero
           title="Work with us"
-          lead="Help every resident get answers from their city. We're hiring for Hey Markham, our assistant for Markham residents."
+          lead="Help every resident get answers from their city. We’re hiring for Hey Markham, our assistant for Markham residents."
           aside={
             <div className="lg:border-l lg:border-rule lg:pl-8">
               <Readout items={perks} />
@@ -166,7 +166,7 @@ const Careers = () => {
               )}
               <p className="mt-5 mb-6 text-sm text-muted" aria-live="polite">
                 {searchQuery || typeFilter
-                  ? `Found ${filteredJobs.length} role${filteredJobs.length !== 1 ? "s" : ""}${typeFilter ? ` (${typeFilter.toLowerCase()})` : ""}${searchQuery ? ` matching "${searchQuery}"` : ""}`
+                  ? `Found ${filteredJobs.length} role${filteredJobs.length !== 1 ? "s" : ""}${typeFilter ? ` (${typeFilter.toLowerCase()})` : ""}${searchQuery ? ` matching “${searchQuery}"` : ""}`
                   : `${roles.length} open role${roles.length !== 1 ? "s" : ""}`}
               </p>
 
@@ -219,7 +219,7 @@ const Careers = () => {
                                 ))}
                               </ul>
                             )}
-                            <h4 className="mt-10 text-base font-semibold text-ink">What you'll do</h4>
+                            <h4 className="mt-10 text-base font-semibold text-ink">What you’ll do</h4>
                             <div className="mt-4 grid md:grid-cols-2 gap-x-10 gap-y-6">
                               {job.duties.map((group) => (
                                 <div key={group.heading}>
@@ -253,7 +253,7 @@ const Careers = () => {
                 <div className="border-y border-rule py-10">
                   <h3 className="text-lg font-display font-semibold tracking-tight text-ink">No roles found</h3>
                   <p className="mt-2 text-body">
-                    {searchQuery ? `We couldn't find any roles matching "${searchQuery}"` : "There are no open roles of this type right now."}
+                    {searchQuery ? `We couldn’t find any roles matching “${searchQuery}"` : "There are no open roles of this type right now."}
                   </p>
                   <button
                     type="button"
@@ -277,7 +277,7 @@ const Careers = () => {
             <h2 id="apply-title" className="lg:col-span-4 h-sub text-ink" data-reveal>How to apply</h2>
             <div className="lg:col-span-8 min-w-0" data-reveal>
               <p className="max-w-3xl text-xl md:text-2xl leading-snug tracking-[-0.01em] text-ink">
-                Email your résumé and a short note about yourself. We'll reply by email.
+                Email your résumé and a short note about yourself. We’ll reply by email.
               </p>
               <ol className="mt-10 border-t border-rule">
                 {applySteps.map((step, idx) => (
@@ -294,8 +294,8 @@ const Careers = () => {
                 <a href={`mailto:${CAREERS_EMAIL}`} className="link font-semibold">{CAREERS_EMAIL}</a>
               </div>
               <div className="mt-8 space-y-2 text-sm text-muted max-w-2xl">
-                <p>If you meet most of the qualifications but not all, we'd still like to hear from you.</p>
-                <p>Don't see your role? Send a general application and tell us how you'd help.</p>
+                <p>If you meet most of the qualifications but not all, we’d still like to hear from you.</p>
+                <p>Don’t see your role? Send a general application and tell us how you’d help.</p>
                 <p>Accommodations are available on request for candidates taking part in all aspects of the selection process.</p>
                 <p>All applications are confidential.</p>
               </div>

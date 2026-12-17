@@ -41,7 +41,7 @@ const Contact = () => {
       <article className="text-body">
         <PageHero
           title="Contact us"
-          lead="Tell us what you'd like AI to help with. The first consultation is complimentary."
+          lead="Tell us what you’d like AI to help with. The first consultation is complimentary."
           aside={
             <dl className="border-t border-rule">
               {contactDetails.map(([label, value, href]) => (
@@ -82,7 +82,7 @@ const Contact = () => {
                   <ContactForm
                     source="contact"
                     topic={topic}
-                    messagePlaceholder={topic ? "Tell us a little about your organization and what you'd like to see." : undefined}
+                    messagePlaceholder={topic ? "Tell us a little about your organization and what you’d like to see." : undefined}
                   />
                 </div>
               </div>

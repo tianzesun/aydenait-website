@@ -98,7 +98,7 @@ const About = () => (
               <p>
                 That work taught us what makes AI succeed in practice: answers grounded in real sources, a person reviewing
                 every decision that matters, and results that can be explained. We now apply those lessons beyond education,
-                with an AI city-services assistant built on the City of Markham's publicly available data and options-analysis
+                with an AI city-services assistant built on the City of Markham’s publicly available data and options-analysis
                 tools that show how a strategy could behave, and we advise organizations that are deciding where AI fits.
               </p>
             </div>
@@ -154,7 +154,7 @@ const About = () => (
       </Split>
 
       {/* What we've built: the collection by name */}
-      <Split id="built" title="What we've built">
+      <Split id="built" title="What we’ve built">
         <ul className="border-t border-rule" data-reveal>
           {projects.filter((p) => p.productPage).map((project) => (
             <li key={project.title} className="border-b border-rule">
@@ -200,7 +200,7 @@ const About = () => (
       </Split>
 
       <div className="container-x">
-        <PageCTA heading="Let's talk about your project">
+        <PageCTA heading="Let’s talk about your project">
           Tell us what you would like AI to help with. We will tell you honestly whether it is the right fit.
         </PageCTA>
       </div>

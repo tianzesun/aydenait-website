@@ -26,7 +26,7 @@ class ErrorBoundary extends Component<{ children: ReactNode }, State> {
           <h1 className="text-3xl font-display font-bold tracking-tight text-ink mb-3">Something went wrong</h1>
           <p className="mb-5"><span className="tag text-warning">Page error</span></p>
           <p className="text-body mb-8">
-            This page couldn't be displayed. Please reload it, or email{" "}
+            This page couldn’t be displayed. Please reload it, or email{" "}
             <a className="link" href="mailto:contact@aydenait.com">contact@aydenait.com</a> if the
             problem continues.
           </p>

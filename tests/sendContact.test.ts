@@ -28,12 +28,12 @@ describe("sendContact (browser side of the enquiry form)", () => {
 
   it("falls back to a generic message for a non-JSON error page", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("<html>Bad gateway</html>", { status: 502 })));
-    await expect(sendContact(payload)).rejects.toThrow(/couldn't send your message/);
+    await expect(sendContact(payload)).rejects.toThrow(/couldn’t send your message/);
   });
 
   it("falls back to a generic message when the network is down", async () => {
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("Failed to fetch")));
-    await expect(sendContact(payload)).rejects.toThrow(/couldn't send your message/);
+    await expect(sendContact(payload)).rejects.toThrow(/couldn’t send your message/);
   });
 
   it("gives up on a stalled request instead of waiting forever", async () => {

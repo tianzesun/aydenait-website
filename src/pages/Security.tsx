@@ -33,10 +33,10 @@ const Security = () => (
       <LegalSection id="requirements" title="Built around your requirements">
         <ul>
           <li>
-            Data handling is designed around your organization's privacy, security and retention requirements from the
+            Data handling is designed around your organization’s privacy, security and retention requirements from the
             start, not added at the end
           </li>
-          <li>Where required, we work within your institution's existing security and policy frameworks</li>
+          <li>Where required, we work within your institution’s existing security and policy frameworks</li>
           <li>Systems can be deployed in the cloud or on your own premises</li>
           <li>We integrate with the identity provider you already use, so your staff sign in the way they do today</li>
         </ul>
@@ -60,7 +60,7 @@ const Security = () => (
       <LegalSection id="website" title="This website">
         <ul>
           <li>The website and its forms are served only over encrypted HTTPS connections</li>
-          <li>It uses no cookies or advertising trackers; visit counts come from cookieless analytics that don't store IP addresses</li>
+          <li>It uses no cookies or advertising trackers; visit counts come from cookieless analytics that don’t store IP addresses</li>
           <li>A strict content security policy means the site loads scripts only from its own address</li>
           <li>Form submissions are checked and escaped on the server, and used only to respond to your enquiry</li>
         </ul>
@@ -80,14 +80,14 @@ const Security = () => (
       <LegalSection id="report" title="Reporting a vulnerability">
         <p>
           If you believe you have found a security vulnerability in this website or one of our products, please email{" "}
-          <a href="mailto:contact@aydenait.com?subject=Security%20report">contact@aydenait.com</a> with "Security" in the
+          <a href="mailto:contact@aydenait.com?subject=Security%20report">contact@aydenait.com</a> with “Security” in the
           subject line. Include the address or product affected, what you found and the steps to reproduce it.
         </p>
         <ul>
           <li>We will acknowledge your report and keep you informed as we investigate and fix it</li>
           <li>Please give us reasonable time to fix the issue before telling anyone else about it</li>
           <li>
-            Please don't access or change other people's data, disrupt our services, or run automated scans that send
+            Please don’t access or change other people’s data, disrupt our services, or run automated scans that send
             large volumes of requests
           </li>
         </ul>

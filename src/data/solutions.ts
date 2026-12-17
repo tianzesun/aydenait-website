@@ -38,7 +38,7 @@ export const solutions: Solution[] = [
     icon: "chat",
     title: "AI assistants & chatbots",
     desc: "Assistants that answer questions from your documents, policies or data, and show the source for every answer.",
-    proof: "Hey Markham answers residents' questions from publicly available city data.",
+    proof: "Hey Markham answers residents’ questions from publicly available city data.",
     slug: "ai-assistants",
     relatedProduct: "hey-markham",
     useCases: [
@@ -52,7 +52,7 @@ export const solutions: Solution[] = [
     icon: "clipboardCheck",
     title: "AI-assisted review & scoring",
     desc: "Score, grade or triage submissions against your own criteria, with a person approving every result.",
-    proof: "DeepRubric suggests marks against a professor's rubric for homework and paper exams, and graders accept or override every one.",
+    proof: "DeepRubric suggests marks against a professor’s rubric for homework and paper exams, and graders accept or override every one.",
     slug: "ai-review-scoring",
     relatedProduct: "deeprubric",
     useCases: [
@@ -86,7 +86,7 @@ export const solutions: Solution[] = [
     useCases: [
       { title: "Workload and term planning", text: "Course assignments, service roles and policy-based workload calculations in one place." },
       { title: "Exams, seating and scheduling", text: "Seat every student by your rules, prepare their papers and find clash-free times, with staff approving the result." },
-      { title: "Rules from your own policies", text: "Calculations follow your organization's rules, so every result can be traced back to the rule behind it." },
+      { title: "Rules from your own policies", text: "Calculations follow your organization’s rules, so every result can be traced back to the rule behind it." },
       { title: "Decisions stay with your staff", text: "The system does the calculations and paperwork; people make the decisions." },
     ],
   },
@@ -114,7 +114,7 @@ export const solutions: Solution[] = [
       { title: "Websites and learning platforms", text: "Add AI features to your website or learning management system." },
       { title: "Identity and student systems", text: "Connect with the identity provider and student systems you already run, so staff sign in the way they do today." },
       { title: "CRMs and internal applications", text: "Bring AI into the CRM and internal tools your team already uses every day." },
-      { title: "Privacy and policy first", text: "Designed around your organization's privacy, security and policy requirements from day one." },
+      { title: "Privacy and policy first", text: "Designed around your organization’s privacy, security and policy requirements from day one." },
     ],
   },
 ];

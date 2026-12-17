@@ -4,7 +4,7 @@ Vite + React 19 + React Router 7 + Tailwind 3, prerendered to static HTML (`scri
 
 - `npm run dev` · `npm run build` · `npm run lint` · `npm test`
 - Content lives in `src/data/*.ts` (projects, solutions, FAQs, team). Pages read from it; don't hard-code product facts in page files.
-- Canadian English in all copy.
+- Canadian English in all copy, with typographic apostrophes and quotes (’ “ ”), never straight ones; `tests/site.test.tsx` fails if a straight one reaches a page.
 
 ## UI rules
 

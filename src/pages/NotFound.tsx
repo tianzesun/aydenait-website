@@ -4,7 +4,7 @@ import Icon from "../components/Icon";
 import PageHero from "../components/PageHero";
 
 const elsewhere = [
-  ["/products", "Products", "The AI platforms we've built"],
+  ["/products", "Products", "The AI platforms we’ve built"],
   ["/services", "Services", "What we can build for you"],
   ["/faq", "FAQ", "Answers to common questions"],
   ["/contact", "Contact", "Send us a message"],
@@ -14,7 +14,7 @@ const NotFound = () => (
   <>
     <SEO
       title="404 - Page not found - AydenAIT Solutions"
-      description="The page you're looking for doesn't exist or has been moved."
+      description="The page you’re looking for doesn’t exist or has been moved."
       noindex={true}
     />
     <article className="text-body">

@@ -32,7 +32,7 @@ const checkpointSteps = [
 // What a client can count on beyond the checkpoint itself
 const commitments = [
   { title: "Built to run", desc: "We build and support our own platforms, so we design for what it takes to keep AI working long after launch." },
-  { title: "Privacy and policy first", desc: "We design around your organization's privacy, security and policy requirements from day one." },
+  { title: "Privacy and policy first", desc: "We design around your organization’s privacy, security and policy requirements from day one." },
   { title: "You own what we build", desc: "Clear documentation and knowledge transfer, so your team can run and extend the system without depending on us." },
 ];
 
@@ -108,7 +108,7 @@ const Home = () => (
             support AI software: our own products, and custom systems for organizations that need their own.
           </p>
           <p className="text-body">
-            Most of our products are built for universities. The others answer residents' questions about their city and
+            Most of our products are built for universities. The others answer residents’ questions about their city and
             show how an options strategy could behave. In each of them, the software does the calculating and a person makes the call.
           </p>
         </div>
@@ -170,7 +170,7 @@ const Home = () => (
     {inNumbers.length > 0 && (
       <section aria-labelledby="in-numbers" className="section">
         <div className="container-x">
-          <SectionHead id="in-numbers" title="What we've measured so far">
+          <SectionHead id="in-numbers" title="What we’ve measured so far">
             Numbers from our own internal benchmarks and the public demo, each with how it was measured.
           </SectionHead>
           <ul className="border-t border-rule">

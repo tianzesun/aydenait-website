@@ -17,8 +17,8 @@ const Terms = () => (
       title="Terms of use"
       updated="2026-12-06"
       lead={<>
-        These terms apply to your use of aydenait.com (the "website"), operated by AydenAIT Solutions Inc.
-        ("AydenAIT", "we"). By using the website, you agree to them. If you do not agree, please do not use the website.
+        These terms apply to your use of aydenait.com (the “website”), operated by AydenAIT Solutions Inc.
+        (“AydenAIT”, “we”). By using the website, you agree to them. If you do not agree, please do not use the website.
       </>}
     >
       <LegalSection id="client-services" title="Client services">
@@ -34,7 +34,7 @@ const Terms = () => (
         <ul>
           <li>Interfere with, disrupt or attempt to gain unauthorized access to the website or its systems</li>
           <li>Submit false, misleading, abusive or malicious content through our forms</li>
-          <li>Use automated means to submit forms or to copy the website's content in bulk</li>
+          <li>Use automated means to submit forms or to copy the website’s content in bulk</li>
         </ul>
         <p>
           If you find a security weakness, please report it as described on our{" "}
@@ -60,12 +60,12 @@ const Terms = () => (
 
       <LegalSection id="ip" title="Intellectual property">
         <p>
-          The website's content and design, and the names and logos of AydenAIT and its products, are owned by AydenAIT
+          The website’s content and design, and the names and logos of AydenAIT and its products, are owned by AydenAIT
           or its licensors. You may view and print pages for your own reference, but you may not copy, modify or
           distribute them without our written permission.
         </p>
         <p>
-          Other organizations' names and trademarks belong to their respective owners. Their mention on the website is
+          Other organizations’ names and trademarks belong to their respective owners. Their mention on the website is
           for identification only and does not imply endorsement.
         </p>
       </LegalSection>
@@ -79,7 +79,7 @@ const Terms = () => (
 
       <LegalSection id="liability" title="Disclaimer and limitation of liability">
         <p>
-          The website is provided "as is" and "as available", without warranties of any kind, to the extent permitted by
+          The website is provided “as is” and “as available”, without warranties of any kind, to the extent permitted by
           law. We do not guarantee that it will be uninterrupted, error-free or free of harmful components.
         </p>
         <p>

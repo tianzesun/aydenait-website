@@ -11,7 +11,7 @@ export interface ContactPayload {
   topic?: string;
 }
 
-const FALLBACK_ERROR = "We couldn't send your message. Please try again, email contact@aydenait.com or call (289) 859-9523.";
+const FALLBACK_ERROR = "We couldn’t send your message. Please try again, email contact@aydenait.com or call (289) 859-9523.";
 const TIMEOUT_ERROR = "Sending is taking too long, so we stopped. Your message is still in the form: please try again, email contact@aydenait.com or call (289) 859-9523.";
 
 // A stalled connection would otherwise leave the button on "Sending…" indefinitely

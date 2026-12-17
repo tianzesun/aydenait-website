@@ -18,9 +18,9 @@ const Privacy = () => (
       title="Privacy policy"
       updated="2026-12-06"
       lead={<>
-        This policy explains how AydenAIT Solutions Inc. ("AydenAIT", "we") collects, uses, shares and protects personal
+        This policy explains how AydenAIT Solutions Inc. (“AydenAIT”, “we”) collects, uses, shares and protects personal
         information through aydenait.com and when you contact us. We handle personal information in accordance with
-        Canada's <i>Personal Information Protection and Electronic Documents Act</i> (PIPEDA).
+        Canada’s <i>Personal Information Protection and Electronic Documents Act</i> (PIPEDA).
       </>}
     >
       <LegalSection id="summary" title="Summary">
@@ -37,7 +37,7 @@ const Privacy = () => (
           AydenAIT Solutions Inc. is responsible for the personal information described in this policy. Our Privacy
           Officer oversees how we handle it and answers privacy questions and requests. You can reach the Privacy
           Officer at <a href="mailto:contact@aydenait.com?subject=Privacy%20request">contact@aydenait.com</a> (please
-          put "Privacy" in the subject line).
+          put “Privacy” in the subject line).
         </p>
       </LegalSection>
 
@@ -111,7 +111,7 @@ const Privacy = () => (
       <LegalSection id="outside-canada" title="Storage outside Canada">
         <p>
           Our service providers may store or process personal information outside Canada, including in the United
-          States. Information held in another country is subject to that country's laws and may be accessible to its
+          States. Information held in another country is subject to that country’s laws and may be accessible to its
           courts, law enforcement and national security authorities.
         </p>
       </LegalSection>

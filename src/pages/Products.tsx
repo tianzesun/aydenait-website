@@ -99,7 +99,7 @@ const Products = () => (
             ))}
           </ul>
           <p className="mt-14 text-body">
-            Need something the collection doesn't cover?{" "}
+            Need something the collection doesn’t cover?{" "}
             <Link to="/services" className="link">See how we build custom AI solutions</Link>.
           </p>
         </div>

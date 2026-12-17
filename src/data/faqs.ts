@@ -26,7 +26,7 @@ export const faqGroups: { title: string; items: Faq[] }[] = [
       {
         id: "sectors",
         q: "Which sectors do you work in?",
-        a: "Higher education is our primary focus: we have built grading, academic-integrity, exam and faculty workload platforms for universities and colleges. We also build for civic services (an AI assistant built on the City of Markham's publicly available data) and financial services (options analysis tools), and we work with businesses that want AI integrated into their existing systems.",
+        a: "Higher education is our primary focus: we have built grading, academic-integrity, exam and faculty workload platforms for universities and colleges. We also build for civic services (an AI assistant built on the City of Markham’s publicly available data) and financial services (options analysis tools), and we work with businesses that want AI integrated into their existing systems.",
         more: { to: "/products", label: "See our products" },
       },
       {
@@ -82,7 +82,7 @@ export const faqGroups: { title: string; items: Faq[] }[] = [
       {
         id: "security",
         q: "How do you handle data security and confidentiality?",
-        a: "We offer an NDA before detailed discussions, limit access to the people working on your project, and design data handling around your organization's privacy, security and retention requirements. AI-assisted decisions include human review and an audit trail. Where required, we work within your institution's existing security and policy frameworks.",
+        a: "We offer an NDA before detailed discussions, limit access to the people working on your project, and design data handling around your organization’s privacy, security and retention requirements. AI-assisted decisions include human review and an audit trail. Where required, we work within your institution’s existing security and policy frameworks.",
         more: { to: "/security", label: "Read about our security and privacy practices" },
       },
       {
@@ -108,7 +108,7 @@ export const faqGroups: { title: string; items: Faq[] }[] = [
       {
         id: "accessibility",
         q: "Can you provide accessibility information for procurement?",
-        a: "Yes. If you need accessibility information about one of our products for a procurement review, contact us and we'll provide what we have.",
+        a: "Yes. If you need accessibility information about one of our products for a procurement review, contact us and we’ll provide what we have.",
         more: { to: "/accessibility", label: "Read our accessibility statement" },
       },
     ],

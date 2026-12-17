@@ -61,7 +61,7 @@ const ContactForm = ({
       setSubmitted(true);
       setFormData(emptyForm);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "We couldn't send your message. Please email contact@aydenait.com or call (289) 859-9523.");
+      setError(err instanceof Error ? err.message : "We couldn’t send your message. Please email contact@aydenait.com or call (289) 859-9523.");
     } finally {
       setIsSubmitting(false);
     }
@@ -75,7 +75,7 @@ const ContactForm = ({
     <>
       {submitted && (
         <div ref={resultRef} tabIndex={-1} role="status" className="mb-6 p-4 bg-live/10 border border-live/40 rounded-xl text-ink">
-          <span className="tag text-live mr-2">Sent</span>Thanks, we've received your message and will reply within 1 business day.
+          <span className="tag text-live mr-2">Sent</span>Thanks, we’ve received your message and will reply within 1 business day.
           {BOOKING_URL && (
             <>
               {" "}Want to pick a time now?{" "}

@@ -375,7 +375,7 @@ const ProductPage = () => {
 
           {/* Call to action: the page's close */}
           <PageCTA heading={`Want a demo of ${project.title}?`} topic={page.slug} procurement>
-            We'd be glad to walk you through it and talk about how it could work for your organization.
+            We’d be glad to walk you through it and talk about how it could work for your organization.
           </PageCTA>
         </div>
       </article>
