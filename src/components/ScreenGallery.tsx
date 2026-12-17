@@ -167,35 +167,37 @@ const ScreenTour = ({ shots, onOpen }: { shots: Indexed[]; onOpen: (shot: number
         })}
       </div>
 
-      <figure id="screen-panel" role="tabpanel" aria-labelledby={`screen-tab-${selected}`} className="mt-6 md:mt-8">
-        <button
-          type="button"
-          onClick={() => onOpen(current.i)}
-          className="group relative block w-full rounded-2xl border border-rule bg-surface p-2 sm:p-3 text-left transition-colors hover:border-hue/50"
-        >
-          <span className="relative block aspect-[16/10] overflow-hidden rounded-xl border border-rule bg-glass">
-            {shots.map(({ shot }, k) => (
-              <img
-                key={shot.src}
-                src={shot.src}
-                srcSet={shot.srcSet}
-                sizes="(min-width: 1152px) 1100px, calc(100vw - 3rem)"
-                width={1440}
-                height={900}
-                alt={k === selected ? shot.alt : ""}
-                aria-hidden={k === selected ? undefined : true}
-                loading="lazy"
-                className={`absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-500 ease-out ${k === selected ? "opacity-100" : "opacity-0"}`}
-              />
-            ))}
-          </span>
-          <EnlargeBadge />
-        </button>
-        <figcaption className="mt-4 px-1 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-          <EdgeCode screen={current.i + 1} device={deviceLabel(current.shot)} illustration={current.shot.illustration} />
-          {current.shot.caption && <span className="text-sm text-body">{current.shot.caption}</span>}
-        </figcaption>
-      </figure>
+      <div id="screen-panel" role="tabpanel" aria-labelledby={`screen-tab-${selected}`} className="mt-6 md:mt-8">
+        <figure>
+          <button
+            type="button"
+            onClick={() => onOpen(current.i)}
+            className="group relative block w-full rounded-2xl border border-rule bg-surface p-2 sm:p-3 text-left transition-colors hover:border-hue/50"
+          >
+            <span className="relative block aspect-[16/10] overflow-hidden rounded-xl border border-rule bg-glass">
+              {shots.map(({ shot }, k) => (
+                <img
+                  key={shot.src}
+                  src={shot.src}
+                  srcSet={shot.srcSet}
+                  sizes="(min-width: 1152px) 1100px, calc(100vw - 3rem)"
+                  width={1440}
+                  height={900}
+                  alt={k === selected ? shot.alt : ""}
+                  aria-hidden={k === selected ? undefined : true}
+                  loading="lazy"
+                  className={`absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-500 ease-out ${k === selected ? "opacity-100" : "opacity-0"}`}
+                />
+              ))}
+            </span>
+            <EnlargeBadge />
+          </button>
+          <figcaption className="mt-4 px-1 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+            <EdgeCode screen={current.i + 1} device={deviceLabel(current.shot)} illustration={current.shot.illustration} />
+            {current.shot.caption && <span className="text-sm text-body">{current.shot.caption}</span>}
+          </figcaption>
+        </figure>
+      </div>
     </div>
   );
 };
