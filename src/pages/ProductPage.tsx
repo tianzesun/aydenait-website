@@ -18,10 +18,11 @@ import { hasStage, hueStyle, productHref, sysCode } from "../lib/systems";
 const withPages = projects.filter((p) => p.productPage);
 const delay = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as CSSProperties;
 
-// A split section: the heading in the left four columns, the content in the right eight
+// A split section: the heading in the left four columns, the content in the right eight. From 1024px the heading
+// stays in view while a long section scrolls past it.
 const Split = ({ title, id, children }: { title: string; id: string; children: ReactNode }) => (
   <section aria-labelledby={id} className="grid lg:grid-cols-12 gap-x-10 gap-y-8 section-tight border-t border-rule">
-    <h2 id={id} className="lg:col-span-4 h-sub text-ink" data-reveal>{title}</h2>
+    <h2 id={id} className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start h-sub text-ink" data-reveal>{title}</h2>
     <div className="lg:col-span-8 min-w-0" data-reveal style={delay(80)}>{children}</div>
   </section>
 );
@@ -81,7 +82,9 @@ const ProductPage = () => {
   // The facts a reviewer looks for first
   const facts: { label: string; value: ReactNode }[] = [
     { label: "Sector", value: project.sector },
-    ...(page.humanReview ? [{ label: "Human checkpoint", value: "Built in" }] : []),
+    ...(page.humanReview
+      ? [{ label: "Human checkpoint", value: <a href="#checkpoint" className="link">Built in</a> }]
+      : []),
     {
       label: "Demo",
       value: liveHost ? (
@@ -247,56 +250,80 @@ const ProductPage = () => {
             </Split>
           )}
 
-          {/* Why we built it */}
+          {/* Why we built it: the problem as one editorial statement across the page, the detail beneath it */}
           {page.challenge && page.challenge.length > 0 && (
-            <Split title="Why we built it" id="challenge-title">
-              <div className="space-y-5 max-w-3xl">
-                {page.challenge.map((paragraph, idx) => (
-                  <p key={paragraph} className={idx === 0 ? "text-xl md:text-2xl leading-snug tracking-tight text-ink" : "text-lg leading-relaxed text-body"}>
-                    {paragraph}
-                  </p>
-                ))}
-              </div>
-            </Split>
+            <section aria-labelledby="challenge-title" className="section-tight border-t border-rule">
+              <h2 id="challenge-title" className="h-sub text-ink" data-reveal>Why we built it</h2>
+              <p className="mt-8 md:mt-10 max-w-5xl text-2xl md:text-4xl lg:text-[2.75rem] leading-[1.2] lg:leading-[1.15] tracking-[-0.025em] text-ink text-pretty" data-reveal style={delay(80)}>
+                {page.challenge[0]}
+              </p>
+              {page.challenge.length > 1 && (
+                <div className="mt-8 md:mt-12 grid lg:grid-cols-12 gap-x-10" data-reveal style={delay(160)}>
+                  <div className="lg:col-start-5 lg:col-span-8 space-y-5 max-w-3xl">
+                    {page.challenge.slice(1).map((paragraph) => (
+                      <p key={paragraph} className="text-lg leading-relaxed text-body">{paragraph}</p>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </section>
           )}
 
-          {/* How it works, step by step, ending where people check and decide */}
-          {((page.approach && page.approach.length > 0) || page.humanReview) && (
+          {/* How it works, step by step */}
+          {page.approach && page.approach.length > 0 && (
             <Split title="How it works" id="approach-title">
-              {page.approach && page.approach.length > 0 && (
-                <ol className="grid sm:grid-cols-2 gap-x-10 border-t border-rule sm:border-t-0">
-                  {page.approach.map((step, idx) => (
-                    <li key={step.title} className="py-7 border-b border-rule sm:[&:nth-child(-n+2)]:border-t">
-                      <span className="font-mono text-xs text-muted">{sysCode(idx)}</span>
-                      <h3 className="mt-3 text-lg font-display font-semibold tracking-tight text-ink">{step.title}</h3>
-                      <p className="mt-2 text-body leading-relaxed">{step.text}</p>
+              <ol className="grid sm:grid-cols-2 gap-x-10 border-t border-rule sm:border-t-0">
+                {page.approach.map((step, idx) => (
+                  <li key={step.title} className="py-7 border-b border-rule sm:[&:nth-child(-n+2)]:border-t">
+                    <span className="font-mono text-xs text-muted">{sysCode(idx)}</span>
+                    <h3 className="mt-3 text-lg font-display font-semibold tracking-tight text-ink">{step.title}</h3>
+                    <p className="mt-2 text-body leading-relaxed">{step.text}</p>
+                  </li>
+                ))}
+              </ol>
+            </Split>
+          )}
+        </div>
+
+        {/* Where people decide: the product's human checkpoint on a light band in both themes, as Home's working
+            principle is, with what the AI computes and what people decide joined by a trace */}
+        {page.humanReview && (
+          <section id="checkpoint" aria-labelledby="checkpoint-title" className="scheme-day bg-surface border-y border-rule section scroll-mt-16">
+            <div className="container-x">
+              <div className="grid lg:grid-cols-12 gap-x-10 gap-y-6" data-reveal>
+                <h2 id="checkpoint-title" className="lg:col-span-4 h-sub text-ink">Where people decide</h2>
+                <p className={`lg:col-span-8 max-w-3xl text-ink ${page.checkpoint ? "text-xl md:text-2xl leading-snug tracking-tight" : "text-2xl md:text-3xl leading-snug tracking-tight"}`}>
+                  {page.humanReview}
+                </p>
+              </div>
+              {page.checkpoint && (
+                <ol className="mt-14 md:mt-20 grid gap-y-12 md:grid-cols-2 md:gap-x-16 lg:grid-cols-12 lg:gap-x-10" data-reveal>
+                  {[
+                    { word: "AI computes", tone: "text-computed", dot: "bg-computed", text: page.checkpoint.computes },
+                    { word: "People decide", tone: "text-accent", dot: "bg-accent", text: page.checkpoint.decides },
+                  ].map((step, i) => (
+                    <li key={step.word} className={`relative pl-10 md:pl-0 md:pt-14 ${i === 0 ? "lg:col-start-5 lg:col-span-4" : "lg:col-span-4"}`}>
+                      <span aria-hidden="true" className={`absolute left-0 top-2.5 md:top-0 w-3.5 h-3.5 rounded-full ring-4 ring-surface ${step.dot}`} />
+                      {i === 0 && (
+                        <span
+                          aria-hidden="true"
+                          className="trace absolute bg-field left-[6px] top-8 -bottom-10 w-px md:left-7 md:right-[-3.25rem] md:top-[6px] md:bottom-auto md:w-auto md:h-px lg:right-[-1.75rem]"
+                          style={delay(300)}
+                        />
+                      )}
+                      <h3 className={`text-3xl md:text-4xl font-display font-semibold tracking-[-0.03em] leading-[1.05] ${step.tone}`}>{step.word}</h3>
+                      <p className="mt-4 max-w-sm text-body leading-relaxed">{step.text}</p>
                     </li>
                   ))}
                 </ol>
               )}
-              {page.humanReview && (
-                <div className="mt-10 rounded-2xl border border-accent/40 bg-accent/5 p-6 md:p-8">
-                  <h3 className="annun text-accent">People decide</h3>
-                  <p className="mt-3 text-lg md:text-xl leading-snug text-ink">{page.humanReview}</p>
-                  {page.checkpoint && (
-                    <dl className="mt-6 grid sm:grid-cols-2 gap-x-8 gap-y-4 border-t border-accent/20 pt-6">
-                      <div>
-                        <dt className="annun text-computed">AI computes</dt>
-                        <dd className="mt-1.5 text-sm text-body leading-snug">{page.checkpoint.computes}</dd>
-                      </div>
-                      <div>
-                        <dt className="annun text-accent">People decide</dt>
-                        <dd className="mt-1.5 text-sm text-body leading-snug">{page.checkpoint.decides}</dd>
-                      </div>
-                    </dl>
-                  )}
-                </div>
-              )}
-            </Split>
-          )}
+            </div>
+          </section>
+        )}
 
+        <div className="container-x">
           {page.quote && (
-            <figure className="section-tight border-t border-rule">
+            <figure className={`section-tight ${page.humanReview ? "" : "border-t border-rule"}`}>
               <blockquote className="max-w-4xl text-2xl md:text-4xl leading-snug tracking-tight text-ink">“{page.quote.text}”</blockquote>
               <figcaption className="mt-6 text-sm text-muted">
                 {page.quote.name}, {page.quote.role}
@@ -306,7 +333,7 @@ const ProductPage = () => {
 
           {/* The products either side of this one in the collection */}
           {neighbours.length > 0 && (
-            <nav aria-labelledby="collection-title" className="section-tight border-t border-rule">
+            <nav aria-labelledby="collection-title" className={`section-tight ${page.humanReview && !page.quote ? "" : "border-t border-rule"}`}>
               <div className="flex flex-wrap items-end justify-between gap-4 mb-10" data-reveal>
                 <h2 id="collection-title" className="h-sub text-ink">Other products</h2>
                 <Link to="/products" className="key-ghost">
@@ -323,12 +350,18 @@ const ProductPage = () => {
                     >
                       <ProductMark project={product} size="md" />
                       <span className="min-w-0 flex-1">
+                        {/* Below 1024px the direction sits above the name, so the name keeps the card's width */}
+                        <span className="lg:hidden mb-2 inline-flex items-center gap-1.5 text-sm text-muted group-hover:text-ink transition-colors">
+                          {label === "Previous" && <Icon name="arrowLeft" className="w-4 h-4" />}
+                          {label}
+                          {label === "Next" && <Icon name="arrowRight" className="w-4 h-4" />}
+                        </span>
                         <span className="block text-2xl font-display font-semibold tracking-tight text-ink [overflow-wrap:anywhere]">
                           {product.title}
                         </span>
                         <span className="block mt-1.5 text-sm text-body leading-relaxed">{product.summary}</span>
                       </span>
-                      <span className="shrink-0 self-center inline-flex items-center gap-1.5 text-sm text-muted group-hover:text-ink transition-colors">
+                      <span className="hidden lg:inline-flex shrink-0 self-center items-center gap-1.5 text-sm text-muted group-hover:text-ink transition-colors">
                         {label === "Previous" && <Icon name="arrowLeft" className="w-4 h-4 transition-transform group-hover:-translate-x-0.5" />}
                         {label}
                         {label === "Next" && <Icon name="arrowRight" className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />}
