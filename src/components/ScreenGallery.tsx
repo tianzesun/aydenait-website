@@ -234,13 +234,18 @@ export const Lightbox = ({ project, current, onChange, onClose }: {
   onClose: () => void;
 }) => {
   const ref = useRef<HTMLDialogElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
   const shots = project.screenshots ?? [];
   const shot = current !== null ? shots[current] : undefined;
 
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
-    if (current !== null && !dialog.open) dialog.showModal();
+    if (current !== null && !dialog.open) {
+      dialog.showModal();
+      // Start on Close rather than the first control (Previous), so an early Enter doesn't change the screen
+      closeRef.current?.focus();
+    }
     if (current === null && dialog.open) dialog.close();
   }, [current]);
 
@@ -288,7 +293,7 @@ export const Lightbox = ({ project, current, onChange, onClose }: {
                 </button>
               </>
             )}
-            <button type="button" onClick={() => ref.current?.close()} className={navClass}>
+            <button ref={closeRef} type="button" onClick={() => ref.current?.close()} className={navClass}>
               <Icon name="xMark" className="w-5 h-5" />
               <span className="sr-only">Close</span>
             </button>

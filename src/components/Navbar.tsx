@@ -111,17 +111,8 @@ const Navbar = () => {
               </svg>
             </button>
           </div>
-          <ul className="flex items-center">
-            {navLinks.map((link) => (
-              <li key={link.to}>
-                <NavLink to={link.to} className={({ isActive }) => linkClass(isActive)}>
-                  {link.label}
-                </NavLink>
-              </li>
-            ))}
-          </ul>
-
-          {/* The products menu */}
+          {/* The products menu, straight after its button in the page order, so Tab moves from the button into the open
+              menu (it is positioned under the whole bar, so where it sits in the markup doesn't move it) */}
           <div
             id="products-menu"
             hidden={!isProductsOpen}
@@ -166,6 +157,16 @@ const Navbar = () => {
               </div>
             </div>
           </div>
+
+          <ul className="flex items-center">
+            {navLinks.map((link) => (
+              <li key={link.to}>
+                <NavLink to={link.to} className={({ isActive }) => linkClass(isActive)}>
+                  {link.label}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div className="hidden lg:flex items-center gap-3">
