@@ -140,8 +140,8 @@ const Home = () => (
       </div>
     </section>
 
-    {/* The working principle, on a light band in both themes */}
-    <section aria-labelledby="checkpoint" className="scheme-day bg-surface border-y border-rule section">
+    {/* The working principle, on the inverse band: light in Night, the night stage in Day */}
+    <section aria-labelledby="checkpoint" className="scheme-inverse bg-surface border-y border-rule section">
       <div className="container-x">
         <h2 id="checkpoint" className="max-w-4xl h-section text-ink" data-reveal>
           The system does the calculations; people make the decisions

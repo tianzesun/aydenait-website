@@ -7,9 +7,12 @@
    are first-class. public/theme-init.js sets data-theme before first paint (the saved choice, else the OS setting);
    without JavaScript the media query below still follows the OS.
    A section can pin its own lighting whatever the theme: .scheme-night (the hero, the product stage, the closing
-   offer) or .scheme-day (a light band set into the night). Everything inside it reads the pinned tokens. */
+   offer) or .scheme-day (a light section whatever the theme). .scheme-inverse is the band set against the page: a
+   light band in Night, the night stage in Day (the working principle, a product's checkpoint). Everything inside it
+   reads the pinned tokens. */
 :root,
-.scheme-day {
+.scheme-day,
+:root[data-theme="dark"] .scheme-inverse {
   color-scheme: light;
   --c-paper: 250 250 250;
   --c-surface: 255 255 255;
@@ -66,10 +69,33 @@
     --c-on-accent: 4 20 26;
     --light-a: 0.16;
   }
+  /* Without a saved choice, the inverse band follows the OS too: light while the page is dark */
+  :root:not([data-theme="light"]) .scheme-inverse {
+    color-scheme: light;
+    --c-paper: 250 250 250;
+    --c-surface: 255 255 255;
+    --c-bezel: 241 242 244;
+    --c-glass: 244 245 247;
+    --c-ink: 10 11 13;
+    --c-body: 63 67 74;
+    --c-muted: 96 102 111;
+    --c-rule: 226 228 232;
+    --c-field: 134 140 149;
+    --c-accent: 8 104 127;
+    --c-accent-strong: 5 75 92;
+    --c-glow: 99 82 230;
+    --c-computed: 161 25 127;
+    --c-live: 17 112 63;
+    --c-caution: 134 85 0;
+    --c-warning: 179 38 30;
+    --c-on-accent: 255 255 255;
+    --light-a: 0.1;
+  }
 }
 
 :root[data-theme="dark"],
-.scheme-night {
+.scheme-night,
+.scheme-inverse {
   color-scheme: dark;
   --c-paper: 8 9 11;
   --c-surface: 15 16 19;
@@ -93,7 +119,8 @@
 
 /* A pinned section sets its own text colour, so inherited text follows its lighting, not the page's */
 .scheme-night,
-.scheme-day {
+.scheme-day,
+.scheme-inverse {
   color: rgb(var(--c-ink));
 }
 
@@ -476,7 +503,7 @@ body {
 
 /* Print on white in the Day palette whatever theme is on screen, so links and labels stay readable */
 @media print {
-  :root, :root[data-theme="dark"], :root:not([data-theme="light"]), .scheme-night, .scheme-day {
+  :root, :root[data-theme="dark"], :root:not([data-theme="light"]), .scheme-night, .scheme-day, .scheme-inverse {
     color-scheme: light;
     --c-paper: 255 255 255;
     --c-surface: 255 255 255;

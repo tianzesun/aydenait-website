@@ -285,10 +285,10 @@ const ProductPage = () => {
           )}
         </div>
 
-        {/* Where people decide: the product's human checkpoint on a light band in both themes, as Home's working
+        {/* Where people decide: the product's human checkpoint on the inverse band (light in Night, night in Day), as Home's working
             principle is, with what the AI computes and what people decide joined by a trace */}
         {page.humanReview && (
-          <section id="checkpoint" aria-labelledby="checkpoint-title" className="scheme-day bg-surface border-y border-rule section scroll-mt-16">
+          <section id="checkpoint" aria-labelledby="checkpoint-title" className="scheme-inverse bg-surface border-y border-rule section scroll-mt-16">
             <div className="container-x">
               <div className="grid lg:grid-cols-12 gap-x-10 gap-y-6" data-reveal>
                 <h2 id="checkpoint-title" className="lg:col-span-4 h-sub text-ink">Where people decide</h2>

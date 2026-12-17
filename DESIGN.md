@@ -225,7 +225,7 @@ A near-neutral greyscale with one cool accent, four single-job role colours, and
 
 **The Two Lightings Rule.** Every colour token has a Day and a Night value, and every change must work in both themes. Never hard-code a colour or use raw palette colours in page files.
 
-**The Pinned Lighting Rule.** A section that must look the same in both themes pins it: `.scheme-night` (heroes via `PageHero`, the featured product, the closing offer, the footer, the navbar at the top of a page and its products menu) or `.scheme-day` (a light band set into a night page). Everything inside reads the pinned tokens and inherits its text colour.
+**The Pinned Lighting Rule.** A section that must look the same in both themes pins it: `.scheme-night` (heroes via `PageHero`, the featured product, the closing offer, the footer, the navbar at the top of a page and its products menu) or `.scheme-day` (a light section whatever the theme). `.scheme-inverse` is the band set against the page: a light band in Night, the night stage in Day (Home's working principle, a product page's "Where people decide"). Everything inside reads the pinned tokens and inherits its text colour.
 
 ## Typography
 
@@ -255,7 +255,7 @@ A near-neutral greyscale with one cool accent, four single-job role colours, and
 
 One container (`.container-x`: 1152px max, 16px gutter, 24px from 640px) shared by the navbar, content and footer. Sections breathe: `.section` is 96px, 128px from 768px; `.section-tight` is 64px, 96px from 768px. Split sections use a 12-column grid with the heading in the left four (or seven, with an intro in the remaining five, bottom-aligned, in `SectionHead`) and content in the right eight; columns holding scrolling rows take `min-w-0`. Card grids use a 16px gap.
 
-Vary the rhythm down a page: night stage, a reading section, a light band (`.scheme-day` on `surface` with rules top and bottom), rows, one wide panel, then the closing offer and footer back on the night stage. Never stack two sections that look identical.
+Vary the rhythm down a page: night stage, a reading section, an inverse band (`.scheme-inverse` on `surface` with rules top and bottom: light in Night, night in Day), rows, one wide panel, then the closing offer and footer back on the night stage. Never stack two sections that look identical.
 
 Responsive: the explorer becomes a sideways snap-scrolling row of cards below 1024px; the hero's three-phone stage collapses to the centre phone below 640px with the callouts stacked beneath; the product schematic shows two steps when narrower than 560px and up to four from 900px (container queries). Long strings wrap (`overflow-wrap: anywhere` on body) so nothing pushes the page sideways at 375px.
 

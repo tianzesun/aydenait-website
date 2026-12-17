@@ -166,10 +166,21 @@ const Services = () => (
         </div>
       </section>
 
-      {/* Why work with us */}
-      <Split id="why" title="Why work with us">
-        <Rows items={reasons} />
-      </Split>
+      {/* Why work with us: three reasons side by side under rules, as Home's commitments are, so the page doesn't
+          close on another row list */}
+      <section aria-labelledby="why" className="section-tight border-t border-rule">
+        <div className="container-x">
+          <h2 id="why" className="h-sub text-ink" data-reveal>Why work with us</h2>
+          <div className="mt-10 md:mt-12 grid md:grid-cols-3 gap-x-10 gap-y-10">
+            {reasons.map(([title, desc], i) => (
+              <div key={title} className="border-t border-rule pt-7" data-reveal style={delay(i * 120)}>
+                <h3 className="text-xl font-display font-semibold tracking-tight text-ink">{title}</h3>
+                <p className="mt-3 text-body leading-relaxed">{desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <div className="container-x">
         <PageCTA heading="Start with a free consultation" procurement>

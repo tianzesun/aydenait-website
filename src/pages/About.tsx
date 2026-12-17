@@ -20,7 +20,7 @@ const workingPrinciples = [
 ];
 
 const values = [
-  ["We measure success by use", "We measure success by whether people actually use what we build, and whether it makes their work easier."],
+  ["We measure success by use", "Whether people actually use what we build, and whether it makes their work easier."],
   ["Plain language", "Clear pricing and plain language. We explain what we are doing, why it matters and what you can expect."],
   ["Proven before production", "We follow AI research closely and adopt new techniques once they are proven, with a clear view of what belongs in production."],
 ];
@@ -171,17 +171,21 @@ const About = () => (
         </ul>
       </Split>
 
-      {/* How we work: principles, not steps, so they carry no numbers */}
-      <Split id="how-we-work" title="How we work">
-        <ul className="border-t border-rule">
-          {workingPrinciples.map(([title, desc]) => (
-            <li key={title} className="grid md:grid-cols-12 gap-x-8 gap-y-2 border-b border-rule py-6" data-reveal>
-              <h3 className="md:col-span-5 text-lg font-display font-semibold tracking-tight text-ink">{title}</h3>
-              <p className="md:col-span-7 text-body leading-relaxed">{desc}</p>
-            </li>
-          ))}
-        </ul>
-      </Split>
+      {/* How we work: principles, not steps, so they carry no numbers. Set full width and larger, two by two, so the
+          page doesn't run three identical row lists in a row */}
+      <section aria-labelledby="how-we-work" className="section border-t border-rule">
+        <div className="container-x">
+          <h2 id="how-we-work" className="h-section text-ink" data-reveal>How we work</h2>
+          <ul className="mt-12 md:mt-16 grid md:grid-cols-2 gap-x-12 lg:gap-x-16">
+            {workingPrinciples.map(([title, desc], i) => (
+              <li key={title} className="border-t border-rule pt-7 pb-10 md:pb-14" data-reveal style={delay((i % 2) * 120)}>
+                <h3 className="text-2xl md:text-[1.75rem] font-display font-semibold tracking-tight leading-tight text-ink">{title}</h3>
+                <p className="mt-3 max-w-md text-lg text-body leading-relaxed">{desc}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       {/* Values */}
       <Split id="values" title="What we value">
