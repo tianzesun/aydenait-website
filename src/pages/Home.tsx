@@ -68,7 +68,7 @@ const Home = () => (
         </h1>
         <p className="mt-7 max-w-2xl mx-auto lead">
           We advise on AI, then design, build and support systems that show their sources and leave the decision to a
-          person, for higher education, civic services, finance and business.
+          person.
         </p>
         <div className="mt-10 flex flex-wrap justify-center gap-3">
           <BookingLink arrow className="key">Book a free consultation</BookingLink>
@@ -104,12 +104,12 @@ const Home = () => (
         <h2 id="company" className="lg:col-span-5 h-section text-ink" data-reveal>Who we are</h2>
         <div className="lg:col-span-7 space-y-5 text-xl md:text-2xl leading-snug tracking-tight text-ink" data-reveal>
           <p>
-            AydenAIT is an AI product engineering company in Toronto. We give advice on AI, and we design, build and
-            support AI software: our own products, and custom systems for organizations that need their own.
+            AydenAIT is an AI product engineering company in Toronto. We build our own AI products, and custom systems
+            for organizations that need their own.
           </p>
           <p className="text-body">
             Most of our products are built for universities. The others answer residents’ questions about their city and
-            show how an options strategy could behave. In each of them, the software does the calculating and a person makes the call.
+            show how an options strategy could behave.
           </p>
         </div>
       </div>
@@ -171,7 +171,7 @@ const Home = () => (
       <section aria-labelledby="in-numbers" className="section">
         <div className="container-x">
           <SectionHead id="in-numbers" title="What we’ve measured so far">
-            Numbers from our own internal benchmarks and the public demo, each with how it was measured.
+            From our internal benchmarks and the public demo, each with how it was measured.
           </SectionHead>
           <ul className="border-t border-rule">
             {inNumbers.map((r, i) => (
@@ -201,7 +201,7 @@ const Home = () => (
             <h2 id="help" className="h-section text-ink">How we can help</h2>
             <p className="mt-6 text-lg text-body leading-relaxed">
               Advice when you are deciding what to do with AI, and engineering when you are ready to build. Each build
-              service is based on a product we have already built.
+              service draws on one of our own products.
             </p>
             <Link to="/services" className="mt-8 key-ghost">
               All services <Icon name="arrowRight" className="w-4 h-4" />
@@ -242,8 +242,8 @@ const Home = () => (
     <section aria-labelledby="process" className="section border-t border-rule">
       <div className="container-x">
         <SectionHead id="process" title="How a project works">
-          No in-house AI team or detailed specification is required. We start from one defined problem and a practical
-          pilot, and you decide at each stage whether to go further.
+          You don’t need an in-house AI team or a detailed specification. We start from one defined problem and a
+          practical pilot.
         </SectionHead>
         <ol className="grid gap-y-10 md:grid-cols-4 md:gap-x-8" data-reveal>
           {engagementSteps.map((step, i) => (
@@ -289,8 +289,7 @@ const Home = () => (
         <div className="lg:col-span-5" data-reveal>
           <h2 id="consult" className="h-section text-ink">Start with a free consultation</h2>
           <p className="mt-6 text-lg text-body leading-relaxed">
-            We review your current processes and data, then identify where AI can deliver practical value and what
-            implementation would involve.
+            We look at your processes and data, then show where AI can help and what it would take.
           </p>
           <ul className="mt-8 space-y-3">
             {[

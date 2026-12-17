@@ -108,7 +108,7 @@ const Services = () => (
       </Split>
 
       {/* Then what we build, each based on a product we have already built */}
-      <Split id="build" title="What we build" note="Each build service is based on a product we have already built.">
+      <Split id="build" title="What we build" note="Each build service draws on one of our own products.">
         <ul className="border-t border-rule" data-reveal>
           {buildServices.map((item) => (
             <ServiceRow key={item.slug} service={item} />
@@ -184,8 +184,7 @@ const Services = () => (
 
       <div className="container-x">
         <PageCTA heading="Start with a free consultation" procurement>
-          We review your current processes and data, then identify where AI can deliver practical value and what it
-          would take.
+          We look at your processes and data, then show where AI can help and what it would take.
         </PageCTA>
       </div>
     </article>

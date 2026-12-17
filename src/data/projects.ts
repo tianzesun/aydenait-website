@@ -104,7 +104,7 @@ export const projects: Project[] = [
     title: "CodeProvenance",
     glyph: "provenance",
     sector: "Higher education",
-    summary: "Code similarity and AI-authorship screening for programming courses that produces evidence, not just a score.",
+    summary: "Code similarity and AI-authorship screening for programming courses, with evidence, not just a score.",
     desc: "Built for programming courses at colleges and universities. It compares every pair of submissions in a class, ranks the pairs worth a closer look and shows faculty why each one scored as it did. A flagged case becomes a per-student evidence file with follow-up questions, ready for the institution’s integrity process.",
     highlights: ["Eight similarity signals combined by a learned model", "An explanation behind every score", "Evidence file and follow-up questions for each case"],
     screenshots: [
