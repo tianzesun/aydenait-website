@@ -16,7 +16,7 @@ const Privacy = () => (
     <LegalPage
       label="Legal"
       title="Privacy policy"
-      updated="2026-12-06"
+      updated="2026-12-16"
       lead={<>
         This policy explains how AydenAIT Solutions Inc. (“AydenAIT”, “we”) collects, uses, shares and protects personal
         information through aydenait.com and when you contact us. We handle personal information in accordance with
@@ -50,8 +50,9 @@ const Privacy = () => (
         </ul>
         <p>We also receive whatever you include when you email or call us directly.</p>
         <p>
-          <strong>Job applications.</strong> If you apply for a position by email, we receive your résumé, cover letter
-          and any other information you choose to send.
+          <strong>Job applications.</strong> If you apply through our careers form, we receive your name, email, the role,
+          your résumé, and your phone number, links and note if you add them. If you apply by email, we receive your
+          résumé, cover letter and any other information you choose to send.
         </p>
         <p>
           <strong>Technical information.</strong> Our hosting provider automatically records standard information
@@ -96,8 +97,8 @@ const Privacy = () => (
           they need to provide their service:
         </p>
         <ul>
-          <li><strong>Vercel</strong> hosts the website, processes form submissions and provides our website analytics</li>
-          <li><strong>Twilio SendGrid</strong> delivers form submissions to our inbox</li>
+          <li><strong>Vercel</strong> hosts the website, processes form submissions, stores applications sent through our careers form, in private storage, and provides our website analytics</li>
+          <li><strong>Twilio SendGrid</strong> delivers form submissions to our inbox, including job applications with the résumé attached</li>
           {BOOKING_URL && (
             <li><strong>Calendly</strong>, our scheduling service, receives your name, email and any notes when you book a consultation</li>
           )}
@@ -119,8 +120,13 @@ const Privacy = () => (
       <LegalSection id="retention" title="How long we keep it">
         <p>
           We keep enquiry information only as long as needed to respond to you and to manage any resulting business
-          relationship, and job applications only as long as needed to fill the position and any related positions,
-          unless the law requires us to keep them longer. We then delete or anonymize it.
+          relationship, unless the law requires us to keep it longer. We then delete or anonymize it.
+        </p>
+        <p>
+          Applications sent through our careers form, including résumés, are kept for 12 months from when you apply and
+          then deleted automatically from our application storage. Other job application information, including
+          applications sent by email, is kept only as long as needed to fill the position and any related positions,
+          unless the law requires us to keep it longer.
         </p>
       </LegalSection>
 

@@ -3,17 +3,12 @@ import SEO from "../components/SEO";
 import Icon from "../components/Icon";
 import PageHero from "../components/PageHero";
 import Readout from "../components/Readout";
-import { howWeWork, ROLE_LOCATION, roles, type Role } from "../data/careers";
+import ApplicationForm from "../components/ApplicationForm";
+import { GENERAL_APPLICATION, howWeWork, ROLE_LOCATION, roles, type Role } from "../data/careers";
 
 const CAREERS_EMAIL = "contact@aydenait.com";
 
 const perks = ["Hybrid in Markham/GTA", "Full-time, internships and contract", "Co-op welcome"];
-
-const applySteps = [
-  "Put the role title in the subject line",
-  "Attach your résumé, and a cover letter if you like (PDF preferred)",
-  "Add a link to your portfolio, GitHub or LinkedIn, if you have one",
-];
 
 const JobList = ({ title, items }: { title: string; items: string[] }) => (
   <div>
@@ -49,15 +44,15 @@ const searchableText = (role: Role) =>
     ...role.assets,
   ].join(" ");
 
-// Open roles on Hey Markham (src/data/careers.ts, kept in step with the Hey Markham careers page). Applications go by
-// email; each role expands to its full description.
+// Open roles on Hey Markham (src/data/careers.ts, kept in step with the Hey Markham careers page). Each role expands to
+// its full description; applications go through the form at the foot of the page (ApplicationForm, api/apply.ts).
 const Careers = () => {
   const [expandedJob, setExpandedJob] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [typeFilter, setTypeFilter] = useState<Role["type"] | null>(null);
 
-  const applyHref = (position?: string) =>
-    `mailto:${CAREERS_EMAIL}?subject=${encodeURIComponent(`Application: ${position ?? "General"}`)}`;
+  // The role the application form is set to; "Apply for this role" sets it and jumps to the form
+  const [applyRole, setApplyRole] = useState(GENERAL_APPLICATION);
 
   const query = normalize(searchQuery);
   const filteredJobs = roles.filter(
@@ -240,7 +235,7 @@ const Careers = () => {
                               <JobList title="Assets" items={job.assets} />
                               <JobList title="What success looks like" items={job.success} />
                             </div>
-                            <a href={applyHref(job.title)} className="mt-10 key">
+                            <a href="#apply" onClick={() => setApplyRole(job.title)} className="mt-10 key">
                               Apply for this role <Icon name="arrowRight" className="w-4 h-4" />
                             </a>
                           </div>
@@ -277,27 +272,19 @@ const Careers = () => {
             <h2 id="apply-title" className="lg:col-span-4 h-sub text-ink" data-reveal>How to apply</h2>
             <div className="lg:col-span-8 min-w-0" data-reveal>
               <p className="max-w-3xl text-xl md:text-2xl leading-snug tracking-[-0.01em] text-ink">
-                Email your résumé and a short note about yourself. We’ll reply by email.
+                Send your résumé and a short note. We’ll reply by email.
               </p>
-              <ol className="mt-10 border-t border-rule">
-                {applySteps.map((step, idx) => (
-                  <li key={step} className="grid grid-cols-[3rem_1fr] gap-2 border-b border-rule py-5">
-                    <span className="font-mono text-sm text-muted pt-0.5">{idx + 1}</span>
-                    <span className="text-lg text-body">{step}</span>
-                  </li>
-                ))}
-              </ol>
-              <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
-                <a href={applyHref()} className="key">
-                  Email your application <Icon name="arrowRight" className="w-4 h-4" />
-                </a>
-                <a href={`mailto:${CAREERS_EMAIL}`} className="link font-semibold">{CAREERS_EMAIL}</a>
+              <div className="mt-10 card p-6 md:p-10">
+                <ApplicationForm roles={roles.map((r) => r.title)} role={applyRole} onRoleChange={setApplyRole} />
               </div>
               <div className="mt-8 space-y-2 text-sm text-muted max-w-2xl">
                 <p>If you meet most of the qualifications but not all, we’d still like to hear from you.</p>
                 <p>Don’t see your role? Send a general application and tell us how you’d help.</p>
                 <p>Accommodations are available on request for candidates taking part in all aspects of the selection process.</p>
-                <p>All applications are confidential.</p>
+                <p>
+                  Prefer email? Send your application to{" "}
+                  <a href={`mailto:${CAREERS_EMAIL}`} className="link">{CAREERS_EMAIL}</a>.
+                </p>
               </div>
             </div>
           </div>

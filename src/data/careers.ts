@@ -18,6 +18,9 @@ export type Role = {
 
 export const ROLE_LOCATION = "Hybrid, Markham/GTA";
 
+// The application form's choice for someone not applying to a listed role
+export const GENERAL_APPLICATION = "General application";
+
 export const roles: Role[] = [
   {
     title: "Data Quality Intern, Answer Verification",

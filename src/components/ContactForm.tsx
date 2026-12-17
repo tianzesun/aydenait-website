@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { sendContact, type ContactSource } from "../lib/sendContact";
 import { BOOKING_URL } from "../data/booking";
+import { inputClass, labelClass } from "./formStyles";
 
 interface ContactFormProps {
   source: ContactSource;
@@ -16,9 +17,6 @@ interface ContactFormProps {
 // "website" is a honeypot: hidden from people, but spam bots tend to fill it in
 const emptyForm = { name: "", email: "", organization: "", phone: "", message: "", website: "" };
 
-const inputClass =
-  "w-full border bg-glass px-4 py-3 text-ink placeholder-muted border-field hover:border-muted rounded-xl focus:outline-none focus:border-accent focus:ring-4 focus:ring-accent/20 transition";
-const labelClass = "block mb-2 text-sm font-semibold text-ink";
 
 // The single enquiry form used on the Contact page and the Home page assessment section.
 const ContactForm = ({
