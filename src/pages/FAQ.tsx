@@ -27,10 +27,12 @@ const FAQ = () => {
     if (faqs.some((f) => f.id === id)) setOpen((prev) => new Set(prev).add(id));
   }, [hash]);
 
-  const toggle = (id: string) =>
+  // Keeps state in step with a question the visitor opened or closed (or find-in-page opened)
+  const setOne = (id: string, isOpen: boolean) =>
     setOpen((prev) => {
+      if (prev.has(id) === isOpen) return prev;
       const next = new Set(prev);
-      if (next.has(id)) next.delete(id); else next.add(id);
+      if (isOpen) next.add(id); else next.delete(id);
       return next;
     });
   const allOpen = open.size === faqs.length;
@@ -87,29 +89,25 @@ const FAQ = () => {
                     const isOpen = open.has(f.id);
                     return (
                       <li key={f.id} id={f.id} className="scroll-mt-28 border-b border-rule">
-                        <h3>
-                          <button
-                            type="button"
-                            className="group w-full grid grid-cols-[1fr_auto] items-start gap-6 py-6 text-left text-lg font-display font-semibold tracking-tight text-ink"
-                            aria-expanded={isOpen}
-                            aria-controls={`${f.id}-answer`}
-                            onClick={() => toggle(f.id)}
-                          >
-                            <span>{f.q}</span>
-                            <span className="inline-flex w-7 h-7 items-center justify-center rounded-full border border-rule text-muted group-hover:text-ink group-hover:border-field transition-colors">
-                              <Icon name={isOpen ? "minus" : "plus"} className="w-4 h-4" />
+                        {/* A native disclosure: it opens without JavaScript (and before the page's script loads), and
+                            find-in-page opens the answer it lands in. State only drives Expand all and /faq#<id> links. */}
+                        <details open={isOpen} onToggle={(e) => setOne(f.id, e.currentTarget.open)} className="group">
+                          <summary className="group/q w-full grid grid-cols-[1fr_auto] items-start gap-6 py-6 text-left cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                            <h3 className="text-lg font-display font-semibold tracking-tight text-ink">{f.q}</h3>
+                            <span aria-hidden="true" className="inline-flex w-7 h-7 items-center justify-center rounded-full border border-rule text-muted group-hover/q:text-ink group-hover/q:border-field transition-colors">
+                              <Icon name="plus" className="w-4 h-4 group-open:hidden" />
+                              <Icon name="minus" className="w-4 h-4 hidden group-open:block" />
                             </span>
-                          </button>
-                        </h3>
-                        {/* Always rendered (hidden when closed) so answers are in the prerendered HTML for search and find-in-page */}
-                        <div id={`${f.id}-answer`} hidden={!isOpen} className="-mt-1 pb-7 sm:pr-12 text-body leading-relaxed max-w-[68ch]">
-                          <p>{f.a}</p>
-                          {f.more && (
-                            <Link to={f.more.to} className="mt-4 action">
-                              {f.more.label} <Icon name="arrowRight" className="w-4 h-4" />
-                            </Link>
-                          )}
-                        </div>
+                          </summary>
+                          <div className="-mt-1 pb-7 sm:pr-12 text-body leading-relaxed max-w-[68ch]">
+                            <p>{f.a}</p>
+                            {f.more && (
+                              <Link to={f.more.to} className="mt-4 action">
+                                {f.more.label} <Icon name="arrowRight" className="w-4 h-4" />
+                              </Link>
+                            )}
+                          </div>
+                        </details>
                       </li>
                     );
                   })}
