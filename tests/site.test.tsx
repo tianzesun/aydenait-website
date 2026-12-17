@@ -20,6 +20,17 @@ describe("pages", () => {
     expect(headTags).toMatch(new RegExp(`<link rel="canonical" href="${canonical}/?"`));
   });
 
+  // Longer ones are cut off in search results (about 60 characters for a title, 160 for a description)
+  it.each(routes)("%s has a title and description that fit a search result", (route) => {
+    const { headTags } = render(route);
+    const decode = (s: string) => s.replace(/&amp;/g, "&").replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"');
+    const title = decode(titleOf(headTags));
+    const description = decode(headTags.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "");
+    expect(title.length, `${route}: ${title}`).toBeLessThanOrEqual(60);
+    expect(description.length, `${route}: ${description}`).toBeGreaterThan(50);
+    expect(description.length, `${route}: ${description}`).toBeLessThanOrEqual(160);
+  });
+
   it("gives every page a different title", () => {
     const titles = routes.map((route) => titleOf(render(route).headTags));
     expect(new Set(titles).size).toBe(titles.length);

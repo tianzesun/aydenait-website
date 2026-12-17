@@ -8,7 +8,7 @@ const Security = () => (
   <>
     <SEO
       title="Security & privacy - AydenAIT Solutions"
-      description="How AydenAIT protects your data: confidentiality from the first conversation, systems built around your privacy and security requirements, human review of AI decisions, and how to report a vulnerability."
+      description="How AydenAIT protects your data: confidentiality from the first conversation, privacy-first systems, human review of AI decisions and vulnerability reporting."
       keywords="AydenAIT security, AI data privacy, AI data security, confidentiality, NDA, human review, vulnerability disclosure"
       ogUrl="https://aydenait.com/security"
       canonical="https://aydenait.com/security"

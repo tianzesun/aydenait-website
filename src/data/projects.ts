@@ -39,6 +39,9 @@ export type Project = {
   // Sections left out are not shown, so only fill in what has been approved for publication.
   productPage?: {
     slug: string;
+    // A few words on what it is, for the page title in search results ("DeepRubric - rubric grading with AI
+    // suggestions | AydenAIT"). Keep the whole title under 60 characters; leave it out when the name says it.
+    descriptor?: string;
     // Why it was built: the problem, one paragraph each ("Why we built it")
     challenge?: string[];
     // How it works, step by step
@@ -116,6 +119,7 @@ export const projects: Project[] = [
     ],
     productPage: {
       slug: "codeprovenance",
+      descriptor: "code integrity screening",
       challenge: [
         "Programming courses now face two integrity questions at once: whether students copied from each other, and whether code was written by AI.",
         "A single similarity number answers neither. Classmates solving the same short exercise often write near-identical code, and AI detectors can misread novice code as machine-written. Faculty need evidence they can check, and a committee needs a case it can defend.",
@@ -154,6 +158,7 @@ export const projects: Project[] = [
     ],
     productPage: {
       slug: "deeprubric",
+      descriptor: "rubric grading with AI suggestions",
       challenge: [
         "Marking a large course means many graders applying the same rubric to hundreds of submissions, and homework and paper exams often live in two separate vendor tools.",
         "Those tools send student work to an outside company, and an AI mark nobody has checked is not one a professor can stand behind.",
@@ -188,6 +193,7 @@ export const projects: Project[] = [
     ],
     productPage: {
       slug: "examflow",
+      descriptor: "exam seating and stamped papers",
       challenge: [
         "Before every exam, the office has to give each student a room and a seat, put that seat on the student’s paper, and print signature lists, seating maps and door signs for every room.",
         "Done by hand, seats get double-booked and rooms overfill. When a student moves or the paper changes late, someone has to find and pull the old copies, and afterwards it is hard to say who changed what.",
@@ -279,6 +285,7 @@ export const projects: Project[] = [
     ],
     productPage: {
       slug: "hey-markham",
+      descriptor: "city assistant with sourced answers",
       challenge: [
         "City information is spread across many pages and documents. Residents often don’t know where to look for a simple answer, or that the answer belongs to someone else altogether, such as the region, the transit agency or the waste collection contractor.",
         "A general-purpose chatbot can sound confident and still be wrong. Residents need answers they can check, in the language they are most comfortable with.",
@@ -311,6 +318,7 @@ export const projects: Project[] = [
     disclaimer: "Educational analysis only; not investment advice or a recommendation to buy or sell any security.",
     productPage: {
       slug: "alphopt",
+      descriptor: "options analysis with an AI explainer",
       challenge: [
         "An option’s price depends on the stock, the clock and volatility all at once, and it can lose its whole value quickly. Most people learn that the expensive way.",
         "Tools that tell people what to trade hide the reasoning and the risk. A cautious trader needs to see what could happen to their own idea before they act on it.",
@@ -372,6 +380,7 @@ export const projects: Project[] = [
     highlights: ["Staged onboarding checklist with saved progress", "“Who do I ask?” contacts and question routing", "Printable checklist, run by department staff"],
     productPage: {
       slug: "faculty-onboarding",
+      descriptor: "onboarding new faculty",
       challenge: [
         "A new faculty member has a long list to work through before and after they arrive: employment paperwork, a university account, IT and email, an office and keys, course assignments, research funding and ethics, and key academic dates.",
         "When that information is scattered across web pages, emails and the people who happen to know, newcomers spend their first weeks asking around for who handles what, and the department has no clear view of who is set up and who is stuck.",
@@ -398,6 +407,7 @@ export const projects: Project[] = [
     highlights: ["Ranked slots with a reason for each", "Missing schedules never count as free", "Audit trail and CSV exports"],
     productPage: {
       slug: "examslot",
+      descriptor: "clash-free makeup exam times",
       challenge: [
         "When students miss an exam, someone has to find a time for the makeup. It is usually done by hand: export the timetable, read it against a calendar, email the students who are busy, then check again.",
         "Big timetabling systems are built to fill a whole exam period with rooms and invigilators. A single resit turns on a different question, whether each student is actually free, and the answer has to hold up if a student disputes it.",

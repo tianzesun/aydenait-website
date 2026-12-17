@@ -49,8 +49,8 @@ const inNumbers = projects.flatMap((p) =>
 const Home = () => (
   <>
     <SEO
-      title="AydenAIT Solutions - AI consulting, products and custom AI, Toronto"
-      description="AydenAIT Solutions is a Toronto AI consulting and product engineering company. We advise on AI, and design, build and support AI products and custom AI solutions for higher education, civic services, finance and business. Book a free consultation."
+      title="AydenAIT Solutions - AI consulting and products, Toronto"
+      description="Toronto AI consulting and product engineering. We advise on AI, then build and support AI people can check, for education, civic services, finance and business."
       keywords="AI consulting Toronto, AI strategy, AI readiness assessment, AI product engineering, custom AI development, AI development company Toronto, AI solutions for education, AI assistants, workflow automation, AI integration"
       ogUrl="https://aydenait.com"
       canonical="https://aydenait.com"

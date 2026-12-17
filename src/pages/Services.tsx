@@ -68,8 +68,8 @@ const Rows = ({ items }: { items: string[][] }) => (
 const Services = () => (
   <>
     <SEO
-      title="AI consulting and services for education, public sector & business | AydenAIT"
-      description="AI strategy and consulting, and custom AI for education, civic services, finance and business: assistants, AI-assisted review, risk detection, workflow automation, analytics and integration."
+      title="AI consulting and custom AI services | AydenAIT"
+      description="AI strategy and consulting, and custom AI for education, civic services, finance and business: assistants, review and scoring, risk detection and automation."
       keywords="AI consulting, AI strategy, AI readiness assessment, AI governance, custom AI solutions, AI chatbot development, AI-assisted grading, academic integrity software, AI workflow automation, AI analytics, AI integration, AI consulting Toronto"
       ogUrl="https://aydenait.com/services"
       canonical="https://aydenait.com/services"
