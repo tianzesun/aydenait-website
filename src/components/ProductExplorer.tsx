@@ -136,7 +136,7 @@ const ProductExplorer = ({ filterable = false, idPrefix = "explorer" }: { filter
           >
             <div key={current.title} className="animate-fade-in">
               <div className="relative">
-                <span aria-hidden="true" className="absolute -inset-10 hue-glow pointer-events-none" />
+                <span aria-hidden="true" className="absolute -inset-y-10 -inset-x-6 hue-glow pointer-events-none" />
                 <Link to={productHref(current)} tabIndex={-1} aria-hidden="true" className="relative block transition-transform duration-500 hover:-translate-y-1">
                   <ProductCover project={current} sizes="(min-width: 1152px) 620px, 55vw" />
                 </Link>

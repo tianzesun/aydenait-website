@@ -381,6 +381,32 @@
     display: none;
   }
 }
+/* The contact form: fields pair up only when the form itself has room, wherever it sits (a narrow column on Home at
+   1024px, the full width on Contact), so an input never clips its placeholder */
+.form-frame {
+  container-type: inline-size;
+}
+.form-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+.form-wide {
+  grid-column: 1 / -1;
+}
+.form-foot {
+  display: flex;
+  flex-direction: column;
+}
+@container (min-width: 33rem) {
+  .form-grid.is-split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .form-foot {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
 /* Wide (a product page's hero): larger steps that fill the frame */
 @container (min-width: 900px) {
   .schematic-flow {
