@@ -35,10 +35,10 @@ body::before { content: ""; position: absolute; inset: 0; background: radial-gra
 .brand { display: flex; align-items: baseline; font-size: 40px; font-weight: 600; letter-spacing: -.035em; line-height: 1; }
 .brand svg { height: .72em; width: auto; margin-right: .02em; overflow: visible; }
 .brand small { margin-left: 18px; font-family: GeistMono; font-size: 16px; font-weight: 400; letter-spacing: .24em; text-transform: uppercase; color: #838992; }
-.label { display: flex; align-items: center; gap: 16px; margin-top: 64px; font-family: GeistMono; font-size: 19px; letter-spacing: .14em; text-transform: uppercase; color: #4CD3EA; }
+.label { display: flex; align-items: center; gap: 16px; margin-top: 64px; font-size: 23px; font-weight: 600; color: #4CD3EA; }
 h1 { font-size: ${titleSize}px; line-height: 1.02; font-weight: 600; letter-spacing: -.035em; margin: 18px 0 26px; max-width: 1040px; text-wrap: balance; }
 p { font-size: 27px; line-height: 1.4; color: #AAAFB7; margin: 0; max-width: 960px; }
-.rule { position: absolute; left: 76px; right: 76px; bottom: 52px; display: flex; justify-content: space-between; border-top: 1px solid #222429; padding-top: 20px; font-family: GeistMono; font-size: 17px; letter-spacing: .12em; text-transform: uppercase; color: #838992; }
+.rule { position: absolute; left: 76px; right: 76px; bottom: 52px; display: flex; justify-content: space-between; border-top: 1px solid #222429; padding-top: 20px; font-size: 19px; color: #838992; }
 </style></head><body><div class="wrap">
 <div class="brand">${logoA}ydenAIT<small>Solutions</small></div>
 <div class="label">${label}</div>
