@@ -283,6 +283,20 @@ const ProductPage = () => {
               </ol>
             </Split>
           )}
+
+          {/* For the organizations that would adopt it: the pitch, then its reasons as a ruled list */}
+          {page.forOrganizations && (
+            <Split title={page.forOrganizations.title} id="organizations-title">
+              <p className="text-xl md:text-2xl leading-snug text-body max-w-3xl">{page.forOrganizations.lead}</p>
+              <ul className="mt-8 grid sm:grid-cols-2 gap-x-10 border-t border-rule sm:border-t-0">
+                {page.forOrganizations.points.map((point) => (
+                  <li key={point} className="py-5 border-b border-rule sm:[&:nth-child(-n+2)]:border-t text-lg font-display font-semibold tracking-tight text-ink">
+                    {point}
+                  </li>
+                ))}
+              </ul>
+            </Split>
+          )}
         </div>
 
         {/* Where people decide: the product's human checkpoint on the inverse band (light in Night, night in Day), as Home's working

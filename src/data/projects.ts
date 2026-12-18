@@ -53,6 +53,8 @@ export type Project = {
     checkpoint?: { computes: string; decides: string };
     // Measured outcomes only, e.g. { value: "40%", label: "less time per review" }
     results?: { value: string; label: string }[];
+    // For the organizations that would adopt it (a city, a school): a short pitch and its reasons, as titles
+    forOrganizations?: { title: string; lead: string; points: string[] };
     // Only with the person's written approval
     quote?: { text: string; name: string; role: string };
   };
@@ -303,6 +305,11 @@ export const projects: Project[] = [
       ],
       humanReview: "Every answer shows its sources, so residents can check it for themselves, and answers published on the website are verified by a person against the official page first. The City’s own published information remains the authority.",
       checkpoint: { computes: "Answers from official city pages, listing every source.", decides: "People verify published answers; residents check the source, and the City’s information remains the authority." },
+      forOrganizations: {
+        title: "For municipalities",
+        lead: "Bring Hey Markham to your residents. Start with a pilot, see the results, then decide.",
+        points: ["Quick implementation", "Fewer calls in the wrong place", "Answers you can audit", "Ease the load on staff", "Privacy and accessibility first"],
+      },
     },
   },
   {
