@@ -107,7 +107,7 @@ const ProductExplorer = ({ filterable = false, idPrefix = "explorer" }: { filter
                     onPointerEnter={(e) => e.pointerType === "mouse" && onHover(i)}
                     onPointerLeave={() => window.clearTimeout(hoverTimer.current)}
                     style={hueFor(project)}
-                    className={`group w-full flex items-center gap-4 rounded-xl border px-3 py-2.5 text-left transition-colors duration-200 ${
+                    className={`group w-full flex items-start gap-4 rounded-xl border px-3 py-3 text-left transition-colors duration-200 ${
                       on ? "border-rule bg-surface" : "border-transparent hover:bg-surface/60"
                     }`}
                   >
@@ -116,9 +116,10 @@ const ProductExplorer = ({ filterable = false, idPrefix = "explorer" }: { filter
                       <span className={`block font-display font-semibold tracking-tight truncate transition-colors ${on ? "text-ink" : "text-body group-hover:text-ink"}`}>
                         {project.title}
                       </span>
-                      <span className="block text-sm text-muted truncate">{project.summary}</span>
+                      {/* Two lines, so the summary is read, not cut off mid-word */}
+                      <span className="mt-0.5 text-sm text-muted leading-snug line-clamp-2 text-pretty">{project.summary}</span>
                     </span>
-                    <span aria-hidden="true" className={`w-1.5 h-1.5 shrink-0 rounded-full transition-colors ${on ? "bg-hue" : "bg-transparent"}`} />
+                    <span aria-hidden="true" className={`w-1.5 h-1.5 shrink-0 self-center rounded-full transition-colors ${on ? "bg-hue" : "bg-transparent"}`} />
                   </button>
                 );
               })}
