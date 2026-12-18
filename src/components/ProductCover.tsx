@@ -18,7 +18,8 @@ const decideLine = (text: string) => {
 // arrives with a picture of how it works before its screens do.
 const nodesOf = (project: Project) => {
   const page = project.productPage;
-  const steps = (page?.approach ?? []).map((a) => ({ kind: "step" as const, label: "Step", text: a.title }));
+  // Numbered as "How it works" numbers them, so the diagram's steps read as a sequence, not repeated filler labels
+  const steps = (page?.approach ?? []).map((a, i) => ({ kind: "step" as const, label: `Step ${i + 1}`, text: a.title }));
   const decide = page?.checkpoint?.decides ?? (page?.humanReview ? decideLine(page.humanReview) : undefined);
   const tail = [
     ...(page?.checkpoint ? [{ kind: "computes" as const, label: "AI computes", text: page.checkpoint.computes }] : []),

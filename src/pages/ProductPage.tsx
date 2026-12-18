@@ -361,7 +361,9 @@ const ProductPage = () => {
                         </span>
                         <span className="block mt-1.5 text-sm text-body leading-relaxed">{product.summary}</span>
                       </span>
-                      <span className="hidden lg:inline-flex shrink-0 self-center items-center gap-1.5 text-sm text-muted group-hover:text-ink transition-colors">
+                      {/* From 1024px the direction sits on the card's outer edge: "Previous" before the mark, pointing back,
+                          "Next" after the text */}
+                      <span className={`hidden lg:inline-flex shrink-0 self-center items-center gap-1.5 text-sm text-muted group-hover:text-ink transition-colors ${label === "Previous" ? "order-first" : ""}`}>
                         {label === "Previous" && <Icon name="arrowLeft" className="w-4 h-4 transition-transform group-hover:-translate-x-0.5" />}
                         {label}
                         {label === "Next" && <Icon name="arrowRight" className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />}

@@ -157,7 +157,7 @@ const Services = () => (
                     style={delay(200 + i * 250)}
                   />
                 )}
-                <p className="font-mono text-xs text-muted">{tag}</p>
+                <p className="annun">{tag}</p>
                 <h3 className="mt-2 text-lg font-display font-semibold tracking-tight text-ink">{title}</h3>
                 <p className="mt-2 text-sm text-body leading-relaxed">{desc}</p>
               </li>
