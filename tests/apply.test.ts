@@ -1,10 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-// Capture what would be stored and sent instead of calling Vercel Blob and SendGrid
+// Capture what would be stored and sent instead of calling Vercel Blob and Gmail
 const put = vi.fn();
 const send = vi.fn();
 vi.mock("@vercel/blob", () => ({ put }));
-vi.mock("@sendgrid/mail", () => ({ default: { setApiKey: vi.fn(), send } }));
+vi.mock("nodemailer", () => ({ default: { createTransport: () => ({ sendMail: send }) } }));
 
 const { default: apply, detectFormat, MAX_RESUME_BYTES } = await import("../api/apply");
 
@@ -30,9 +30,11 @@ const post = (form: FormData) => apply.fetch(new Request("https://aydenait.com/a
 
 describe("apply function", () => {
   beforeEach(() => {
-    vi.stubEnv("SENDGRID_API_KEY", "test-key");
+    vi.stubEnv("GMAIL_USER", "careers@example.com");
+    vi.stubEnv("GMAIL_APP_PASSWORD", "test-password");
+    vi.stubEnv("CAREERS_EMAIL", "");
     put.mockReset().mockResolvedValue({ pathname: "x" });
-    send.mockReset().mockResolvedValue([{ statusCode: 202 }]);
+    send.mockReset().mockResolvedValue({ messageId: "x" });
     vi.spyOn(console, "error").mockImplementation(() => {});
     vi.spyOn(console, "warn").mockImplementation(() => {});
   });
@@ -91,7 +93,9 @@ describe("apply function", () => {
     const mail = send.mock.calls[0][0];
     expect(mail.subject).toBe("Application: AI/RAG Engineer from Alex Example");
     expect(mail.replyTo).toBe("alex@example.com");
-    expect(mail.attachments[0]).toMatchObject({ filename: "resume-Alex-Example.pdf", type: "application/pdf" });
+    expect(mail.to).toBe("careers@example.com");
+    expect(mail.from).toMatchObject({ address: "careers@example.com" });
+    expect(mail.attachments[0]).toMatchObject({ filename: "resume-Alex-Example.pdf", contentType: "application/pdf" });
   });
 
   it("escapes what the applicant typed in the email", async () => {
@@ -106,6 +110,13 @@ describe("apply function", () => {
     const body = await res.json();
     expect(body.error).toMatch(/Ref: [0-9a-f-]{36}/);
     expect(body.error).not.toContain("store down");
+    expect(send).not.toHaveBeenCalled();
+  });
+
+  it("saves but sends nothing when Gmail isn’t configured", async () => {
+    vi.stubEnv("GMAIL_APP_PASSWORD", "");
+    expect((await post(formWith())).status).toBe(200);
+    expect(put).toHaveBeenCalledTimes(2);
     expect(send).not.toHaveBeenCalled();
   });
 

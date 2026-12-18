@@ -61,6 +61,19 @@ Set these in **Vercel → Project → Settings → Environment Variables**, neve
 
 Spam protection: the form has a hidden honeypot field (`website`), and the function silently drops submissions that fill it in. Rate limiting is a Vercel Firewall rule (Project → Firewall → Configure → New Rule): requests whose path is `/api/contact`, rate-limited to 5 per 60 seconds per IP, answered with 429. Vercel functions don't share state between calls, so the limit can't live in the function itself.
 
+## Careers applications
+
+The Careers page form (`src/components/ApplicationForm.tsx`) posts to `/api/apply`, served by `api/apply.ts`. Each application is saved as a private Vercel Blob (the résumé and a JSON record), deleted automatically after 12 months, then emailed with the résumé attached through Gmail:
+
+| Variable | Required | Notes |
+|----------|----------|-------|
+| `BLOB_READ_WRITE_TOKEN` | Yes | Added by Vercel when a Blob store is connected to the project. Without it, applicants get an error and nothing is saved. |
+| `GMAIL_USER` | Yes | The Gmail address that sends the email |
+| `GMAIL_APP_PASSWORD` | Yes | A Google app password for that account (needs 2-Step Verification), not its normal password |
+| `CAREERS_EMAIL` | No | Where applications go; defaults to `GMAIL_USER` |
+
+If the Gmail variables are missing or the email fails, the application is still saved and the applicant still sees it was received; the failure and the Blob folder are logged with the reference ID. Add a Vercel Firewall rate-limit rule for `/api/apply`, as for `/api/contact`.
+
 ## Tests
 
 `npm test` runs the Vitest suite in `tests/`:
