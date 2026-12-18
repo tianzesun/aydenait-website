@@ -6,7 +6,8 @@
   "trailingSlash": false,
   "redirects": [
     { "source": "/portfolio", "destination": "/products", "permanent": true },
-    { "source": "/portfolio/:slug", "destination": "/products/:slug", "permanent": true }
+    { "source": "/portfolio/:slug", "destination": "/products/:slug", "permanent": true },
+    { "source": "/products/examslot", "destination": "/products", "permanent": false }
   ],
   "headers": [
     {

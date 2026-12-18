@@ -85,7 +85,7 @@ export const solutions: Solution[] = [
     relatedProduct: "faculty-workload",
     useCases: [
       { title: "Workload and term planning", text: "Course assignments, service roles and policy-based workload calculations in one place." },
-      { title: "Exams, seating and scheduling", text: "Seat every student by your rules, prepare their papers and find clash-free times, with staff approving the result." },
+      { title: "Exams and seating", text: "Seat every student by your rules and prepare their papers, with staff approving the result." },
       { title: "Rules from your own policies", text: "Calculations follow your organization’s rules, so every result can be traced back to the rule behind it." },
       { title: "Decisions stay with your staff", text: "The system does the calculations and paperwork; people make the decisions." },
     ],
