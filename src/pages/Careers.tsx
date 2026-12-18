@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import SEO from "../components/SEO";
 import Icon from "../components/Icon";
 import PageHero from "../components/PageHero";
@@ -7,6 +7,8 @@ import ApplicationForm from "../components/ApplicationForm";
 import { GENERAL_APPLICATION, howWeWork, ROLE_LOCATION, roles, type Role } from "../data/careers";
 
 const CAREERS_EMAIL = "contact@aydenait.com";
+
+const delay = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as CSSProperties;
 
 const perks = ["Hybrid in Markham/GTA", "Full-time, internships and contract", "Co-op welcome"];
 
@@ -93,18 +95,19 @@ const Careers = () => {
           </div>
         </PageHero>
 
-        {/* How we work */}
+        {/* How we work: principles set full width and side by side under rules, as About's are, so the page doesn't
+            run three split sections of rows in a row */}
         <section aria-labelledby="how-we-work" className="section">
-          <div className="container-x grid lg:grid-cols-12 gap-x-12 gap-y-8">
-            <h2 id="how-we-work" className="lg:col-span-4 h-sub text-ink" data-reveal>How we work</h2>
-            <dl className="lg:col-span-8 min-w-0 border-t border-rule">
-              {howWeWork.map(({ title, text }) => (
-                <div key={title} className="grid md:grid-cols-12 gap-x-8 gap-y-2 border-b border-rule py-6" data-reveal>
-                  <dt className="md:col-span-5 text-lg font-display font-semibold tracking-tight text-ink">{title}</dt>
-                  <dd className="md:col-span-7 text-body leading-relaxed">{text}</dd>
-                </div>
+          <div className="container-x">
+            <h2 id="how-we-work" className="h-section text-ink" data-reveal>How we work</h2>
+            <ul className="mt-12 md:mt-16 grid md:grid-cols-3 gap-x-10 lg:gap-x-16">
+              {howWeWork.map(({ title, text }, i) => (
+                <li key={title} className="border-t border-rule pt-7 pb-10 md:pb-0" data-reveal style={delay(i * 120)}>
+                  <h3 className="text-2xl font-display font-semibold tracking-tight leading-tight text-ink">{title}</h3>
+                  <p className="mt-3 max-w-md text-lg text-body leading-relaxed">{text}</p>
+                </li>
               ))}
-            </dl>
+            </ul>
           </div>
         </section>
 
@@ -161,7 +164,7 @@ const Careers = () => {
               )}
               <p className="mt-5 mb-6 text-sm text-muted" aria-live="polite">
                 {searchQuery || typeFilter
-                  ? `Found ${filteredJobs.length} role${filteredJobs.length !== 1 ? "s" : ""}${typeFilter ? ` (${typeFilter.toLowerCase()})` : ""}${searchQuery ? ` matching “${searchQuery}"` : ""}`
+                  ? `Found ${filteredJobs.length} role${filteredJobs.length !== 1 ? "s" : ""}${typeFilter ? ` (${typeFilter.toLowerCase()})` : ""}${searchQuery ? ` matching “${searchQuery}”` : ""}`
                   : `${roles.length} open role${roles.length !== 1 ? "s" : ""}`}
               </p>
 
@@ -182,13 +185,13 @@ const Careers = () => {
                           >
                             <span className="min-w-0">
                               {/* Each fact stays whole, so a narrow screen wraps between facts, never inside one */}
-                              <span className="flex flex-wrap gap-x-1.5 font-mono text-xs text-muted">
+                              <span className="annun flex flex-wrap gap-x-1">
                                 {[job.team, job.type, ROLE_LOCATION].map((fact, i, all) => (
                                   <span key={fact} className="whitespace-nowrap">
                                     {fact}
                                     {i < all.length - 1 && (
                                       <>
-                                        <span aria-hidden="true"> ·</span>
+                                        <span aria-hidden="true" className="ml-1">·</span>
                                         <span className="sr-only">, </span>
                                       </>
                                     )}
@@ -248,7 +251,7 @@ const Careers = () => {
                 <div className="border-y border-rule py-10">
                   <h3 className="text-lg font-display font-semibold tracking-tight text-ink">No roles found</h3>
                   <p className="mt-2 text-body">
-                    {searchQuery ? `We couldn’t find any roles matching “${searchQuery}"` : "There are no open roles of this type right now."}
+                    {searchQuery ? `We couldn’t find any roles matching “${searchQuery}”` : "There are no open roles of this type right now."}
                   </p>
                   <button
                     type="button"
@@ -268,24 +271,28 @@ const Careers = () => {
 
         {/* How to apply */}
         <section id="apply" aria-labelledby="apply-title" className="scroll-mt-20 section-tight border-t border-rule">
-          <div className="container-x grid lg:grid-cols-12 gap-x-12 gap-y-8">
+          {/* On wide screens the notes for applicants sit under the heading, beside the form, as Contact's "What happens
+              next" does; on phones they follow the form */}
+          <div className="container-x grid lg:grid-cols-12 lg:grid-rows-[auto_1fr] gap-x-12 gap-y-8">
             <h2 id="apply-title" className="lg:col-span-4 h-sub text-ink" data-reveal>How to apply</h2>
-            <div className="lg:col-span-8 min-w-0" data-reveal>
+            <div className="lg:col-span-8 lg:col-start-5 lg:row-start-1 lg:row-span-2 min-w-0" data-reveal>
               <p className="max-w-3xl text-xl md:text-2xl leading-snug tracking-[-0.01em] text-ink">
                 Send your résumé and a short note. We’ll reply by email.
               </p>
               <div className="mt-10 card p-6 md:p-10">
                 <ApplicationForm roles={roles.map((r) => r.title)} role={applyRole} onRoleChange={setApplyRole} />
               </div>
-              <div className="mt-8 space-y-2 text-sm text-muted max-w-2xl">
-                <p>If you meet most of the qualifications but not all, we’d still like to hear from you.</p>
-                <p>Don’t see your role? Send a general application and tell us how you’d help.</p>
-                <p>Accommodations are available on request for candidates taking part in all aspects of the selection process.</p>
-                <p>
-                  Prefer email? Send your application to{" "}
-                  <a href={`mailto:${CAREERS_EMAIL}`} className="link">{CAREERS_EMAIL}</a>.
-                </p>
-              </div>
+            </div>
+            <div className="lg:col-span-4 lg:col-start-1 lg:row-start-2" data-reveal>
+              <ul className="border-t border-rule text-sm text-body leading-relaxed">
+                <li className="border-b border-rule py-4">If you meet most of the qualifications but not all, we’d still like to hear from you.</li>
+                <li className="border-b border-rule py-4">Don’t see your role? Send a general application and tell us how you’d help.</li>
+                <li className="border-b border-rule py-4">Accommodations are available on request for candidates taking part in all aspects of the selection process.</li>
+              </ul>
+              <p className="mt-5 text-sm text-muted">
+                Prefer email? Send your application to{" "}
+                <a href={`mailto:${CAREERS_EMAIL}`} className="link">{CAREERS_EMAIL}</a>.
+              </p>
             </div>
           </div>
         </section>

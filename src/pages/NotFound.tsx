@@ -4,7 +4,7 @@ import Icon from "../components/Icon";
 import PageHero from "../components/PageHero";
 
 const elsewhere = [
-  ["/products", "Products", "The AI platforms we’ve built"],
+  ["/products", "Products", "The AI products we’ve built"],
   ["/services", "Services", "What we can build for you"],
   ["/faq", "FAQ", "Answers to common questions"],
   ["/contact", "Contact", "Send us a message"],
