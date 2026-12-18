@@ -25,7 +25,7 @@ const Products = () => (
   <>
     <SEO
       title="AI products: grading, integrity, exams and more | AydenAIT"
-      description="AI products by AydenAIT: workload planning, code integrity, rubric grading, exam seating and scheduling, onboarding, a city assistant and options analysis."
+      description="AI products by AydenAIT: workload planning, code integrity, rubric grading, exam seating, onboarding, a city assistant and options analysis."
       keywords="AI products, AI in higher education, code similarity detection, AI grading, exam seating, makeup exam scheduling, faculty onboarding, TA training, AI city services assistant, options analysis"
       ogUrl="https://aydenait.com/products"
       canonical="https://aydenait.com/products"
