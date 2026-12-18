@@ -113,11 +113,11 @@ const ProductExplorer = ({ filterable = false, idPrefix = "explorer" }: { filter
                   >
                     <ProductMark project={project} size="sm" />
                     <span className="min-w-0 flex-1">
-                      <span className={`block font-display font-semibold tracking-tight truncate transition-colors ${on ? "text-ink" : "text-body group-hover:text-ink"}`}>
+                      <span className={`block font-display font-semibold tracking-tight text-balance transition-colors ${on ? "text-ink" : "text-body group-hover:text-ink"}`}>
                         {project.title}
                       </span>
-                      {/* Two lines, so the summary is read, not cut off mid-word */}
-                      <span className="mt-0.5 text-sm text-muted leading-snug line-clamp-2 text-pretty">{project.summary}</span>
+                      {/* Name and summary in full, never cut off mid-word; the preview beside the list stays pinned as it scrolls */}
+                      <span className="mt-0.5 block text-sm text-muted leading-snug text-pretty">{project.summary}</span>
                     </span>
                     <span aria-hidden="true" className={`w-1.5 h-1.5 shrink-0 self-center rounded-full transition-colors ${on ? "bg-hue" : "bg-transparent"}`} />
                   </button>
