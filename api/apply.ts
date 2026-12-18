@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 
 // Job applications from the Careers page (src/components/ApplicationForm.tsx). Each one is saved as a private
 // Vercel Blob (the résumé and a JSON record of the form) that deletes itself after a year, then emailed to the team
-// with the résumé attached. Résumés are personal information: the blobs are private (readable only with the store's
+// through Gmail with the résumé attached. Résumés are personal information: the blobs are private (readable only with the store's
 // credentials, never through a public URL), the file is checked by its contents as well as its name, and visitors only
 // ever see generic errors with a reference.
 
@@ -107,13 +107,17 @@ const handler = async (req: Request) => {
 
   // 2. Notify the team, with the résumé attached. The application is already saved, so a failed email is logged
   //    for follow-up rather than reported to the applicant as a failure.
-  const to = process.env.CAREERS_EMAIL || process.env.ADMIN_EMAIL || "contact@aydenait.com";
-  if (!process.env.SENDGRID_API_KEY) {
-    console.error(`[${correlationId}] Application saved at ${folder} but no email service is configured (SENDGRID_API_KEY).`);
+  //    Sent through Gmail with an app password: from the Gmail account, to CAREERS_EMAIL or that same account.
+  const user = process.env.GMAIL_USER;
+  const pass = process.env.GMAIL_APP_PASSWORD;
+  if (!user || !pass) {
+    console.error(`[${correlationId}] Application saved at ${folder} but no email service is configured (GMAIL_USER, GMAIL_APP_PASSWORD).`);
   } else {
     try {
-      const { default: sgMail } = await import("@sendgrid/mail");
-      sgMail.setApiKey(process.env.SENDGRID_API_KEY);
+      const { default: nodemailer } = await import("nodemailer");
+      // Port 465 with implicit TLS; certificates are verified (nodemailer's default, never turned off)
+      const transport = nodemailer.createTransport({ host: "smtp.gmail.com", port: 465, secure: true, auth: { user, pass } });
+      const to = process.env.CAREERS_EMAIL || user;
       const rows: [string, string][] = [
         ["Role", data.position],
         ["Name", data.name],
@@ -121,14 +125,14 @@ const handler = async (req: Request) => {
         ["Phone", data.phone || "Not provided"],
         ["Links", data.links || "Not provided"],
       ];
-      await sgMail.send({
+      await transport.sendMail({
         to,
-        from: process.env.SENDGRID_FROM_EMAIL || to,
+        from: { name: "AydenAIT Careers", address: user },
         replyTo: data.email,
         subject: `Application: ${data.position} from ${oneLine(data.name)}`,
         text: `${rows.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\nNote:\n${data.note || "None"}\n\nSaved in Vercel Blob at ${folder} (deleted automatically after 12 months). Reference: ${correlationId}\n`,
         html: `<h2>New application: ${escapeHtml(data.position)}</h2>${rows.map(([k, v]) => `<p><strong>${k}:</strong> ${escapeHtml(v)}</p>`).join("")}<p><strong>Note:</strong></p><p>${escapeHtml(data.note || "None").replace(/\n/g, "<br>")}</p><p style="color:#60666F">Saved in Vercel Blob at ${escapeHtml(folder)} (deleted automatically after 12 months). Reference: ${correlationId}</p>`,
-        attachments: [{ content: Buffer.from(bytes).toString("base64"), filename, type: format.type, disposition: "attachment" }],
+        attachments: [{ content: Buffer.from(bytes), filename, contentType: format.type }],
       });
     } catch (error) {
       console.error(`[${correlationId}] Application saved at ${folder} but the notification email failed:`, error);
