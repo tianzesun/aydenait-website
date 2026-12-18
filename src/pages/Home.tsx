@@ -5,12 +5,10 @@ import StructuredData from "../components/StructuredData";
 import { organizationSchema, websiteSchema } from "../data/schemas";
 import ContactForm from "../components/ContactForm";
 import Icon from "../components/Icon";
-import { projects } from "../data/projects";
 import { buildServices, consultingService, engagementSteps } from "../data/solutions";
 import { BOOKING_URL } from "../data/booking";
 import BookingLink from "../components/BookingLink";
 import ProcurementLinks from "../components/ProcurementLinks";
-import ResultValue from "../components/ResultValue";
 import SectionHead from "../components/SectionHead";
 import ServiceRow from "../components/ServiceCard";
 import Readout from "../components/Readout";
@@ -36,15 +34,6 @@ const commitments = [
   { title: "You own what we build", desc: "Clear documentation and knowledge transfer, so your team can run and extend the system without depending on us." },
 ];
 
-
-// Every measured result from src/data/projects.ts, so the page stays in step with the product list. A trailing
-// "(how it was measured)" in a label is set apart as the method note.
-const inNumbers = projects.flatMap((p) =>
-  (p.productPage?.results ?? []).map((r) => {
-    const match = r.label.match(/^(.*?)\s*\(([^)]*)\)\s*$/);
-    return { value: r.value, claim: match ? match[1] : r.label, method: match?.[2], product: p.title, slug: p.productPage!.slug };
-  }),
-);
 
 const Home = () => (
   <>
@@ -165,33 +154,6 @@ const Home = () => (
         </ol>
       </div>
     </section>
-
-    {/* Results: each figure as a sentence, with how it was measured */}
-    {inNumbers.length > 0 && (
-      <section aria-labelledby="in-numbers" className="section">
-        <div className="container-x">
-          <SectionHead id="in-numbers" title="What we’ve measured so far">
-            From our internal benchmarks and the public demo, each with how it was measured.
-          </SectionHead>
-          <ul className="border-t border-rule">
-            {inNumbers.map((r, i) => (
-              <li key={r.claim} className="grid md:grid-cols-12 gap-x-10 gap-y-3 py-9 md:py-12 border-b border-rule md:items-baseline" data-reveal style={delay(i * 100)}>
-                <p className="md:col-span-3 text-6xl md:text-7xl font-display font-semibold tracking-[-0.04em] leading-none text-ink whitespace-nowrap">
-                  <ResultValue value={r.value} />
-                </p>
-                <div className="md:col-span-6">
-                  <p className="text-xl md:text-2xl text-ink leading-snug tracking-tight">{r.claim}</p>
-                  {r.method && <p className="mt-2 font-mono text-xs text-muted">{r.method}</p>}
-                </div>
-                <Link to={`/products/${r.slug}`} className="md:col-span-3 md:justify-self-end action">
-                  {r.product} <Icon name="arrowRight" className="w-4 h-4" />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    )}
 
     {/* How we can help: advice first, then what we build */}
     <section aria-labelledby="help" className="section border-t border-rule">
