@@ -80,7 +80,7 @@ export const solutions: Solution[] = [
     icon: "automation",
     title: "Planning & workflow automation",
     desc: "Replace spreadsheets and manual steps with rule-driven systems your staff can trust.",
-    proof: "Our workload platform runs course assignments and workload policy, ExamFlow seats every student and stamps their paper, and ExamSlot finds clash-free makeup exam times.",
+    proof: "Our workload platform runs course assignments and workload policy, and ExamFlow seats every student and stamps their paper.",
     slug: "workflow-automation",
     relatedProduct: "faculty-workload",
     useCases: [
