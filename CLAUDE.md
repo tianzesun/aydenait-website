@@ -3,7 +3,7 @@
 Vite + React 19 + React Router 7 + Tailwind 3, prerendered to static HTML (`scripts/prerender.mjs`), deployed on Vercel.
 
 - `npm run dev` · `npm run build` · `npm run lint` · `npm test`
-- This is the company site for AydenAIT Solutions, a software product company (never a consultancy, agency or services firm), and the maker of one product, Hey Markham. Pages: Home, About, policy pages. The product, its business model, pilot requests and careers live on heymarkham.aydenait.com (the HeyMarkham-website repo); product links go there via `heyMarkhamLinks` in `src/data/projects.ts`. Don't bring back services, consulting, a product collection, or forms.
+- This is the company site for AydenAIT Solutions, a software product company (never a consultancy, agency or services firm), and the maker of one product, Hey Markham. Pages: Home, About, For municipalities (the business model and the pilot request form, `src/data/businessModel.ts`), Careers, policy pages. The product itself lives on heymarkham.aydenait.com (the HeyMarkham-website repo, for residents); links are in `heyMarkhamLinks` in `src/data/projects.ts`. Don't bring back services, consulting or a product collection.
 - Content lives in `src/data/*.ts` (the product, team). Pages read from it; don't hard-code product facts in page files.
 - Canadian English in all copy, with typographic apostrophes and quotes (’ “ ”), never straight ones; `tests/site.test.tsx` fails if a straight one reaches a page.
 
@@ -51,12 +51,12 @@ Role colours (`computed`, `live`, `caution`, `warning`) each have one job and al
 - `.card` (+ `.card-link`, `.spotlight` for a pointer-following light) for the few panels; rows (`border-t border-rule` list, `border-b` items) for lists. `.annun`: small sentence-case label ("AI computes", a sector). `.tag text-live|text-caution|text-warning`: pill with a dot ("Illustration", "Sent"), never a product status.
 - Layout helpers: `.container-x` (max-w-6xl, px-4 sm:px-6; nav and footer use the same width), `.section` (py-24 md:py-32), `.section-tight` (py-16 md:py-24).
 - Motion: `data-reveal` on blocks below the fold (scroll reveal, `--reveal-delay` to stagger; `PageMotion.tsx`); `.trace` lines draw in with their revealed parent; `.stage-tilt` flattens a stage as it scrolls in; `animate-stage-in`, `animate-fade-in`, `animate-pop-in`. Content is visible by default; reduced motion and automated browsers skip it.
-- Heroes: Home builds its own (`SignalField` + `HeroStage`); every interior page uses `PageHero.tsx` (night stage, under the navbar). Home and About end with `PageCTA.tsx` (the product's offer to municipalities: request a pilot, or read how it works, both on the Hey Markham site).
+- Heroes: Home builds its own (`SignalField` + `HeroStage`); every interior page uses `PageHero.tsx` (night stage, under the navbar). Home and About end with `PageCTA.tsx` (the product's offer to municipalities: request a pilot, or read how it works, on /municipalities).
 - Product: `ProductMark.tsx` (the product's app icon from `logo`, else a drawn `glyph`, else a monogram), `ProductStage.tsx` (`HeroStage` from the capture marked `proof`, `FeaturedProduct` for the product marked `featured`, `Phone`), `SystemParts.tsx` (`Checkpoint`, `EdgeCode`, `WindowDots`). Never an unlabelled or invented screen. Captures carry an `EdgeCode` (`SCREEN 01 · DEMO DATA`) and a short `caption`.
 - Product sections (`approach`, `checkpoint`, `forOrganizations`, …) are optional and hidden when absent: leave them out rather than write unapproved copy. The product carries `featured: true`; one capture carries `proof: true`.
 - Brand: the company is **AydenAIT Solutions** (plural). `Wordmark.tsx` is the lock-up: its first letter is the logo's own A (the two strokes and the checkpoint dot, no tile) in the accent-to-glow gradient, at the capital height on the baseline, then "ydenAIT", with "Solutions" in mono beneath. The tile (`public/logo.svg`) is the icon: favicon, touch icon, phones' navbar. Never put the tile beside the full word "AydenAIT". Share images use the same lock-up (`scripts/og-images.mjs`).
 - Icons: only `src/components/Icon.tsx` (Heroicons v2 outline), `w-5 h-5` (or `w-4 h-4` in keys and links).
-- No forms on this site (enquiries and applications are on the Hey Markham site; contact here is email and phone). Long-form pages: `LegalPage.tsx`.
+- Forms: reuse `inputClass` / `labelClass` from `components/formStyles.ts` (`ContactForm.tsx` for the pilot request, `ApplicationForm.tsx` for Careers). Long-form pages: `LegalPage.tsx`.
 
 ### Trust content
 The site sells on proof, so never fake it: no client logos, testimonials, client names, figures or certifications that aren't approved and in `src/data/*` (see PRODUCT.md "Evidence on Hand"). Where a template would show a logo wall, show the sectors we build for.
@@ -67,7 +67,7 @@ The site sells on proof, so never fake it: no client logos, testimonials, client
 - Vary the rhythm: night stage, reading section, light band, rows, one wide panel. Don't stack sections that look identical.
 
 ### Screens to match
-- **Marketing**: `src/pages/Home.tsx` · **Interior**: `src/pages/About.tsx` · **Long-form**: `src/components/LegalPage.tsx`
+- **Marketing**: `src/pages/Home.tsx` · **Interior**: `src/pages/About.tsx`, `src/pages/Municipalities.tsx` · **Long-form**: `src/components/LegalPage.tsx`
 
 ### Accessibility (non-negotiable)
 Global `:focus-visible` outline in `src/index.css`; don't remove outlines without a replacement. Respect `prefers-reduced-motion` (global; it also stops reveals, lifts, the stage tilt and the hero field). No autoplay. Images need real `alt`, `width` and `height`. AA contrast in **both** themes; `muted` on `paper` is the lightest text allowed. Decorative layers (canvas field, light, product marks) are `aria-hidden`.

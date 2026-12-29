@@ -12,9 +12,9 @@ Anyone checking out the company behind Hey Markham: municipal staff and councils
 
 ## Product Purpose
 
-Company website for AydenAIT Solutions, a Toronto software startup that designs, builds and operates one product: Hey Markham, an AI city assistant. The site is deliberately short (Home, About, policy pages). It introduces the company, shows the product with real screens, and sends visitors to heymarkham.aydenait.com, which carries the product, its business model ("For municipalities"), pilot requests and careers.
+Company website for AydenAIT Solutions, a Toronto software startup that designs, builds and operates one product: Hey Markham, an AI city assistant. The site is short: Home, About, For municipalities (the business model and the pilot request form), Careers and the policy pages. It introduces the company, shows the product with real screens, and explains how Hey Markham is sold. The product itself is on heymarkham.aydenait.com, for residents.
 
-Success is a visit to the Hey Markham site, especially its municipalities page or pilot request.
+Success is a pilot request from a municipality (`/municipalities#pilot`, sent by `api/contact.ts`), or a job application (`/careers`, `api/apply.ts`).
 
 ## Positioning
 
@@ -22,7 +22,7 @@ Success is a visit to the Hey Markham site, especially its municipalities page o
 
 ## Operating Context
 
-- Municipalities start with a pilot on their own official information, then subscribe; details and pilot requests are on the Hey Markham site.
+- Municipalities start with a pilot on their own official information, then subscribe; details and the pilot request form are on /municipalities.
 - NDA available before detailed discussion with a municipality.
 - Visitors may read policy pages (Privacy, Terms, Security, Accessibility) as part of procurement.
 
@@ -31,7 +31,7 @@ Success is a visit to the Hey Markham site, especially its municipalities page o
 - **The product** (`src/data/projects.ts`): Hey Markham (civic; independent, not affiliated with or endorsed by the City of Markham). Its entry is written from the HeyMarkham-website repo and release notes. The site shows no release status on it.
 - Content lives in `src/data/*.ts`; pages read from it. Product facts are never hard-coded in page files.
 - Only publish what has been approved for public use. Screenshots use demo data only.
-- Stack: Vite + React 19 + React Router 7 + Tailwind 3, prerendered to static HTML, deployed on Vercel. No forms or serverless functions.
+- Stack: Vite + React 19 + React Router 7 + Tailwind 3, prerendered to static HTML, deployed on Vercel. Two serverless functions: `api/contact.ts` (pilot requests) and `api/apply.ts` (job applications).
 - Copy in Canadian English.
 
 ## Brand Commitments
@@ -60,7 +60,7 @@ Hey Markham is the company's only product: it leads every page. Never present it
 2. **Proof before promise.** Lead with the real product and its real screens.
 3. **Claim only what is approved and true.** Missing evidence stays missing rather than being filled with placeholders.
 4. **Serve the cautious evaluator.** Make security, privacy and accessibility easy to find.
-5. **One next step.** The Hey Markham site is always one action away.
+5. **One next step.** A pilot request is always one action away.
 
 ## Accessibility & Inclusion
 

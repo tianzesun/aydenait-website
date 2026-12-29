@@ -32,12 +32,7 @@
     },
     {
       "source": "/contact",
-      "destination": "/about#contact",
-      "permanent": true
-    },
-    {
-      "source": "/careers",
-      "destination": "https://heymarkham.aydenait.com/careers",
+      "destination": "/municipalities#pilot",
       "permanent": true
     }
   ],

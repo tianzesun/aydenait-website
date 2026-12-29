@@ -60,13 +60,13 @@ export type Project = {
   };
 };
 
-// The product's own site, which carries the product, its business model, pilot requests and careers
+// The product's own site, for residents. The business model, pilot requests and careers are on this site.
 export const HEY_MARKHAM_URL = "https://heymarkham.aydenait.com";
 export const heyMarkhamLinks = {
   site: HEY_MARKHAM_URL,
-  municipalities: `${HEY_MARKHAM_URL}/municipalities`,
-  pilot: `${HEY_MARKHAM_URL}/#contact`,
-  careers: `${HEY_MARKHAM_URL}/careers`,
+  municipalities: "/municipalities",
+  pilot: "/municipalities#pilot",
+  careers: "/careers",
   privacy: `${HEY_MARKHAM_URL}/app/privacy`,
 };
 

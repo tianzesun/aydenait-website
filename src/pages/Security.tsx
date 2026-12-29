@@ -53,9 +53,10 @@ const Security = () => (
 
       <LegalSection id="website" title="This website">
         <ul>
-          <li>The website is served only over encrypted HTTPS connections</li>
+          <li>The website and its forms are served only over encrypted HTTPS connections</li>
           <li>It uses no cookies or advertising trackers; visit counts come from cookieless analytics that don’t store IP addresses</li>
           <li>A strict content security policy means the site loads scripts only from its own address</li>
+          <li>Form submissions are checked and escaped on the server, and used only for the request you made</li>
         </ul>
         <p>
           Our <Link to="/privacy">privacy policy</Link> explains in detail how we handle personal information on this

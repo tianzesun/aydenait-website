@@ -16,7 +16,7 @@ const PageCTA = () => {
           {offer && <p className="max-w-2xl mx-auto mt-5 lead">{offer.lead}</p>}
           <div className="mt-9 flex flex-wrap justify-center gap-3">
             <a href={heyMarkhamLinks.pilot} className="key">
-              Request a pilot <Icon name="arrowUpRight" className="w-4 h-4" />
+              Request a pilot <Icon name="arrowRight" className="w-4 h-4" />
             </a>
             <a href={heyMarkhamLinks.municipalities} className="key-ghost">
               How it works for municipalities

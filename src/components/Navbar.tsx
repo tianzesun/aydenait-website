@@ -5,12 +5,11 @@ import Icon from "./Icon";
 import ThemeSwitch from "./ThemeSwitch";
 import Wordmark from "./Wordmark";
 
-// The company site is short: Home and About here, and the product's own site for everything else
-const navLinks = [{ to: "/about", label: "About" }];
-const productLinks = [
-  { href: heyMarkhamLinks.site, label: "Hey Markham" },
-  { href: heyMarkhamLinks.municipalities, label: "For municipalities" },
-  { href: heyMarkhamLinks.careers, label: "Careers" },
+// The company's pages; Hey Markham itself is on its own site
+const navLinks = [
+  { to: heyMarkhamLinks.municipalities, label: "For municipalities" },
+  { to: "/about", label: "About" },
+  { to: heyMarkhamLinks.careers, label: "Careers" },
 ];
 
 const linkClass = (active: boolean) =>
@@ -66,11 +65,9 @@ const Navbar = () => {
         </Link>
 
         <ul className="hidden lg:flex items-center">
-          {productLinks.slice(0, 2).map((link) => (
-            <li key={link.href}>
-              <a href={link.href} className={linkClass(false)}>{link.label}</a>
-            </li>
-          ))}
+          <li>
+            <a href={heyMarkhamLinks.site} className={linkClass(false)}>Hey Markham</a>
+          </li>
           {navLinks.map((link) => (
             <li key={link.to}>
               <NavLink to={link.to} className={({ isActive }) => linkClass(isActive)}>
@@ -78,9 +75,6 @@ const Navbar = () => {
               </NavLink>
             </li>
           ))}
-          <li>
-            <a href={heyMarkhamLinks.careers} className={linkClass(false)}>Careers</a>
-          </li>
         </ul>
 
         <div className="hidden lg:flex items-center gap-3">
@@ -136,13 +130,11 @@ const Navbar = () => {
                   </NavLink>
                 </li>
               ))}
-              {productLinks.map((link) => (
-                <li key={link.href}>
-                  <a href={link.href} className="flex items-center gap-2 py-3 text-2xl font-display font-semibold tracking-tight text-body">
-                    {link.label} <Icon name="arrowUpRight" className="w-5 h-5 text-muted" />
-                  </a>
-                </li>
-              ))}
+              <li>
+                <a href={heyMarkhamLinks.site} className="flex items-center gap-2 py-3 text-2xl font-display font-semibold tracking-tight text-body">
+                  Hey Markham <Icon name="arrowUpRight" className="w-5 h-5 text-muted" />
+                </a>
+              </li>
             </ul>
             <div className="px-4 sm:px-6 py-5 border-t border-rule flex items-center justify-between">
               <span className="annun">Theme</span>
