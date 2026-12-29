@@ -1,9 +1,5 @@
-import type { CSSProperties } from "react";
-import { heyMarkhamLinks, type Project } from "../data/projects";
-import { featuredProject, hueFor, phonesOf, productHref, proofProject, stageShotsOf } from "../lib/systems";
-import Icon from "./Icon";
-import ProductMark from "./ProductMark";
-import ResultValue from "./ResultValue";
+import type { Project } from "../data/projects";
+import { productHref, proofProject, stageShotsOf } from "../lib/systems";
 import { EdgeCode } from "./SystemParts";
 
 type Shot = NonNullable<Project["screenshots"]>[number];
@@ -16,7 +12,6 @@ const screenNumber = (project: Project, shot: Shot) => {
   return ordered.indexOf(shot) + 1;
 };
 
-const stageShots = stageShotsOf(proofProject);
 
 // A phone: a capture in a device frame. Shows the top of the screen at the frame's height.
 export const Phone = ({ shot, sizes, priority = false, className = "", screenClassName = "aspect-[1080/2160]" }: {
@@ -108,73 +103,5 @@ export const HeroStage = ({ project = proofProject, caption = true }: { project?
         {caption && project.disclaimer && <p className="text-xs text-muted">{project.disclaimer}</p>}
       </figcaption>
     </figure>
-  );
-};
-
-// The featured product's showcase: what it is and what it does on one side, three more of its real screens on the
-// other, in its own hue. Used on Home and Products.
-// showResult: its first measured result beside the actions (off where the page lists the results anyway)
-export const FeaturedProduct = ({ headingLevel = "h2", showResult = true }: { headingLevel?: "h2" | "h3"; showResult?: boolean }) => {
-  const project = featuredProject;
-  if (!project) return null;
-  const Heading = headingLevel;
-  const used = stageShots && project === proofProject ? [stageShots.left, stageShots.centre, stageShots.right] : [];
-  const phones = phonesOf(project).filter((s) => !used.includes(s)).slice(0, 3);
-  const result = showResult ? project.productPage?.results?.[0] : undefined;
-  const host = project.liveUrl ? new URL(project.liveUrl).host : undefined;
-
-  return (
-    <div style={hueFor(project)} className="relative grid lg:grid-cols-12 gap-x-12 gap-y-14 items-center">
-      <div className="lg:col-span-5 relative">
-        <ProductMark project={project} size="lg" />
-        <Heading className="mt-8 h-section text-ink">{project.title}</Heading>
-        <p className="mt-5 lead">{project.summary}</p>
-        {project.highlights.length > 0 && (
-          <ul className="mt-8 border-t border-rule">
-            {project.highlights.map((h) => (
-              <li key={h} className="flex gap-3 py-3.5 border-b border-rule text-body">
-                <Icon name="check" className="w-5 h-5 shrink-0 mt-0.5 text-accent" />
-                {h}
-              </li>
-            ))}
-          </ul>
-        )}
-        {result && (
-          <p className="mt-8 flex items-baseline gap-4">
-            <span className="font-display font-semibold text-5xl tracking-[-0.03em] text-ink">
-              <ResultValue value={result.value} />
-            </span>
-            <span className="text-sm text-body leading-snug max-w-[16rem]">{result.label}</span>
-          </p>
-        )}
-        <div className="mt-9 flex flex-wrap gap-3">
-          <a href={productHref(project)} className="key">
-            Visit {project.title} <Icon name="arrowUpRight" className="w-4 h-4" />
-            {host && <span className="sr-only"> ({host})</span>}
-          </a>
-          <a href={heyMarkhamLinks.municipalities} className="key-ghost">
-            For municipalities <Icon name="arrowRight" className="w-4 h-4" />
-          </a>
-        </div>
-        {project.disclaimer && <p className="mt-5 text-xs text-muted">{project.disclaimer}</p>}
-      </div>
-
-      <div className="lg:col-span-7 relative">
-        <span aria-hidden="true" className="absolute -inset-16 hue-glow pointer-events-none" />
-        {phones.length > 0 ? (
-          <ul className="relative grid grid-cols-3 gap-3 sm:gap-5 items-start">
-            {phones.map((shot, k) => (
-              <li key={shot.src} className={k === 1 ? "mt-0" : "mt-10 sm:mt-16"} data-reveal style={{ "--reveal-delay": `${k * 110}ms` } as CSSProperties}>
-                <figure>
-                  <Phone shot={shot} sizes="(min-width: 1024px) 200px, 30vw" screenClassName="aspect-[1080/2200]" className="rounded-[1.6rem] sm:rounded-[2.2rem]" />
-                  <figcaption className="mt-3 text-xs sm:text-sm text-body leading-snug">{shot.caption}</figcaption>
-                </figure>
-              </li>
-            ))}
-          </ul>
-        ) : null}
-        {phones.length > 0 && <p className="relative mt-5 annun">Screens · <span className="text-caution">Demo data</span></p>}
-      </div>
-    </div>
   );
 };

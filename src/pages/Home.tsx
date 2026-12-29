@@ -6,19 +6,23 @@ import { organizationSchema, websiteSchema } from "../data/schemas";
 import Icon from "../components/Icon";
 import Readout from "../components/Readout";
 import SignalField from "../components/SignalField";
-import { FeaturedProduct, HeroStage } from "../components/ProductStage";
+import { HeroStage } from "../components/ProductStage";
+import ProductMark from "../components/ProductMark";
 import PageCTA from "../components/PageCTA";
 import { featuredProject } from "../lib/systems";
 import { heyMarkhamLinks } from "../data/projects";
+import { plans } from "../data/businessModel";
+import { roles } from "../data/careers";
 
 const delay = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as CSSProperties;
 
-// The company's home: a short page that introduces AydenAIT and its product, Hey Markham, and sends visitors to the
-// product's own site. Product facts come from src/data/projects.ts.
+// The company's home (the official site): who AydenAIT is, its one product in brief, how it makes money, how it
+// builds, and who it's hiring. The product tour lives on the product's own site (heymarkham.aydenait.com), so this
+// page shows the product once and links out rather than repeating its features.
 const Home = () => {
   const product = featuredProject;
   const checkpoint = product?.productPage?.checkpoint;
-  const approach = product?.productPage?.approach ?? [];
+  const teams = [...new Set(roles.map((role) => role.team))];
   const steps = checkpoint
     ? [
         { word: "AI computes", tone: "text-computed", dot: "bg-computed", desc: checkpoint.computes },
@@ -59,7 +63,7 @@ const Home = () => {
               For municipalities <Icon name="arrowRight" className="w-4 h-4" />
             </a>
           </div>
-          <Readout items={["Toronto", "Web, iPhone and Android", "English, French, Mandarin, Cantonese"]} className="mt-8 text-center" />
+          <Readout items={["Toronto, Canada", "Software as a service", "One product: Hey Markham"]} className="mt-8 text-center" />
         </div>
 
         <div className="relative container-x mt-16 md:mt-20 pb-16 md:pb-20">
@@ -87,32 +91,50 @@ const Home = () => {
         </div>
       </section>
 
-      {/* The product, on the night stage in its own hue */}
-      <section aria-label="Hey Markham" className="scheme-night relative overflow-hidden bg-paper section">
-        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px edge-light opacity-50" />
-        <div className="relative container-x">
-          <FeaturedProduct showResult={false} />
-        </div>
-      </section>
-
-      {/* How it works: the product's approach, as rows */}
-      {approach.length > 0 && (
-        <section aria-labelledby="how" className="section">
-          <div className="container-x grid lg:grid-cols-12 gap-x-12 gap-y-10">
-            <div className="lg:col-span-4">
-              <h2 id="how" className="h-section text-ink lg:sticky lg:top-28" data-reveal>How Hey Markham works</h2>
+      {/* The product, once: what it is and where to see it. The tour is on its own site */}
+      {product && (
+        <section aria-labelledby="product" className="section-tight border-t border-rule">
+          <div className="container-x grid lg:grid-cols-12 gap-x-12 gap-y-8">
+            <h2 id="product" className="lg:col-span-4 h-sub text-ink" data-reveal>Our product</h2>
+            <div className="lg:col-span-8 min-w-0" data-reveal>
+              <a href={heyMarkhamLinks.site} className="group grid grid-cols-[auto_1fr_auto] items-start gap-x-4 md:gap-x-5 border-y border-rule py-6">
+                <ProductMark project={product} size="sm" />
+                <span className="min-w-0 pt-1">
+                  <span className="block text-lg font-display font-semibold tracking-tight text-ink">{product.title}</span>
+                  <span className="mt-1 block text-body leading-relaxed">{product.summary}</span>
+                  <span className="mt-3 block text-sm text-muted">heymarkham.aydenait.com</span>
+                </span>
+                <Icon name="arrowUpRight" className="w-5 h-5 mt-1.5 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:text-ink" />
+              </a>
+              {product.disclaimer && <p className="mt-4 text-sm text-muted">{product.disclaimer}</p>}
             </div>
-            <ul className="lg:col-span-8 min-w-0 border-t border-rule">
-              {approach.map((step, i) => (
-                <li key={step.title} className="grid md:grid-cols-12 gap-x-8 gap-y-2 border-b border-rule py-7" data-reveal style={delay((i % 3) * 80)}>
-                  <h3 className="md:col-span-5 text-lg font-display font-semibold tracking-tight text-ink">{step.title}</h3>
-                  <p className="md:col-span-7 text-body leading-relaxed">{step.text}</p>
-                </li>
-              ))}
-            </ul>
           </div>
         </section>
       )}
+
+      {/* The business model, in brief; the full page is /municipalities */}
+      <section aria-labelledby="model" className="section border-t border-rule">
+        <div className="container-x">
+          <h2 id="model" className="max-w-3xl h-section text-ink" data-reveal>How we make money</h2>
+          <ul className="mt-12 md:mt-16 grid md:grid-cols-3 border-t border-rule md:divide-x md:divide-rule">
+            {plans.map((plan, i) => (
+              <li
+                key={plan.title}
+                className={`pt-8 pb-2 ${i === 0 ? "md:pr-8" : "mt-8 md:mt-0 border-t border-rule md:border-t-0 md:px-8"}`}
+                data-reveal
+                style={delay(i * 120)}
+              >
+                <p className="annun">{plan.who}</p>
+                <h3 className="mt-3 text-2xl font-display font-semibold tracking-tight text-ink">{plan.title}</h3>
+                <p className="mt-3 text-body leading-relaxed">{plan.text}</p>
+              </li>
+            ))}
+          </ul>
+          <Link to={heyMarkhamLinks.municipalities} className="mt-10 action" data-reveal>
+            How Hey Markham is sold to municipalities <Icon name="arrowRight" className="w-4 h-4" />
+          </Link>
+        </div>
+      </section>
 
       {/* The working principle, on the inverse band: light in Night, the night stage in Day */}
       {steps.length > 0 && (
@@ -138,6 +160,24 @@ const Home = () => {
                 </li>
               ))}
             </ol>
+          </div>
+        </section>
+      )}
+
+      {/* Who we're hiring, from src/data/careers.ts */}
+      {roles.length > 0 && (
+        <section aria-labelledby="hiring" className="section-tight">
+          <div className="container-x grid lg:grid-cols-12 gap-x-12 gap-y-8">
+            <h2 id="hiring" className="lg:col-span-4 h-sub text-ink" data-reveal>We’re hiring</h2>
+            <div className="lg:col-span-8 min-w-0" data-reveal>
+              <p className="text-lg text-body leading-relaxed">
+                Open roles across {teams.map((t) => t.toLowerCase()).join(", ").replace(/, ([^,]*)$/, " and $1")}, hybrid in
+                Markham and the GTA.
+              </p>
+              <Link to={heyMarkhamLinks.careers} className="mt-6 key-ghost">
+                See open roles <Icon name="arrowRight" className="w-4 h-4" />
+              </Link>
+            </div>
           </div>
         </section>
       )}
