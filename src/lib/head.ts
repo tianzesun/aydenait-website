@@ -24,9 +24,9 @@ export const HeadContext = createContext<HeadData | null>(null);
 
 // Shared by the SEO component (browser) and the prerender step (build) so both emit the same tags.
 export function resolveSEO({
-  title = "AydenAIT - Custom AI solutions, from idea to production",
-  description = "AI consulting, products and custom AI solutions from Toronto: grading, academic integrity and workload platforms, plus AI strategy and development for civic services, finance and business.",
-  keywords = "custom AI solutions, AI development company Toronto, AI consulting, AI chatbot development, AI in education, AI automation",
+  title = "AydenAIT Solutions - makers of Hey Markham",
+  description = "AydenAIT Solutions is a Toronto software company and the maker of Hey Markham, a city assistant that answers residents from official city information.",
+  keywords = "AydenAIT Solutions, Hey Markham, city assistant, civic technology, municipal software, Toronto software company",
   ogType = "website",
   ogImage = "https://aydenait.com/og-image.png",
   ogUrl = "https://aydenait.com",

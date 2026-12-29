@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import SEO from "../components/SEO";
+import { heyMarkhamLinks } from "../data/projects";
 import LegalPage, { LegalSection } from "../components/LegalPage";
 
 // Only state practices we actually follow. Keep the website section in step with vercel.json and the privacy policy,
@@ -8,7 +9,7 @@ const Security = () => (
   <>
     <SEO
       title="Security & privacy - AydenAIT Solutions"
-      description="How AydenAIT protects your data: confidentiality from the first conversation, privacy-first systems, human review of AI decisions and vulnerability reporting."
+      description="How AydenAIT protects information: confidentiality with municipalities, privacy in Hey Markham, sourced and verified answers, and vulnerability reporting."
       keywords="AydenAIT security, AI data privacy, AI data security, confidentiality, NDA, human review, vulnerability disclosure"
       ogUrl="https://aydenait.com/security"
       canonical="https://aydenait.com/security"
@@ -16,64 +17,56 @@ const Security = () => (
     <LegalPage
       label="Trust"
       title="Security & privacy"
-      updated="2026-12-06"
+      updated="2026-12-29"
       lead={<>
-        Our clients trust us with student work, staff records and confidential business information. This page explains
-        how we protect that information, from the first conversation through to the systems we build and support.
+        Hey Markham answers residents’ questions about their city, and municipalities trust us to run it for them. This
+        page explains how we protect information, from the first conversation to the product we operate.
       </>}
     >
       <LegalSection id="confidentiality" title="Confidentiality from the first conversation">
         <ul>
-          <li>We offer a non-disclosure agreement before any detailed discussion of your project</li>
-          <li>Access to your information is limited to the people working on your project</li>
-          <li>We use your information only to deliver the work you have asked for</li>
+          <li>We offer a non-disclosure agreement before any detailed discussion with a municipality</li>
+          <li>Access to a customer’s information is limited to the people who need it to set up and support the product</li>
+          <li>We use that information only to provide Hey Markham to that customer</li>
         </ul>
       </LegalSection>
 
-      <LegalSection id="requirements" title="Built around your requirements">
+      <LegalSection id="product" title="Hey Markham">
         <ul>
+          <li>Answers come from official, publicly available city information, and every answer lists its sources</li>
+          <li>Residents can ask in the browser with no account; the app asks only for what its features need</li>
+          <li>Problem reports have photo location data removed before they are sent</li>
           <li>
-            Data handling is designed around your organization’s privacy, security and retention requirements from the
-            start, not added at the end
+            Hey Markham’s own <a href={heyMarkhamLinks.privacy}>privacy policy</a> explains what the app and the assistant
+            collect and how residents can delete their account
           </li>
-          <li>Where required, we work within your institution’s existing security and policy frameworks</li>
-          <li>Systems can be deployed in the cloud or on your own premises</li>
-          <li>We integrate with the identity provider you already use, so your staff sign in the way they do today</li>
         </ul>
       </LegalSection>
 
       <LegalSection id="accountable-ai" title="Accountable AI">
         <ul>
-          <li>People make the final decision. Every system has a clear point where a person reviews the result before it takes effect</li>
-          <li>AI-assisted decisions include an audit trail, so you can see what was decided, when and by whom</li>
-          <li>Assistants cite the sources behind each answer, and scores come with the reasoning behind them</li>
+          <li>Answers are grounded in official sources, not the model’s general knowledge, and say so when they don’t know</li>
+          <li>Answers published on the website are verified by a person against the official page</li>
+          <li>The city’s own published information remains the authority</li>
         </ul>
-      </LegalSection>
-
-      <LegalSection id="control" title="You stay in control">
-        <p>
-          You own what we build for you. We provide documentation and knowledge transfer so that your team can operate
-          and extend the system without depending on us.
-        </p>
       </LegalSection>
 
       <LegalSection id="website" title="This website">
         <ul>
-          <li>The website and its forms are served only over encrypted HTTPS connections</li>
+          <li>The website is served only over encrypted HTTPS connections</li>
           <li>It uses no cookies or advertising trackers; visit counts come from cookieless analytics that don’t store IP addresses</li>
           <li>A strict content security policy means the site loads scripts only from its own address</li>
-          <li>Form submissions are checked and escaped on the server, and used only to respond to your enquiry</li>
         </ul>
         <p>
-          Our <Link to="/privacy">privacy policy</Link> explains in detail how we handle personal information submitted
-          through this website.
+          Our <Link to="/privacy">privacy policy</Link> explains in detail how we handle personal information on this
+          website.
         </p>
       </LegalSection>
 
       <LegalSection id="reviews" title="Vendor security reviews">
         <p>
-          If your organization has a security or privacy review process for new vendors, we will work through it with
-          you, including questionnaires and architecture reviews for the system we propose.
+          If your municipality has a security or privacy review process for new vendors, we will work through it with
+          you, including questionnaires and an architecture review of Hey Markham.
         </p>
       </LegalSection>
 

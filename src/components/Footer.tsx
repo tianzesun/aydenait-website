@@ -1,32 +1,28 @@
 import { Link } from "react-router-dom";
-import { projects } from "../data/projects";
-import { solutions } from "../data/solutions";
-import { productHref } from "../lib/systems";
+import { heyMarkhamLinks } from "../data/projects";
 import Wordmark from "./Wordmark";
 
 const linkClass = "inline-block py-1 text-body hover:text-ink transition-colors";
 
-// Products and services are listed from src/data, so new ones appear here on their own
-const columns = [
+// `href` leaves for the product's own site; `to` stays on this one
+const columns: { heading: string; links: { label: string; to?: string; href?: string }[] }[] = [
   {
-    heading: "Products",
-    links: [...projects.map((p) => ({ to: productHref(p), label: p.title })), { to: "/products", label: "All products" }],
-  },
-  {
-    heading: "Services",
-    links: solutions.map((s) => ({ to: `/services/${s.slug}`, label: s.title })),
+    heading: "Hey Markham",
+    links: [
+      { href: heyMarkhamLinks.site, label: "Visit Hey Markham" },
+      { href: heyMarkhamLinks.municipalities, label: "For municipalities" },
+      { href: heyMarkhamLinks.pilot, label: "Request a pilot" },
+    ],
   },
   {
     heading: "Company",
     links: [
       { to: "/about", label: "About us" },
-      { to: "/careers", label: "Careers" },
-      { to: "/contact", label: "Contact" },
-      { to: "/faq", label: "FAQ" },
+      { href: heyMarkhamLinks.careers, label: "Careers" },
     ],
   },
   {
-    heading: "Procurement",
+    heading: "Policies",
     links: [
       { to: "/security", label: "Security" },
       { to: "/privacy", label: "Privacy policy" },
@@ -36,14 +32,14 @@ const columns = [
   },
 ];
 
-// The close of every page, on the night stage in both themes: the brand and contact, and four link columns
+// The close of every page, on the night stage in both themes: the brand and contact, and three link columns
 const Footer = () => (
   <footer className="scheme-night print:hidden relative bg-paper border-t border-rule overflow-hidden">
     <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-20 pb-12 grid gap-12 lg:grid-cols-12">
-      <div className="lg:col-span-4">
+      <div className="lg:col-span-5">
         <Wordmark className="text-[26px] mb-6" />
         <p className="text-body leading-relaxed max-w-xs mb-8">
-          An AI product engineering company. AI consulting, products and custom AI solutions, from Toronto.
+          A Toronto software company, and the makers of Hey Markham.
         </p>
         <address className="not-italic text-sm space-y-1">
           <p>
@@ -56,14 +52,18 @@ const Footer = () => (
         </address>
       </div>
 
-      <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-10">
+      <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-10">
         {columns.map((col) => (
           <div key={col.heading} className="min-w-0">
             <h2 className="text-sm font-semibold text-ink mb-4">{col.heading}</h2>
             <ul className="space-y-1 text-sm">
               {col.links.map((l) => (
-                <li key={l.to + l.label}>
-                  <Link to={l.to} className={linkClass}>{l.label}</Link>
+                <li key={l.label}>
+                  {l.to ? (
+                    <Link to={l.to} className={linkClass}>{l.label}</Link>
+                  ) : (
+                    <a href={l.href} className={linkClass}>{l.label}</a>
+                  )}
                 </li>
               ))}
             </ul>

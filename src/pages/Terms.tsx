@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import SEO from "../components/SEO";
 import LegalPage, { LegalSection } from "../components/LegalPage";
 
-// Website terms only. Client work is governed by separate written agreements (see "Client services").
+// Website terms only. Hey Markham has its own terms, and municipal subscriptions have written agreements (see "Our product").
 const Terms = () => (
   <>
     <SEO
@@ -15,16 +15,16 @@ const Terms = () => (
     <LegalPage
       label="Legal"
       title="Terms of use"
-      updated="2026-12-06"
+      updated="2026-12-29"
       lead={<>
         These terms apply to your use of aydenait.com (the “website”), operated by AydenAIT Solutions Inc.
         (“AydenAIT”, “we”). By using the website, you agree to them. If you do not agree, please do not use the website.
       </>}
     >
-      <LegalSection id="client-services" title="Client services">
+      <LegalSection id="product" title="Our product">
         <p>
-          These terms cover the website only. Consulting, development and support services are provided under a
-          separate written agreement, such as a proposal, statement of work or services agreement. Where that agreement
+          These terms cover this website only. Hey Markham, our product, has its own terms of use on its website. A
+          municipality’s subscription to Hey Markham is governed by a separate written agreement; where that agreement
           conflicts with these terms, the agreement applies.
         </p>
       </LegalSection>
@@ -33,8 +33,7 @@ const Terms = () => (
         <p>You agree to use the website lawfully and not to:</p>
         <ul>
           <li>Interfere with, disrupt or attempt to gain unauthorized access to the website or its systems</li>
-          <li>Submit false, misleading, abusive or malicious content through our forms</li>
-          <li>Use automated means to submit forms or to copy the website’s content in bulk</li>
+          <li>Use automated means to copy the website’s content in bulk</li>
         </ul>
         <p>
           If you find a security weakness, please report it as described on our{" "}
@@ -45,16 +44,16 @@ const Terms = () => (
       <LegalSection id="content" title="Website content">
         <p>
           Content on the website is provided for general information. It is not professional advice and is not an offer
-          or commitment to provide services. Descriptions of products, results, timelines and engagement options are
-          indicative; the scope, schedule and fees for any engagement are set out in a written proposal.
+          to sell. Descriptions of the product and its features are indicative; the terms, features and fees of any
+          subscription are set out in a written agreement.
         </p>
       </LegalSection>
 
       <LegalSection id="enquiries" title="Enquiries and confidential information">
         <p>
-          Contacting us does not create a client relationship or oblige either party to proceed. Please do not send
-          confidential information through the website or by email until a non-disclosure agreement is in place. We are
-          happy to sign one before detailed discussions.
+          Contacting us does not create a customer relationship or oblige either party to proceed. Please do not send
+          confidential information by email until a non-disclosure agreement is in place. We are happy to sign one
+          before detailed discussions.
         </p>
       </LegalSection>
 
@@ -72,8 +71,7 @@ const Terms = () => (
 
       <LegalSection id="links" title="Third-party links">
         <p>
-          The website links to websites and services operated by others, such as product demos and our scheduling
-          service. We are not responsible for their content, availability or privacy practices.
+          The website links to websites and services operated by others, such as our product’s own website. We are not responsible for their content, availability or privacy practices.
         </p>
       </LegalSection>
 
@@ -90,8 +88,8 @@ const Terms = () => (
 
       <LegalSection id="privacy" title="Privacy and accessibility">
         <p>
-          Our <Link to="/privacy">privacy policy</Link> explains how we handle personal information submitted through
-          the website. Our <Link to="/accessibility">accessibility statement</Link> explains how we make the website
+          Our <Link to="/privacy">privacy policy</Link> explains how we handle personal information on the website
+          and when you contact us. Our <Link to="/accessibility">accessibility statement</Link> explains how we make the website
           usable for everyone and how to ask for information in another format.
         </p>
       </LegalSection>

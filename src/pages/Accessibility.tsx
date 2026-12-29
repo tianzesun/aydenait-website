@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import SEO from "../components/SEO";
 import LegalPage, { LegalSection } from "../components/LegalPage";
 
@@ -16,7 +15,7 @@ const Accessibility = () => (
     <LegalPage
       label="Trust"
       title="Accessibility"
-      updated="2026-12-06"
+      updated="2026-12-29"
       lead={<>
         We want everyone to be able to use this website, including people who use a keyboard, a screen reader,
         magnification or other assistive technology.
@@ -34,7 +33,7 @@ const Accessibility = () => (
       <LegalSection id="features" title="What this website does">
         <ul>
           <li>Every page can be used with a keyboard, with a visible focus outline and a “Skip to main content” link</li>
-          <li>Pages use headings, landmarks and labelled form fields so screen readers can navigate them</li>
+          <li>Pages use headings and landmarks so screen readers can navigate them</li>
           <li>Images that carry information have text alternatives</li>
           <li>Text and controls meet WCAG AA colour contrast, and links within text are underlined</li>
           <li>Animations and smooth scrolling are turned off if you set “reduce motion” in your device settings</li>
@@ -45,26 +44,22 @@ const Accessibility = () => (
 
       <LegalSection id="limitations" title="Known limitations">
         <ul>
-          <li>
-            Booking a consultation opens Calendly, a third-party service. Its accessibility is outside our control; if it
-            doesn’t work for you, email or call us and we’ll book a time with you directly.
-          </li>
-          <li>Product screenshots show other applications and are described in text, not fully accessible themselves</li>
+          <li>Product screenshots are images of the Hey Markham app; each is described in text, but the image itself isn’t accessible</li>
         </ul>
       </LegalSection>
 
-      <LegalSection id="products" title="Our products">
+      <LegalSection id="products" title="Our product">
         <p>
-          If you need accessibility information about one of our products, for example for a procurement review, contact
-          us and we’ll provide what we have.
+          If you need accessibility information about Hey Markham, for example for a procurement review, contact us and
+          we’ll provide what we have.
         </p>
       </LegalSection>
 
       <LegalSection id="feedback" title="Feedback and other formats">
         <p>
           If something on this website is hard to use, or you need information in another format, contact us by email at{" "}
-          <a href="mailto:contact@aydenait.com?subject=Accessibility">contact@aydenait.com</a>, by phone at{" "}
-          <a href="tel:+12898599523">(289) 859-9523</a>, or through our <Link to="/contact">contact form</Link>.
+          <a href="mailto:contact@aydenait.com?subject=Accessibility">contact@aydenait.com</a>, or by phone at{" "}
+          <a href="tel:+12898599523">(289) 859-9523</a>.
         </p>
         <p>
           Tell us the page and the problem. We’ll reply, fix the problem where we can, and provide the information in a

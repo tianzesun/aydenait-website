@@ -2,12 +2,12 @@ import { Link } from "react-router-dom";
 import SEO from "../components/SEO";
 import Icon from "../components/Icon";
 import PageHero from "../components/PageHero";
+import { heyMarkhamLinks } from "../data/projects";
 
 const elsewhere = [
-  ["/products", "Products", "The AI products we’ve built"],
-  ["/services", "Services", "What we can build for you"],
-  ["/faq", "FAQ", "Answers to common questions"],
-  ["/contact", "Contact", "Send us a message"],
+  [heyMarkhamLinks.site, "Hey Markham", "Our product, on its own site"],
+  [heyMarkhamLinks.municipalities, "For municipalities", "How cities bring Hey Markham to residents"],
+  ["/about", "About", "The company behind Hey Markham"],
 ];
 
 const NotFound = () => (
@@ -26,9 +26,9 @@ const NotFound = () => (
           <Link to="/" className="key">
             Return to Home <Icon name="arrowRight" className="w-4 h-4" />
           </Link>
-          <Link to="/products" className="key-ghost">
-            See our products <Icon name="arrowRight" className="w-4 h-4" />
-          </Link>
+          <a href={heyMarkhamLinks.site} className="key-ghost">
+            Visit Hey Markham <Icon name="arrowUpRight" className="w-4 h-4" />
+          </a>
         </div>
       </PageHero>
 
@@ -38,13 +38,13 @@ const NotFound = () => (
           <ul className="lg:col-span-8 min-w-0 border-t border-rule">
             {elsewhere.map(([to, label, desc]) => (
               <li key={to} className="border-b border-rule">
-                <Link to={to} className="group grid grid-cols-[1fr_auto] items-baseline gap-x-5 py-5">
+                <a href={to} className="group grid grid-cols-[1fr_auto] items-baseline gap-x-5 py-5">
                   <span className="min-w-0 grid sm:grid-cols-12 gap-x-6 gap-y-1 sm:items-baseline">
                     <span className="sm:col-span-4 text-lg font-display font-semibold tracking-tight text-ink">{label}</span>
                     <span className="sm:col-span-8 text-body">{desc}</span>
                   </span>
                   <Icon name="arrowRight" className="w-5 h-5 self-center text-muted transition-transform group-hover:translate-x-1 group-hover:text-ink" />
-                </Link>
+                </a>
               </li>
             ))}
           </ul>

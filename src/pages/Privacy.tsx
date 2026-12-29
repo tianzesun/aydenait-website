@@ -1,6 +1,6 @@
 import SEO from "../components/SEO";
 import LegalPage, { LegalSection } from "../components/LegalPage";
-import { BOOKING_URL } from "../data/booking";
+import { heyMarkhamLinks } from "../data/projects";
 
 // Keep this accurate to what the site actually does. Update it (and `updated`) before adding analytics,
 // cookies, a mailing list or any new third-party service (see also the CSP in vercel.json).
@@ -8,7 +8,7 @@ const Privacy = () => (
   <>
     <SEO
       title="Privacy policy - AydenAIT Solutions"
-      description="How AydenAIT Solutions collects, uses, shares and protects personal information submitted through aydenait.com, and how to exercise your privacy rights."
+      description="How AydenAIT Solutions collects, uses, shares and protects personal information on aydenait.com and when you contact us, and how to use your privacy rights."
       keywords="AydenAIT privacy policy, personal information, PIPEDA, data protection"
       ogUrl="https://aydenait.com/privacy"
       canonical="https://aydenait.com/privacy"
@@ -16,17 +16,19 @@ const Privacy = () => (
     <LegalPage
       label="Legal"
       title="Privacy policy"
-      updated="2026-12-18"
+      updated="2026-12-29"
       lead={<>
         This policy explains how AydenAIT Solutions Inc. (“AydenAIT”, “we”) collects, uses, shares and protects personal
         information through aydenait.com and when you contact us. We handle personal information in accordance with
-        Canada’s <i>Personal Information Protection and Electronic Documents Act</i> (PIPEDA).
+        Canada’s <i>Personal Information Protection and Electronic Documents Act</i> (PIPEDA). Our product, Hey
+        Markham, has its own <a href={heyMarkhamLinks.privacy}>privacy policy</a>, which covers the app and the
+        assistant.
       </>}
     >
       <LegalSection id="summary" title="Summary">
         <ul>
-          <li>We collect what you send us through our forms or by email, plus basic technical data needed to run the website</li>
-          <li>We use it to reply to you and to provide services you ask for, never to sell or advertise</li>
+          <li>The website has no forms; we collect what you send us by email or phone, plus basic technical data needed to run the website</li>
+          <li>We use it to reply to you, never to sell or advertise</li>
           <li>The website uses no cookies and no advertising trackers</li>
           <li>You can ask to see, correct or delete your information at any time</li>
         </ul>
@@ -42,17 +44,9 @@ const Privacy = () => (
       </LegalSection>
 
       <LegalSection id="collect" title="Information we collect">
-        <p><strong>Enquiries.</strong> When you use our contact or assessment request forms, we collect:</p>
-        <ul>
-          <li>Your name, email address and message</li>
-          <li>Your organization and phone number, if you choose to provide them</li>
-          <li>Which form you used and, if you came from a product or service page, which one</li>
-        </ul>
-        <p>We also receive whatever you include when you email or call us directly.</p>
         <p>
-          <strong>Job applications.</strong> If you apply through our careers form, we receive your name, email, the role,
-          your résumé, and your phone number, links and note if you add them. If you apply by email, we receive your
-          résumé, cover letter and any other information you choose to send.
+          <strong>Enquiries.</strong> When you email or call us, we receive your contact details and whatever you
+          choose to tell us.
         </p>
         <p>
           <strong>Technical information.</strong> Our hosting provider automatically records standard information
@@ -71,9 +65,7 @@ const Privacy = () => (
 
       <LegalSection id="use" title="How we use it">
         <ul>
-          <li>To respond to your enquiry and arrange a consultation</li>
-          <li>To prepare assessments, proposals and services you request</li>
-          <li>To consider your job application and contact you about it</li>
+          <li>To respond to your enquiry</li>
           <li>To operate, maintain and protect the website</li>
           <li>To understand, in aggregate, how the website is used so we can improve it</li>
         </ul>
@@ -84,10 +76,9 @@ const Privacy = () => (
 
       <LegalSection id="consent" title="Consent">
         <p>
-          By submitting a form, emailing or calling us, you consent to our use of your information for the purposes
-          above. You may withdraw your consent at any time by contacting us, subject to legal or contractual
-          obligations. If you withdraw consent, we may not be able to respond to your enquiry or continue with your
-          application.
+          By emailing or calling us, you consent to our use of your information for the purposes above. You may
+          withdraw your consent at any time by contacting us, subject to legal or contractual obligations. If you
+          withdraw consent, we may not be able to respond to your enquiry.
         </p>
       </LegalSection>
 
@@ -97,11 +88,8 @@ const Privacy = () => (
           they need to provide their service:
         </p>
         <ul>
-          <li><strong>Vercel</strong> hosts the website, processes form submissions, stores applications sent through our careers form, in private storage, and provides our website analytics</li>
-          <li><strong>Google Workspace</strong> provides our email and delivers form submissions to our inbox, including job applications with the résumé attached</li>
-          {BOOKING_URL && (
-            <li><strong>Calendly</strong>, our scheduling service, receives your name, email and any notes when you book a consultation</li>
-          )}
+          <li><strong>Vercel</strong> hosts the website and provides our website analytics</li>
+          <li><strong>Google Workspace</strong> provides our email</li>
         </ul>
         <p>
           We require our service providers to protect personal information and use it only to provide their services
@@ -123,16 +111,13 @@ const Privacy = () => (
           relationship, unless the law requires us to keep it longer. We then delete or anonymize it.
         </p>
         <p>
-          Applications sent through our careers form, including résumés, are kept for 12 months from when you apply and
-          then deleted automatically from our application storage. Other job application information, including
-          applications sent by email, is kept only as long as needed to fill the position and any related positions,
-          unless the law requires us to keep it longer.
+          Job applications are made on the Hey Markham website and are covered by the notice on its careers page.
         </p>
       </LegalSection>
 
       <LegalSection id="safeguards" title="How we protect it">
         <ul>
-          <li>The website and its forms are served only over encrypted HTTPS connections</li>
+          <li>The website is served only over encrypted HTTPS connections</li>
           <li>Access to personal information is limited to the people who need it to respond to you</li>
           <li>We are happy to sign a non-disclosure agreement before you share confidential details</li>
         </ul>
@@ -159,7 +144,7 @@ const Privacy = () => (
 
       <LegalSection id="children" title="Children">
         <p>
-          This website is intended for organizations and job applicants, not children. We do not knowingly collect
+          This website is intended for adults, not children. We do not knowingly collect
           personal information from children under 13.
         </p>
       </LegalSection>

@@ -1,8 +1,7 @@
 // Renders the brand images in the site's Night style (the near-black stage, Mona Sans and Geist Mono):
 //   public/og-image.png               site-wide share image (1200x630)
-//   public/og/products/<slug>.png     share image for each product page (1200x630)
 //   public/apple-touch-icon.png       iOS home-screen icon (180x180), from public/logo.svg
-// Run by hand after changing the logo, the home page headline, or a product's title, sector or summary:
+// Run by hand after changing the logo or the home page headline:
 //   node scripts/og-images.mjs
 // Needs Node 22.18+ (to import the .ts data) and Chrome; set CHROME=/path/to/chrome if it isn't google-chrome.
 // Not part of the build, because the build environment has no browser. Commit the generated images.
@@ -11,7 +10,6 @@ import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
-import { projects } from "../src/data/projects.ts";
 
 const root = path.resolve(import.meta.dirname, "..");
 const chrome = process.env.CHROME ?? "google-chrome";
@@ -58,25 +56,14 @@ const images = [
     out: "public/og-image.png",
     size: [1200, 630],
     html: shareCard({
-      label: "AI consulting, products and custom solutions",
-      title: "AI that people can check, built to run every day",
+      label: "A Toronto software company",
+      title: "We build Hey Markham, the city assistant people can check",
       titleSize: 66,
-      summary: "Grading, academic integrity and workload planning in higher education, plus AI for civic services and finance.",
+      summary: "Residents ask about their city by voice or text, and get answers from official city information, with every source.",
       footLeft: "aydenait.com",
       footRight: "Toronto, Canada",
     }),
   },
-  ...projects.filter((p) => p.productPage).map((p) => ({
-    out: `public/og/products/${p.productPage.slug}.png`,
-    size: [1200, 630],
-    html: shareCard({
-      label: escape(p.sector),
-      title: p.title,
-      titleSize: p.title.length > 24 ? 56 : 80,
-      summary: p.summary,
-      footLeft: `aydenait.com/products/${p.productPage.slug}`,
-    }),
-  })),
   { out: "public/apple-touch-icon.png", size: [180, 180], html: touchIcon() },
 ];
 

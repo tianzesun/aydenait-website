@@ -8,70 +8,59 @@ web
 
 ## Users
 
-Decision-makers evaluating whether AydenAIT can build or supply an AI system they can trust. Four audiences weigh about equally:
-
-- **Higher education:** department chairs, administrators, faculty and teaching leads, academic-integrity staff.
-- **Civic and public sector:** teams responsible for resident-facing information and services.
-- **Financial services:** research and decision-support teams.
-- **Businesses:** organizations that want AI integrated into their existing systems.
-
-They arrive cautious about AI: they need to see that results can be checked, that a person stays in control, and that the company has shipped real systems. Many will be doing procurement or due diligence (security, privacy, accessibility, NDA).
+Anyone checking out the company behind Hey Markham: municipal staff and councils evaluating the product, investors and startup programs (such as Google for Startups), prospective hires, and residents curious who makes the app. They want to see quickly that AydenAIT is a real software company with one clear product, and to get to the product's own site.
 
 ## Product Purpose
 
-Marketing site for AydenAIT Solutions, a Toronto-based company that advises organizations on AI (strategy, readiness assessments, governance, vendor selection) and designs, builds and supports AI products and custom AI solutions. The site shows what AydenAIT has built, what services it offers and how an engagement works, and turns qualified interest into a conversation.
+Company website for AydenAIT Solutions, a Toronto software startup that designs, builds and operates one product: Hey Markham, an AI city assistant. The site is deliberately short (Home, About, policy pages). It introduces the company, shows the product with real screens, and sends visitors to heymarkham.aydenait.com, which carries the product, its business model ("For municipalities"), pilot requests and careers.
 
-Success is a booked 30-minute consultation (Calendly, `src/data/booking.ts`) or a contact/assessment enquiry (`/contact`, sent by `api/contact.ts`). Both count equally.
+Success is a visit to the Hey Markham site, especially its municipalities page or pilot request.
 
 ## Positioning
 
-**AI people can check.** Every system cites its sources, shows the reasoning behind a score, and has a clear point where a person approves the result before it takes effect. That claim is backed by the platforms we have built in-house (Faculty Workload Management, CodeProvenance, DeepRubric and the rest of the collection). The products are both offerings and proof for custom work. **Never claim a product is "in use", "in daily use" or used by any institution**: the repos show none has approved, real-world use to cite yet.
+**A software product company, not a consultancy, agency or services firm.** AydenAIT sells Hey Markham as software: free for residents, an annual subscription for municipalities (usually after a paid pilot), and an optional premium tier for residents. No prices are published. **Never claim the product is "in use", "in daily use" or used by any institution**: none has approved, real-world use to cite yet.
 
 ## Operating Context
 
-- Engagement path: free 30-minute consultation → assessment and written proposal (1–2 weeks) → pilot on one real use case (4–8 weeks) → production launch and ongoing support. The client decides at each stage.
-- Consultation and AI readiness assessment are complimentary; NDA available before detailed discussion.
-- Work is mostly remote, with on-site sessions for workshops and milestones. Integrates with LMSs, identity providers, CRMs and internal apps; cloud or on premises.
-- Clients own what is built, with documentation and knowledge transfer.
-- Visitors often read policy pages (Privacy, Terms, Security, Accessibility) and the FAQ as part of procurement.
+- Municipalities start with a pilot on their own official information, then subscribe; details and pilot requests are on the Hey Markham site.
+- NDA available before detailed discussion with a municipality.
+- Visitors may read policy pages (Privacy, Terms, Security, Accessibility) as part of procurement.
 
 ## Capabilities and Constraints
 
-- **Products** (`src/data/projects.ts`), a collection, all for sale and not numbered: Faculty Workload Management System, CodeProvenance, DeepRubric, ExamFlow (higher ed, works alongside Crowdmark), Hey Markham (civic; independent, not affiliated with or endorsed by the City of Markham), AlphOpt (options analysis for education; does not execute trades; not investment advice), TA Onboarding & Training, Faculty Welcome Portal. Each entry is written from its own repo (README, PRODUCT.md, code). PayYoyo is held back until a real build exists; ExamSlot is held back until it is finished. The site shows no release status ("In use", "Pilot", "Beta") on any product.
-- **Services** (`src/data/solutions.ts`): AI strategy and consulting (the wide card above the rest); AI assistants and chatbots; AI-assisted review and scoring; detection and risk analysis; planning and workflow automation; analytics and decision support; AI integration with existing systems. Each links to a product as proof.
+- **The product** (`src/data/projects.ts`): Hey Markham (civic; independent, not affiliated with or endorsed by the City of Markham). Its entry is written from the HeyMarkham-website repo and release notes. The site shows no release status on it.
 - Content lives in `src/data/*.ts`; pages read from it. Product facts are never hard-coded in page files.
-- Only publish what has been approved for public use. Deployments, quotes and results appear only with the institution's or person's approval. Screenshots use demo data only.
-- Stack: Vite + React 19 + React Router 7 + Tailwind 3, prerendered to static HTML, deployed on Vercel.
+- Only publish what has been approved for public use. Screenshots use demo data only.
+- Stack: Vite + React 19 + React Router 7 + Tailwind 3, prerendered to static HTML, deployed on Vercel. No forms or serverless functions.
 - Copy in Canadian English.
 
 ## Brand Commitments
 
 - Name: **AydenAIT** (legal/full name AydenAIT Solutions). Based in Toronto.
-- Self-description: **an AI product engineering company** that builds AI-powered products and custom AI solutions.
-- Headline: "AI that people can check, built to run every day." Keep it; don't replace it with generic AI marketing language.
+- Self-description: **a Toronto software company, and the maker of Hey Markham**.
+- Headline: "We build Hey Markham, the city assistant people can check." Don't replace it with generic AI marketing language.
 - Logo: `public/logo.svg`; share images generated by `scripts/og-images.mjs`.
 - Look (chosen 2026-12-13): the category standard for a premium AI product company, executed at the craft of Linear, Vercel and Anthropic. Dark stage for the products, editorial calm for reading, one system that takes new products from data alone. No purple-blue glow template, no walls of equal cards.
 - Voice: plain, precise, modest. States what systems do and where people decide; avoids hype and unverifiable claims ("aim to meet", not "conforms", where unaudited). Recurring phrasing: "The system does the calculations; people make the decisions."
 
 ## Evidence on Hand
 
-- Six products with detail pages and approach write-ups (`src/data/projects.ts`).
-- Measured results: CodeProvenance AI-detector false positives on human-written code 21.3% → 2.3% (internal benchmark); 8 similarity signals fused into one result; Hey Markham 41 answers checked against official sources in the beta demo.
-- Live demo: Hey Markham (https://heymarkham.vercel.app/), with screenshot in `public/projects/`.
-- FAQ (`src/data/faqs.ts`) and policy pages.
-- **Absent, do not fabricate:** testimonials or quotes, named client institutions beyond what the data files state, team members and photos (`src/data/team.ts` is empty; the section stays hidden), pricing figures, certifications, independent accessibility or security audits, press.
+- Hey Markham: product facts, screens and approach in `src/data/projects.ts`; 41 answers checked against official sources in the public demo.
+- Product site: https://heymarkham.aydenait.com.
+- Policy pages.
+- **Absent, do not fabricate:** testimonials or quotes, customers or pilots, team members and photos (`src/data/team.ts` is empty; the section stays hidden), pricing figures, traction or revenue figures, certifications, independent accessibility or security audits, press.
 
 ## Priority Product
 
-Hey Markham is a lasting priority: give it prominent placement (currently the hero screenshot and the featured block on Home) while it is the product with a public live demo. Never present it as an official or endorsed City of Markham service.
+Hey Markham is the company's only product: it leads every page. Never present it as an official or endorsed City of Markham service.
 
 ## Product Principles
 
 1. **Checkable over impressive.** Show sources, reasoning and the human approval step; never imply the AI decides on its own.
-2. **Proof before promise.** Lead with what is built; every service points to a real product.
+2. **Proof before promise.** Lead with the real product and its real screens.
 3. **Claim only what is approved and true.** Missing evidence stays missing rather than being filled with placeholders.
-4. **Serve the cautious evaluator.** Make security, privacy, accessibility, NDA and engagement steps easy to find for procurement.
-5. **Low-commitment next step.** A free consultation or enquiry is always one action away.
+4. **Serve the cautious evaluator.** Make security, privacy and accessibility easy to find.
+5. **One next step.** The Hey Markham site is always one action away.
 
 ## Accessibility & Inclusion
 
