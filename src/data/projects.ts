@@ -84,7 +84,7 @@ export const projects: Project[] = [
       "Voice or text in English, French, Mandarin and Cantonese",
       "Points residents to whoever handles it, and helps them get it done",
     ],
-    disclaimer: "Independent project, not affiliated with or endorsed by the City of Markham.",
+    disclaimer: "Hey Markham is independent and isn’t affiliated with or endorsed by the City of Markham.",
     liveUrl: HEY_MARKHAM_URL,
     featured: true,
     screenshots: [
