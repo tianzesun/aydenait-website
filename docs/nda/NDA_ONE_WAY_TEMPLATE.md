@@ -12,7 +12,7 @@
 [COUNTRY]
 
 **Receiving Party ("Consultant"):**
-AydenAIT Solution
+AydenAIT Solutions Inc.
 [YOUR ADDRESS]
 Toronto, ON [ZIP CODE]
 Canada
@@ -105,7 +105,7 @@ Print Name: ________________________________
 Title: ________________________________
 Date: ________________________________
 
-**AYDENAIT SOLUTION (Receiving Party):**
+**AYDENAIT SOLUTIONS INC. (Receiving Party):**
 
 Signature: ________________________________
 Print Name: ________________________________
