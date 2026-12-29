@@ -21,7 +21,8 @@ export const productMark = (project: Project) => {
   return project.title.slice(0, 2).toUpperCase();
 };
 
-export const productHref = (project: Project) => (project.productPage ? `/products/${project.productPage.slug}` : "/products");
+// The product lives on its own site, so a product link always leaves this one
+export const productHref = (project: Project) => project.liveUrl ?? "/";
 
 // The sectors the collection serves, in the order their first product appears
 export const sectors = [...new Set(projects.map((p) => p.sector))];

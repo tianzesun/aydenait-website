@@ -1,6 +1,5 @@
 import type { CSSProperties } from "react";
-import { Link } from "react-router-dom";
-import type { Project } from "../data/projects";
+import { heyMarkhamLinks, type Project } from "../data/projects";
 import { featuredProject, hueFor, phonesOf, productHref, proofProject, stageShotsOf } from "../lib/systems";
 import Icon from "./Icon";
 import ProductMark from "./ProductMark";
@@ -99,7 +98,7 @@ export const HeroStage = ({ project = proofProject, caption = true }: { project?
         <p className="text-sm text-body">
           {caption ? (
             <>
-              <Link to={productHref(project)} className="font-semibold text-ink link">{project.title}</Link>
+              <a href={productHref(project)} className="font-semibold text-ink link">{project.title}</a>
               {": "}
             </>
           ) : null}
@@ -149,16 +148,13 @@ export const FeaturedProduct = ({ headingLevel = "h2", showResult = true }: { he
           </p>
         )}
         <div className="mt-9 flex flex-wrap gap-3">
-          {project.liveUrl && (
-            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="key">
-              Try it live <Icon name="arrowUpRight" className="w-4 h-4" />
-              <span className="sr-only"> (opens {host} in a new tab)</span>
-            </a>
-          )}
-          <Link to={productHref(project)} className={project.liveUrl ? "key-ghost" : "key"}>
-            View product <Icon name="arrowRight" className="w-4 h-4" />
-            <span className="sr-only">: {project.title}</span>
-          </Link>
+          <a href={productHref(project)} className="key">
+            Visit {project.title} <Icon name="arrowUpRight" className="w-4 h-4" />
+            {host && <span className="sr-only"> ({host})</span>}
+          </a>
+          <a href={heyMarkhamLinks.municipalities} className="key-ghost">
+            For municipalities <Icon name="arrowRight" className="w-4 h-4" />
+          </a>
         </div>
         {project.disclaimer && <p className="mt-5 text-xs text-muted">{project.disclaimer}</p>}
       </div>

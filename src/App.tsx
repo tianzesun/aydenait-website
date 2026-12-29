@@ -6,14 +6,7 @@ import ScrollToTop from "./components/ScrollToTop";
 import PageMotion from "./components/PageMotion";
 import ErrorBoundary from "./components/ErrorBoundary";
 import Home from "./pages/Home";
-import Services from "./pages/Services";
-import ServicePage from "./pages/ServicePage";
-import Products from "./pages/Products";
-import ProductPage from "./pages/ProductPage";
-import Contact from "./pages/Contact";
-import FAQ from "./pages/FAQ";
 import About from "./pages/About";
-import Careers from "./pages/Careers";
 import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
 import Security from "./pages/Security";
@@ -34,14 +27,7 @@ const AnimatedRoutes = () => {
       <ErrorBoundary>
       <Routes location={location}>
         <Route path="/" element={<Home />} />
-        <Route path="/services" element={<Services />} />
-        <Route path="/services/:slug" element={<ServicePage />} />
         <Route path="/about" element={<About />} />
-        <Route path="/products" element={<Products />} />
-        <Route path="/products/:slug" element={<ProductPage />} />
-        <Route path="/careers" element={<Careers />} />
-        <Route path="/faq" element={<FAQ />} />
-        <Route path="/contact" element={<Contact />} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/terms" element={<Terms />} />
         <Route path="/security" element={<Security />} />

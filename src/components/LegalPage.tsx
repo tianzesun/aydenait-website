@@ -18,7 +18,6 @@ const related = [
   { to: "/terms", label: "Terms of use" },
   { to: "/security", label: "Security & privacy" },
   { to: "/accessibility", label: "Accessibility" },
-  { to: "/faq", label: "FAQ" },
 ];
 
 // "2026-12-06" -> "December 6, 2026". Noon UTC, so the date is the same in every time zone.

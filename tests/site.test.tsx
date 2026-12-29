@@ -2,8 +2,6 @@ import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { render } from "../src/entry-server";
 import { projects } from "../src/data/projects";
-import { solutions } from "../src/data/solutions";
-import { faqs } from "../src/data/faqs";
 
 // Every route is prerendered from the sitemap, so the sitemap is the list of pages that must work
 const sitemap = readFileSync(new URL("../public/sitemap.xml", import.meta.url), "utf8");
@@ -58,36 +56,27 @@ describe("pages", () => {
     }
   });
 
-  it.each(["/nope", "/products/nope", "/services/nope"])("%s shows the 404 page", (route) => {
+  it.each(["/nope", "/products", "/services", "/contact"])("%s shows the 404 page", (route) => {
     expect(titleOf(render(route).headTags)).toMatch(/404/);
   });
 });
 
 describe("content data", () => {
-  it("lists every product and service page in the sitemap", () => {
-    const expected = [
-      ...projects.flatMap((p) => (p.productPage ? [`/products/${p.productPage.slug}`] : [])),
-      ...solutions.map((s) => `/services/${s.slug}`),
-    ];
-    for (const route of expected) expect(routes).toContain(route);
-  });
-
   it("has no duplicate sitemap entries", () => {
     expect(new Set(routes).size).toBe(routes.length);
   });
 
-  it("sends demo and message links to the Contact page with the page's topic", () => {
-    for (const p of projects) {
-      if (p.productPage) expect(render(`/products/${p.productPage.slug}`).html).toContain(`href="/contact?topic=${p.productPage.slug}"`);
-    }
-    for (const s of solutions) expect(render(`/services/${s.slug}`).html).toContain(`href="/contact?topic=${s.slug}"`);
+  it("shows one product, and sends its links to the product’s own site", () => {
+    expect(projects).toHaveLength(1);
+    const { html } = render("/");
+    expect(html).toContain('href="https://heymarkham.aydenait.com"');
+    expect(html).toContain('href="https://heymarkham.aydenait.com/municipalities"');
   });
 
-  it("links each service only to products that exist", () => {
-    const productSlugs = projects.map((p) => p.productPage?.slug);
-    for (const s of solutions) {
-      if (s.relatedProduct) expect(productSlugs).toContain(s.relatedProduct);
-    }
+  // The company is a software product company: no consulting or services language on any page
+  it.each(routes)("%s never describes the company as a consultancy or agency", (route) => {
+    const { html, headTags } = render(route);
+    expect(html + headTags).not.toMatch(/consult|digital agency|an agency|services company|professional services|custom AI solutions|engagement/i);
   });
 });
 
@@ -108,20 +97,7 @@ describe("error fallback", () => {
   });
 });
 
-describe("policy pages and FAQ", () => {
-  it("gives every FAQ question a unique link id", () => {
-    const ids = faqs.map((f) => f.id);
-    expect(new Set(ids).size).toBe(ids.length);
-    for (const id of ids) expect(id).toMatch(/^[a-z0-9-]+$/);
-  });
-
-  it("publishes the FAQ as structured data with every question", () => {
-    const { headTags, html } = render("/faq");
-    const all = headTags + html;
-    expect(all).toContain('"@type":"FAQPage"');
-    for (const f of faqs) expect(html).toContain(`id="${f.id}"`);
-  });
-
+describe("policy pages", () => {
   it("lists every section in the policy pages' contents", () => {
     for (const route of ["/privacy", "/terms", "/security", "/accessibility"]) {
       const { html } = render(route);
