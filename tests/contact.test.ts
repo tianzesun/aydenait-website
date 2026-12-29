@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-// Capture what would be sent instead of calling SendGrid
+// Capture what would be sent instead of calling Gmail
 const send = vi.fn();
-vi.mock("@sendgrid/mail", () => ({ default: { setApiKey: vi.fn(), send } }));
+vi.mock("nodemailer", () => ({ default: { createTransport: () => ({ sendMail: send }) } }));
 
 const { default: contact } = await import("../api/contact");
 
@@ -13,7 +13,8 @@ const valid = { name: "Alex Example", email: "alex@example.com", message: "We'd 
 
 describe("contact function", () => {
   beforeEach(() => {
-    vi.stubEnv("SENDGRID_API_KEY", "test-key");
+    vi.stubEnv("GMAIL_USER", "admin@example.com");
+    vi.stubEnv("GMAIL_APP_PASSWORD", "test-password");
     send.mockReset();
     vi.spyOn(console, "error").mockImplementation(() => {});
     vi.spyOn(console, "warn").mockImplementation(() => {});
@@ -60,6 +61,8 @@ describe("contact function", () => {
     const msg = send.mock.calls[0][0];
     expect(msg.replyTo).toBe("alex@example.com");
     expect(msg.subject).toBe("New Contact Form from Alex Example");
+    expect(msg.to).toBe("admin@aydenait.com");
+    expect(msg.from).toMatchObject({ address: "admin@example.com" });
   });
 
   it("puts the enquiry topic in the subject when there is one", async () => {
@@ -96,7 +99,7 @@ describe("contact function", () => {
   });
 
   it("fails loudly when no email provider is configured", async () => {
-    vi.stubEnv("SENDGRID_API_KEY", "");
+    vi.stubEnv("GMAIL_APP_PASSWORD", "");
     const res = await post(valid);
     expect(res.status).toBe(503);
   });

@@ -38,3 +38,5 @@ dist-ssr
 /deeprubric/
 /examflow/
 /faculty-welcome/
+.vercel
+.env*
