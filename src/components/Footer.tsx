@@ -4,21 +4,21 @@ import Wordmark from "./Wordmark";
 
 const linkClass = "inline-block py-1 text-body hover:text-ink transition-colors";
 
-// `href` leaves for the product's own site; `to` stays on this one
+// `href` leaves for the product's own site; `to` stays on this one (Business model and pilot requests are here)
 const columns: { heading: string; links: { label: string; to?: string; href?: string }[] }[] = [
   {
     heading: "Hey Markham",
     links: [
       { href: heyMarkhamLinks.site, label: "Visit Hey Markham" },
-      { href: heyMarkhamLinks.municipalities, label: "For municipalities" },
-      { href: heyMarkhamLinks.pilot, label: "Request a pilot" },
+      { to: heyMarkhamLinks.municipalities, label: "For municipalities" },
+      { to: heyMarkhamLinks.pilot, label: "Request a pilot" },
     ],
   },
   {
     heading: "Company",
     links: [
       { to: "/about", label: "About us" },
-      { href: heyMarkhamLinks.careers, label: "Careers" },
+      { to: heyMarkhamLinks.careers, label: "Careers" },
     ],
   },
   {

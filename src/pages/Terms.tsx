@@ -33,7 +33,8 @@ const Terms = () => (
         <p>You agree to use the website lawfully and not to:</p>
         <ul>
           <li>Interfere with, disrupt or attempt to gain unauthorized access to the website or its systems</li>
-          <li>Use automated means to copy the website’s content in bulk</li>
+          <li>Submit false, misleading, abusive or malicious content through our forms</li>
+          <li>Use automated means to submit forms or to copy the website’s content in bulk</li>
         </ul>
         <p>
           If you find a security weakness, please report it as described on our{" "}

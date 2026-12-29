@@ -56,7 +56,7 @@ describe("pages", () => {
     }
   });
 
-  it.each(["/nope", "/products", "/services", "/contact"])("%s shows the 404 page", (route) => {
+  it.each(["/nope", "/products", "/services", "/contact", "/faq"])("%s shows the 404 page", (route) => {
     expect(titleOf(render(route).headTags)).toMatch(/404/);
   });
 });
@@ -70,7 +70,7 @@ describe("content data", () => {
     expect(projects).toHaveLength(1);
     const { html } = render("/");
     expect(html).toContain('href="https://heymarkham.aydenait.com"');
-    expect(html).toContain('href="https://heymarkham.aydenait.com/municipalities"');
+    expect(html).toContain('href="/municipalities"');
   });
 
   // The company is a software product company: no consulting or services language on any page

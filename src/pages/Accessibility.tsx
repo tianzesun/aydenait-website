@@ -33,7 +33,7 @@ const Accessibility = () => (
       <LegalSection id="features" title="What this website does">
         <ul>
           <li>Every page can be used with a keyboard, with a visible focus outline and a “Skip to main content” link</li>
-          <li>Pages use headings and landmarks so screen readers can navigate them</li>
+          <li>Pages use headings, landmarks and labelled form fields so screen readers can navigate them</li>
           <li>Images that carry information have text alternatives</li>
           <li>Text and controls meet WCAG AA colour contrast, and links within text are underlined</li>
           <li>Animations and smooth scrolling are turned off if you set “reduce motion” in your device settings</li>
