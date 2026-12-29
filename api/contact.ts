@@ -20,6 +20,17 @@ const SOURCES: Record<string, string> = {
   assessment: "AI Readiness Assessment Request",
 };
 
+// Email goes out through the Google Workspace account in GMAIL_USER (Gmail's SMTP server, TLS verified), signed in
+// with an app password kept in Vercel's environment variables, never in the repository.
+const mailConfigured = () => Boolean(process.env.GMAIL_USER && process.env.GMAIL_APP_PASSWORD);
+
+const sendMail = async (message: { to: string; replyTo: string; subject: string; text: string; html: string; attachments?: { filename: string; content: Buffer; contentType: string }[] }) => {
+  const { default: nodemailer } = await import("nodemailer");
+  const user = process.env.GMAIL_USER as string;
+  const transport = nodemailer.createTransport({ host: "smtp.gmail.com", port: 465, secure: true, auth: { user, pass: process.env.GMAIL_APP_PASSWORD } });
+  return transport.sendMail({ from: { name: "AydenAIT website", address: user }, ...message });
+};
+
 const escapeHtml = (value: string) =>
   value
     .replace(/&/g, "&amp;")
@@ -123,11 +134,11 @@ const handler = async (req: Request) => {
         `;
 
   try {
-    const ADMIN_EMAIL = process.env.ADMIN_EMAIL || "contact@aydenait.com";
+    const ADMIN_EMAIL = process.env.ADMIN_EMAIL || "admin@aydenait.com";
 
     // No email service configured: fail loudly instead of telling the visitor it was sent
-    if (!process.env.SENDGRID_API_KEY) {
-      console.error(`[${correlationId}] No email service configured. Set SENDGRID_API_KEY.`);
+    if (!mailConfigured()) {
+      console.error(`[${correlationId}] No email service configured. Set GMAIL_USER and GMAIL_APP_PASSWORD.`);
       const body = { error: `We couldn’t send your message. Please email contact@aydenait.com or call (289) 859-9523. (Ref: ${correlationId})` };
       return new Response(JSON.stringify(body), {
         status: 503,
@@ -135,12 +146,8 @@ const handler = async (req: Request) => {
       });
     }
 
-    const { default: sgMail } = await import("@sendgrid/mail");
-    sgMail.setApiKey(process.env.SENDGRID_API_KEY);
-
-    await sgMail.send({
+    await sendMail({
       to: ADMIN_EMAIL,
-      from: process.env.SENDGRID_FROM_EMAIL || ADMIN_EMAIL,
       replyTo: email,
       subject,
       text,

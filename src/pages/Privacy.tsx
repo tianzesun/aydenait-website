@@ -16,7 +16,7 @@ const Privacy = () => (
     <LegalPage
       label="Legal"
       title="Privacy policy"
-      updated="2026-12-16"
+      updated="2026-12-18"
       lead={<>
         This policy explains how AydenAIT Solutions Inc. (“AydenAIT”, “we”) collects, uses, shares and protects personal
         information through aydenait.com and when you contact us. We handle personal information in accordance with
@@ -98,7 +98,7 @@ const Privacy = () => (
         </p>
         <ul>
           <li><strong>Vercel</strong> hosts the website, processes form submissions, stores applications sent through our careers form, in private storage, and provides our website analytics</li>
-          <li><strong>Twilio SendGrid</strong> delivers form submissions to our inbox, including job applications with the résumé attached</li>
+          <li><strong>Google Workspace</strong> provides our email and delivers form submissions to our inbox, including job applications with the résumé attached</li>
           {BOOKING_URL && (
             <li><strong>Calendly</strong>, our scheduling service, receives your name, email and any notes when you book a consultation</li>
           )}
