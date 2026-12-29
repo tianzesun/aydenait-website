@@ -76,7 +76,7 @@ describe("content data", () => {
   // The company is a software product company: no consulting or services language on any page
   it.each(routes)("%s never describes the company as a consultancy or agency", (route) => {
     const { html, headTags } = render(route);
-    expect(html + headTags).not.toMatch(/consult|digital agency|an agency|services company|professional services|custom AI solutions|engagement/i);
+    expect(html + headTags).not.toMatch(/consult|outsourc|\bagency\b|\bclients?\b|bespoke|statement of work|professional services|services (company|firm)|custom AI solutions|engagement/i);
   });
 });
 

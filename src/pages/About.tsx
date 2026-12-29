@@ -60,7 +60,7 @@ const About = () => {
             <div className="lg:col-span-8 max-w-3xl" data-reveal>
               <p className="text-2xl md:text-[2rem] leading-snug md:leading-[1.3] tracking-[-0.015em] text-ink">
                 City information is spread across many pages and documents, and the answer a resident needs often belongs to
-                another agency altogether. We started AydenAIT to fix that with a product.
+                another public body altogether. We started AydenAIT to fix that with a product.
               </p>
               <div className="mt-10 space-y-5 text-lg leading-relaxed text-body">
                 <p>
