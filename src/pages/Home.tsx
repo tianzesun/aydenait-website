@@ -13,15 +13,18 @@ import { featuredProject } from "../lib/systems";
 import { heyMarkhamLinks } from "../data/projects";
 import { plans } from "../data/businessModel";
 import { roles } from "../data/careers";
+import { trust } from "../data/company";
 
 const delay = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as CSSProperties;
 
-// The company's home (the official site): who AydenAIT is, its one product in brief, its business model, how it
-// builds, and who it's hiring. The product tour lives on the product's own site (heymarkham.aydenait.com), so this
+// The company's home (the official site): who AydenAIT is, why it built its one product, its business model, how it
+// builds, what a buyer checks first, and who it's hiring. The product tour lives on the product's own site (heymarkham.aydenait.com), so this
 // page shows the product once and links out rather than repeating its features.
 const Home = () => {
   const product = featuredProject;
   const checkpoint = product?.productPage?.checkpoint;
+  const challenge = product?.productPage?.challenge ?? [];
+  const results = product?.productPage?.results ?? [];
   const teams = [...new Set(roles.map((role) => role.team))];
   const steps = checkpoint
     ? [
@@ -91,13 +94,33 @@ const Home = () => {
         </div>
       </section>
 
-      {/* The product, once: what it is and where to see it. The tour is on its own site */}
+      {/* Why the product exists, then the product once, linking out, and the one approved figure. The tour is on
+          its own site */}
       {product && (
-        <section aria-labelledby="product" className="section-tight border-t border-rule">
+        <section aria-labelledby="why" className="section-tight border-t border-rule">
           <div className="container-x grid lg:grid-cols-12 gap-x-12 gap-y-8">
-            <h2 id="product" className="lg:col-span-4 h-sub text-ink" data-reveal>Our product</h2>
-            <div className="lg:col-span-8 min-w-0" data-reveal>
-              <ProductRow product={product} />
+            <h2 id="why" className="lg:col-span-4 h-sub text-ink" data-reveal>Why we built {product.title}</h2>
+            <div className="lg:col-span-8 min-w-0">
+              {challenge.length > 0 && (
+                <div className="max-w-3xl space-y-5 text-lg leading-relaxed text-body" data-reveal>
+                  {challenge.map((para) => (
+                    <p key={para}>{para}</p>
+                  ))}
+                </div>
+              )}
+              <div className="mt-10" data-reveal>
+                <ProductRow product={product} />
+              </div>
+              {results.length > 0 && (
+                <dl className="mt-10 space-y-6" data-reveal>
+                  {results.map((r) => (
+                    <div key={r.label} className="flex items-baseline gap-4">
+                      <dt className="font-mono text-4xl md:text-5xl tracking-tight text-ink tabular-nums">{r.value}</dt>
+                      <dd className="max-w-sm text-body leading-snug">{r.label}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
             </div>
           </div>
         </section>
@@ -154,9 +177,30 @@ const Home = () => {
         </section>
       )}
 
+      {/* What a cautious buyer checks first, from src/data/company.ts; each item links to the policy that says more */}
+      <section aria-labelledby="trust" className="section">
+        <div className="container-x">
+          <h2 id="trust" className="max-w-3xl h-section text-ink" data-reveal>Before you sign</h2>
+          <p className="mt-6 max-w-2xl lead" data-reveal>
+            What a municipality’s procurement, privacy and accessibility reviews ask first, answered up front.
+          </p>
+          <ul className="mt-12 md:mt-16 grid md:grid-cols-2 gap-x-12 lg:gap-x-16">
+            {trust.map((item, i) => (
+              <li key={item.title} className="border-t border-rule pt-7 pb-10" data-reveal style={delay((i % 2) * 120)}>
+                <h3 className="text-xl md:text-2xl font-display font-semibold tracking-tight leading-tight text-ink">{item.title}</h3>
+                <p className="mt-3 max-w-md text-body leading-relaxed">{item.text}</p>
+                <Link to={item.href} className="mt-4 action text-sm">
+                  {item.link} <Icon name="arrowRight" className="w-4 h-4" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* Who we're hiring, from src/data/careers.ts */}
       {roles.length > 0 && (
-        <section aria-labelledby="hiring" className="section-tight">
+        <section aria-labelledby="hiring" className="section-tight border-t border-rule">
           <div className="container-x grid lg:grid-cols-12 gap-x-12 gap-y-8">
             <h2 id="hiring" className="lg:col-span-4 h-sub text-ink" data-reveal>We’re hiring</h2>
             <div className="lg:col-span-8 min-w-0" data-reveal>

@@ -8,14 +8,7 @@ import PageHero from "../components/PageHero";
 import ProductRow from "../components/ProductRow";
 import { Link } from "react-router-dom";
 import { featuredProject } from "../lib/systems";
-
-// How we build the product: principles, not steps, so they carry no numbers
-const principles = [
-  ["Answers people can check", "Every answer shows where it came from, so residents and city staff can verify it for themselves."],
-  ["Honest about limits", "When the product doesn’t know, it says so, and it points to whoever does."],
-  ["A person stays the authority", "Answers published on the website are verified by a person, and the city’s own information remains the authority."],
-  ["Built for everyone in the city", "Several languages, voice or text, and accessibility designed in from the start."],
-];
+import { atAGlance, principles } from "../data/company";
 
 // A split section: the heading in the left four columns, the content in the right eight
 const Split = ({ id, title, children }: { id: string; title: string; children: ReactNode }) => (
@@ -84,6 +77,18 @@ const About = () => {
           </div>
         </section>
 
+        {/* The company in a few facts, as rows */}
+        <Split id="glance" title="At a glance">
+          <dl className="border-t border-rule" data-reveal>
+            {atAGlance.map((fact) => (
+              <div key={fact.term} className="grid sm:grid-cols-12 gap-x-8 gap-y-1 border-b border-rule py-4">
+                <dt className="sm:col-span-4 text-muted">{fact.term}</dt>
+                <dd className="sm:col-span-8 text-ink">{fact.detail}</dd>
+              </div>
+            ))}
+          </dl>
+        </Split>
+
         {/* The product, by name */}
         {product && (
           <Split id="product" title="Our product">
@@ -122,7 +127,7 @@ const About = () => {
           <div className="container-x">
             <h2 id="how-we-build" className="h-section text-ink" data-reveal>How we build</h2>
             <ul className="mt-12 md:mt-16 grid md:grid-cols-2 gap-x-12 lg:gap-x-16">
-              {principles.map(([title, desc]) => (
+              {principles.map(({ title, text: desc }) => (
                 <li key={title} className="border-t border-rule pt-7 pb-10 md:pb-14" data-reveal>
                   <h3 className="text-2xl md:text-[1.75rem] font-display font-semibold tracking-tight leading-tight text-ink">{title}</h3>
                   <p className="mt-3 max-w-md text-lg text-body leading-relaxed">{desc}</p>

@@ -6,6 +6,14 @@ import ContactForm from "../components/ContactForm";
 import { covers, plans, reasons, scale, startSteps } from "../data/businessModel";
 import { heyMarkhamLinks } from "../data/projects";
 import { featuredProject } from "../lib/systems";
+import { faqs } from "../data/company";
+import StructuredData from "../components/StructuredData";
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+};
 
 const delay = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as CSSProperties;
 
@@ -29,6 +37,7 @@ const Municipalities = () => (
       ogUrl="https://www.aydenait.com/municipalities"
       canonical="https://www.aydenait.com/municipalities"
     />
+    <StructuredData data={faqSchema} />
 
     <article className="text-body">
       <PageHero
@@ -119,6 +128,25 @@ const Municipalities = () => (
             </li>
           ))}
         </ol>
+      </Split>
+
+      {/* Questions a city asks before a pilot, from src/data/company.ts; native disclosure, so it works before hydration */}
+      <Split id="faq" title="Questions from municipalities">
+        <ul className="border-t border-rule" data-reveal>
+          {faqs.map((item) => (
+            <li key={item.q} className="border-b border-rule">
+              <details className="group">
+                <summary className="cursor-pointer list-none flex items-start justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden">
+                  <h3 className="text-lg font-display font-semibold tracking-tight text-ink">{item.q}</h3>
+                  <span aria-hidden="true" className="inline-flex w-8 h-8 shrink-0 items-center justify-center rounded-full border border-rule text-muted group-hover:text-ink group-hover:border-field transition-colors">
+                    <Icon name="plus" className="w-4 h-4 transition-transform group-open:rotate-45" />
+                  </span>
+                </summary>
+                <p className="pb-6 -mt-1 pr-14 max-w-3xl text-body leading-relaxed">{item.a}</p>
+              </details>
+            </li>
+          ))}
+        </ul>
       </Split>
 
       {/* Pricing and the pilot request, on the night stage */}

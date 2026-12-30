@@ -149,7 +149,7 @@ export const projects: Project[] = [
       slug: "hey-markham",
       descriptor: "city assistant with sourced answers",
       challenge: [
-        "City information is spread across many pages and documents. Residents often don’t know where to look for a simple answer, or that the answer belongs to someone else altogether, such as the region, the transit agency or the waste collection contractor.",
+        "City information is spread across many pages and documents. Residents often don’t know where to look for a simple answer, or that the answer belongs to someone else altogether, such as the region, the transit system or the waste collection contractor.",
         "A general-purpose chatbot can sound confident and still be wrong. Residents need answers they can check, in the language they are most comfortable with.",
       ],
       approach: [
