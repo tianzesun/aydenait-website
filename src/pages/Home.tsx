@@ -63,7 +63,7 @@ const Home = () => {
               For municipalities <Icon name="arrowRight" className="w-4 h-4" />
             </a>
           </div>
-          <Readout items={["Toronto, Canada", "Software as a service", "One product: Hey Markham"]} className="mt-8 text-center" />
+          <Readout items={["Toronto, Canada", "Software as a service"]} className="mt-8 text-center" />
         </div>
 
         <div className="relative container-x mt-16 md:mt-20 pb-16 md:pb-20">
@@ -77,7 +77,7 @@ const Home = () => {
           <h2 id="company" className="lg:col-span-5 h-section text-ink" data-reveal>Who we are</h2>
           <div className="lg:col-span-7 space-y-5 text-xl md:text-2xl leading-snug tracking-tight text-ink" data-reveal>
             <p>
-              AydenAIT is a software startup in Toronto. We design, build and run one product: Hey Markham, an AI
+              AydenAIT is a software startup in Toronto. We design, build and run Hey Markham, an AI
               assistant for city services.
             </p>
             <p className="text-body">
