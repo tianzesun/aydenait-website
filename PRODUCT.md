@@ -28,7 +28,7 @@ Success is a pilot request from a municipality (`/municipalities#pilot`, sent by
 
 ## Capabilities and Constraints
 
-- **The product** (`src/data/projects.ts`): Hey Markham (civic; independent, not affiliated with or endorsed by the City of Markham). Its entry is written from the HeyMarkham-website repo and release notes. The site shows no release status on it.
+- **The product** (`src/data/projects.ts`): Hey Markham (civic; in a pilot, partner not named; no "not affiliated with the City of Markham" notice since 2026-12-29). Its entry is written from the HeyMarkham-website repo and release notes. The site shows no release status on it.
 - Content lives in `src/data/*.ts`; pages read from it. Product facts are never hard-coded in page files.
 - Only publish what has been approved for public use. Screenshots use demo data only.
 - Stack: Vite + React 19 + React Router 7 + Tailwind 3, prerendered to static HTML, deployed on Vercel. Two serverless functions: `api/contact.ts` (pilot requests) and `api/apply.ts` (job applications).
@@ -48,11 +48,11 @@ Success is a pilot request from a municipality (`/municipalities#pilot`, sent by
 - Hey Markham: product facts, screens and approach in `src/data/projects.ts`; 41 answers checked against official sources in the public demo.
 - Product site: https://heymarkham.aydenait.com.
 - Policy pages.
-- **Absent, do not fabricate:** testimonials or quotes, customers or pilots, team members and photos (`src/data/team.ts` is empty; the section stays hidden), pricing figures, traction or revenue figures, certifications, independent accessibility or security audits, press.
+- **Absent, do not fabricate:** testimonials or quotes, named customers or pilot partners, team members and photos (`src/data/team.ts` is empty; the section stays hidden), pricing figures, traction or revenue figures, certifications, independent accessibility or security audits, press.
 
 ## Priority Product
 
-Hey Markham is the company's only product: it leads every page. Never present it as an official or endorsed City of Markham service.
+Hey Markham is the company's only product: it leads every page. Don't present it as an official or endorsed City of Markham service unless the founder confirms it.
 
 ## Product Principles
 

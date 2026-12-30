@@ -81,7 +81,7 @@ const Home = () => {
               assistant for city services.
             </p>
             <p className="text-body">
-              Hey Markham is live in the browser for Markham residents, free, in English, French, Mandarin and Cantonese.
+              Hey Markham is in a pilot, live in the browser for Markham residents, free, in English, French, Mandarin and Cantonese.
               Municipalities subscribe to bring it to their own residents.
             </p>
             <Link to="/about" className="action text-lg">
