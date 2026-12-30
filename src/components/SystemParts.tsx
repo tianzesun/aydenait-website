@@ -1,22 +1,6 @@
 import type { Project } from "../data/projects";
 
-// Small shared pieces of the product showcases: edge codes, the window dots and the computes/decides checkpoint.
-
-// The caption code on every capture: which screen, and that the data is for demonstration.
-// A drawn mock-up says "Illustration" instead.
-export const EdgeCode = ({ screen, device, illustration = false, className = "" }: {
-  screen: number;
-  device?: string;
-  illustration?: boolean;
-  className?: string;
-}) => (
-  // Each part stays whole and keeps its separator, so narrow captions break between parts, never before a dot
-  <p className={`font-mono text-xs text-muted ${className}`}>
-    <span className="whitespace-nowrap">Screen {String(screen).padStart(2, "0")} ·</span>{" "}
-    {device && <><span className="whitespace-nowrap">{device} ·</span>{" "}</>}
-    <span className="whitespace-nowrap text-caution">{illustration ? "Illustration" : "Demo data"}</span>
-  </p>
-);
+// Small shared pieces of the product showcases: the window dots and the computes/decides checkpoint.
 
 // The three window dots of an app frame. Decorative.
 export const WindowDots = () => (

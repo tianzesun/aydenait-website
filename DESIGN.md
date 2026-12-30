@@ -242,7 +242,7 @@ A near-neutral greyscale with one cool accent, four single-job role colours, and
 - **Title** (600, 1.5rem to 1.875rem, 1.15, -0.025em): h2 in the left four columns of a split section, and h3.
 - **Lead** (400, 1.125rem to 1.25rem, 1.625, `body`): the paragraph under a heading; `PageHero` sets its lead larger (1.25rem to 1.5rem, snug).
 - **Body** (400, 1rem, 1.5): reading text, about 65ch; `text-wrap: pretty` on paragraphs, `balance` on headings.
-- **Label** (Mona Sans 12px semibold, sentence case, `muted`): `.annun` labels ("AI computes", a sector) and `.tag` pills. No uppercase tracked labels. Geist Mono stays for codes and edge codes (`Screen 03 · Phone · Demo data`), sentence case. Figures in display and mono are tabular.
+- **Label** (Mona Sans 12px semibold, sentence case, `muted`): `.annun` labels ("AI computes", a sector) and `.tag` pills. No uppercase tracked labels. Geist Mono stays for codes, sentence case. Figures in display and mono are tabular.
 
 ### Named Rules
 **The Mono Is Data Rule.** Geist Mono appears only on codes, captions, figures and labels on data (screen codes, readouts, "AI computes", counts). Never on headings, navigation or prose.
@@ -316,7 +316,7 @@ Pills for anything you press or that labels a state (keys, tags, filters, the th
 In order of preference: the product's own app icon (`logo`, e.g. Hey Markham's); a drawn symbol of what it does (`glyph`, `ProductGlyph.tsx`: 24px grid, 1.6px rounded ink strokes, one detail in the product's hue) on a tile tinted in its hue (10% fill, 35% edge); or, for a new product with neither yet, a two-letter monogram on that tile (derived from the title unless `mark` overrides it). Sizes 32/44/64/96px. Decorative: the product name is always beside it.
 
 ### Product Cover (signature)
-The product's 16:10 face: the real capture, a labelled illustration, or a labelled diagram built from the product's own steps (its first approach steps, then AI computes and People decide), with the amber "Illustration" tag, "Screens coming soon" and a hue glow. Captures carry an edge code (`Screen 01 · Demo data`) and a short caption. Never an unlabelled or invented screen.
+The product's 16:10 face: the real capture, a labelled illustration, or a labelled diagram built from the product's own steps (its first approach steps, then AI computes and People decide), with the amber "Illustration" tag, "Screens coming soon" and a hue glow. Captures carry a short caption, with no screen number or "Demo data" code. Never an unlabelled or invented screen.
 
 ### Product Explorer (signature interaction)
 The collection explored. From 1024px, products listed by sector as tabs on the left (hover, click or arrow keys select) with a large live preview in the selected product's hue on the right; below 1024px, snap-scrolling cards. `filterable` adds sector filter chips. Works from the data alone.
