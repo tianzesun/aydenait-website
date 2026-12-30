@@ -39,12 +39,11 @@ export const scale = [
 export const covers = [
   "Answers from the city’s own official pages, with every source listed",
   "Questions by voice or text in English, French, Mandarin and Cantonese",
-  "In the web browser with no account needed, with the iPhone and Android app coming soon",
+  "In the web browser, with no account needed",
   "Residents pointed to whoever handles it, including agencies that aren’t the city",
-  "Problem reports with a photo, checked before they go to the city",
-  "Service updates and city news in the app’s inbox",
   "Published answers verified by a person against the official page",
   "Hosting, maintenance and updates, run by us",
+  "Coming soon in the iPhone and Android app: problem reports with a photo, checked before they go to the city, and service updates and city news in an inbox",
 ];
 
 export const startSteps = [
