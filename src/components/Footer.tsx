@@ -78,7 +78,6 @@ const Footer = () => (
         <p className="text-sm text-muted" suppressHydrationWarning>
           © {new Date().getFullYear()} AydenAIT Solutions Inc. All rights reserved.
         </p>
-        <p className="text-sm text-muted">Designed and built in Toronto</p>
       </div>
     </div>
 
