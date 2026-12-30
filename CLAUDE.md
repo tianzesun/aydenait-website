@@ -9,7 +9,7 @@ Vite + React 19 + React Router 7 + Tailwind 3, prerendered to static HTML (`scri
 
 ## UI rules
 
-Read this before any UI change. The visual system is **Stage** (full rationale and tokens: `DESIGN.md`): the category standard for a premium AI product company, at the craft level of Linear, Vercel and Anthropic. A dark stage shows the products; editorial calm carries the reading; one system takes new products from data alone. The site shows one product, Hey Markham, with its own hue (from its position in `src/data/projects.ts`) and its own mark; its page is on its own site. Products are **not numbered**: no "No. 05", no big numerals, no "05 / 07" counts. Match existing screens; reuse the primitives below before inventing new ones.
+Read this before any UI change. The visual system is **Stage** (full rationale and tokens: `DESIGN.md`): the category standard for a premium AI product company, at the craft level of Linear, Vercel and Anthropic. A dark stage shows the product; editorial calm carries the reading; the product's facts come from its entry in `src/data/projects.ts`. The site shows one product, Hey Markham, with its own hue (from its position in `src/data/projects.ts`) and its own mark; its page is on its own site. Products are **not numbered**: no "No. 05", no big numerals, no "05 / 07" counts. Match existing screens; reuse the primitives below before inventing new ones.
 
 ### Products are for sale, not on a status board
 Never label a product with a release status ("In use", "Pilot", "Beta", "In use at …"). The data has no stage field; don't add one back. Company-level claims in prose are separate and must stay approved. Never say a product is "in use", "in daily use" or used by any institution: none has approved real-world use to cite.
@@ -18,7 +18,7 @@ Never label a product with a release status ("In use", "Pilot", "Beta", "In use 
 Every page opens on the **night stage** (near-neutral black and a soft overhead light; Home adds the live signal field) whatever the theme; the reading below follows the theme; the closing offer and the footer return to the night stage. Night theme is the signature, Day is the same system on white paper, and both are first-class: every change must work in both. Hairline rules and rows carry most content; panels (`.card`, 16px corners) are used sparingly. Pill keys and tags. Generous whitespace. No drop shadows, no gradient text, no purple-blue glow: the only violet is inside the logo. Atmospheric light (`.light-wash`, `SignalField`, `.hue-glow`) appears only on the night stage, never behind reading text. Avoid template tells: no dot grids outside Home's live field, no giant footer wordmark, no stock icons beside sector names.
 
 ### Themes and lighting
-Colours are CSS variables in `src/index.css` (Day on `:root`, Night on `[data-theme="dark"]` and `prefers-color-scheme`), exposed as Tailwind tokens in `tailwind.config.js`. A section pins its own lighting with `.scheme-night` (heroes, the featured product, the closing offer, the footer, the navbar at the top of a page) or `.scheme-day` (light whatever the theme); `.scheme-inverse` is the band set against the page, light in Night and the night stage in Day (Home's principle, a product page's "Where people decide"); everything inside reads the pinned tokens. `public/theme-init.js` sets `data-theme` before paint; `ThemeSwitch.tsx` saves the choice. Never hard-code a colour or use raw Tailwind palette colours (`gray-*`, `blue-*`, `white`, `black`) in page files.
+Colours are CSS variables in `src/index.css` (Day on `:root`, Night on `[data-theme="dark"]` and `prefers-color-scheme`), exposed as Tailwind tokens in `tailwind.config.js`. A section pins its own lighting with `.scheme-night` (heroes, the closing offer, the footer, the navbar at the top of a page) or `.scheme-day` (light whatever the theme); `.scheme-inverse` is the band set against the page, light in Night and the night stage in Day (Home's principle, "Built to scale" on For municipalities); everything inside reads the pinned tokens. `public/theme-init.js` sets `data-theme` before paint; `ThemeSwitch.tsx` saves the choice. Never hard-code a colour or use raw Tailwind palette colours (`gray-*`, `blue-*`, `white`, `black`) in page files.
 
 ### Colour tokens
 | Token | Use |
@@ -43,7 +43,7 @@ Role colours (`computed`, `live`, `caution`, `warning`) each have one job and al
 
 ### Type
 - Mona Sans (variable) for everything readable; `font-display` is the same face set semibold and tight. Geist Mono (`font-mono`) only for codes and figures, in sentence case. No uppercase tracked labels anywhere: `.annun` and `.tag` are sentence-case Mona Sans.
-- Scale classes in `src/index.css`: `.h-hero` (Home h1, centred, the second clause in `text-body`), `.h-page` (interior h1, via `PageHero`; product pages add `lg:text-7xl`), `.h-section` (big h2), `.h-sub` (h2 in the left four columns of a split section, h3), `.lead`.
+- Scale classes in `src/index.css`: `.h-hero` (Home h1, centred, the second clause in `text-body`), `.h-page` (interior h1, via `PageHero`), `.h-section` (big h2), `.h-sub` (h2 in the left four columns of a split section, h3), `.lead`.
 - **No eyebrows or kickers above headings**, no section numbers (01/02/03) unless the sequence is information (process stages, approach steps, screen codes).
 
 ### Primitives (`@layer components` in `src/index.css`) and shared components
@@ -63,7 +63,7 @@ The site sells on proof, so never fake it: no client logos, testimonials, client
 
 ### Layout
 - Split sections: 12-column grid, heading in the left four columns, content in the right eight; grid columns that hold scrolling rows get `min-w-0`.
-- Corners: `rounded-full` for keys, tags and filters; `rounded-3xl` for the closing offer panel; `rounded-2xl` for panels; `rounded-xl` for frames, inputs and covers inside a panel.
+- Corners: `rounded-full` for keys and tags; `rounded-3xl` for the closing offer panel; `rounded-2xl` for panels; `rounded-xl` for frames and inputs inside a panel.
 - Vary the rhythm: night stage, reading section, light band, rows, one wide panel. Don't stack sections that look identical.
 
 ### Screens to match
