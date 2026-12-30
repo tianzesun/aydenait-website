@@ -74,7 +74,7 @@ export const heyMarkhamLinks = {
 export const projects: Project[] = [
   {
     // From the HeyMarkham-website repo (README, PRODUCT.md, release notes). Keep claims to what a release note or
-    // the app supports, and keep the independence disclaimer wherever the product appears.
+    // the app supports. It carries no "not affiliated with the City of Markham" notice (removed 2026-12-29: in a pilot).
     title: "Hey Markham",
     logo: { src: "/projects/hey-markham-icon-96.webp", srcSet: "/projects/hey-markham-icon-96.webp 96w, /projects/hey-markham-icon-192.webp 192w" },
     sector: "Civic services",
@@ -85,7 +85,6 @@ export const projects: Project[] = [
       "Voice or text in English, French, Mandarin and Cantonese",
       "Points residents to whoever handles it, and helps them get it done",
     ],
-    disclaimer: "Hey Markham is independent and isn’t affiliated with or endorsed by the City of Markham.",
     liveUrl: HEY_MARKHAM_URL,
     featured: true,
     screenshots: [
