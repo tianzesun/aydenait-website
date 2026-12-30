@@ -5,7 +5,7 @@ import Icon from "./Icon";
 import ThemeSwitch from "./ThemeSwitch";
 import Wordmark from "./Wordmark";
 
-// The company's pages; Hey Markham itself is on its own site
+// The company's pages; Hey Markham itself is on its own site, reached by the key beside them
 const navLinks = [
   { to: heyMarkhamLinks.municipalities, label: "For municipalities" },
   { to: "/about", label: "About" },
@@ -65,9 +65,6 @@ const Navbar = () => {
         </Link>
 
         <ul className="hidden lg:flex items-center">
-          <li>
-            <a href={heyMarkhamLinks.site} className={linkClass(false)}>Hey Markham</a>
-          </li>
           {navLinks.map((link) => (
             <li key={link.to}>
               <NavLink to={link.to} className={({ isActive }) => linkClass(isActive)}>
@@ -130,11 +127,6 @@ const Navbar = () => {
                   </NavLink>
                 </li>
               ))}
-              <li>
-                <a href={heyMarkhamLinks.site} className="flex items-center gap-2 py-3 text-2xl font-display font-semibold tracking-tight text-body">
-                  Hey Markham <Icon name="arrowUpRight" className="w-5 h-5 text-muted" />
-                </a>
-              </li>
             </ul>
             <div className="px-4 sm:px-6 py-5 border-t border-rule flex items-center justify-between">
               <span className="annun">Theme</span>
