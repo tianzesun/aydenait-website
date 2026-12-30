@@ -303,7 +303,7 @@ Pills for anything you press or that labels a state (keys, tags, the theme switc
 ### Navigation
 - 64px sticky bar on the container width. At the top of a page it is transparent and pinned to night lighting over the stage; once scrolled it takes the theme on an 80% paper ground with a backdrop blur and a `rule` bottom edge.
 
-- Links: Hey Markham, For municipalities, About, Careers. Right side: theme switch (sun/moon pill) and a compact primary key, "Visit Hey Markham", with an up-right arrow. On phones the logo tile stands in for the wordmark and the links move into a menu.
+- Links: For municipalities, About, Careers. Hey Markham is reached by the key, not a link beside it. Right side: theme switch (sun/moon pill) and a compact primary key, "Visit Hey Markham", with an up-right arrow. On phones the logo tile stands in for the wordmark and the links move into a menu.
 
 ### Product Mark (signature)
 The product's own app icon (`logo`), at 32/44/64/96px, with corners that scale with its size. The component still falls back to a drawn symbol (`ProductGlyph.tsx`) or a two-letter monogram on a hue-tinted tile, for a product without an icon. Decorative: the product name is always beside it.
