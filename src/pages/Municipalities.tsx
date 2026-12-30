@@ -26,8 +26,8 @@ const Municipalities = () => (
       title="Hey Markham for municipalities - AydenAIT Solutions"
       description="How Hey Markham is sold: free for residents, an annual subscription for municipalities priced by population, and an optional premium tier. Request a pilot."
       keywords="Hey Markham pricing, municipal software subscription, civic technology, city assistant pilot, AydenAIT Solutions"
-      ogUrl="https://aydenait.com/municipalities"
-      canonical="https://aydenait.com/municipalities"
+      ogUrl="https://www.aydenait.com/municipalities"
+      canonical="https://www.aydenait.com/municipalities"
     />
 
     <article className="text-body">

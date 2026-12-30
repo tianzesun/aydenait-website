@@ -11,8 +11,8 @@ const Security = () => (
       title="Security & privacy - AydenAIT Solutions"
       description="How AydenAIT protects information: confidentiality with municipalities, privacy in Hey Markham, sourced and verified answers, and vulnerability reporting."
       keywords="AydenAIT security, AI data privacy, AI data security, confidentiality, NDA, human review, vulnerability disclosure"
-      ogUrl="https://aydenait.com/security"
-      canonical="https://aydenait.com/security"
+      ogUrl="https://www.aydenait.com/security"
+      canonical="https://www.aydenait.com/security"
     />
     <LegalPage
       label="Trust"
@@ -73,7 +73,7 @@ const Security = () => (
 
       <LegalSection id="report" title="Reporting a vulnerability">
         <p>
-          If you believe you have found a security vulnerability in this website or one of our products, please email{" "}
+          If you believe you have found a security vulnerability in this website or in Hey Markham, please email{" "}
           <a href="mailto:contact@aydenait.com?subject=Security%20report">contact@aydenait.com</a> with “Security” in the
           subject line. Include the address or product affected, what you found and the steps to reproduce it.
         </p>

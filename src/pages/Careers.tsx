@@ -67,8 +67,8 @@ const Careers = () => {
         title="Careers at AydenAIT - Build AI people can trust"
         description="Hybrid roles in Markham and the GTA on Hey Markham, our assistant for residents: AI and full-stack engineering, data quality, partnerships and accessibility."
         keywords="AI jobs Markham, AI jobs Toronto, RAG engineer, full-stack engineer React Native, data quality internship, co-op internship GTA, municipal business development, privacy and accessibility advisor"
-        ogUrl="https://aydenait.com/careers"
-        canonical="https://aydenait.com/careers"
+        ogUrl="https://www.aydenait.com/careers"
+        canonical="https://www.aydenait.com/careers"
       />
 
       <article className="text-body">

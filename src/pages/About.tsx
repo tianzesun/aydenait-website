@@ -34,8 +34,8 @@ const About = () => {
         title="About AydenAIT Solutions - makers of Hey Markham"
         description="AydenAIT Solutions is a Toronto software startup. We design, build and run Hey Markham, an AI assistant that answers residents from official city information."
         keywords="about AydenAIT, AydenAIT Solutions, Hey Markham, Toronto software startup, civic technology"
-        ogUrl="https://aydenait.com/about"
-        canonical="https://aydenait.com/about"
+        ogUrl="https://www.aydenait.com/about"
+        canonical="https://www.aydenait.com/about"
       />
 
       <article className="text-body">

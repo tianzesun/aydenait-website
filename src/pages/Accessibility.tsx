@@ -9,8 +9,8 @@ const Accessibility = () => (
       title="Accessibility - AydenAIT Solutions"
       description="How this website supports keyboard, screen-reader and reduced-motion users, its known limitations, and how to request information in another format."
       keywords="AydenAIT accessibility, accessibility statement, WCAG 2.1 AA, AODA"
-      ogUrl="https://aydenait.com/accessibility"
-      canonical="https://aydenait.com/accessibility"
+      ogUrl="https://www.aydenait.com/accessibility"
+      canonical="https://www.aydenait.com/accessibility"
     />
     <LegalPage
       label="Trust"

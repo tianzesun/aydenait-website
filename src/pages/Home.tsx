@@ -37,8 +37,8 @@ const Home = () => {
         title="AydenAIT Solutions - the company behind Hey Markham"
         description="AydenAIT Solutions is a Toronto software company. We build Hey Markham, a city assistant that answers residents from official city information, with sources."
         keywords="AydenAIT Solutions, Hey Markham, city assistant, civic technology, government software, municipal software, Toronto software company"
-        ogUrl="https://aydenait.com"
-        canonical="https://aydenait.com"
+        ogUrl="https://www.aydenait.com"
+        canonical="https://www.aydenait.com"
       />
       <StructuredData data={organizationSchema} />
       <StructuredData data={websiteSchema} />
