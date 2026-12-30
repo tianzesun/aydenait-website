@@ -5,18 +5,15 @@
 
 export const plans = [
   {
-    who: "Residents",
-    title: "Free to ask",
+    title: "Free for residents",
     text: "Residents ask Hey Markham their questions for free, in the browser, with no account needed.",
   },
   {
-    who: "Municipalities",
-    title: "Annual subscription",
+    title: "Annual subscription for municipalities",
     text: "A city subscribes to bring Hey Markham to its residents. The subscription is priced by population, and most cities start with a paid pilot on their own information.",
   },
   {
-    who: "Residents who want more",
-    title: "Optional premium",
+    title: "Optional premium for residents",
     text: "An optional paid tier for residents who want more from the app. Asking questions stays free for everyone.",
   },
 ];

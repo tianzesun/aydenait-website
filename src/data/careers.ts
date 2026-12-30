@@ -115,12 +115,12 @@ export const roles: Role[] = [
     title: "Business Development Manager, Municipal Partnerships",
     team: "Business development",
     type: "Full-time",
-    summary: "Hey Markham answers residents’ questions about City services, from garbage day to building permits, using official City of Markham information. We want municipalities to offer it to residents as an official channel. You’ll lead that work: open conversations with the City of Markham and other Ontario municipalities, run pilots, and close the agreements that follow.",
+    summary: "Hey Markham answers residents’ questions about City services, from garbage day to building permits, using official City of Markham information. Municipalities subscribe to bring it to their residents. You’ll lead that work: open conversations with Ontario municipalities, run pilots, and close the agreements that follow.",
     about: "You’ll work closely with the people who build the product and help shape how we sell: pricing, packaging and which cities we approach first. Municipal sales take time. Decisions depend on budget cycles, council approval and procurement rules, and several departments have a say. We’re looking for someone who’s patient with that and knows how to keep a deal moving.",
     details: ["Travel within the GTA and Ontario, about 20% of the time"],
     duties: [
       { heading: "Pipeline and relationships", items: [
-        "Identify and qualify prospects across Ontario, starting with the City of Markham and other York Region municipalities",
+        "Identify and qualify prospects across Ontario, starting with York Region",
         "Work out who has a say in each decision (customer service, communications, IT, the clerk’s office and council) and build relationships with each",
         "Run discovery meetings and demos tailored to each city’s services, languages and current contact centre or 311 setup",
         "Track every opportunity in our CRM and keep an accurate forecast",

@@ -61,8 +61,7 @@ const Municipalities = () => (
                 data-reveal
                 style={delay(i * 120)}
               >
-                <p className="annun">{plan.who}</p>
-                <h3 className="mt-3 text-2xl font-display font-semibold tracking-tight text-ink">{plan.title}</h3>
+                <h3 className="text-2xl font-display font-semibold tracking-tight text-ink">{plan.title}</h3>
                 <p className="mt-3 text-body leading-relaxed">{plan.text}</p>
               </li>
             ))}
