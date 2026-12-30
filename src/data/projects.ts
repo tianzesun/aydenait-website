@@ -68,6 +68,7 @@ export const heyMarkhamLinks = {
   pilot: "/municipalities#pilot",
   careers: "/careers",
   privacy: `${HEY_MARKHAM_URL}/app/privacy`,
+  releases: `${HEY_MARKHAM_URL}/app/releases`,
 };
 
 export const projects: Project[] = [

@@ -71,6 +71,13 @@ const About = () => {
                   We design, build and operate it ourselves as software: one product, set up for each city from its own
                   official information. Residents use it free; municipalities subscribe to offer it to their residents.
                 </p>
+                <p>
+                  Hey Markham is live in the browser for Markham residents today, in English, French, Mandarin and
+                  Cantonese. We ship updates most days and publish a release note for each one.
+                </p>
+                <a href={heyMarkhamLinks.releases} className="action">
+                  Read the release notes <Icon name="arrowUpRight" className="w-4 h-4" />
+                </a>
               </div>
             </div>
           </div>
