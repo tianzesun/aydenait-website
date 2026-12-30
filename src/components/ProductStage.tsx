@@ -1,16 +1,7 @@
 import type { Project } from "../data/projects";
 import { productHref, proofProject, stageShotsOf } from "../lib/systems";
-import { EdgeCode } from "./SystemParts";
 
 type Shot = NonNullable<Project["screenshots"]>[number];
-
-
-// A capture's screen number, counted the way the product page's gallery counts (desktop captures first, then phones)
-const screenNumber = (project: Project, shot: Shot) => {
-  const shots = project.screenshots ?? [];
-  const ordered = [...shots.filter((s) => s.device !== "phone"), ...shots.filter((s) => s.device === "phone")];
-  return ordered.indexOf(shot) + 1;
-};
 
 
 // A phone: a capture in a device frame. Shows the top of the screen at the frame's height.
@@ -41,7 +32,7 @@ export const Phone = ({ shot, sizes, priority = false, className = "", screenCla
 // Home's hero stage: a real answer with its sources, on the phone in the middle, with what the AI computed and where
 // people decide pinned beside it, and two more screens of the same product either side. It rises in on first load
 // and flattens from a slight tilt as it scrolls into full view (src/index.css .stage-tilt).
-// project: whose stage (Home: the proof product); caption: the product link and edge code under it (Home only, as a
+// project: whose stage (Home: the proof product); caption: the product link under it (Home only, as a
 // product page names the product already and captions the screen itself).
 export const HeroStage = ({ project = proofProject, caption = true }: { project?: Project; caption?: boolean }) => {
   const checkpoint = project?.productPage?.checkpoint;
@@ -99,7 +90,6 @@ export const HeroStage = ({ project = proofProject, caption = true }: { project?
           ) : null}
           {centre.caption}
         </p>
-        <EdgeCode screen={screenNumber(project, centre)} device="Phone" />
         {caption && project.disclaimer && <p className="text-xs text-muted">{project.disclaimer}</p>}
       </figcaption>
     </figure>
