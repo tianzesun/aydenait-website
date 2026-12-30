@@ -144,7 +144,6 @@ const Municipalities = () => (
               <ContactForm
                 source="pilot"
                 submitLabel="Request a pilot"
-                messagePlaceholder="Your city, its population, and the questions residents ask most."
               />
             </div>
           </div>

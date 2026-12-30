@@ -5,7 +5,8 @@ import { heyMarkhamLinks } from "../data/projects";
 import { team } from "../data/team";
 import PageCTA from "../components/PageCTA";
 import PageHero from "../components/PageHero";
-import ProductMark from "../components/ProductMark";
+import ProductRow from "../components/ProductRow";
+import { Link } from "react-router-dom";
 import { featuredProject } from "../lib/systems";
 
 // How we build the product: principles, not steps, so they carry no numbers
@@ -47,9 +48,9 @@ const About = () => {
             <a href={heyMarkhamLinks.site} className="key">
               Visit Hey Markham <Icon name="arrowUpRight" className="w-4 h-4" />
             </a>
-            <a href={heyMarkhamLinks.careers} className="key-ghost">
+            <Link to={heyMarkhamLinks.careers} className="key-ghost">
               Careers <Icon name="arrowRight" className="w-4 h-4" />
-            </a>
+            </Link>
           </div>
         </PageHero>
 
@@ -86,15 +87,7 @@ const About = () => {
         {/* The product, by name */}
         {product && (
           <Split id="product" title="Our product">
-            <a href={heyMarkhamLinks.site} className="group grid grid-cols-[auto_1fr_auto] items-start gap-x-4 md:gap-x-5 border-y border-rule py-6" data-reveal>
-              <ProductMark project={product} size="sm" />
-              <span className="min-w-0 pt-1">
-                <span className="block text-lg font-display font-semibold tracking-tight text-ink">{product.title}</span>
-                <span className="mt-1 block text-body leading-relaxed">{product.summary}</span>
-              </span>
-              <Icon name="arrowUpRight" className="w-5 h-5 mt-1.5 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:text-ink" />
-            </a>
-            {product.disclaimer && <p className="mt-4 text-sm text-muted">{product.disclaimer}</p>}
+            <ProductRow product={product} reveal />
           </Split>
         )}
 

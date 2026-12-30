@@ -21,7 +21,7 @@ const emptyForm = { name: "", email: "", organization: "", phone: "", message: "
 const ContactForm = ({
   source,
   submitLabel = "Send message",
-  messagePlaceholder = "What would you like help with: advice, a build, or both?",
+  messagePlaceholder,
   layout = "split",
   topic,
 }: ContactFormProps) => {
@@ -95,7 +95,7 @@ const ContactForm = ({
           <div>
             <label htmlFor={id("organization")} className={labelClass}>Organization <span className="font-normal text-muted">(optional)</span></label>
             <input type="text" id={id("organization")} name="organization" autoComplete="organization" maxLength={200}
-              placeholder="Your municipality or organization"
+              placeholder="Your municipality"
               value={formData.organization} onChange={handleChange} className={inputClass} />
           </div>
           <div>
@@ -110,7 +110,7 @@ const ContactForm = ({
           </div>
           <div className="form-wide">
             <label htmlFor={id("message")} className={labelClass}>Message<span className="text-warning" aria-hidden="true"> *</span></label>
-            {/* The placeholder disappears once typing starts, so the guidance also lives here */}
+            {/* The guidance lives here, not in a placeholder that disappears once typing starts */}
             <p id={id("message-hint")} className="mb-2 text-sm text-muted">A sentence or two is enough: your city, its population, and what residents ask most.</p>
             <textarea id={id("message")} name="message" rows={layout === "split" ? 7 : 5} maxLength={5000}
               aria-describedby={id("message-hint")}
