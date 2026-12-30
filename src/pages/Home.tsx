@@ -7,7 +7,7 @@ import Icon from "../components/Icon";
 import Readout from "../components/Readout";
 import SignalField from "../components/SignalField";
 import { HeroStage } from "../components/ProductStage";
-import ProductMark from "../components/ProductMark";
+import ProductRow from "../components/ProductRow";
 import PageCTA from "../components/PageCTA";
 import { featuredProject } from "../lib/systems";
 import { heyMarkhamLinks } from "../data/projects";
@@ -59,9 +59,9 @@ const Home = () => {
             <a href={heyMarkhamLinks.site} className="key">
               Visit Hey Markham <Icon name="arrowUpRight" className="w-4 h-4" />
             </a>
-            <a href={heyMarkhamLinks.municipalities} className="key-ghost">
+            <Link to={heyMarkhamLinks.municipalities} className="key-ghost">
               For municipalities <Icon name="arrowRight" className="w-4 h-4" />
-            </a>
+            </Link>
           </div>
           <Readout items={["Toronto, Canada", "Software as a service"]} className="mt-8 text-center" />
         </div>
@@ -97,16 +97,7 @@ const Home = () => {
           <div className="container-x grid lg:grid-cols-12 gap-x-12 gap-y-8">
             <h2 id="product" className="lg:col-span-4 h-sub text-ink" data-reveal>Our product</h2>
             <div className="lg:col-span-8 min-w-0" data-reveal>
-              <a href={heyMarkhamLinks.site} className="group grid grid-cols-[auto_1fr_auto] items-start gap-x-4 md:gap-x-5 border-y border-rule py-6">
-                <ProductMark project={product} size="sm" />
-                <span className="min-w-0 pt-1">
-                  <span className="block text-lg font-display font-semibold tracking-tight text-ink">{product.title}</span>
-                  <span className="mt-1 block text-body leading-relaxed">{product.summary}</span>
-                  <span className="mt-3 block text-sm text-muted">heymarkham.aydenait.com</span>
-                </span>
-                <Icon name="arrowUpRight" className="w-5 h-5 mt-1.5 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:text-ink" />
-              </a>
-              {product.disclaimer && <p className="mt-4 text-sm text-muted">{product.disclaimer}</p>}
+              <ProductRow product={product} />
             </div>
           </div>
         </section>

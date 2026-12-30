@@ -24,7 +24,7 @@ const NotFound = () => (
       >
         <div className="flex flex-wrap items-center gap-3">
           <Link to="/" className="key">
-            Return to Home <Icon name="arrowRight" className="w-4 h-4" />
+            Back to home <Icon name="arrowRight" className="w-4 h-4" />
           </Link>
           <a href={heyMarkhamLinks.site} className="key-ghost">
             Visit Hey Markham <Icon name="arrowUpRight" className="w-4 h-4" />

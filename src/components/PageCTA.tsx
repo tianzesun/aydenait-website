@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { featuredProject } from "../lib/systems";
 import { heyMarkhamLinks } from "../data/projects";
 import Icon from "./Icon";
@@ -15,12 +16,12 @@ const PageCTA = () => {
           <h2 className="max-w-3xl mx-auto h-section text-ink">Hey Markham for your municipality</h2>
           {offer && <p className="max-w-2xl mx-auto mt-5 lead">{offer.lead}</p>}
           <div className="mt-9 flex flex-wrap justify-center gap-3">
-            <a href={heyMarkhamLinks.pilot} className="key">
+            <Link to={heyMarkhamLinks.pilot} className="key">
               Request a pilot <Icon name="arrowRight" className="w-4 h-4" />
-            </a>
-            <a href={heyMarkhamLinks.municipalities} className="key-ghost">
-              How it works for municipalities
-            </a>
+            </Link>
+            <Link to={heyMarkhamLinks.municipalities} className="key-ghost">
+              How it works for municipalities <Icon name="arrowRight" className="w-4 h-4" />
+            </Link>
           </div>
           {offer && offer.points.length > 0 && (
             <ul className="mt-9 flex flex-wrap justify-center gap-2">
