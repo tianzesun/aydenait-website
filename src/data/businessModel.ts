@@ -7,7 +7,7 @@ export const plans = [
   {
     who: "Residents",
     title: "Free to ask",
-    text: "Residents ask Hey Markham their questions for free, in the browser with no account needed, and in the iPhone and Android app.",
+    text: "Residents ask Hey Markham their questions for free, in the browser, with no account needed.",
   },
   {
     who: "Municipalities",
