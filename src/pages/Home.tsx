@@ -16,7 +16,7 @@ import { roles } from "../data/careers";
 
 const delay = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as CSSProperties;
 
-// The company's home (the official site): who AydenAIT is, its one product in brief, how it makes money, how it
+// The company's home (the official site): who AydenAIT is, its one product in brief, its business model, how it
 // builds, and who it's hiring. The product tour lives on the product's own site (heymarkham.aydenait.com), so this
 // page shows the product once and links out rather than repeating its features.
 const Home = () => {
@@ -115,7 +115,7 @@ const Home = () => {
       {/* The business model, in brief; the full page is /municipalities */}
       <section aria-labelledby="model" className="section border-t border-rule">
         <div className="container-x">
-          <h2 id="model" className="max-w-3xl h-section text-ink" data-reveal>How we make money</h2>
+          <h2 id="model" className="max-w-3xl h-section text-ink" data-reveal>Business model</h2>
           <ul className="mt-12 md:mt-16 grid md:grid-cols-3 border-t border-rule md:divide-x md:divide-rule">
             {plans.map((plan, i) => (
               <li
