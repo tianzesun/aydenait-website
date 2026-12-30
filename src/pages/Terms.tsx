@@ -9,8 +9,8 @@ const Terms = () => (
       title="Terms of use - AydenAIT Solutions"
       description="The terms that apply to your use of aydenait.com, including website content, enquiries, intellectual property, liability and governing law."
       keywords="AydenAIT terms of use, website terms, terms and conditions"
-      ogUrl="https://aydenait.com/terms"
-      canonical="https://aydenait.com/terms"
+      ogUrl="https://www.aydenait.com/terms"
+      canonical="https://www.aydenait.com/terms"
     />
     <LegalPage
       label="Legal"

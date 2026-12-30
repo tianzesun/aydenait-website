@@ -10,8 +10,8 @@ const Privacy = () => (
       title="Privacy policy - AydenAIT Solutions"
       description="How AydenAIT Solutions collects, uses, shares and protects personal information on aydenait.com and when you contact us, and how to use your privacy rights."
       keywords="AydenAIT privacy policy, personal information, PIPEDA, data protection"
-      ogUrl="https://aydenait.com/privacy"
-      canonical="https://aydenait.com/privacy"
+      ogUrl="https://www.aydenait.com/privacy"
+      canonical="https://www.aydenait.com/privacy"
     />
     <LegalPage
       label="Legal"

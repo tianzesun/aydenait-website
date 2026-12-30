@@ -4,8 +4,8 @@ export const organizationSchema = {
   "@type": "Organization",
   "name": "AydenAIT Solutions",
   "legalName": "AydenAIT Solutions Inc.",
-  "url": "https://aydenait.com",
-  "logo": "https://aydenait.com/logo.svg",
+  "url": "https://www.aydenait.com",
+  "logo": "https://www.aydenait.com/logo.svg",
   "description": "Toronto software company that makes Hey Markham, an AI city assistant that answers residents from official city information, with its sources",
   "brand": { "@type": "Brand", "name": "Hey Markham", "url": "https://heymarkham.aydenait.com" },
   "address": {
@@ -27,5 +27,5 @@ export const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   "name": "AydenAIT Solutions",
-  "url": "https://aydenait.com"
+  "url": "https://www.aydenait.com"
 };

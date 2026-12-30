@@ -30,7 +30,7 @@ template = template.replace("</head>", `${preloadFonts.join("\n")}\n</head>`);
 const { render } = await import(pathToFileURL(path.join(ssrDir, "entry-server.js")).href);
 
 const sitemap = await fs.readFile(path.join(root, "public", "sitemap.xml"), "utf8");
-const routes = [...sitemap.matchAll(/<loc>https:\/\/aydenait\.com([^<]*)<\/loc>/g)].map((m) => m[1] || "/");
+const routes = [...sitemap.matchAll(/<loc>https:\/\/www\.aydenait\.com([^<]*)<\/loc>/g)].map((m) => m[1] || "/");
 if (routes.length === 0) throw new Error("No routes found in public/sitemap.xml");
 
 // "/" -> index.html, "/services" -> services.html (vercel.json cleanUrls serves /services from services.html)

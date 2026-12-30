@@ -3,5 +3,5 @@
 Contact: mailto:contact@aydenait.com
 Expires: 2027-12-06T00:00:00.000Z
 Preferred-Languages: en
-Canonical: https://aydenait.com/.well-known/security.txt
-Policy: https://aydenait.com/security#report
+Canonical: https://www.aydenait.com/.well-known/security.txt
+Policy: https://www.aydenait.com/security#report

@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://aydenait.com/sitemap.xml
+Sitemap: https://www.aydenait.com/sitemap.xml

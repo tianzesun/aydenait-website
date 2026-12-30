@@ -5,7 +5,7 @@ import { projects } from "../src/data/projects";
 
 // Every route is prerendered from the sitemap, so the sitemap is the list of pages that must work
 const sitemap = readFileSync(new URL("../public/sitemap.xml", import.meta.url), "utf8");
-const routes = [...sitemap.matchAll(/<loc>https:\/\/aydenait\.com([^<]*)<\/loc>/g)].map((m) => m[1] || "/");
+const routes = [...sitemap.matchAll(/<loc>https:\/\/www\.aydenait\.com([^<]*)<\/loc>/g)].map((m) => m[1] || "/");
 
 const titleOf = (headTags: string) => headTags.match(/<title>([^<]*)<\/title>/)?.[1] ?? "";
 
@@ -14,7 +14,7 @@ describe("pages", () => {
     const { html, headTags } = render(route);
     expect(titleOf(headTags)).not.toMatch(/404/);
     expect(html).toContain("<h1");
-    const canonical = route === "/" ? "https://aydenait.com" : `https://aydenait.com${route}`;
+    const canonical = route === "/" ? "https://www.aydenait.com" : `https://www.aydenait.com${route}`;
     expect(headTags).toMatch(new RegExp(`<link rel="canonical" href="${canonical}/?"`));
   });
 
@@ -36,7 +36,7 @@ describe("pages", () => {
 
   it("points every page's share image at a file that exists", () => {
     for (const route of routes) {
-      const image = render(route).headTags.match(/property="og:image" content="https:\/\/aydenait\.com([^"]+)"/)?.[1];
+      const image = render(route).headTags.match(/property="og:image" content="https:\/\/www\.aydenait\.com([^"]+)"/)?.[1];
       expect(image, route).toBeDefined();
       expect(existsSync(new URL(`../public${image}`, import.meta.url)), `${route} -> ${image}`).toBe(true);
     }

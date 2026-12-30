@@ -1,6 +1,6 @@
 # AydenAIT Website
 
-Company website for [AydenAIT Solutions](https://aydenait.com), a Toronto software company and the maker of Hey Markham. It has Home, About, For municipalities (how Hey Markham is sold, and the pilot request form), Careers and the policy pages. The product itself is on its own site, [heymarkham.aydenait.com](https://heymarkham.aydenait.com) (the HeyMarkham-website repo), for residents.
+Company website for [AydenAIT Solutions](https://www.aydenait.com), a Toronto software company and the maker of Hey Markham. It has Home, About, For municipalities (how Hey Markham is sold, and the pilot request form), Careers and the policy pages. The product itself is on its own site, [heymarkham.aydenait.com](https://heymarkham.aydenait.com) (the HeyMarkham-website repo), for residents.
 
 Built with React 19, TypeScript, Vite and Tailwind CSS, prerendered to static HTML and deployed on Vercel. Two Vercel functions send the pilot request form (`api/contact.ts`) and job applications (`api/apply.ts`).
 
