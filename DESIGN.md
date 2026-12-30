@@ -1,6 +1,6 @@
 ---
 name: AydenAIT Solutions
-description: Stage. A dark stage for a collection of AI products where people decide, with editorial calm for the reading.
+description: Stage. A dark stage for Hey Markham, the AI city assistant where people decide, with editorial calm for the reading.
 colors:
   paper: "#FAFAFA"
   surface: "#FFFFFF"
@@ -147,13 +147,6 @@ components:
   annun:
     textColor: "{colors.muted}"
     typography: "{typography.label}"
-  filter-chip:
-    textColor: "{colors.body}"
-    rounded: "{rounded.full}"
-    padding: "8px 16px"
-  filter-chip-selected:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper}"
   product-mark:
     textColor: "{colors.ink}"
     rounded: "{rounded.xl}"
@@ -169,16 +162,16 @@ components:
 
 **Creative North Star: "Stage"**
 
-The category standard for a premium AI product company, played straight at the craft of Linear, Vercel and Anthropic. Every page opens on the night stage: a near-neutral black ground and a soft overhead light, and on Home a live canvas signal field behind a centred headline. The products stand on that stage as a collection, each with its own hue and mark (its app icon, or a drawn symbol of what it does). Below the stage the reading follows the visitor's theme and turns calm and editorial: large tight Mona Sans headings, hairline rules, rows instead of card walls, and generous air.
+The category standard for a premium AI product company, played straight at the craft of Linear, Vercel and Anthropic. Every page opens on the night stage: a near-neutral black ground and a soft overhead light, and on Home a live canvas signal field behind a centred headline. Hey Markham stands on that stage with its own hue and mark (its app icon). Below the stage the reading follows the visitor's theme and turns calm and editorial: large tight Mona Sans headings, hairline rules, rows instead of card walls, and generous air.
 
-The system scales from one product to many. A product enters from `src/data/projects.ts` alone and arrives with a hue (its collection position), a mark, a cover, a place in the explorer, the navbar menu and the footer, and its own page. Nothing on a page is redesigned when the collection grows.
+The product comes from `src/data/projects.ts` alone: its hue (from its position), its mark, the hero's screens, its row on Home and About, and its links in the navbar and footer all derive from that entry. The site shows the product once; the product tour lives on its own site, heymarkham.aydenait.com.
 
 Night is the signature and Day is the same system on white paper; both are first-class. A section may pin its own lighting regardless of theme, so the stage is always night while a light band can be set into a night page. The world refuses the glowing purple-blue AI template, gradient text, the wall of equal cards, eyebrow kickers and drop shadows.
 
 **Key Characteristics:**
-- Night stage at the top and bottom of every page (hero, featured product, closing offer, footer), theme-following reading between.
+- Night stage at the top and bottom of every page (hero, closing offer, footer), theme-following reading between.
 - One cyan accent for links, focus, check marks and "People decide"; the primary key is an ink pill, not a cyan one.
-- Each product carries a collection hue and a mark (app icon, drawn symbol, or monogram until it has one); hue never colours text.
+- The product carries a collection hue and a mark (its app icon); hue never colours text.
 - Mona Sans semibold and tight for display, the same face for text; Geist Mono only for data.
 - Hairline rules and rows carry content; panels are used sparingly.
 - Flat: depth comes from lighting (pinned schemes, light wash, hue glow), never shadows.
@@ -204,9 +197,9 @@ A near-neutral greyscale with one cool accent, four single-job role colours, and
 
 ### Neutral
 - **Stage Black / Paper White** (`paper`): page ground; the pinned night stage is `night-paper`.
-- **Panel** (`surface`): panels, forms, the selected explorer row, the light band.
+- **Panel** (`surface`): panels, forms, the light band.
 - **Raised Step** (`bezel`): theme-toggle thumb, hover fills, phone frames.
-- **Inset** (`glass`): screens, inputs, the menu's side column.
+- **Inset** (`glass`): screens and inputs.
 - **Ink** (`ink`): headings and the primary key's fill.
 - **Body** (`body`): paragraphs; also the quieter second clause of a two-tone heading.
 - **Muted** (`muted`): labels and metadata; the lightest readable text allowed.
@@ -225,7 +218,7 @@ A near-neutral greyscale with one cool accent, four single-job role colours, and
 
 **The Two Lightings Rule.** Every colour token has a Day and a Night value, and every change must work in both themes. Never hard-code a colour or use raw palette colours in page files.
 
-**The Pinned Lighting Rule.** A section that must look the same in both themes pins it: `.scheme-night` (heroes via `PageHero`, the featured product, the closing offer, the footer, the navbar at the top of a page and its products menu) or `.scheme-day` (a light section whatever the theme). `.scheme-inverse` is the band set against the page: a light band in Night, the night stage in Day (Home's working principle, a product page's "Where people decide"). Everything inside reads the pinned tokens and inherits its text colour.
+**The Pinned Lighting Rule.** A section that must look the same in both themes pins it: `.scheme-night` (heroes via `PageHero`, the closing offer, the footer, the navbar at the top of a page) or `.scheme-day` (a light section whatever the theme). `.scheme-inverse` is the band set against the page: a light band in Night, the night stage in Day (Home's working principle, "Built to scale" on For municipalities). Everything inside reads the pinned tokens and inherits its text colour.
 
 ## Typography
 
@@ -257,7 +250,7 @@ One container (`.container-x`: 1152px max, 16px gutter, 24px from 640px) shared 
 
 Vary the rhythm down a page: night stage, a reading section, an inverse band (`.scheme-inverse` on `surface` with rules top and bottom: light in Night, night in Day), rows, one wide panel, then the closing offer and footer back on the night stage. Never stack two sections that look identical.
 
-Responsive: the explorer becomes a sideways snap-scrolling row of cards below 1024px; the hero's three-phone stage collapses to the centre phone below 640px with the callouts stacked beneath; the product schematic shows two steps when narrower than 560px and up to four from 900px (container queries). Long strings wrap (`overflow-wrap: anywhere` on body) so nothing pushes the page sideways at 375px.
+Responsive: the hero's three-phone stage collapses to the centre phone below 640px with the callouts stacked beneath. Long strings wrap (`overflow-wrap: anywhere` on body) so nothing pushes the page sideways at 375px.
 
 ## Elevation & Depth
 
@@ -266,24 +259,24 @@ Flat. There are no box shadows anywhere. Depth is lighting: the pinned night sta
 ### Named Rules
 **The No Shadow Rule.** No drop shadows. A panel earns depth from its edge and its tone; a hover brightens the edge (`field` or the product's hue) and may lift the panel 2px.
 
-**The Stage Only Rule.** Atmospheric light (light wash, signal field, hue glow) appears only on the night stage and on product covers and marks, never behind reading text. Every decorative layer is `aria-hidden` and `pointer-events: none`, and none of them print.
+**The Stage Only Rule.** Atmospheric light (light wash, signal field, hue glow) appears only on the night stage and in the product mark, never behind reading text. Every decorative layer is `aria-hidden` and `pointer-events: none`, and none of them print.
 
 ## Shapes
 
-Pills for anything you press or that labels a state (keys, tags, filters, the theme switch: 9999px). Panels are gently rounded (16px); the closing offer panel is softer (24px); frames, inputs, covers, callouts and menu rows inside a panel step down to 12px. Product marks scale their corners with their size (8px, 12px, 16px, 28px). Every edge is a single hairline. Covers are 16:10. The hero's product stage fades out at the bottom through a mask rather than ending on a hard edge.
+Pills for anything you press or that labels a state (keys, tags, the theme switch: 9999px). Panels are gently rounded (16px); the closing offer panel is softer (24px); frames, inputs and callouts inside a panel step down to 12px. Product marks scale their corners with their size (8px, 12px, 16px, 28px). Every edge is a single hairline. The hero's product stage fades out at the bottom through a mask rather than ending on a hard edge.
 
 ## Components
 
 ### Named Rules
-**The Real Proof Rule.** Every product fact, figure, capture and claim comes from `src/data/*` and is approved. A screen without a real capture shows a labelled illustration or "Screens coming soon", never an invented one; a logo wall becomes the sectors.
+**The Real Proof Rule.** Every product fact, figure, capture and claim comes from `src/data/*` and is approved. Never an unlabelled or invented screen; where a template would show a logo wall, show the sectors.
 
-**The Data Alone Rule.** A new product is one entry at the end of `projects`. Its hue, mark, cover, explorer row, menu and footer links and page all derive from that entry; optional page sections stay hidden when absent.
+**The Data Alone Rule.** Product facts live in one entry in `projects`. Its hue, mark, hero screens, rows and links all derive from that entry; don't hard-code product facts in page files.
 
 **The Collection Not Countdown Rule.** Products are never numbered and never carry a release status.
 
 ### Buttons
 - **Shape:** full pill (9999px), semibold 14px, icon gap 8px.
-- **Primary key:** ink fill with paper text (black on Day, white on Night), 12px by 20px; hover softens to 85% ink, press scales to 0.98. One per group; the default label is "Book a free consultation".
+- **Primary key:** ink fill with paper text (black on Day, white on Night), 12px by 20px; hover softens to 85% ink, press scales to 0.98. One per group, labelled with its action ("Request a pilot", "Visit Hey Markham").
 - **Ghost key:** hairline `rule` edge on 40% paper, ink text; hover brightens the edge to `field` and fills with 60% bezel.
 - **Compact:** 10px by 16px (navbar).
 - **Action link:** accent semibold 14px ending in a 16px arrow icon; hover to accent-strong. **Inline link:** accent with a 40% accent underline offset 4px.
@@ -291,14 +284,14 @@ Pills for anything you press or that labels a state (keys, tags, filters, the th
 
 ### Chips
 - **Tag:** 12px semibold sentence-case pill, 1px border at 35% of its own colour over an 8% tint, with a 6px dot. Role colour only, always on a word ("Illustration", "Sent"); never a product status.
-- **Sector filter:** pill with a hairline edge and a mono count; selected fills with ink and paper text (`aria-pressed`).
-- **Readout:** a row of mono facts under a call to action ("30 min", "No commitment", "NDA available").
+
+- **Readout:** a row of short facts under a call to action or a hero ("Toronto, Canada", "Software as a service").
 
 ### Cards / Containers
 - **Corner Style:** 16px.
 - **Background:** `surface` with a `rule` edge.
 - **Shadow Strategy:** none (see Elevation & Depth).
-- **Hover:** a linked panel brightens its edge to `field` (or the product's hue) and lifts 2px; a few carry the pointer spotlight.
+- **Hover:** none; panels aren't links. The one panel in use frames the Careers application form.
 - **Internal Padding:** 24px to 36px.
 - Used sparingly. Lists are rows: a `rule` top edge on the list, a `rule` bottom edge on each item, check-mark icons in accent.
 
@@ -309,32 +302,26 @@ Pills for anything you press or that labels a state (keys, tags, filters, the th
 
 ### Navigation
 - 64px sticky bar on the container width. At the top of a page it is transparent and pinned to night lighting over the stage; once scrolled it takes the theme on an 80% paper ground with a backdrop blur and a `rule` bottom edge.
-- Products open a night-pinned mega menu: products grouped by sector under mono labels, each row with its mark, name and summary, and a `glass` side column with "Explore all products".
-- Right side: theme switch (sun/moon pill) and a compact primary key. On phones the logo tile stands in for the wordmark.
+
+- Links: Hey Markham, For municipalities, About, Careers. Right side: theme switch (sun/moon pill) and a compact primary key, "Visit Hey Markham", with an up-right arrow. On phones the logo tile stands in for the wordmark and the links move into a menu.
 
 ### Product Mark (signature)
-In order of preference: the product's own app icon (`logo`, e.g. Hey Markham's); a drawn symbol of what it does (`glyph`, `ProductGlyph.tsx`: 24px grid, 1.6px rounded ink strokes, one detail in the product's hue) on a tile tinted in its hue (10% fill, 35% edge); or, for a new product with neither yet, a two-letter monogram on that tile (derived from the title unless `mark` overrides it). Sizes 32/44/64/96px. Decorative: the product name is always beside it.
-
-### Product Cover (signature)
-The product's 16:10 face: the real capture, a labelled illustration, or a labelled diagram built from the product's own steps (its first approach steps, then AI computes and People decide), with the amber "Illustration" tag, "Screens coming soon" and a hue glow. Captures carry a short caption, with no screen number or "Demo data" code. Never an unlabelled or invented screen.
-
-### Product Explorer (signature interaction)
-The collection explored. From 1024px, products listed by sector as tabs on the left (hover, click or arrow keys select) with a large live preview in the selected product's hue on the right; below 1024px, snap-scrolling cards. `filterable` adds sector filter chips. Works from the data alone.
+The product's own app icon (`logo`), at 32/44/64/96px, with corners that scale with its size. The component still falls back to a drawn symbol (`ProductGlyph.tsx`) or a two-letter monogram on a hue-tinted tile, for a product without an icon. Decorative: the product name is always beside it.
 
 ### Product Stage
-The hero's three phones (the `proof` capture in the centre, its neighbours tilted 5 degrees either side), rising in on load and flattening from a 16-degree tilt as it scrolls into view, with "AI computes" (magenta) and "People decide" (cyan) callouts joined by hairlines. `FeaturedProduct` sets the product marked `featured` on the night stage with its mark, summary, check rows and one result.
+The hero's three phones (the `proof` capture in the centre, its neighbours tilted 5 degrees either side), rising in on load and flattening from a 16-degree tilt as it scrolls into view, with "AI computes" (magenta) and "People decide" (cyan) callouts joined by hairlines.
 
 ### Page Hero and Closing Offer
-`PageHero` opens every interior page on the night stage under the navbar (optional breadcrumb, display h1, lead, actions, an aside from 1024px, a fading bottom hairline). `PageCTA` closes every interior page in a 24px night panel: headline, lead, primary and ghost keys, readout, optional procurement links.
+`PageHero` opens every interior page on the night stage under the navbar (optional breadcrumb, display h1, lead, actions, an aside from 1024px, a fading bottom hairline). `PageCTA` closes Home and About in a 24px night panel: headline, lead, primary and ghost keys, and a row of reasons. For municipalities and Careers end on their forms instead.
 
 ### Motion
-Content is visible by default and in the prerendered page. Blocks below the fold reveal (18px rise, 6px blur, 900ms expo-out, staggered by `--reveal-delay`); trace lines draw in with their parent; menus pop in (220ms); the hero stage rises (1200ms). Reduced motion removes all of it, the lifts, the tilt and the signal field. No autoplay anywhere.
+Content is visible by default and in the prerendered page. Blocks below the fold reveal (18px rise, 6px blur, 900ms expo-out, staggered by `--reveal-delay`); trace lines draw in with their parent; the hero stage rises (1200ms). Reduced motion removes all of it, the lifts, the tilt and the signal field. No autoplay anywhere.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** open every page on the night stage and close it there (`PageHero` or a `.scheme-night` header; `PageCTA`; the footer).
-- **Do** take every product fact from `src/data/*`; a new product is one entry at the end of `projects`, which gives it a hue, a mark, a cover, an explorer row, menu and footer links, and a page.
+- **Do** open every page on the night stage and close it there (`PageHero` or Home's own hero; the footer).
+- **Do** take every product fact from `src/data/*`; the product's hue, mark, screens, rows and links come from its entry in `projects`.
 - **Do** use `.key` (ink pill) for the one primary action and `.key-ghost` for the second; use `.action` with an arrow icon for in-content actions.
 - **Do** carry lists as hairline rows and save `.card` for the few panels that need a frame.
 - **Do** put role colours on a word, and keep `muted` on `paper` as the lightest text.

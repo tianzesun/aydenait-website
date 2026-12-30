@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-30T19:17:55+00:00",
+  "generatedAt": "2026-12-30T20:10:04+00:00",
   "title": "Design System: AydenAIT Solutions",
   "extensions": {
     "colorMeta": {
@@ -864,14 +864,6 @@
       "css": ".ds-tag { font-family: 'Mona Sans Variable', ui-sans-serif, system-ui, sans-serif; font-weight:600; display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:9999px; font-size:12px; line-height:1; color:rgb(var(--c-caution)); border:1px solid color-mix(in srgb, currentColor 35%, transparent); background:color-mix(in srgb, currentColor 8%, transparent); } .ds-tag::before { content:''; width:6px; height:6px; border-radius:9999px; background:currentColor; } .ds-tag-live { color:rgb(var(--c-live)); }"
     },
     {
-      "name": "Sector Filter",
-      "kind": "chip",
-      "refersTo": "filter-chip",
-      "description": "Pill filter with a mono count; selected fills with ink.",
-      "html": "<button class=\"ds-filter\" aria-pressed=\"true\">All products <span>9</span></button> <button class=\"ds-filter\" aria-pressed=\"false\">Higher education <span>6</span></button>",
-      "css": ".ds-filter { font-family: 'Mona Sans Variable', ui-sans-serif, system-ui, sans-serif; display:inline-flex; align-items:center; gap:8px; padding:8px 16px; border-radius:9999px; border:1px solid rgb(var(--c-rule)); background:transparent; color:rgb(var(--c-body)); font-size:14px; font-weight:600; cursor:pointer; transition:border-color .15s, color .15s; } .ds-filter span { font-family: 'Geist Mono Variable', ui-monospace, SFMono-Regular, monospace; font-size:12px; color:rgb(var(--c-muted)); } .ds-filter:hover { border-color:rgb(var(--c-field)); color:rgb(var(--c-ink)); } .ds-filter[aria-pressed=true] { background:rgb(var(--c-ink)); border-color:rgb(var(--c-ink)); color:rgb(var(--c-paper)); } .ds-filter[aria-pressed=true] span { color:rgb(var(--c-paper) / 0.7); } .ds-filter:focus-visible { outline:2px solid rgb(var(--c-accent)); outline-offset:3px; }"
-    },
-    {
       "name": "Panel",
       "kind": "card",
       "refersTo": "card",
@@ -914,11 +906,11 @@
   ],
   "narrative": {
     "northStar": "Stage",
-    "overview": "The category standard for a premium AI product company, played straight at the craft of Linear, Vercel and Anthropic. Every page opens on the night stage: a near-neutral black ground and a soft overhead light, and on Home a live canvas signal field behind a centred headline. The products stand on that stage as a collection, each with its own hue and mark (its app icon, or a drawn symbol of what it does). Below the stage the reading follows the visitor's theme and turns calm and editorial: large tight Mona Sans headings, hairline rules, rows instead of card walls, and generous air.\n\nThe system scales from one product to many. A product enters from `src/data/projects.ts` alone and arrives with a hue (its collection position), a mark, a cover, a place in the explorer, the navbar menu and the footer, and its own page. Nothing on a page is redesigned when the collection grows.\n\nNight is the signature and Day is the same system on white paper; both are first-class. A section may pin its own lighting regardless of theme, so the stage is always night while a light band can be set into a night page. The world refuses the glowing purple-blue AI template, gradient text, the wall of equal cards, eyebrow kickers and drop shadows.",
+    "overview": "The category standard for a premium AI product company, played straight at the craft of Linear, Vercel and Anthropic. Every page opens on the night stage: a near-neutral black ground and a soft overhead light, and on Home a live canvas signal field behind a centred headline. Hey Markham stands on that stage with its own hue and mark (its app icon). Below the stage the reading follows the visitor's theme and turns calm and editorial: large tight Mona Sans headings, hairline rules, rows instead of card walls, and generous air.\n\nThe product comes from `src/data/projects.ts` alone: its hue (from its position), its mark, the hero's screens, its row on Home and About, and its links in the navbar and footer all derive from that entry. The site shows the product once; the product tour lives on its own site, heymarkham.aydenait.com.\n\nNight is the signature and Day is the same system on white paper; both are first-class. A section may pin its own lighting regardless of theme, so the stage is always night while a light band can be set into a night page. The world refuses the glowing purple-blue AI template, gradient text, the wall of equal cards, eyebrow kickers and drop shadows.",
     "keyCharacteristics": [
-      "Night stage at the top and bottom of every page (hero, featured product, closing offer, footer), theme-following reading between.",
+      "Night stage at the top and bottom of every page (hero, closing offer, footer), theme-following reading between.",
       "One cyan accent for links, focus, check marks and \"People decide\"; the primary key is an ink pill, not a cyan one.",
-      "Each product carries a collection hue and a mark (app icon, drawn symbol, or monogram until it has one); hue never colours text.",
+      "The product carries a collection hue and a mark (its app icon); hue never colours text.",
       "Mona Sans semibold and tight for display, the same face for text; Geist Mono only for data.",
       "Hairline rules and rows carry content; panels are used sparingly.",
       "Flat: depth comes from lighting (pinned schemes, light wash, hue glow), never shadows."
@@ -951,7 +943,7 @@
       },
       {
         "name": "The Pinned Lighting Rule",
-        "body": "A section that must look the same in both themes pins it: `.scheme-night` (heroes via `PageHero`, the featured product, the closing offer, the footer, the navbar at the top of a page and its products menu) or `.scheme-day` (a light section whatever the theme). `.scheme-inverse` is the band set against the page: a light band in Night, the night stage in Day (Home's working principle, a product page's \"Where people decide\"). Everything inside reads the pinned tokens and inherits its text colour.",
+        "body": "A section that must look the same in both themes pins it: `.scheme-night` (heroes via `PageHero`, the closing offer, the footer, the navbar at the top of a page) or `.scheme-day` (a light section whatever the theme). `.scheme-inverse` is the band set against the page: a light band in Night, the night stage in Day (Home's working principle, \"Built to scale\" on For municipalities). Everything inside reads the pinned tokens and inherits its text colour.",
         "section": "colors"
       },
       {
@@ -976,17 +968,17 @@
       },
       {
         "name": "The Stage Only Rule",
-        "body": "Atmospheric light (light wash, signal field, hue glow) appears only on the night stage and on product covers and marks, never behind reading text. Every decorative layer is `aria-hidden` and `pointer-events: none`, and none of them print.",
+        "body": "Atmospheric light (light wash, signal field, hue glow) appears only on the night stage and in the product mark, never behind reading text. Every decorative layer is `aria-hidden` and `pointer-events: none`, and none of them print.",
         "section": "elevation"
       },
       {
         "name": "The Real Proof Rule",
-        "body": "Every product fact, figure, capture and claim comes from `src/data/*` and is approved. A screen without a real capture shows a labelled illustration or \"Screens coming soon\", never an invented one; a logo wall becomes the sectors.",
+        "body": "Every product fact, figure, capture and claim comes from `src/data/*` and is approved. Never an unlabelled or invented screen; where a template would show a logo wall, show the sectors.",
         "section": "components"
       },
       {
         "name": "The Data Alone Rule",
-        "body": "A new product is one entry at the end of `projects`. Its hue, mark, cover, explorer row, menu and footer links and page all derive from that entry; optional page sections stay hidden when absent.",
+        "body": "Product facts live in one entry in `projects`. Its hue, mark, hero screens, rows and links all derive from that entry; don't hard-code product facts in page files.",
         "section": "components"
       },
       {
@@ -996,8 +988,8 @@
       }
     ],
     "dos": [
-      "Do open every page on the night stage and close it there (`PageHero` or a `.scheme-night` header; `PageCTA`; the footer).",
-      "Do take every product fact from `src/data/*`; a new product is one entry at the end of `projects`, which gives it a hue, a mark, a cover, an explorer row, menu and footer links, and a page.",
+      "Do open every page on the night stage and close it there (`PageHero` or Home's own hero; the footer).",
+      "Do take every product fact from `src/data/*`; the product's hue, mark, screens, rows and links come from its entry in `projects`.",
       "Do use `.key` (ink pill) for the one primary action and `.key-ghost` for the second; use `.action` with an arrow icon for in-content actions.",
       "Do carry lists as hairline rows and save `.card` for the few panels that need a frame.",
       "Do put role colours on a word, and keep `muted` on `paper` as the lightest text.",
