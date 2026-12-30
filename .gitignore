@@ -40,3 +40,4 @@ dist-ssr
 /faculty-welcome/
 .vercel
 .env*
+.impeccable/decision/
