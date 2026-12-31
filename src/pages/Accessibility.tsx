@@ -59,7 +59,7 @@ const Accessibility = () => (
         <p>
           If something on this website is hard to use, or you need information in another format, contact us by email at{" "}
           <a href="mailto:contact@aydenait.com?subject=Accessibility">contact@aydenait.com</a>, or by phone at{" "}
-          <a href="tel:+12898599523">(289) 859-9523</a>.
+          <a href="tel:+12898599523" className="whitespace-nowrap">(289) 859-9523</a>.
         </p>
         <p>
           Tell us the page and the problem. We’ll reply, fix the problem where we can, and provide the information in a

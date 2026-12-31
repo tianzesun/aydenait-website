@@ -174,7 +174,7 @@ const Privacy = () => (
           Privacy Officer, AydenAIT Solutions Inc.
           <br />
           <a href="mailto:contact@aydenait.com?subject=Privacy%20request">contact@aydenait.com</a> ·{" "}
-          <a href="tel:+12898599523">(289) 859-9523</a>
+          <a href="tel:+12898599523" className="whitespace-nowrap">(289) 859-9523</a>
           <br />
           Toronto, Ontario, Canada
         </p>
