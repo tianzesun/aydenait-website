@@ -51,6 +51,8 @@ export type Project = {
     // The two halves of humanReview, one line each: what the system computes (magenta) and what people
     // decide (cyan). Restate humanReview; add no new claims.
     checkpoint?: { computes: string; decides: string };
+    // What it helps with, and for whom, one row each (Home's "Why we built it"). Restate approved facts only.
+    helps?: { title: string; text: string }[];
     // Measured outcomes only, e.g. { value: "40%", label: "less time per review" }
     results?: { value: string; label: string }[];
     // For the organizations that would adopt it (a city, a school): a short pitch and its reasons, as titles
@@ -151,6 +153,16 @@ export const projects: Project[] = [
       challenge: [
         "City information is spread across many pages and documents. Residents often don’t know where to look for a simple answer, or that the answer belongs to someone else altogether, such as the region, the transit system or the waste collection contractor.",
         "A general-purpose chatbot can sound confident and still be wrong. Residents need answers they can check, in the language they are most comfortable with.",
+        "So we built an assistant that does one job well: a resident asks once, in their own words and language, and gets an answer from the City’s own information, the pages it came from, and a clear next step.",
+      ],
+      helps: [
+        { title: "Everyday city questions", text: "Garbage and yard waste pickup, property tax, parking, recreation, building permits, pets, roads and snow, water and sewer: asked in plain words, answered from official City of Markham pages, with every source listed." },
+        { title: "Answers about your own home", text: "With a home address set once in the app, residents get their own pickup day, their ward and councillors, and the nearest facilities, not a general answer they have to work out." },
+        { title: "The right place, even when it isn’t the City", text: "Many questions belong to someone else, such as York Region, YRT or the waste collection contractor. Hey Markham names who handles it and how to reach them, instead of sending residents in circles." },
+        { title: "Getting it done", text: "Pickup reminders, City and York Region updates in one inbox, what’s on around the city, and problem reports sent to the City from a photo, with the photo’s location data removed first." },
+        { title: "In the language people are most at home in", text: "Newcomers, seniors and families can ask by voice or text in English, French, Mandarin or Cantonese, and hear the answer read aloud in the language they asked in." },
+        { title: "For anyone, with nothing to install", text: "Anyone can ask in the browser, free, with no account. The iPhone and Android app adds reminders, photos, My Markham and reports." },
+        { title: "For City staff and other municipalities", text: "Answers staff can audit, fewer calls in the wrong place, and the same assistant for other cities’ residents, starting with a pilot." },
       ],
       approach: [
         { title: "Ask in your own words and language", text: "Residents ask by voice or text, the way they would ask a person, in English, French, Mandarin or Cantonese. Answers can be read aloud in the language they asked in." },
@@ -159,9 +171,6 @@ export const projects: Project[] = [
         { title: "Knows your Markham", text: "With a home address set once in the app, answers are personal: the resident’s pickup day, their ward and councillors, and the nearest facilities." },
         { title: "Helps get it done", text: "Pickup reminders, City and York Region updates in an inbox, and problem reports sent to the City from the resident’s own email, with photo location data removed first." },
         { title: "In the browser or the app", text: "Anyone can ask in the browser, with nothing to install and no account needed. The iPhone and Android app adds reminders, photos, My Markham and reports." },
-      ],
-      results: [
-        { value: "41", label: "answers checked against official sources in the public demo, and growing" },
       ],
       humanReview: "Every answer shows its sources, so residents can check it for themselves, and answers published on the website are verified by a person against the official page first. The City’s own published information remains the authority.",
       checkpoint: { computes: "Answers from official city pages, listing every source.", decides: "People verify published answers; residents check the source, and the City’s information remains the authority." },
