@@ -18,7 +18,8 @@ const linkClass = (active: boolean) =>
   }`;
 
 // Every page opens on the night stage, so at the top of a page the bar is set in Night lighting over it
-// (.scheme-night); once the page scrolls it takes the theme's own lighting on a frosted ground.
+// (.scheme-night); once the page scrolls it takes the theme's own lighting on a frosted ground. The open phone menu
+// is solid, so a dark section below can't show through it in Day.
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -55,7 +56,11 @@ const Navbar = () => {
     <nav
       aria-label="Main"
       className={`print:hidden sticky top-0 z-50 border-b transition-[background-color,border-color] duration-500 ease-out ${
-        atTop ? "scheme-night bg-paper/0 border-transparent" : "bg-paper/80 backdrop-blur-xl border-rule"
+        atTop
+          ? "scheme-night bg-paper/0 border-transparent"
+          : isMenuOpen
+            ? "bg-paper border-rule"
+            : "bg-paper/80 backdrop-blur-xl border-rule"
       }`}
     >
       <div className="max-w-6xl mx-auto h-16 flex items-center justify-between gap-6 px-4 sm:px-6">
