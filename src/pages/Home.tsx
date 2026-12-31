@@ -24,6 +24,7 @@ const Home = () => {
   const product = featuredProject;
   const checkpoint = product?.productPage?.checkpoint;
   const challenge = product?.productPage?.challenge ?? [];
+  const helps = product?.productPage?.helps ?? [];
   const results = product?.productPage?.results ?? [];
   const teams = [...new Set(roles.map((role) => role.team))];
   const steps = checkpoint
@@ -94,8 +95,8 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Why the product exists, then the product once, linking out, and the one approved figure. The tour is on
-          its own site */}
+      {/* Why the product exists and what it helps with, in words, then the product once, linking out. The screen
+          tour is on its own site */}
       {product && (
         <section aria-labelledby="why" className="section-tight border-t border-rule">
           <div className="container-x grid lg:grid-cols-12 gap-x-12 gap-y-8">
@@ -108,7 +109,20 @@ const Home = () => {
                   ))}
                 </div>
               )}
-              <div className="mt-10" data-reveal>
+              {helps.length > 0 && (
+                <>
+                  <h3 className="mt-14 h-sub text-ink" data-reveal>What it helps with</h3>
+                  <ul className="mt-6 border-t border-rule">
+                    {helps.map((item) => (
+                      <li key={item.title} className="border-b border-rule py-6 grid md:grid-cols-[14rem_1fr] gap-x-8 gap-y-2" data-reveal>
+                        <h4 className="text-lg font-display font-semibold tracking-tight leading-snug text-ink">{item.title}</h4>
+                        <p className="text-body leading-relaxed">{item.text}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              <div className="mt-14" data-reveal>
                 <ProductRow product={product} />
               </div>
               {results.length > 0 && (
