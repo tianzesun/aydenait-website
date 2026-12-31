@@ -43,7 +43,12 @@ const NotFound = () => (
                     <span className="sm:col-span-4 text-lg font-display font-semibold tracking-tight text-ink">{label}</span>
                     <span className="sm:col-span-8 text-body">{desc}</span>
                   </span>
-                  <Icon name="arrowRight" className="w-5 h-5 self-center text-muted transition-transform group-hover:translate-x-1 group-hover:text-ink" />
+                  {/* Leaving the site (the product's own site) takes the diagonal arrow, as elsewhere */}
+                  {to.startsWith("http") ? (
+                    <Icon name="arrowUpRight" className="w-5 h-5 self-center text-muted transition-transform group-hover:-translate-y-0.5 group-hover:text-ink" />
+                  ) : (
+                    <Icon name="arrowRight" className="w-5 h-5 self-center text-muted transition-transform group-hover:translate-x-1 group-hover:text-ink" />
+                  )}
                 </a>
               </li>
             ))}
