@@ -40,7 +40,7 @@ export const covers = [
   "Residents pointed to whoever handles it, including agencies that aren’t the city",
   "Published answers verified by a person against the official page",
   "Hosting, maintenance and updates, run by us",
-  "Coming soon in the iPhone and Android app: problem reports with a photo, checked before they go to the city, and service updates and city news in an inbox",
+  "In the iPhone and Android app: problem reports with a photo, checked before they go to the city, and service updates and city news in an inbox",
 ];
 
 export const startSteps = [

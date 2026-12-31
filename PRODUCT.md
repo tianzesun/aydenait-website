@@ -48,7 +48,7 @@ Success is a pilot request from a municipality (`/municipalities#pilot`, sent by
 - Hey Markham: product facts, screens and approach in `src/data/projects.ts`; 41 answers checked against official sources in the public demo.
 - Product site: https://heymarkham.aydenait.com.
 - Policy pages.
-- **Absent, do not fabricate:** testimonials or quotes, named customers or pilot partners, team members and photos (`src/data/team.ts` is empty; the section stays hidden), pricing figures, traction or revenue figures, certifications, independent accessibility or security audits, press.
+- **Absent, do not fabricate:** testimonials or quotes, named customers or pilot partners, team photos, names of team members other than the two co-founders (the two engineers are shown by role only), pricing figures, traction or revenue figures, certifications, independent accessibility or security audits, press.
 
 ## Priority Product
 

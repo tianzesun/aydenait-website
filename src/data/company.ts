@@ -1,7 +1,7 @@
 // Company facts and the procurement answers shown on Home, About and For municipalities. Every line here restates
 // something already approved elsewhere: the product entry (projects.ts), the business model (businessModel.ts) and
 // the policy pages (Security, Privacy, Accessibility). Keep them in step; add nothing that isn't approved.
-// Absent on purpose: founding year, team, customers, partners and figures (see PRODUCT.md "Evidence on Hand").
+// Absent on purpose: founding year, customers, partners and figures (see PRODUCT.md "Evidence on Hand").
 
 // About: the company in a few facts
 export const atAGlance: { term: string; detail: string }[] = [
@@ -10,6 +10,7 @@ export const atAGlance: { term: string; detail: string }[] = [
   { term: "What we make", detail: "Hey Markham, an AI assistant for city services" },
   { term: "Business model", detail: "Software as a service: an annual subscription for municipalities, free for residents" },
   { term: "Languages", detail: "English, French, Mandarin and Cantonese, by voice or text" },
+  { term: "Team", detail: "Four people: two co-founders and two engineers" },
   { term: "How we work", detail: "A hybrid team in Markham and the GTA" },
 ];
 

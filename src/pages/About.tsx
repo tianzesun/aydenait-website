@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import SEO from "../components/SEO";
 import Icon from "../components/Icon";
 import { heyMarkhamLinks } from "../data/projects";
-import { team } from "../data/team";
+import { team, teamNote } from "../data/team";
 import PageCTA from "../components/PageCTA";
 import PageHero from "../components/PageHero";
 import ProductRow from "../components/ProductRow";
@@ -66,8 +66,8 @@ const About = () => {
                   official information. Residents use it free; municipalities subscribe to offer it to their residents.
                 </p>
                 <p>
-                  Hey Markham is in a pilot today, live in the browser for Markham residents in English, French,
-                  Mandarin and Cantonese. We ship updates most days and publish a release note for each one.
+                  Hey Markham is in a pilot today, live in the browser and the iPhone and Android app for Markham residents,
+                  in English, French, Mandarin and Cantonese. We ship updates most days and publish a release note for each one.
                 </p>
                 <a href={heyMarkhamLinks.releases} className="action">
                   Read the release notes <Icon name="arrowUpRight" className="w-4 h-4" />
@@ -108,7 +108,7 @@ const About = () => {
                   <div>
                     <h3 className="text-lg font-display font-semibold tracking-tight text-ink">{person.name}</h3>
                     <p className="mt-1 text-sm text-muted">{person.role}</p>
-                    <p className="mt-3 text-body leading-relaxed">{person.bio}</p>
+                    {person.bio && <p className="mt-3 text-body leading-relaxed">{person.bio}</p>}
                     {person.linkedin && (
                       <a href={person.linkedin} target="_blank" rel="noopener noreferrer" className="mt-3 action">
                         {person.name} on LinkedIn <Icon name="arrowUpRight" className="w-4 h-4" />
@@ -119,6 +119,7 @@ const About = () => {
                 </li>
               ))}
             </ul>
+            {teamNote && <p className="mt-6 text-body leading-relaxed">{teamNote}</p>}
           </Split>
         )}
 
