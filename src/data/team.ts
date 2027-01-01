@@ -10,7 +10,7 @@ export type TeamMember = {
 };
 
 export const team: TeamMember[] = [
-  { name: "Tianze Sun", role: "Co-founder and CEO", bio: "Leads the company and the direction of Hey Markham." },
+  { name: "Tianze Sun", role: "Co-founder and CEO", bio: "Tianze co-founded AydenAIT Solutions in 2025 to build Hey Markham, and leads the company and the product’s direction, from which questions it answers to how it earns the trust of residents and city staff." },
   { name: "Wendy Yuan", role: "Co-founder, Marketing", bio: "Leads marketing and outreach, bringing Hey Markham to residents and municipalities." },
 ];
 

@@ -1,11 +1,12 @@
 // Company facts and the procurement answers shown on Home, About and For municipalities. Every line here restates
 // something already approved elsewhere: the product entry (projects.ts), the business model (businessModel.ts) and
 // the policy pages (Security, Privacy, Accessibility). Keep them in step; add nothing that isn't approved.
-// Absent on purpose: founding year, customers, partners and figures (see PRODUCT.md "Evidence on Hand").
+// Absent on purpose: customers, partners and figures (see PRODUCT.md "Evidence on Hand").
 
 // About: the company in a few facts
 export const atAGlance: { term: string; detail: string }[] = [
   { term: "Legal name", detail: "AydenAIT Solutions Inc." },
+  { term: "Founded", detail: "2025" },
   { term: "Headquarters", detail: "Toronto, Ontario, Canada" },
   { term: "What we make", detail: "Hey Markham, an AI assistant for city services" },
   { term: "Business model", detail: "Software as a service: an annual subscription for municipalities, free for residents" },
