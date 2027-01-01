@@ -66,8 +66,8 @@ const About = () => {
                   official information. Residents use it free; municipalities subscribe to offer it to their residents.
                 </p>
                 <p>
-                  Hey Markham is in a pilot today, live in the browser and the iPhone and Android app for Markham residents,
-                  in English, French, Mandarin and Cantonese. We ship updates most days and publish a release note for each one.
+                  Residents can ask Hey Markham in the browser or the iPhone and Android app, in English, French, Mandarin
+                  and Cantonese. We ship updates most days and publish a release note for each one.
                 </p>
                 <a href={heyMarkhamLinks.releases} className="action">
                   Read the release notes <Icon name="arrowUpRight" className="w-4 h-4" />
