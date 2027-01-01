@@ -6,7 +6,8 @@ import { saveTheme, type Theme } from "../lib/theme";
 // public/theme-init.js applies the theme before paint; this only changes it and saves the choice (src/lib/theme.ts),
 // which heymarkham.aydenait.com shares. The thumb and the
 // lit icon are styled from <html data-theme> (dark: variants), so the prerendered HTML is correct before React hydrates.
-const ThemeSwitch = ({ className = "" }: { className?: string }) => {
+// `large` is the phone menu's size, 46px tall to be easy to tap, the same as heymarkham.aydenait.com's menu
+const ThemeSwitch = ({ className = "", large = false }: { className?: string; large?: boolean }) => {
   const [theme, setTheme] = useState<Theme | null>(null);
 
   // Follow the theme in use, including changes made elsewhere (the OS setting, or the other switch in the menu)
@@ -28,7 +29,8 @@ const ThemeSwitch = ({ className = "" }: { className?: string }) => {
     setTheme(next);
   };
 
-  const cell = "relative inline-flex w-7 h-7 items-center justify-center rounded-full transition-colors";
+  const size = large ? "w-9 h-9" : "w-7 h-7";
+  const cell = `relative inline-flex ${size} items-center justify-center rounded-full transition-colors`;
   return (
     <button
       type="button"
@@ -40,7 +42,7 @@ const ThemeSwitch = ({ className = "" }: { className?: string }) => {
     >
       <span
         aria-hidden="true"
-        className="absolute left-1 top-1 w-7 h-7 rounded-full bg-bezel transition-transform duration-300 ease-out dark:translate-x-7"
+        className={`absolute left-1 top-1 ${size} rounded-full bg-bezel transition-transform duration-300 ease-out ${large ? "dark:translate-x-9" : "dark:translate-x-7"}`}
       />
       <span aria-hidden="true" className={`${cell} text-ink dark:text-muted dark:group-hover:text-ink`}>
         <Icon name="sun" className="w-4 h-4" />

@@ -135,7 +135,7 @@ const Navbar = () => {
             </ul>
             <div className="px-4 sm:px-6 py-5 border-t border-rule flex items-center justify-between">
               <span className="annun">Theme</span>
-              <ThemeSwitch />
+              <ThemeSwitch large />
             </div>
           </div>
         </div>
