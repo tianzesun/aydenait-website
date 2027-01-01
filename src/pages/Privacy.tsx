@@ -16,7 +16,7 @@ const Privacy = () => (
     <LegalPage
       label="Legal"
       title="Privacy policy"
-      updated="2026-12-29"
+      updated="2027-01-01"
       lead={<>
         This policy explains how AydenAIT Solutions Inc. (“AydenAIT”, “we”) collects, uses, shares and protects personal
         information through aydenait.com and when you contact us. We handle personal information in accordance with
@@ -29,7 +29,7 @@ const Privacy = () => (
         <ul>
           <li>We collect what you send us through our pilot request and careers forms, by email or by phone, plus basic technical data needed to run the website</li>
           <li>We use it to reply to you and to consider job applications, never to sell or advertise</li>
-          <li>The website uses no cookies and no advertising trackers</li>
+          <li>The website sets one cookie, only to remember whether you chose Day or Night, and uses no advertising trackers</li>
           <li>You can ask to see, correct or delete your information at any time</li>
         </ul>
       </LegalSection>
@@ -67,7 +67,12 @@ const Privacy = () => (
           the same day, using an anonymous identifier that is discarded after 24 hours. We cannot identify you from this
           data.
         </p>
-        <p>This website does not use cookies or advertising trackers.</p>
+        <p>
+          <strong>Your theme choice.</strong> If you choose Day or Night, the website saves that choice in one cookie,
+          named “theme”, so that aydenait.com and heymarkham.aydenait.com both open in the theme you chose. It holds
+          only “light” or “dark”, is kept for up to a year, and is never used to identify or track you.
+        </p>
+        <p>This website uses no other cookies and no advertising trackers.</p>
       </LegalSection>
 
       <LegalSection id="use" title="How we use it">

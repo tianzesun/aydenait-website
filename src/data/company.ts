@@ -41,7 +41,7 @@ export const trust: { title: string; text: string; href: string; link: string }[
   },
   {
     title: "Canadian privacy law",
-    text: "We handle personal information under PIPEDA. This website uses no cookies or advertising trackers.",
+    text: "We handle personal information under PIPEDA. This website uses no advertising trackers and no cookies beyond one that remembers Day or Night.",
     href: "/privacy",
     link: "Privacy policy",
   },
