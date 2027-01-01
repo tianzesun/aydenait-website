@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import Icon from "./Icon";
-
-type Theme = "light" | "dark";
+import { saveTheme, type Theme } from "../lib/theme";
 
 // Day/Night toggle: one pill holding a sun and a moon, with a thumb under the theme in use. One press flips it.
-// public/theme-init.js applies the theme before paint; this only changes it and saves the choice. The thumb and the
+// public/theme-init.js applies the theme before paint; this only changes it and saves the choice (src/lib/theme.ts),
+// which heymarkham.aydenait.com shares. The thumb and the
 // lit icon are styled from <html data-theme> (dark: variants), so the prerendered HTML is correct before React hydrates.
 const ThemeSwitch = ({ className = "" }: { className?: string }) => {
   const [theme, setTheme] = useState<Theme | null>(null);
@@ -24,11 +24,7 @@ const ThemeSwitch = ({ className = "" }: { className?: string }) => {
     document.documentElement.setAttribute("data-theme", next);
     // Keep the browser UI colour in step (values match --c-paper in src/index.css)
     document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", next === "dark" ? "#08090B" : "#FAFAFA"));
-    try {
-      localStorage.setItem("theme", next);
-    } catch {
-      // Storage blocked: the choice lasts for this page only
-    }
+    saveTheme(next);
     setTheme(next);
   };
 

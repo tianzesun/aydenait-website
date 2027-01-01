@@ -17,7 +17,7 @@ const Security = () => (
     <LegalPage
       label="Trust"
       title="Security & privacy"
-      updated="2026-12-29"
+      updated="2027-01-01"
       lead={<>
         Hey Markham answers residents’ questions about their city, and municipalities trust us to run it for them. This
         page explains how we protect information, from the first conversation to the product we operate.
@@ -54,7 +54,7 @@ const Security = () => (
       <LegalSection id="website" title="This website">
         <ul>
           <li>The website and its forms are served only over encrypted HTTPS connections</li>
-          <li>It uses no cookies or advertising trackers; visit counts come from cookieless analytics that don’t store IP addresses</li>
+          <li>It uses no advertising trackers and only one cookie, which remembers Day or Night; visit counts come from cookieless analytics that don’t store IP addresses</li>
           <li>A strict content security policy means the site loads scripts only from its own address</li>
           <li>Form submissions are checked and escaped on the server, and used only for the request you made</li>
         </ul>
