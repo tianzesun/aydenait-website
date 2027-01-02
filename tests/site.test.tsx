@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { render } from "../src/entry-server";
 import { projects } from "../src/data/projects";
+import { roles } from "../src/data/careers";
 
 // Every route is prerendered from the sitemap, so the sitemap is the list of pages that must work
 const sitemap = readFileSync(new URL("../public/sitemap.xml", import.meta.url), "utf8");
@@ -56,7 +57,7 @@ describe("pages", () => {
     }
   });
 
-  it.each(["/nope", "/products", "/services", "/contact", "/faq"])("%s shows the 404 page", (route) => {
+  it.each(["/nope", "/careers/nope", "/products", "/services", "/contact", "/faq"])("%s shows the 404 page", (route) => {
     expect(titleOf(render(route).headTags)).toMatch(/404/);
   });
 });
@@ -64,6 +65,16 @@ describe("pages", () => {
 describe("content data", () => {
   it("has no duplicate sitemap entries", () => {
     expect(new Set(routes).size).toBe(routes.length);
+  });
+
+  // Each role page is prerendered from the sitemap, so a role missing from it would 404 on Vercel
+  it("lists every open role in the sitemap, and links to it from Careers", () => {
+    const { html } = render("/careers");
+    for (const role of roles) {
+      expect(routes, role.slug).toContain(`/careers/${role.slug}`);
+      expect(html).toContain(`href="/careers/${role.slug}"`);
+    }
+    expect(routes.filter((r) => r.startsWith("/careers/"))).toHaveLength(roles.length);
   });
 
   it("shows one product, and sends its links to the product’s own site", () => {

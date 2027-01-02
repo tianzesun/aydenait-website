@@ -38,7 +38,6 @@ Routes are defined in `src/App.tsx`. Old URLs redirect in `vercel.json`: `/produ
 
 ## Common edits
 
-- **Team:** add people to `src/data/team.ts` (photos in `public/team/`). The About page's "Our Team" section stays hidden until the list has entries. Only add people who have agreed to appear.
 - **Product:** edit `src/data/projects.ts`. Hey Markham's summary, highlights, screens, how it works (`approach`), where people decide (`checkpoint`) and its offer to municipalities (`forOrganizations`) feed Home, About and the closing panel. Links to its site are in `heyMarkhamLinks`. Only publish what has been approved for public use.
 - **Page text:** edit the matching file in `src/pages/`.
 - **Policy pages** (Privacy, Terms, Security, Accessibility): each section is a `<LegalSection id title>` and the "On this page" list is built from them. Change `updated` to the date of any change to the wording. The security contact in `public/.well-known/security.txt` expires each year; renew its `Expires` date before it passes.

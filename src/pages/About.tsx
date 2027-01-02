@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import SEO from "../components/SEO";
 import Icon from "../components/Icon";
 import { heyMarkhamLinks } from "../data/projects";
-import { team, teamNote } from "../data/team";
 import PageCTA from "../components/PageCTA";
 import PageHero from "../components/PageHero";
 import ProductRow from "../components/ProductRow";
@@ -34,8 +33,8 @@ const About = () => {
 
       <article className="text-body">
         <PageHero
-          title="About AydenAIT"
-          lead="A Toronto software startup. We make Hey Markham, an AI assistant that helps residents get answers about their city, with the sources to check them."
+          title="Our mission is to make AI practical, reliable and useful."
+          lead="AydenAIT Solutions is a Toronto software company. We build Hey Markham, an AI assistant that answers residents’ questions about their city from official sources, and shows those sources so anyone can check the answer."
         >
           <div className="flex flex-wrap items-center gap-3">
             <a href={heyMarkhamLinks.site} className="key">
@@ -93,33 +92,6 @@ const About = () => {
         {product && (
           <Split id="product" title="Our product">
             <ProductRow product={product} reveal />
-          </Split>
-        )}
-
-        {/* Our team (hidden until src/data/team.ts has entries) */}
-        {team.length > 0 && (
-          <Split id="team" title="Our team">
-            <ul className="border-t border-rule">
-              {team.map((person) => (
-                <li key={person.name} className="flex gap-5 border-b border-rule py-6">
-                  {person.photo && (
-                    <img src={person.photo} alt="" width={80} height={80} loading="lazy" className="w-20 h-20 shrink-0 rounded-xl object-cover border border-rule" />
-                  )}
-                  <div>
-                    <h3 className="text-lg font-display font-semibold tracking-tight text-ink">{person.name}</h3>
-                    <p className="mt-1 text-sm text-muted">{person.role}</p>
-                    {person.bio && <p className="mt-3 text-body leading-relaxed">{person.bio}</p>}
-                    {person.linkedin && (
-                      <a href={person.linkedin} target="_blank" rel="noopener noreferrer" className="mt-3 action">
-                        {person.name} on LinkedIn <Icon name="arrowUpRight" className="w-4 h-4" />
-                        <span className="sr-only"> (opens in a new tab)</span>
-                      </a>
-                    )}
-                  </div>
-                </li>
-              ))}
-            </ul>
-            {teamNote && <p className="mt-6 text-body leading-relaxed">{teamNote}</p>}
           </Split>
         )}
 
