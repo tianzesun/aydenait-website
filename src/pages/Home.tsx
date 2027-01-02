@@ -38,8 +38,8 @@ const Home = () => {
   return (
     <>
       <SEO
-        title="AydenAIT Solutions - the company behind Hey Markham"
-        description="AydenAIT Solutions is a Toronto software company. We build Hey Markham, a city assistant that answers residents from official city information, with sources."
+        title="AydenAIT Solutions - better ways to connect with your city"
+        description="AydenAIT Solutions is a Canadian technology company. We build Hey Markham, which helps residents find city information and services, with sources."
         keywords="AydenAIT Solutions, Hey Markham, city assistant, civic technology, government software, municipal software, Toronto software company"
         ogUrl="https://www.aydenait.com"
         canonical="https://www.aydenait.com"
@@ -53,18 +53,18 @@ const Home = () => {
         <div aria-hidden="true" className="absolute inset-0 light-wash pointer-events-none" />
         <div className="relative container-x pt-16 sm:pt-24 lg:pt-28 text-center">
           <h1 className="h-hero text-ink max-w-5xl mx-auto">
-            We build Hey Markham, <span className="text-body">the city assistant people can check</span>
+            Building better ways <span className="text-body">to connect with your city</span>
           </h1>
           <p className="mt-7 max-w-2xl mx-auto lead">
-            AydenAIT Solutions is a Toronto software company. Hey Markham, our product, answers residents’ questions
-            from official city information and shows every source.
+            AydenAIT is a Canadian technology company. We build Hey Markham, which uses AI to help residents find
+            municipal information, understand city services and reach trusted public resources.
           </p>
           <div className="mt-10 flex flex-wrap justify-center gap-3">
             <a href={heyMarkhamLinks.site} className="key">
-              Visit Hey Markham <Icon name="arrowUpRight" className="w-4 h-4" />
+              Discover Hey Markham <Icon name="arrowUpRight" className="w-4 h-4" />
             </a>
             <Link to={heyMarkhamLinks.municipalities} className="key-ghost">
-              For municipalities <Icon name="arrowRight" className="w-4 h-4" />
+              Municipal partnerships <Icon name="arrowRight" className="w-4 h-4" />
             </Link>
           </div>
           <Readout items={["Toronto, Canada", "Software as a service"]} className="mt-8 text-center" />
@@ -75,18 +75,18 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Who we are, in plain words */}
+      {/* What we're building, and why, in plain words */}
       <section aria-labelledby="company" className="section">
         <div className="container-x grid lg:grid-cols-12 gap-x-10 gap-y-6">
-          <h2 id="company" className="lg:col-span-5 h-section text-ink" data-reveal>Who we are</h2>
+          <h2 id="company" className="lg:col-span-5 h-section text-ink" data-reveal>What we’re building</h2>
           <div className="lg:col-span-7 space-y-5 text-xl md:text-2xl leading-snug tracking-tight text-ink" data-reveal>
             <p>
-              AydenAIT is a software startup in Toronto. We design, build and run Hey Markham, an AI
-              assistant for city services.
+              We believe public information should be simple to find, easy to understand and open to everyone.
             </p>
             <p className="text-body">
-              Residents ask Hey Markham in the browser or the iPhone and Android app, free, in English, French, Mandarin and Cantonese.
-              Municipalities subscribe to bring it to their own residents.
+              With Hey Markham, residents ask about their city in their own words, in English, French, Mandarin or
+              Cantonese, on the web or in the iPhone and Android app. It answers from official city information and
+              shows every source. Residents use it free; municipalities subscribe to bring it to their own residents.
             </p>
             <Link to="/about" className="action text-lg">
               About the company <Icon name="arrowRight" className="w-4 h-4" />
