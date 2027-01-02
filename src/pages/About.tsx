@@ -25,7 +25,7 @@ const About = () => {
     <>
       <SEO
         title="About AydenAIT Solutions - makers of Hey Markham"
-        description="AydenAIT Solutions is a Toronto software startup. We design, build and run Hey Markham, an AI assistant that answers residents from official city information."
+        description="AydenAIT Solutions Inc. is a Canadian technology company. We build Hey Markham, which helps residents find municipal information in a more natural way."
         keywords="about AydenAIT, AydenAIT Solutions, Hey Markham, Toronto software startup, civic technology"
         ogUrl="https://www.aydenait.com/about"
         canonical="https://www.aydenait.com/about"
@@ -33,8 +33,8 @@ const About = () => {
 
       <article className="text-body">
         <PageHero
-          title="Our mission is to make AI practical, reliable and useful."
-          lead="AydenAIT Solutions is a Toronto software company. We build Hey Markham, an AI assistant that answers residents’ questions about their city from official sources, and shows those sources so anyone can check the answer."
+          title="Technology built around community needs"
+          lead="AydenAIT Solutions Inc. is a Canadian technology company building practical software for everyday problems. Our current work centres on Hey Markham, which helps residents find municipal information in a more natural, convenient way."
         >
           <div className="flex flex-wrap items-center gap-3">
             <a href={heyMarkhamLinks.site} className="key">
@@ -46,8 +46,28 @@ const About = () => {
           </div>
         </PageHero>
 
+        {/* What we believe, then the mission and vision side by side under rules */}
+        <section aria-labelledby="mission" className="section">
+          <div className="container-x">
+            <h2 id="mission" className="h-section text-ink max-w-4xl" data-reveal>
+              We believe AI should be useful, understandable and accessible.
+            </h2>
+            <dl className="mt-12 md:mt-16 grid md:grid-cols-2 gap-x-12 lg:gap-x-16">
+              {[
+                ["Our mission", "To make public information easier to access through practical technology and responsible artificial intelligence."],
+                ["Our vision", "To help build more connected communities, where people can find the information they need when they need it."],
+              ].map(([term, text]) => (
+                <div key={term} className="border-t border-rule pt-7 pb-10 md:pb-0" data-reveal>
+                  <dt className="text-muted">{term}</dt>
+                  <dd className="mt-3 text-2xl md:text-[1.75rem] leading-snug tracking-[-0.015em] text-ink">{text}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
         {/* The company: an editorial opening paragraph, then the rest at reading size */}
-        <section aria-labelledby="story" className="section">
+        <section aria-labelledby="story" className="section border-t border-rule">
           <div className="container-x grid lg:grid-cols-12 gap-x-12 gap-y-8">
             <h2 id="story" className="lg:col-span-4 h-sub text-ink" data-reveal>The company</h2>
             <div className="lg:col-span-8 max-w-3xl" data-reveal>

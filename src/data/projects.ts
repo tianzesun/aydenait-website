@@ -13,7 +13,7 @@ export type Project = {
   logo?: { src: string; srcSet?: string };
   glyph?: GlyphName;
   mark?: string;
-  sector: "Higher education" | "Civic services" | "Financial services";
+  sector: "Civic services";
   summary: string;
   desc: string;
   // Key features, shown on the carousel and the product page's overview. Leave empty until approved.

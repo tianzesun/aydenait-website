@@ -24,9 +24,6 @@ export const productMark = (project: Project) => {
 // The product lives on its own site, so a product link always leaves this one
 export const productHref = (project: Project) => project.liveUrl ?? "/";
 
-// The sectors the collection serves, in the order their first product appears
-export const sectors = [...new Set(projects.map((p) => p.sector))];
-
 // The product behind Home's hero: the one with the capture marked `proof` (a result with its evidence). The featured
 // product (`featured`) gets its own showcase on Home and Products.
 export const proofProject = projects.find((p) => p.screenshots?.some((s) => s.proof));
