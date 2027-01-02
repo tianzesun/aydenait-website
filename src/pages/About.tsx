@@ -7,7 +7,7 @@ import PageHero from "../components/PageHero";
 import ProductRow from "../components/ProductRow";
 import { Link } from "react-router-dom";
 import { featuredProject } from "../lib/systems";
-import { atAGlance, principles } from "../data/company";
+import { principles } from "../data/company";
 
 // A split section: the heading in the left four columns, the content in the right eight
 const Split = ({ id, title, children }: { id: string; title: string; children: ReactNode }) => (
@@ -95,18 +95,6 @@ const About = () => {
             </div>
           </div>
         </section>
-
-        {/* The company in a few facts, as rows */}
-        <Split id="glance" title="At a glance">
-          <dl className="border-t border-rule" data-reveal>
-            {atAGlance.map((fact) => (
-              <div key={fact.term} className="grid sm:grid-cols-12 gap-x-8 gap-y-1 border-b border-rule py-4">
-                <dt className="sm:col-span-4 text-muted">{fact.term}</dt>
-                <dd className="sm:col-span-8 text-ink">{fact.detail}</dd>
-              </div>
-            ))}
-          </dl>
-        </Split>
 
         {/* The product, by name */}
         {product && (

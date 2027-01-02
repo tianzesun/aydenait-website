@@ -3,18 +3,6 @@
 // the policy pages (Security, Privacy, Accessibility). Keep them in step; add nothing that isn't approved.
 // Absent on purpose: customers, partners and figures (see PRODUCT.md "Evidence on Hand").
 
-// About: the company in a few facts
-export const atAGlance: { term: string; detail: string }[] = [
-  { term: "Legal name", detail: "AydenAIT Solutions Inc." },
-  { term: "Founded", detail: "2025" },
-  { term: "Headquarters", detail: "Toronto, Ontario, Canada" },
-  { term: "What we make", detail: "Hey Markham, an AI assistant for city services" },
-  { term: "Business model", detail: "Software as a service: an annual subscription for municipalities, free for residents" },
-  { term: "Languages", detail: "English, French, Mandarin and Cantonese, by voice or text" },
-  { term: "Team", detail: "Four people: two co-founders and two engineers" },
-  { term: "How we work", detail: "A hybrid team in Markham and the GTA" },
-];
-
 // About: how we build. Principles, not steps, so they carry no numbers
 export const principles: { title: string; text: string }[] = [
   { title: "Answers people can check", text: "Every answer shows where it came from, so residents and city staff can verify it for themselves." },
